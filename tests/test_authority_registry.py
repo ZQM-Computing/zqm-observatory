@@ -26,19 +26,20 @@ class AuthorityRegistryTests(unittest.TestCase):
 
     def test_delegations_reference_registered_authorities(self):
         ids = {a["id"] for a in REGISTRY["authorities"]}
-        for delegation in REGISTRY["delegations"]:
-            self.assertIn(delegation["delegator"], ids)
-            self.assertIn(delegation["delegate"], ids)
+        for delegation in REGISTRY["authority_relationships"]:
+            self.assertIn(delegation["from_authority"], ids)
+            self.assertIn(delegation["to_authority"], ids)
 
     def test_miami_dade_submerged_lands_is_not_mislabeled_erp(self):
-        item = next(d for d in REGISTRY["delegations"] if d["id"] == "fdep-miami-dade-ssl")
+        item = next(d for d in REGISTRY["authority_relationships"] if d["id"] == "fdep-miami-dade-ssl")
         self.assertEqual(item["program"], "Sovereignty submerged lands")
+        self.assertEqual(item["relationship_type"], "delegation")
         self.assertNotEqual(item["program"], "ERP")
 
     def test_volusia_not_assumed_to_have_local_erp_delegation(self):
         self.assertFalse(any(
-            d["delegate"] == "volusia-county" and d["program"] == "ERP"
-            for d in REGISTRY["delegations"]
+            d["to_authority"] == "volusia-county" and d["program"] == "ERP"
+            for d in REGISTRY["authority_relationships"]
         ))
 
     def test_program_routing_does_not_use_county_only_rule(self):
@@ -54,7 +55,7 @@ class AuthorityRegistryTests(unittest.TestCase):
 
     def test_unknown_authority_reference_fails(self):
         document = copy.deepcopy(REGISTRY)
-        document["delegations"][0]["delegate"] = "imaginary-agency"
+        document["authority_relationships"][0]["to_authority"] = "imaginary-agency"
         self.assertTrue(any("registered authorities" in error for error in validate_document(document)))
 
     def test_authority_and_regulatory_schemas_have_separate_objects(self):
