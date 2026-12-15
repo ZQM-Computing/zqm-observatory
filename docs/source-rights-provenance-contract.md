@@ -13,15 +13,15 @@ A public-records law is not a universal copyright license. A government disclaim
 
 ## Files
 
-- `schemas/source-rights-provenance.schema.json`: JSON Schema Draft 2020-12 contract.
-- `config/source-rights-provenance.json`: initial register for the four FDEP/SJRWMD layers already inventoried by the collector.
+- `schemas/source-rights-provenance.schema.json`: JSON Schema Draft 2020-12 contract for the canonical register.
+- `config/source-rights.json`: canonical source-rights register, retaining the existing Volusia inventory and adding the four FDEP/SJRWMD permit layers.
 - `scripts/validate_source_rights.py`: standard-library fail-closed policy validator.
 
 ## Default posture
 
-All operations are denied until a specific decision is recorded with a basis, evidence references, reviewer, review timestamp, and (where applicable) expiry. Missing or unknown information is not approval. Every source in the initial register is unreviewed and blocked.
+All operations are denied until a specific decision is recorded with a basis, evidence references, reviewer, review timestamp, and (where applicable) expiry. Missing or unknown information is not approval. The four newly registered FDEP/SJRWMD permit layers remain unreviewed and blocked; existing Volusia source decisions are preserved.
 
-The Observatory's desired CC BY 4.0 public release is an output policy only. Do not write `CC-BY-4.0` into an upstream source license field unless the upstream source actually grants it or the legal basis for that specific government-authored dataset has been assessed and recorded. A mixed dataset inherits the most restrictive applicable component unless records/fields are separated and independently evaluated.
+The Observatory's desired CC BY 4.0 public release is an output policy only. Do not write `CC-BY-4.0` into an upstream source license field unless the upstream source actually grants it or the legal basis for that specific government-authored dataset has been assessed and recorded. A mixed dataset inherits the most restrictive applicable component unless records/fields are separated and independently evaluated. The legacy `permitted_uses` fields remain the release decision surface; `rights_assessment.operations` records the distinct legal basis and scope for capture, storage, transformation, fact extraction, display, redistribution, and commercial use. Both must agree before an operation is enabled.
 
 ## Operation matrix
 
