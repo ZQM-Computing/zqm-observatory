@@ -151,6 +151,68 @@ def validate_document(document: Any) -> list[str]:
                 errors.append(f"{label}: blocked/rejected source must remain marked metadata_review_only until evidence review")
             if any(value is True for value in uses.values()):
                 errors.append(f"{label}: blocked/rejected source cannot permit any use; true permissions require an approved decision")
+
+        assessment = source.get("rights_assessment")
+        required_assessment = {
+            "jurisdiction", "source_system", "public_records", "copyright",
+            "operations", "privacy", "attachments", "access", "provenance", "legal_review",
+        }
+        if not isinstance(assessment, dict) or not required_assessment.issubset(assessment):
+            errors.append(f"{label}: rights_assessment is missing required legal/provenance domains")
+            continue
+        jurisdiction = assessment["jurisdiction"]
+        if not isinstance(jurisdiction, dict) or jurisdiction.get("level") not in {
+            "federal", "state", "regional", "county", "municipal", "tribal", "special_district", "other"
+        }:
+            errors.append(f"{label}: rights_assessment.jurisdiction.level is invalid")
+        public_records = assessment["public_records"]
+        if not isinstance(public_records, dict) or public_records.get("status") not in {
+            "unknown", "not_assessed", "public_records_law_applies", "agency_designated_public", "mixed", "not_applicable"
+        }:
+            errors.append(f"{label}: public-record status must be explicit and valid")
+        copyright = assessment["copyright"]
+        if not isinstance(copyright, dict) or copyright.get("status") not in {
+            "unknown", "government_authored", "third_party_authored", "mixed", "not_copyrightable_facts_only", "public_domain_confirmed"
+        }:
+            errors.append(f"{label}: copyright status must be explicit and valid")
+        operation_rights = assessment["operations"]
+        required_operations = {
+            "automated_capture", "raw_storage", "transformation", "fact_extraction",
+            "public_display", "raw_redistribution", "derived_redistribution", "commercial_use",
+        }
+        if not isinstance(operation_rights, dict) or set(operation_rights) != required_operations:
+            errors.append(f"{label}: rights_assessment.operations must define every independent use")
+            operation_rights = {}
+        for operation, allowed in operation_rights.items():
+            if allowed is not True and allowed is not False and allowed is not None:
+                errors.append(f"{label}: operation {operation} must be true, false, or null")
+        if decision in {"BLOCKED_PENDING_REVIEW", "REJECTED"} and any(v is True for v in operation_rights.values()):
+            errors.append(f"{label}: blocked/rejected source cannot authorize any rights_assessment operation")
+        if decision in {"APPROVED", "APPROVED_WITH_CONDITIONS", "INTERNAL_ONLY"}:
+            if not isinstance(assessment["legal_review"], dict) or assessment["legal_review"].get("status") not in {"approved", "approved_with_conditions"}:
+                errors.append(f"{label}: an approved source decision requires completed legal_review")
+        privacy = assessment["privacy"]
+        if not isinstance(privacy, dict) or privacy.get("classification") not in {"public", "mixed", "confidential", "restricted", "unknown"}:
+            errors.append(f"{label}: privacy classification must be explicit")
+        if isinstance(privacy, dict) and privacy.get("personal_data_processing_allowed") is True:
+            if operation_rights.get("transformation") is not True:
+                errors.append(f"{label}: personal-data processing cannot be enabled without transformation approval")
+        access = assessment["access"]
+        if not isinstance(access, dict) or access.get("request_concurrency") != 1 or access.get("minimum_interval_seconds", 0) < 0.5:
+            errors.append(f"{label}: access profile must enforce sequential requests and a 500 ms minimum")
+        elif access.get("bypass_prohibited") is not True or access.get("unlinked_id_enumeration_prohibited") is not True:
+            errors.append(f"{label}: access-control bypass and unlinked-ID enumeration must be prohibited")
+        attachments = assessment["attachments"]
+        if not isinstance(attachments, dict):
+            errors.append(f"{label}: attachment rights assessment is required")
+        elif attachments.get("public_mirroring_allowed") is True and operation_rights.get("raw_redistribution") is not True:
+            errors.append(f"{label}: attachment mirroring cannot be enabled without raw redistribution approval")
+        provenance = assessment["provenance"]
+        if not isinstance(provenance, dict) or any(provenance.get(k) is not True for k in (
+            "source_record_id_required", "source_url_required", "retrieved_at_required",
+            "content_hash_required", "source_vintage_required", "transformation_lineage_required"
+        )):
+            errors.append(f"{label}: provenance requirements cannot be weakened")
     return errors
 
 
