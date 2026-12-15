@@ -291,6 +291,22 @@ def cmd_history_doc_index(args) -> int:
     return 0 if result["failed"] == 0 else 1
 
 
+def cmd_harvest(args) -> int:
+    """Harvest every enabled watchlist entry into the monitor DB."""
+    import json as _json
+
+    from .harvest import run_harvest
+
+    summary = run_harvest(
+        db_path=args.db,
+        watchlist_path=args.watchlist,
+        live=args.live,
+        fixtures=args.fixtures,
+    )
+    print(_json.dumps(summary, indent=2, sort_keys=True))
+    return 0 if summary["totals"]["entries_failed"] == 0 else 1
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="permit_intel",
@@ -399,6 +415,22 @@ def build_parser() -> argparse.ArgumentParser:
                        help="write Observatory layers/catalog/digest")
     p.add_argument("--out", default="data/observatory")
     p.set_defaults(fn=cmd_export_observatory)
+
+    p = sub.add_parser("harvest",
+                       help="harvest every enabled watchlist entry into "
+                            "the monitor DB (offline by default; use "
+                            "--live for polite live collection)")
+    p.add_argument("--db", default=None,
+                   help="SQLite path (default: data/permit_intel.db)")
+    p.add_argument("--watchlist", default=None,
+                   help="Path to watchlist JSON (default: config/watchlist.json)")
+    p.add_argument("--live", action="store_true", default=False,
+                   help="Attempt polite live collection from the "
+                        "districts' verified public surfaces")
+    p.add_argument("--fixtures", default=None,
+                   help="Fixture directory for offline mode (SJRWMD only; "
+                        "default: data/fixtures)")
+    p.set_defaults(fn=cmd_harvest)
     return parser
 
 
