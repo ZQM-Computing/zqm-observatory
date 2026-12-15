@@ -37,6 +37,7 @@ on:
       - "scripts/validate_florida_authority_registry.py"
       - "scripts/audit_source_metadata.py"
       - "tests/**"
+      - "permit-intelligence/**"
       - ".github/workflows/product-validation.yml"
   push:
     branches: [main]
@@ -93,6 +94,10 @@ jobs:
         run: python -m pip install -r requirements-security.txt
       - name: Run validator unit tests
         run: python -m unittest discover -s tests -v
+      - name: Run Permit Intelligence test suite
+        env:
+          PYTHONPATH: permit-intelligence/src
+        run: python -m unittest discover -s permit-intelligence/tests -v
       - name: Smoke-test offline DEP PA reconciliation on synthetic fixtures
         run: |
           python scripts/reconcile_fdep_pa.py --statewide-pa tests/fixtures/fdep-pa-statewide-synthetic.json --erp-pa tests/fixtures/fdep-pa-erp-synthetic.json --output build/fdep-pa-reconciliation/report.json
