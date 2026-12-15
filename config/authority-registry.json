@@ -378,7 +378,29 @@
       ],
       "geography": {
         "coverage": "Official district boundary; do not derive from county list alone",
-        "boundary_source_required": true
+        "boundary_source_required": true,
+        "county_coverage": {
+          "whole_counties": [
+            "Bay",
+            "Calhoun",
+            "Escambia",
+            "Franklin",
+            "Gadsden",
+            "Gulf",
+            "Holmes",
+            "Jackson",
+            "Leon",
+            "Liberty",
+            "Okaloosa",
+            "Santa Rosa",
+            "Wakulla",
+            "Walton",
+            "Washington"
+          ],
+          "partial_counties": [
+            "Jefferson (western half)"
+          ]
+        }
       },
       "legal_basis": [
         "Chapter 373, Florida Statutes",
@@ -387,7 +409,8 @@
       ],
       "source_refs": [
         "https://www.nwfwater.com/",
-        "https://floridadep.gov/ogc/ogc/content/operating-agreements"
+        "https://floridadep.gov/ogc/ogc/content/operating-agreements",
+        "https://floridadep.gov/owper/water-policy/content/water-management-districts"
       ],
       "notes": [
         "ERP responsibilities are divided with DEP by operating agreement and activity type."
@@ -409,7 +432,27 @@
       ],
       "geography": {
         "coverage": "Official district boundary; do not derive from county list alone",
-        "boundary_source_required": true
+        "boundary_source_required": true,
+        "county_coverage": {
+          "whole_counties": [
+            "Columbia",
+            "Dixie",
+            "Gilchrist",
+            "Hamilton",
+            "Lafayette",
+            "Madison",
+            "Suwannee",
+            "Taylor",
+            "Union"
+          ],
+          "partial_counties": [
+            "Alachua",
+            "Baker",
+            "Bradford",
+            "Jefferson",
+            "Levy"
+          ]
+        }
       },
       "legal_basis": [
         "Chapter 373, Florida Statutes",
@@ -418,7 +461,8 @@
       ],
       "source_refs": [
         "https://www.mysuwanneeriver.com/",
-        "https://floridadep.gov/ogc/ogc/content/operating-agreements"
+        "https://floridadep.gov/ogc/ogc/content/operating-agreements",
+        "https://floridadep.gov/owper/water-policy/content/water-management-districts"
       ],
       "notes": [
         "ERP responsibilities are divided with DEP by operating agreement and activity type."
@@ -440,7 +484,31 @@
       ],
       "geography": {
         "coverage": "Official district boundary; includes Volusia County; use official boundary geometry",
-        "boundary_source_required": true
+        "boundary_source_required": true,
+        "county_coverage": {
+          "whole_counties": [
+            "Brevard",
+            "Clay",
+            "Duval",
+            "Flagler",
+            "Indian River",
+            "Nassau",
+            "Seminole",
+            "St. Johns",
+            "Volusia"
+          ],
+          "partial_counties": [
+            "Alachua",
+            "Baker",
+            "Bradford",
+            "Lake",
+            "Marion",
+            "Okeechobee",
+            "Orange",
+            "Osceola",
+            "Putnam"
+          ]
+        }
       },
       "legal_basis": [
         "Chapter 373, Florida Statutes",
@@ -449,7 +517,8 @@
       ],
       "source_refs": [
         "https://www.sjrwmd.com/",
-        "https://floridadep.gov/ogc/ogc/content/operating-agreements"
+        "https://floridadep.gov/ogc/ogc/content/operating-agreements",
+        "https://floridadep.gov/owper/water-policy/content/water-management-districts"
       ],
       "notes": [
         "ERP responsibilities are divided with DEP by operating agreement and activity type."
@@ -471,7 +540,29 @@
       ],
       "geography": {
         "coverage": "Official district boundary; do not derive from county list alone",
-        "boundary_source_required": true
+        "boundary_source_required": true,
+        "county_coverage": {
+          "whole_counties": [
+            "Citrus",
+            "DeSoto",
+            "Hardee",
+            "Hernando",
+            "Hillsborough",
+            "Manatee",
+            "Pasco",
+            "Pinellas",
+            "Sarasota",
+            "Sumter"
+          ],
+          "partial_counties": [
+            "Charlotte",
+            "Highlands",
+            "Lake",
+            "Levy",
+            "Marion",
+            "Polk"
+          ]
+        }
       },
       "legal_basis": [
         "Chapter 373, Florida Statutes",
@@ -480,7 +571,8 @@
       ],
       "source_refs": [
         "https://www.swfwmd.state.fl.us/",
-        "https://floridadep.gov/ogc/ogc/content/operating-agreements"
+        "https://floridadep.gov/ogc/ogc/content/operating-agreements",
+        "https://floridadep.gov/owper/water-policy/content/water-management-districts"
       ],
       "notes": [
         "ERP responsibilities are divided with DEP by operating agreement and activity type."
@@ -502,7 +594,29 @@
       ],
       "geography": {
         "coverage": "Official district boundary; do not derive from county list alone",
-        "boundary_source_required": true
+        "boundary_source_required": true,
+        "county_coverage": {
+          "whole_counties": [
+            "Broward",
+            "Collier",
+            "Dade",
+            "Glades",
+            "Hendry",
+            "Lee",
+            "Martin",
+            "Monroe",
+            "Palm Beach",
+            "St. Lucie"
+          ],
+          "partial_counties": [
+            "Charlotte",
+            "Highlands",
+            "Okeechobee",
+            "Orange",
+            "Osceola",
+            "Polk"
+          ]
+        }
       },
       "legal_basis": [
         "Chapter 373, Florida Statutes",
@@ -511,7 +625,8 @@
       ],
       "source_refs": [
         "https://www.sfwmd.gov/",
-        "https://floridadep.gov/ogc/ogc/content/operating-agreements"
+        "https://floridadep.gov/ogc/ogc/content/operating-agreements",
+        "https://floridadep.gov/owper/water-policy/content/water-management-districts"
       ],
       "notes": [
         "ERP responsibilities are divided with DEP by operating agreement and activity type."
@@ -540,10 +655,12 @@
         "Volusia County Code and applicable Florida statutes; program-specific authority to be inventoried"
       ],
       "source_refs": [
-        "https://www.volusia.org/"
+        "https://www.volusia.org/",
+        "https://www.cityofnsb.com/69/Building-Inspections"
       ],
       "notes": [
-        "Do not label Volusia as an ERP-delegated local government based on the current FDEP ERP delegation list; separate local environmental, building, and floodplain authorities still apply."
+        "Do not label Volusia as an ERP-delegated local government based on the current FDEP ERP delegation list; separate local environmental, building, and floodplain authorities still apply.",
+        "County building and development permitting must be mapped by service area. New Smyrna Beach's published interlocal service-boundary information states that Volusia County performs permitting and related functions for unincorporated Volusia County; do not treat the County as the building authority for every incorporated municipality."
       ],
       "verification_status": "candidate"
     },
