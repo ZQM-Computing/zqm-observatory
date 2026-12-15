@@ -510,7 +510,9 @@
         "from_uid",
         "to_uid",
         "match_basis",
-        "review_status"
+        "review_status",
+        "assertion_method",
+        "confidence_score"
       ],
       "properties": {
         "relationship_type": {
@@ -848,7 +850,8 @@
                 "status": {
                   "enum": [
                     "not_reviewed",
-                    "in_review",
+                    "in_progress",
+                    "approved_with_conditions",
                     "approved",
                     "rejected",
                     "expired"
