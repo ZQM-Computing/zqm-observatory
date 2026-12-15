@@ -2,9 +2,45 @@
   "schema_version": 1,
   "purpose": "Live reference registry for official Florida environmental and water-management ArcGIS layers. This registry does not authorize record collection or publication.",
   "sources": [
-    {"id":"fdep-mapdirect-pa-statewide-layer","title":"FDEP MapDirect — Permit Application Tracking System (PA), statewide layer","publisher":"Florida Department of Environmental Protection","metadata_url":"https://ca.dep.state.fl.us/arcgis/rest/services/Map_Direct/Program_Support/MapServer/19","layer_id":19,"source_scope":"DEP-described statewide PA project/site/party/application layer; broader than the ERP-filtered OpenData layer.","rights_state":"unknown"},
-    {"id":"fdep-open-data-erp-pa-layer","title":"FDEP OpenData — ERP and Beaches/Coastal Systems PA applications","publisher":"Florida Department of Environmental Protection","metadata_url":"https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/3","layer_id":3,"source_scope":"PA applications filtered to Environmental Resource Permitting and Beaches and Coastal Systems programs.","rights_state":"unknown"},
-    {"id":"fdep-open-data-erp-issued-permits-layer","title":"FDEP OpenData — ERP issued permits, 2007-present","publisher":"Florida Department of Environmental Protection","metadata_url":"https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/1","layer_id":1,"source_scope":"Issued ERP permits from 2007 onward; excludes DE, EE, ME and FD-07 permit types per source description.","rights_state":"unknown"},
-    {"id":"sjrwmd-erp-feature-layer","title":"SJRWMD — Environmental Resource Permit applications","publisher":"St. Johns River Water Management District","metadata_url":"https://services.arcgis.com/s8wtJX9suxFen6TA/ArcGIS/rest/services/Environmental_Resource_Permit_ERP/FeatureServer/0","layer_id":0,"source_scope":"SJRWMD ERP application layer; geometry is applicant-supplied and source description warns that map quality varies.","rights_state":"unknown"}
+    {
+      "id": "fdep-mapdirect-pa-statewide-layer",
+      "title": "FDEP MapDirect — Permit Application Tracking System (PA), statewide layer",
+      "publisher": "Florida Department of Environmental Protection",
+      "metadata_url": "https://ca.dep.state.fl.us/arcgis/rest/services/Map_Direct/Program_Support/MapServer/19",
+      "layer_id": 19,
+      "source_scope": "DEP-described statewide PA project/site/party/application layer; broader than the ERP-filtered OpenData layer.",
+      "rights_state": "unknown",
+      "aggregate_count_query_allowed": false
+    },
+    {
+      "id": "fdep-open-data-erp-pa-layer",
+      "title": "FDEP OpenData — ERP and Beaches/Coastal Systems PA applications",
+      "publisher": "Florida Department of Environmental Protection",
+      "metadata_url": "https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/3",
+      "layer_id": 3,
+      "source_scope": "PA applications filtered to Environmental Resource Permitting and Beaches and Coastal Systems programs.",
+      "rights_state": "unknown",
+      "aggregate_count_query_allowed": false
+    },
+    {
+      "id": "fdep-open-data-erp-issued-permits-layer",
+      "title": "FDEP OpenData — ERP issued permits, 2007-present",
+      "publisher": "Florida Department of Environmental Protection",
+      "metadata_url": "https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/1",
+      "layer_id": 1,
+      "source_scope": "Issued ERP permits from 2007 onward; excludes DE, EE, ME and FD-07 permit types per source description.",
+      "rights_state": "unknown",
+      "aggregate_count_query_allowed": false
+    },
+    {
+      "id": "sjrwmd-erp-feature-layer",
+      "title": "SJRWMD — Environmental Resource Permit applications",
+      "publisher": "St. Johns River Water Management District",
+      "metadata_url": "https://services.arcgis.com/s8wtJX9suxFen6TA/ArcGIS/rest/services/Environmental_Resource_Permit_ERP/FeatureServer/0",
+      "layer_id": 0,
+      "source_scope": "SJRWMD ERP application layer; geometry is applicant-supplied and source description warns that map quality varies.",
+      "rights_state": "unknown",
+      "aggregate_count_query_allowed": false
+    }
   ]
 }
