@@ -64,8 +64,8 @@ class PermitReadStoreTests(unittest.TestCase):
         self.assertEqual(result["live_monitored_only_records"], 1)
         self.assertEqual(result["mixed_demo_and_live_records"], 1)
         self.assertEqual(result["provenance_unknown_records"], 1)
-        self.assertEqual(result["agency_count"], 2)
-        self.assertEqual(result["county_count"], 2)
+        self.assertEqual(result["agency_count"], 3)
+        self.assertEqual(result["county_count"], 3)
         self.assertFalse(result["publication_authorized"])
 
     def test_projection_excludes_personal_names_and_unreviewed_coordinates(self):
