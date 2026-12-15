@@ -1,0 +1,655 @@
+{
+  "schema_version": 1,
+  "registry_id": "florida-environmental-water-management",
+  "reviewed_on": "2026-12-15",
+  "purpose": "Authority and source-system inventory for the Florida-wide public permit mirror, with the initial proving ground limited to environmental and water-management records and related environmental context.",
+  "scope": {
+    "statewide_destination": "All public permits and authorizations issued or maintained by Florida local, county, regional, special-district, state, tribal, and federal authorities, across sectors.",
+    "proving_ground": "Environmental and water-management permitting, with flood, stormwater, wetlands, surface water, water quality, water quantity, and land-change context.",
+    "completeness_claim": "none",
+    "notes": [
+      "This is an initial source inventory, not a complete inventory of every Florida permitting authority or permit program.",
+      "An authority, portal, or public search page being listed does not establish complete record coverage, automated access, or redistribution rights.",
+      "Program jurisdiction is determined by current statutes, rules, operating agreements, delegation agreements, and the specific activity; do not infer the issuing authority from geography alone."
+    ]
+  },
+  "controlled_states": {
+    "discovery": [
+      "discovered",
+      "verified",
+      "inventory_incomplete",
+      "not_assessed"
+    ],
+    "access": [
+      "observed_public_interface",
+      "metadata_only",
+      "blocked",
+      "not_tested",
+      "unknown"
+    ],
+    "integration": [
+      "integrated_verified",
+      "partial",
+      "built_dark",
+      "not_started"
+    ],
+    "coverage": [
+      "partial",
+      "unknown",
+      "not_assessed",
+      "not_applicable"
+    ],
+    "parity": [
+      "sample_metadata_verified",
+      "not_measured",
+      "not_applicable"
+    ],
+    "documents": [
+      "metadata_only",
+      "blocked",
+      "not_tested",
+      "partial",
+      "not_assessed"
+    ],
+    "rights": [
+      "unknown",
+      "blocked_pending_review",
+      "approved_for_specific_operations",
+      "not_applicable"
+    ],
+    "operations": [
+      "unknown",
+      "approved",
+      "denied",
+      "not_applicable"
+    ]
+  },
+  "rights_policy": {
+    "source_of_truth": "config/source-rights.json",
+    "default_state": "unknown",
+    "operations": [
+      "automated_capture",
+      "transformation",
+      "public_display",
+      "raw_redistribution",
+      "derived_redistribution"
+    ],
+    "rule": "Keep access, capture permission, transformation permission, display permission, and redistribution permission separate. Do not treat public-record status or portal accessibility as a blanket redistribution grant. No operation is approved by this registry."
+  },
+  "authorities": [
+    {
+      "id": "fdep",
+      "name": "Florida Department of Environmental Protection",
+      "authority_level": "state",
+      "jurisdiction": "Florida statewide; program-specific jurisdiction and WMD/local delegation boundaries apply.",
+      "programs": [
+        "environmental_resource_permitting",
+        "state_404",
+        "submerged_lands_authorizations",
+        "water_quality_and_wastewater_authorizations",
+        "permit_compliance_and_enforcement"
+      ],
+      "evidence_urls": [
+        "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/environmental-resource-permitting",
+        "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/finding-erp-permit-dep-internet",
+        "https://floridadep.gov/central/central/content/public-records"
+      ],
+      "inventory_state": "verified",
+      "notes": "DEP administers statewide programs and coordinates ERP responsibilities with five WMDs and delegated local governments. Six DEP district offices process the activities assigned under current operating agreements."
+    },
+    {
+      "id": "nwfwmd",
+      "name": "Northwest Florida Water Management District",
+      "authority_level": "regional_special_district",
+      "jurisdiction": "Northwest Florida WMD boundary; activity-specific ERP responsibilities follow current operating agreements.",
+      "programs": [
+        "environmental_resource_permitting",
+        "consumptive_use_or_water_use",
+        "water_resources",
+        "flood_protection",
+        "natural_systems"
+      ],
+      "evidence_urls": [
+        "https://www.nwfwater.com/",
+        "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/environmental-resource-permitting"
+      ],
+      "inventory_state": "verified",
+      "notes": "Existing adapter evidence dated 2026-12-13: /restapi-nw/ prmtDocs index and projectDtls verified; metadata-only."
+    },
+    {
+      "id": "srwmd",
+      "name": "Suwannee River Water Management District",
+      "authority_level": "regional_special_district",
+      "jurisdiction": "Suwannee River WMD boundary; activity-specific ERP responsibilities follow current operating agreements.",
+      "programs": [
+        "environmental_resource_permitting",
+        "consumptive_use_or_water_use",
+        "water_resources",
+        "flood_protection",
+        "natural_systems"
+      ],
+      "evidence_urls": [
+        "https://www.mysuwanneeriver.com/",
+        "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/environmental-resource-permitting"
+      ],
+      "inventory_state": "verified",
+      "notes": "Existing adapter evidence dated 2026-12-13: /restapi-sr/ prmtDocs index verified against known permit; metadata-only."
+    },
+    {
+      "id": "sjrwmd",
+      "name": "St. Johns River Water Management District",
+      "authority_level": "regional_special_district",
+      "jurisdiction": "St. Johns River WMD boundary; activity-specific ERP responsibilities follow current operating agreements.",
+      "programs": [
+        "environmental_resource_permitting",
+        "consumptive_use_or_water_use",
+        "water_resources",
+        "flood_protection",
+        "natural_systems"
+      ],
+      "evidence_urls": [
+        "https://www.sjrwmd.com/",
+        "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/environmental-resource-permitting"
+      ],
+      "inventory_state": "verified",
+      "notes": "Existing adapter evidence dated 2026-12-13: prmtDocs index verified; /apps document downloads robots-disallowed. Existing deep vertical slice."
+    },
+    {
+      "id": "swfwmd",
+      "name": "Southwest Florida Water Management District",
+      "authority_level": "regional_special_district",
+      "jurisdiction": "Southwest Florida WMD boundary; activity-specific ERP responsibilities follow current operating agreements.",
+      "programs": [
+        "environmental_resource_permitting",
+        "consumptive_use_or_water_use",
+        "well_construction",
+        "water_resources",
+        "flood_protection",
+        "natural_systems"
+      ],
+      "evidence_urls": [
+        "https://www.swfwmd.state.fl.us/permits",
+        "https://www.swfwmd.state.fl.us/business/epermitting"
+      ],
+      "inventory_state": "verified",
+      "notes": "Official source reports ERP transition to Appian effective 2026-07-07; WUP and WCP remain on WMIS. Existing collector remains built-dark/fail-closed pending its own egress, robots, and interface verification."
+    },
+    {
+      "id": "sfwmd",
+      "name": "South Florida Water Management District",
+      "authority_level": "regional_special_district",
+      "jurisdiction": "South Florida WMD boundary; activity-specific ERP responsibilities follow current operating agreements.",
+      "programs": [
+        "environmental_resource_permitting",
+        "consumptive_use_or_water_use",
+        "water_resources",
+        "flood_protection",
+        "natural_systems"
+      ],
+      "evidence_urls": [
+        "https://www.sfwmd.gov/doing-business-with-us/permits",
+        "https://www.sfwmd.gov/science-data/gis"
+      ],
+      "inventory_state": "verified",
+      "notes": "Existing adapter evidence dated 2026-12-13: public ArcGIS ERP metadata verified; RegPermitting document/RAI surface login-walled and not collected."
+    },
+    {
+      "id": "broward-county-erp-delegation",
+      "name": "Broward County — limited ERP delegation",
+      "authority_level": "county_delegated_program",
+      "jurisdiction": "Only the scope specified in the current DEP/WMD delegation agreement; not all Broward County environmental permits.",
+      "programs": [
+        "delegated_environmental_resource_permitting"
+      ],
+      "evidence_urls": [
+        "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/erp-local-program-delegation"
+      ],
+      "inventory_state": "verified",
+      "notes": "DEP delegation register reports adopted agreement effective 2001-07-19. Exact delegated activities, current source system, record coverage, and rights require separate review."
+    },
+    {
+      "id": "hillsborough-county-erp-delegation",
+      "name": "Hillsborough County — limited ERP delegation",
+      "authority_level": "county_delegated_program",
+      "jurisdiction": "Only the scope specified in the current DEP/WMD delegation agreement; not all Hillsborough County environmental permits.",
+      "programs": [
+        "delegated_environmental_resource_permitting"
+      ],
+      "evidence_urls": [
+        "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/erp-local-program-delegation"
+      ],
+      "inventory_state": "verified",
+      "notes": "DEP delegation register reports adopted agreement effective 2012-02-09. Exact delegated activities, current source system, record coverage, and rights require separate review."
+    },
+    {
+      "id": "miami-dade-ssl-delegation",
+      "name": "Miami-Dade County — limited sovereign submerged lands delegation",
+      "authority_level": "county_delegated_program",
+      "jurisdiction": "Narrow consent-of-use scope identified by DEP; not general ERP delegation.",
+      "programs": [
+        "sovereign_submerged_lands_consent_of_use"
+      ],
+      "evidence_urls": [
+        "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/erp-local-program-delegation"
+      ],
+      "inventory_state": "verified",
+      "notes": "DEP delegation register reports adopted agreement effective 1996-04-05. Do not classify this as a general ERP delegation."
+    },
+    {
+      "id": "usace-jacksonville-district",
+      "name": "U.S. Army Corps of Engineers — Jacksonville District Regulatory Division",
+      "authority_level": "federal",
+      "jurisdiction": "Regulatory Division jurisdiction includes Florida, Puerto Rico, and the U.S. Virgin Islands; only applicable federal authorizations are in scope.",
+      "programs": [
+        "federal_section_404_and_section_10_regulatory_authorizations"
+      ],
+      "evidence_urls": [
+        "https://www.saj.usace.army.mil/Missions/Regulatory/Office-Locations/"
+      ],
+      "inventory_state": "discovered",
+      "notes": "Official jurisdiction page confirms Florida coverage. Public record/search interfaces, collection operations, and overlap with state 404/ERP records have not been inventoried or tested."
+    }
+  ],
+  "source_systems": [
+    {
+      "id": "fdep-water-permitting-portal",
+      "authority_id": "fdep",
+      "programs": [
+        "environmental_resource_permitting",
+        "consumptive_use_or_water_use"
+      ],
+      "name": "Florida Water Permitting Portal",
+      "url": "https://flwaterpermits.com/",
+      "discovery": "verified",
+      "access": "observed_public_interface",
+      "integration": "not_started",
+      "coverage": "partial",
+      "parity": "not_measured",
+      "documents": "not_tested",
+      "evidence_urls": [
+        "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/finding-erp-permit-dep-internet"
+      ],
+      "limitations": [
+        "DEP states portal records date back to 2007.",
+        "DEP states the portal does not include activities exempt from permitting requirements.",
+        "Program and authority attribution must be preserved; the portal spans DEP and WMD-issued permits."
+      ]
+    },
+    {
+      "id": "fdep-edms-nexus",
+      "authority_id": "fdep",
+      "programs": [
+        "environmental_resource_permitting",
+        "state_404",
+        "permit_compliance_and_enforcement"
+      ],
+      "name": "DEP EDMS / Nexus public records",
+      "url": "https://floridadep.gov/central/central/content/public-records",
+      "discovery": "verified",
+      "access": "observed_public_interface",
+      "integration": "not_started",
+      "coverage": "unknown",
+      "parity": "not_measured",
+      "documents": "not_tested",
+      "evidence_urls": [
+        "https://floridadep.gov/central/central/content/public-records",
+        "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/finding-erp-permit-dep-internet"
+      ],
+      "limitations": [
+        "Search is organized by DEP program/facility; document-level completeness and automated access are unverified.",
+        "Some records may require a public-records request."
+      ]
+    },
+    {
+      "id": "fdep-map-direct",
+      "authority_id": "fdep",
+      "programs": [
+        "environmental_resource_permitting",
+        "permit_compliance_and_enforcement"
+      ],
+      "name": "DEP Map Direct — Environmental Resource Permitting",
+      "url": "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/finding-erp-permit-dep-internet",
+      "discovery": "verified",
+      "access": "observed_public_interface",
+      "integration": "not_started",
+      "coverage": "unknown",
+      "parity": "not_measured",
+      "documents": "not_tested",
+      "evidence_urls": [
+        "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/finding-erp-permit-dep-internet"
+      ],
+      "limitations": [
+        "DEP describes map-based application/project and compliance information; no API, complete history, or parity has been verified."
+      ]
+    },
+    {
+      "id": "fdep-business-portal-pass",
+      "authority_id": "fdep",
+      "programs": [
+        "environmental_resource_permitting",
+        "state_404"
+      ],
+      "name": "DEP Business Portal / Permit Application Subscription Service",
+      "url": "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/finding-erp-permit-dep-internet",
+      "discovery": "verified",
+      "access": "observed_public_interface",
+      "integration": "not_started",
+      "coverage": "partial",
+      "parity": "not_measured",
+      "documents": "not_tested",
+      "evidence_urls": [
+        "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/finding-erp-permit-dep-internet",
+        "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/submitting-erp"
+      ],
+      "limitations": [
+        "PASS is a notification subscription, not a complete historical permit mirror.",
+        "Business Portal submission and follow-up functionality must not be confused with public read access."
+      ]
+    },
+    {
+      "id": "sjrwmd-prmtdocs",
+      "authority_id": "sjrwmd",
+      "programs": [
+        "environmental_resource_permitting"
+      ],
+      "name": "SJRWMD permitting prmtDocs index",
+      "url": "https://permitting.sjrwmd.com/",
+      "discovery": "verified",
+      "access": "metadata_only",
+      "integration": "integrated_verified",
+      "coverage": "partial",
+      "parity": "sample_metadata_verified",
+      "documents": "blocked",
+      "evidence_urls": [
+        "https://www.sjrwmd.com/permitting/"
+      ],
+      "limitations": [
+        "Evidence dated 2026-12-13; metadata index only.",
+        "Document downloads under /apps are robots-disallowed; do not fetch or circumvent.",
+        "Sequence enumeration is unverified; only explicitly sourced sequence identifiers may be queried."
+      ]
+    },
+    {
+      "id": "srwmd-prmtdocs",
+      "authority_id": "srwmd",
+      "programs": [
+        "environmental_resource_permitting"
+      ],
+      "name": "SRWMD permitting prmtDocs index",
+      "url": "https://permitting.sjrwmd.com/srepermitting/jsp/start.jsp",
+      "discovery": "verified",
+      "access": "metadata_only",
+      "integration": "integrated_verified",
+      "coverage": "partial",
+      "parity": "sample_metadata_verified",
+      "documents": "metadata_only",
+      "evidence_urls": [
+        "https://www.mysuwanneeriver.com/"
+      ],
+      "limitations": [
+        "Evidence dated 2026-12-13; metadata index verified against named permit(s), not district-wide completeness.",
+        "Only explicitly identified permit/sequence references may be queried."
+      ]
+    },
+    {
+      "id": "nwfwmd-prmtdocs",
+      "authority_id": "nwfwmd",
+      "programs": [
+        "environmental_resource_permitting"
+      ],
+      "name": "NWFWMD permitting prmtDocs and projectDtls",
+      "url": "https://permitting.sjrwmd.com/nwepermitting/jsp/start.jsp",
+      "discovery": "verified",
+      "access": "metadata_only",
+      "integration": "integrated_verified",
+      "coverage": "partial",
+      "parity": "sample_metadata_verified",
+      "documents": "metadata_only",
+      "evidence_urls": [
+        "https://www.nwfwm.com/"
+      ],
+      "limitations": [
+        "Evidence dated 2026-12-13; metadata index and project details verified for named permits only.",
+        "No district-wide denominator or full-document mirror established."
+      ]
+    },
+    {
+      "id": "sfwmd-arcgis-erp",
+      "authority_id": "sfwmd",
+      "programs": [
+        "environmental_resource_permitting"
+      ],
+      "name": "SFWMD public ArcGIS ERP metadata",
+      "url": "https://www.sfwmd.gov/science-data/gis",
+      "discovery": "verified",
+      "access": "metadata_only",
+      "integration": "partial",
+      "coverage": "partial",
+      "parity": "not_measured",
+      "documents": "blocked",
+      "evidence_urls": [
+        "https://www.sfwmd.gov/science-data/gis",
+        "https://www.sfwmd.gov/doing-business-with-us/permits"
+      ],
+      "limitations": [
+        "Evidence dated 2026-12-13; public ERP metadata only.",
+        "RegPermitting document/RAI surface is login-walled and not collected."
+      ]
+    },
+    {
+      "id": "swfwmd-appian-erp",
+      "authority_id": "swfwmd",
+      "programs": [
+        "environmental_resource_permitting"
+      ],
+      "name": "SWFWMD Appian ePermitting — ERP",
+      "url": "https://www.swfwmd.state.fl.us/permits",
+      "discovery": "verified",
+      "access": "observed_public_interface",
+      "integration": "built_dark",
+      "coverage": "unknown",
+      "parity": "not_measured",
+      "documents": "not_tested",
+      "evidence_urls": [
+        "https://www.swfwmd.state.fl.us/permits",
+        "https://www.swfwmd.state.fl.us/business/epermitting"
+      ],
+      "limitations": [
+        "SWFWMD states ERP transitioned to Appian on 2026-07-07.",
+        "Official portal discovery does not establish collector egress, robots permission, API availability, or document access.",
+        "Existing collector remains fail-closed pending dedicated access verification."
+      ]
+    },
+    {
+      "id": "swfwmd-wmis-wup-wcp",
+      "authority_id": "swfwmd",
+      "programs": [
+        "consumptive_use_or_water_use",
+        "well_construction"
+      ],
+      "name": "SWFWMD Water Management Information System (WMIS) — WUP/WCP",
+      "url": "https://www18.swfwmd.state.fl.us/Search/Search/SearchWupSimple.aspx",
+      "discovery": "verified",
+      "access": "observed_public_interface",
+      "integration": "not_started",
+      "coverage": "unknown",
+      "parity": "not_measured",
+      "documents": "not_tested",
+      "evidence_urls": [
+        "https://www.swfwmd.state.fl.us/permits",
+        "https://www18.swfwmd.state.fl.us/Search/Search/SearchWupSimple.aspx"
+      ],
+      "limitations": [
+        "SWFWMD states WUP and WCP continue to use legacy WMIS after ERP moved to Appian.",
+        "Search UI visibility is not proof of automated access or document redistribution rights."
+      ]
+    },
+    {
+      "id": "broward-erp-records",
+      "authority_id": "broward-county-erp-delegation",
+      "programs": [
+        "delegated_environmental_resource_permitting"
+      ],
+      "name": "Broward County delegated ERP records system — to identify",
+      "url": "https://www.broward.org/Environment/Pages/Default.aspx",
+      "discovery": "inventory_incomplete",
+      "access": "not_tested",
+      "integration": "not_started",
+      "coverage": "not_assessed",
+      "parity": "not_measured",
+      "documents": "not_assessed",
+      "evidence_urls": [
+        "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/erp-local-program-delegation"
+      ],
+      "limitations": [
+        "Delegation exists, but exact records portal, program scope, coverage, and collection terms have not been verified."
+      ]
+    },
+    {
+      "id": "hillsborough-erp-records",
+      "authority_id": "hillsborough-county-erp-delegation",
+      "programs": [
+        "delegated_environmental_resource_permitting"
+      ],
+      "name": "Hillsborough County delegated ERP records system — to identify",
+      "url": "https://www.hillsboroughcounty.org/en/businesses/permits-and-records",
+      "discovery": "inventory_incomplete",
+      "access": "not_tested",
+      "integration": "not_started",
+      "coverage": "not_assessed",
+      "parity": "not_measured",
+      "documents": "not_assessed",
+      "evidence_urls": [
+        "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/erp-local-program-delegation"
+      ],
+      "limitations": [
+        "Delegation exists, but exact records portal, program scope, coverage, and collection terms have not been verified."
+      ]
+    },
+    {
+      "id": "miami-dade-ssl-records",
+      "authority_id": "miami-dade-ssl-delegation",
+      "programs": [
+        "sovereign_submerged_lands_consent_of_use"
+      ],
+      "name": "Miami-Dade County submerged-lands consent records system — to identify",
+      "url": "https://www.miamidade.gov/global/permits/home.page",
+      "discovery": "inventory_incomplete",
+      "access": "not_tested",
+      "integration": "not_started",
+      "coverage": "not_assessed",
+      "parity": "not_measured",
+      "documents": "not_assessed",
+      "evidence_urls": [
+        "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/erp-local-program-delegation"
+      ],
+      "limitations": [
+        "Delegation is narrow and is not general ERP authority; exact records portal, scope, and terms have not been verified."
+      ]
+    },
+    {
+      "id": "usace-saj-regulatory",
+      "authority_id": "usace-jacksonville-district",
+      "programs": [
+        "federal_section_404_and_section_10_regulatory_authorizations"
+      ],
+      "name": "USACE Jacksonville District Regulatory public records/notices — to inventory",
+      "url": "https://www.saj.usace.army.mil/Missions/Regulatory/",
+      "discovery": "discovered",
+      "access": "not_tested",
+      "integration": "not_started",
+      "coverage": "not_assessed",
+      "parity": "not_measured",
+      "documents": "not_assessed",
+      "evidence_urls": [
+        "https://www.saj.usace.army.mil/Missions/Regulatory/Office-Locations/"
+      ],
+      "limitations": [
+        "Florida jurisdiction confirmed; record-search interface, notices, permit data, historic coverage, and source terms remain unassessed."
+      ]
+    }
+  ],
+  "context_sources": [
+    {
+      "id": "florida-gio-open-data",
+      "name": "Florida Geospatial Open Data Portal",
+      "url": "https://geodata.floridagio.gov/",
+      "themes": [
+        "elevation",
+        "hydrography",
+        "wetlands",
+        "land_cover",
+        "environment",
+        "climate"
+      ],
+      "state": "discovered",
+      "rights": "unknown",
+      "notes": "Statewide catalog aggregates state and WMD datasets. Review each dataset item separately; portal openness does not automatically grant every hosted dataset's redistribution rights."
+    },
+    {
+      "id": "fdep-geospatial-open-data",
+      "name": "Florida DEP Geospatial Open Data",
+      "url": "https://geodata.dep.state.fl.us/",
+      "themes": [
+        "water_resources",
+        "environmental_monitoring",
+        "biology_ecology",
+        "land_cover",
+        "oceans_estuaries"
+      ],
+      "state": "discovered",
+      "rights": "unknown",
+      "notes": "Official DEP geospatial catalog; individual item steward, vintage, scale, terms, and redistribution rights remain to be reviewed."
+    },
+    {
+      "id": "sfwmd-geospatial-open-data",
+      "name": "South Florida WMD Geospatial Open Data",
+      "url": "https://geodata.sfwmd.gov/",
+      "themes": [
+        "water_management_infrastructure",
+        "hydrography",
+        "flood_protection",
+        "natural_systems"
+      ],
+      "state": "discovered",
+      "rights": "unknown",
+      "notes": "Official district GIS portal; assess each dataset and version independently."
+    },
+    {
+      "id": "swfwmd-geospatial-open-data",
+      "name": "Southwest Florida WMD Geospatial Open Data",
+      "url": "https://data-swfwmd.opendata.arcgis.com/",
+      "themes": [
+        "elevation",
+        "environment",
+        "hydrography",
+        "land_use",
+        "land_resources"
+      ],
+      "state": "discovered",
+      "rights": "unknown",
+      "notes": "Official district catalog; regulatory ZIP and other downloads require separate metadata, terms, and provenance review."
+    }
+  ],
+  "initial_permit_classes": [
+    "environmental_resource_permit",
+    "consumptive_use_or_water_use_permit",
+    "well_construction_permit",
+    "state_404_and_submerged_lands_authorization",
+    "water_quality_and_wastewater_authorization",
+    "delegated_local_environmental_or_drainage_approval",
+    "federal_section_404_or_section_10_authorization"
+  ],
+  "required_coverage_dimensions": [
+    "authority_and_program_inventory",
+    "source_system_inventory",
+    "record_type_coverage",
+    "date_range_coverage",
+    "record_retrieval",
+    "document_index_coverage",
+    "document_byte_retrieval",
+    "source_to_observatory_parity",
+    "freshness_and_run_health",
+    "operation_specific_rights"
+  ]
+}
