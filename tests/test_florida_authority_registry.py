@@ -160,5 +160,29 @@ class FloridaAuthorityRegistryTests(unittest.TestCase):
         self.assertIn("not permit counts", summary["note"])
 
 
+    def test_non_object_registry_root_is_reported_and_summarized_safely(self):
+        data = []
+        self.assertEqual(validate_registry(data), ["registry root must be an object"])
+        summary = coverage_summary(data)
+        self.assertEqual(summary["authority_count"], 0)
+        self.assertEqual(summary["source_system_count"], 0)
+        self.assertEqual(summary["integration_states"], {})
+
+    def test_unhashable_authority_and_source_ids_are_reported_not_raised(self):
+        data = copy.deepcopy(self.registry)
+        data["authorities"][0]["id"] = {"bad": "id"}
+        data["source_systems"][0]["id"] = ["bad", "id"]
+        errors = validate_registry(data)
+        self.assertTrue(any("authority at index 0: id is required" in error for error in errors))
+        self.assertTrue(any("source at index 0: id is required" in error for error in errors))
+        self.assertTrue(any("authority_id does not reference" in error for error in errors))
+
+    def test_non_string_authority_reference_is_rejected_safely(self):
+        data = copy.deepcopy(self.registry)
+        data["source_systems"][0]["authority_id"] = ["fdep"]
+        errors = validate_registry(data)
+        self.assertTrue(any("authority_id does not reference" in error for error in errors))
+
+
 if __name__ == "__main__":
     unittest.main()
