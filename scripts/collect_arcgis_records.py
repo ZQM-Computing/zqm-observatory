@@ -271,6 +271,25 @@ def verify_resume(run_dir, metadata_sha):
     return manifest, ids
 
 
+def build_where_clause(source, modified_since_epoch_ms=None, overlap_seconds=None):
+    delta_field = source.get("delta_field") if isinstance(source, dict) else None
+    if modified_since_epoch_ms is None:
+        if overlap_seconds is not None:
+            raise ValueError("--overlap-seconds requires --modified-since-epoch-ms")
+        return "1=1", None, None, None
+    if not isinstance(modified_since_epoch_ms, int) or isinstance(modified_since_epoch_ms, bool) or modified_since_epoch_ms < 0:
+        raise ValueError("--modified-since-epoch-ms must be a non-negative integer")
+    if not isinstance(delta_field, str) or not re.fullmatch(r"[A-Z][A-Z0-9_]{0,63}", delta_field):
+        raise ValueError("this source has no verified delta field")
+    if overlap_seconds is None:
+        overlap_seconds = source.get("delta_overlap_seconds", 86400)
+    if not isinstance(overlap_seconds, int) or isinstance(overlap_seconds, bool) or overlap_seconds < 0 or overlap_seconds > 604800:
+        raise ValueError("delta overlap must be between 0 and 604800 seconds")
+    effective_since_ms = max(0, modified_since_epoch_ms - overlap_seconds * 1000)
+    delta_time = datetime.fromtimestamp(effective_since_ms / 1000, timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
+    return f"{delta_field} >= TIMESTAMP '{delta_time}'", effective_since_ms, overlap_seconds, delta_field
+
+
 def collect(source, private_root, run_id, resume=False, opener=None, max_records=None, modified_since_epoch_ms=None, overlap_seconds=None):
     authorized, reason = validate_authorization(source)
     if not authorized:
@@ -284,24 +303,9 @@ def collect(source, private_root, run_id, resume=False, opener=None, max_records
         raise ValueError("source ID must be a safe lowercase slug")
     if max_records is not None and max_records < 0:
         raise ValueError("--max-records must be non-negative")
-    delta_field = source.get("delta_field")
-    if modified_since_epoch_ms is not None:
-        if not isinstance(modified_since_epoch_ms, int) or isinstance(modified_since_epoch_ms, bool) or modified_since_epoch_ms < 0:
-            raise ValueError("--modified-since-epoch-ms must be a non-negative integer")
-        if not isinstance(delta_field, str) or not re.fullmatch(r"[A-Z][A-Z0-9_]{0,63}", delta_field):
-            raise ValueError("this source has no verified delta field")
-        if overlap_seconds is None:
-            overlap_seconds = source.get("delta_overlap_seconds", 86400)
-        if not isinstance(overlap_seconds, int) or isinstance(overlap_seconds, bool) or overlap_seconds < 0 or overlap_seconds > 604800:
-            raise ValueError("delta overlap must be between 0 and 604800 seconds")
-        effective_since_ms = max(0, modified_since_epoch_ms - overlap_seconds * 1000)
-        delta_time = datetime.fromtimestamp(effective_since_ms / 1000, timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
-        where_clause = f"{delta_field} >= TIMESTAMP '{delta_time}'"
-    else:
-        effective_since_ms = None
-        where_clause = "1=1"
-        if overlap_seconds is not None:
-            raise ValueError("--overlap-seconds requires --modified-since-epoch-ms")
+    where_clause, effective_since_ms, overlap_seconds, delta_field = build_where_clause(
+        source, modified_since_epoch_ms, overlap_seconds
+    )
     root = validate_private_root(private_root)
     source_dir = root / source["id"]
     source_dir.mkdir(parents=True, exist_ok=True, mode=0o700)
