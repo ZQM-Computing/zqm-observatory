@@ -509,10 +509,12 @@
         "relationship_type",
         "from_uid",
         "to_uid",
-        "match_basis",
         "review_status",
         "assertion_method",
-        "confidence_score"
+        "confidence_score",
+        "from_record_uid",
+        "to_record_uid",
+        "review_evidence"
       ],
       "properties": {
         "relationship_type": {
@@ -590,6 +592,14 @@
           ],
           "minimum": 0,
           "maximum": 1
+        },
+        "from_record_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "to_record_uid": {
+          "type": "string",
+          "minLength": 1
         }
       }
     },
