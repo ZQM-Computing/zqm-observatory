@@ -65,7 +65,7 @@ class PermitReadStoreTests(unittest.TestCase):
         self.assertEqual(first["location_review_status"], "not_reviewed")
         self.assertEqual(first["data_status"], "unreviewed_source_record")
         self.assertFalse(first["publication_authorized"])
-        self.assertEqual(result["items"][2]["data_status"], "demo")
+        self.assertEqual(result["items"][1]["data_status"], "demo")
 
     def test_filters_are_parameterized_and_bounded(self):
         result = self.store.list_permits(q="ERP", agency="FDEP", county="Volusia", status="Issued")
