@@ -1,0 +1,37 @@
+[DEMO EXCERPT - ZQM Permit Intelligence demo data. Source document 8817752 from the Dec 2026 public portal corpus.]
+
+                                                                                   Print Date: Apr 13, 2026
+
+                                       Fee Receipt
+                                  Receipt Date: Apr 13, 2026
+
+Receipt #: P135132                                 Total Amount: $1,190.00
+
+Received By: System Generated                      Fee Category: ERP
+
+Payment Reason: Application Fee
+
+Payment Method: Online
+
+Payment Details: OnLine-268490284-1031383
+
+Received From:
+
+ePermit Account: Anthony J Brown, Jr, 3530 NW 43rd St, Gainesville, FL 32606
+
+Comments: Online Fee from ePermit
+Payer Information: Kyle Willems, 3530 NW 43RD ST, GAINESVILLE, FL 32606, US
+
+                                         Line Item(s):
+Reference #           Reason                         Received Amount                Refund Amount
+PROJ: 15570-92        Application Fee                           $1,190.00                        $0.00
+
+
+                                          Contact(s):
+Reference #      Contacts
+                 Applicant: Mark Helms, University of Florida, 245 Gale Lemerand Dr, Gainesville, FL
+                 32611-2044
+PROJ: 15570-92   Owner: Mark Helms, University of Florida, 245 Gale Lemerand Dr, Gainesville, FL 32611-
+                 2044
+                 Agent: Jack C Charnas, JBPro, 3530 Nw 43rd St, Gainesville, FL 32606-6104
+

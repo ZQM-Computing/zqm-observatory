@@ -1,0 +1,358 @@
+[DEMO EXCERPT - ZQM Permit Intelligence demo data. Source document 8629801 from the Dec 2026 public portal corpus.]
+
+September 17, 2025
+
+Jack Charnas
+JBPro
+Sent via e-mail: Jack.Charnas@jbpro.com
+
+Re:   UF Surge Area Flooding
+      Application Number 15570-92
+      (Please reference the application number on all correspondence.)
+
+Dear Mr. Charnas:
+
+The St. Johns River Water Management District (District) has received your Individual
+Environmental Resource Permit application. Upon review of the proposed project, the
+following technical information is needed to sufficiently review the application. This
+information is being requested under the authority granted to the District by sections
+373.413(2) and 373.4131, Florida Statutes (F.S.), and rules 62-330.054, 62-330.060, 62-
+330.301 and 62-330.302, Florida Administrative Code (F.A.C.).
+
+In order to expedite the review of your application, please use the application number
+referenced above and respond electronically through e-Permitting at sjrwmd.com/permitting
+or submit all requested information to the District.
+
+   1. Please note that the application form lists the applicant as Charles Kammin with the
+      University of Florida; however, the signature pages provided for a General Permit
+      application are signed by Mark Helms. Applications must be signed by an entity
+      having sufficient real property interest over the land upon which the activities subject
+      to the application will be conducted as described in section 4.2.3(d). Please provide
+      signature pages from Section A of the application form for the Individual ERP that
+      are signed by an individual having the authority to act on behalf of the applicant and
+      each landowner within the project boundary. [62-330.060(1) and (3), F.A.C.; 4.2.3(e)
+      and (f), A.H. Volume I]
+
+   2. Please identify the entity or entities responsible for the operation and maintenance of
+      the proposed project. Please provide documentation to demonstrate that the entity
+      will have the financial, administrative, and legal ability to access, monitor, operate
+      and maintain the project as required per section 12.3, A.H. Volume I. Please also
+      address the following to demonstrate compliance with the amended rule criteria for
+      operation and maintenance (O&M):
+
+          a. Please provide a cost estimate for the perpetual operation and maintenance
+             of the stormwater management system through the submission of the
+UF Surge Area Flooding
+September 17, 2025                                                      Application No. 15570-92
+
+
+              documents described in Section 12.3.5, A.H. Volume I. Please ensure that
+              supporting documentation is provided or cited for the estimates.
+
+           b. Please demonstrate that the applicant has sufficient financial capability for
+              O&M. At the time of permit application, applicants for the operation and
+              maintenance phase must submit Form 62-330.301(26), “Certification of
+              Financial Capability for Perpetual Operations and Maintenance Entities.”
+              Please provide a completed 62-330.301(26) form which has been attached
+              for convenience.
+
+           c. An applicant for construction, alteration, and operation of a stormwater
+              management system shall provide a written O&M Plan at time of application.
+              A qualified registered professional shall prepare and certify the application,
+              which shall specifically identify the O&M Plan activities required to ensure the
+              stormwater management system’s perpetual performance. Please provide an
+              O&M Plan that describes the overall inspection and O&M requirements as
+              specified in Section 12.4.1, A.H. Volume I.
+
+   3. Please submit construction plans and calculations that are signed, sealed, and dated
+      by an appropriate registered professional (e.g., engineer) or submit an e-permitting
+      signature document that certifies the plans and calculations that were uploaded in
+      the application. [62-330.301(1)(i), F.A.C.; 2.3, A.H. Volume II]
+
+   4. A conceptual permit for the University of Florida master stormwater system is
+      pending (Application No. 15570-58). Please clarify if the extent of this permit
+      modification is accounted for and included in the proposed improvements
+      incorporated into the stormwater modelling. Please note that the Conceptual
+      application must be completed prior to permit issuance. [62-330.301(1)(a), (b), (e),
+      and (i), F.A.C.]
+
+   5. Please demonstrate that the interconnected dry retention system will retain the
+      required water quality treatment volume and infiltrate this volume within 72 hours
+      after the storm event. For an on-line retention system, the required treatment volume
+      is 0.5 inch of runoff from the drainage area or 1.25 inches of runoff from the
+      impervious area, whichever is greater, plus an additional 0.5 inch of runoff from the
+      drainage area. It appears only the volume from elevation 91.30 ft of the
+      interconnected retention pond is being retained and recovered in the time-storage
+      results. [62-330.301(1)(a), (b), (e), and (i), F.A.C.; 5.3, A.H. Volume II; 6.2, A.H.
+      Volume II]
+
+   6. For the wetland stormwater management system, please demonstrate that the
+      following criteria are met:
+
+           a. For wetland stormwater management treatment systems discharging to Class
+              III waters, treatment of the runoff from the greater of the following shall be
+              provided: the first one inch of runoff over the drainage area, or 2.5 inches
+              times the impervious area. Therefore, please calculate the maximum
+              allowable impervious area that can utilize the water quality credits provided
+              by Basin 2.
+
+                                          Page 2 of 7
+UF Surge Area Flooding
+September 17, 2025                                                       Application No. 15570-92
+
+
+           b. The system shall be designed to bleed down one-half the applicable
+              treatment volume specified above between 60 and 72 hours following a storm
+              event. Please provide additional stormwater modelling.
+
+           c. Inlet structures shall be designed to dissipate the energy of runoff entering
+              the wetland and minimize the channelized flow of stormwater. Methods
+              include, but are not limited to, sprinklers, pipe energy dissipators, overland
+              flow or spreader swales. Please provide revised plans, as appropriate.
+
+           d. The design features of the system should maximize residence time of the
+              stormwater within the wetland to enhance the opportunity for the stormwater
+              to come into contact with the wetland sediment, vegetation, and micro-
+              organisms (Livingston 1989). This can be accomplished by several means.
+              The inlets and outlets should be located to maximize the flow path through
+              the wetland. Energy dissipators and spreader swales can promote overland
+              flow and reduce the possibility of channelized flow occurring. In some
+              instances, berms in wetlands can act as baffles to increase the flow path of
+              surface flow through the wetland. Please provide additional calculations
+              demonstrating the residence time of the stormwater within the wetland
+              system.
+
+       [62-330.301(1)(a), (b), (e), and (i), F.A.C.; 10.3 – 10.9, A.H. Volume II]
+
+   7. In order to establish a reliable, scientifically valid data base upon which to evaluate
+      the performance criteria and the performance of the wetlands stormwater
+      management system, a monitoring program is required. Monitoring programs shall
+      provide the District with comparable data for different types of wetlands and drainage
+      designs. Data to be collected may include but not be limited to:
+
+           a.   Sedimentation rate
+           b.   Sediment trace metal concentrations
+           c.   Sediment nitrogen and phosphorus concentrations
+           d.   Changes in the frequency, abundance and distribution of vegetation
+           e.   Inflow and outflow water quality for nutrients, metals, turbidity, oils and
+           f.   greases, bacteria and other parameters related to the specific site conditions
+
+       Inflow and outflow water quality parameters will be monitored on such storm event
+       occurrences as established by the District based on a site specific basis. The District
+       shall eliminate the requirement to continue the monitoring program upon its
+       determination that no further data is necessary to evaluate the performance criteria
+       or
+       ensure compliance with the performance criteria and applicable water quality
+       standards. [62-330.301(1)(a), (b), (e), and (i), F.A.C.; 10.8, A.H. Volume II]
+
+   8. For the wetland stormwater management system, please provide a detailed planting
+      plan on the construction plans that includes a plant list with common and scientific
+      names, size, spacing and source. Please ensure that the proposed plants are
+      appropriate for the fluctuation in groundwater conditions in the proposed treatment
+      wetland location and can survive the pond level rise expected during design storm
+      events. Please indicate the target percentage vegetative coverage of the pond by
+                                           Page 3 of 7
+UF Surge Area Flooding
+September 17, 2025                                                     Application No. 15570-92
+
+
+       suitable wetland vegetation, the time expected to reach the target coverage, and
+       provide a vegetation monitoring and management plan as applicable. [62-
+       330.301(1)(a), (b), (e), and (i), F.A.C.]
+
+   9. Please complete Section C of the Environmental Resource Permit Application and
+      submit accordingly. [62-330.060(1), F.A.C.]
+
+   10. Please provide an up-to-date environmental report that includes a current, detailed
+       description of all wetlands, other surface waters, and uplands within the project
+       boundaries. This description must address the habitat types, the dominant
+       vegetative species, types and degree of invasion by nuisance species, underlying
+       soils, hydrological characteristics, wildlife observed during a recent wildlife survey
+       and reasonably expected to utilize the wetlands (including listed species) and overall
+       habitat quality of the wetlands in relation to the surrounding on-site and off-site
+       wetlands, surface waters, upland buffers, and other land uses. If wetland or surface
+       water impacts are proposed (after reduction and elimination is addressed), please
+       provide a mitigation plan to offset direct and secondary impacts to wetlands and/or
+       surface waters resulting from construction of the proposed project, if applicable.
+       Please note that if wetland or surface waters will be impacted then additional
+       environmental and engineering information may be required, and the project must
+       meet the review criteria as described in Section 10.0 of the Applicant’s Handbook
+       (Environmental Criteria) [62-330.301(1), F.A.C., 62-330.302(1)(a), F.A.C.; 10.0, A.H.
+       Volume I]
+
+   11. Please contact Meghan Mason at mmason@sjrwmd.com to schedule a site
+       inspection. The purpose of the inspection is to determine the limits of wetlands
+       and/or surface waters through a wetland verification. All on-site wetlands must be
+       flagged, and the flags must be visible and clearly labeled. Data sheets will need to
+       be completed during this site inspection. Please note, based on the results of the
+       field inspection and potential revisions to Section C of the application and the
+       environmental assessment (EA), additional environmental information may be
+       needed once construction plans are received. Additionally, the project must meet the
+       review criteria as described in Section 10.0 of the Applicant’s Handbook
+       (Environmental Criteria). [62-330.201(1), F.A.C.; 62-330.301, F.A.C.; 62-330.302,
+       F.A.C.; 10.0, ERP Applicant’s Handbook (A.H.) Volume I]
+
+   12. Thank you for including a wetland line on the construction plans. If wetland lines are
+       changed during the wetland verification, please provide both construction plans and
+       revised EA wetland figures with the associated Table 1 which accurately identify the
+       final District verified wetland lines. Please provide a wetland survey and also add
+       the wetland survey as a layer on the construction plans to clearly match the field
+       verified wetland lines and acreages. [Form 62-330.060(1), Section C, Part 3, F.A.C.;
+       62-330.301(1), F.A.C.; 62-330.302(1)(a), F.A.C.; 10.0, A.H. Volume I]
+
+   13. Thank you for including a wetland line on the construction plans. Please clearly
+       identify on the construction plans all on-site wetlands and/or other surface waters and
+       their associated acreages. Clearly show all proposed direct impacts and associated
+       acreages to the wetlands and/or other surface waters associated with this proposed
+       project. Please ensure any proposed wetland/other surface waters impacts are
+       consistent on all drawings and plans. [Form 62-330.060(1), Section C, F.A.C.]
+                                         Page 4 of 7
+UF Surge Area Flooding
+September 17, 2025                                                      Application No. 15570-92
+
+
+
+   14. Please provide detailed drawings showing typical cross sections on the construction
+       plans of the areas to be developed adjacent to wetlands. Please include in the cross
+       sections the wetland limits, upland buffers, limits of construction (including the back
+       slope of any proposed fill), property boundary, dimensions, slopes, existing and
+       proposed elevations, and the location of erosion controls. [62-330.301, F.A.C., 62-
+       330.302, F.A.C.; 10.0, A.H. Volume I]
+
+   15. Please provide a description of the methods of construction and equipment to be
+       used for the construction of the proposed project. Please include staging areas on
+       the construction plans. Please depict on the construction plans the location of all
+       stockpile areas and their respective erosion and sediment controls associated with
+       the project. [62-330.301(1)(b) and (d) through (f), F.A.C.; 62-330.302(1)(b), F.A.C.]
+
+   16. At this time, it does not appear that there will be any impacts to wetlands. If it is
+       determined this project will have wetland impacts, mitigation will be required to
+       offset any adverse direct, secondary, and hydrologic impacts to wetland functions
+       caused by the proposed project. If mitigation will be provided via purchase of
+       credits at a mitigation bank, the following information will be required. Once the
+       District has approved a mitigation plan, please provide documentation from the
+       mitigation bank demonstrating that the banker has authorized the District’s
+       mitigation bank Environmental Resource Program Manager to modify the bank
+       ledger to show that the UMAM mitigation credits have been reserved, sold, or
+       transferred to the permit applicant. Please do not purchase or reserve credits
+       before the District approves a mitigation plan. [10.3.1, A.H. Volume I and 62-
+       330.301 and 62-330.302, F.A.C.]
+
+   17. Please be advised that a copy of your permit application has been forwarded to
+       Florida Fish and Wildlife Conservation Commission (FWC) for review regarding
+       potential effects on fish and wildlife, listed species and their habitat. Additional
+       information or modifications to the plans may be requested following receipt of their
+       comments. Please note that an applicant must provide reasonable assurances that a
+       regulated activity will not impact wetland and other surface water functions and
+       cause adverse impacts to the habitat of fish, wildlife, and listed species or to the
+       abundance and diversity of fish, wildlife and species having special protection that
+       use upland habitats for nesting and denning. [10.2.2 and 10.2.7, A.H. Volume I]
+
+   18. Please be advised that a copy of your permit application has been sent to the
+       Division of Historical Resources (DHR) for review and comment. The District is
+       awaiting their comments and may request additional information based on the
+       Division’s recommendations. If your project is determined to be located in the vicinity
+       of archaeological or historical resources, you must provide assurances to
+       demonstrate that the archaeological or historic site will be avoided and the project
+       will not result in adverse impacts to archaeological resources or historical properties.
+       [10.2.7, A.H. Volume I]
+
+   19. The application fee for an Individual ERP with a total area less than 10 acres with
+       less than 1 acre of work in wetland or surface water is $1,190. The fee can be
+       submitted electronically using the link available through the District’s e-permitting
+       portal, or by check made payable to the St. Johns River Water Management District.
+                                          Page 5 of 7
+UF Surge Area Flooding
+September 17, 2025                                                       Application No. 15570-92
+
+
+       Please be advised that the fee may change based on project design changes or
+       revised wetland impacts. [62-330.060(2), F.A.C.; 40C-1.603(3)(a)(2), F.A.C.]
+
+Additional Notes: Please be aware that significant amendments to the statewide
+environmental resource permit (SWERP) rules became effective on June 28, 2024, and the
+applicant will need to demonstrate compliance with the amended rule criteria (to the extent
+applicable). The amendment to the Water Quality Nutrient Removal Performance criteria
+[Sections 8 and 9, A.H. Volume I] will not apply until December 28, 2025. If this application
+is completed before this time, you may continue to use and rely on the presumptive
+performance-based criteria (best management practices) in Parts II, IV and V of the June 1,
+2018, A.H. Volume II to demonstrate compliance with the water quality criteria in rule 62-
+330.301(1)(e), F.A.C.
+
+Please note per District rules, you have 90 days to respond to this RAI letter. An automated
+courtesy reminder email will be sent to you on day 80 if you have not yet submitted a formal
+response to this RAI letter.
+
+Please be aware, suggestions or other direction provided by District staff are offered to
+assist applicants in complying with District rules. However, applicants bear the burden of
+demonstrating that their application meets the applicable rule requirements. Although
+District staff may provide suggestions to applicants that would allow staff to recommend
+approval of an application to the District’s Executive Director or delegatee, the final decision
+regarding the approval of a permit application is up to the District’s Executive Director or
+delegatee. If an application is recommended for substantive denial, the application will be
+scheduled for consideration by the District’s Governing Board. Applicants are hereby
+advised the Governing Board and the Executive Director or delegatee are not bound by
+previous statements or recommendations of District staff regarding an application.
+
+If the applicant desires to dispute the necessity for any information requested on an
+application form or in a letter requesting additional information, he or she may, pursuant to
+section 373.4141, F.S, and section 5.5.3.6, Environmental Resource Permit Applicant’s
+Handbook Volume I (ERP A.H. Volume I) request that District staff process the application
+without the requested information. If the applicant is then unsatisfied with the District’s
+decision regarding issuance or denial of the application, the applicant may request a section
+120.569, F.S. hearing pursuant to chapter 28-106 and rule 40C-1.1007, F.A.C.
+
+Please be advised that under section 5.5.3.5, ERP A.H. Volume I, the applicant has 90 days
+from the date the District makes a timely request for additional information to submit that
+information to the District. If an applicant requires more than 90 days to respond, it must
+notify the District in writing of the circumstances, at which time the application shall remain
+in active status for one additional period of up to 90 days. The District will grant additional
+extensions for good cause shown by the applicant. A showing that the applicant is making a
+diligent effort to obtain the requested additional information, and that the additional time
+period is both reasonable and necessary to supply the information will be considered good
+cause. In such case, the District will grant a specified amount of additional time.
+
+If the applicant chooses not to, or is unable to, respond to the request for additional
+information within the above time frames, the application will be administratively denied. An
+administrative denial is not a determination of the merit of an application and does not
+preclude the applicant from reapplying at a later time. However, the applicant will not
+                                          Page 6 of 7
+UF Surge Area Flooding
+September 17, 2025                                                    Application No. 15570-92
+
+
+receive a refund of processing fees submitted, and the District will not apply those
+processing fees to a subsequently submitted permit application or notice. If an applicant
+cannot provide the information within the applicable time frames, the applicant may wish to
+withdraw the application in accordance with section 5.5.3.7, ERP A.H. Volume I. Please
+note, pursuant to Rule 62-330.020(2), F.A.C., no construction may begin on the proposed
+project until a permit is issued by the District.
+
+If you have any questions, please contact Meghan Mason, at (386) 643-1912 or by e-mail:
+MMason@sjrwmd.com and Gilliane Magdael, at (386) 329-4119 or by e-mail:
+gmagdael@sjrwmd.com.
+
+Sincerely,
+
+
+
+
+Meghan Mason                              Gilliane Magdael
+Regulatory Scientist IV                   Engineer III
+Division of Regulatory Services           Division of Regulatory Services
+
+CC:    Regulatory File
+
+       Charles Kammin
+       University of Florida
+       Sent via e-mail: ckammin@ufl.edu
+
+       Mark Helms
+       University of Florida
+       Sent via e-mail: markhelms@ufl.edu
+
+
+
+
+                                         Page 7 of 7
+

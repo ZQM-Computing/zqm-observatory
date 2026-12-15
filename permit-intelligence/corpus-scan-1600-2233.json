@@ -1,0 +1,71 @@
+{
+ "files_scanned": 633,
+ "negligible_text": 54,
+ "classification_distribution": {
+  "other": 342,
+  "unknown": 72,
+  "rai_letter": 26,
+  "fee_receipt": 67,
+  "plans": 26,
+  "administrative": 42,
+  "substantive_response": 12,
+  "tsr": 26,
+  "partial_response": 8,
+  "extension_request": 7,
+  "permit_issued": 5
+ },
+ "rai_letters": 26,
+ "rai_items_total": 119,
+ "rai_items_per_letter_max": 19,
+ "rai_letters_with_zero_items": 2,
+ "disciplines": {
+  "legal/administrative": 26,
+  "operations & maintenance": 19,
+  "stormwater": 29,
+  "wetlands/environmental": 21,
+  "general": 16,
+  "water quality/nutrients": 3,
+  "species/wildlife": 1,
+  "geotechnical/karst": 4
+ },
+ "fee_receipt_docs": 67,
+ "seq_classification": {
+  "92": {
+   "rai_letter": 2,
+   "other": 50,
+   "extension_request": 1,
+   "substantive_response": 3,
+   "administrative": 3,
+   "partial_response": 1,
+   "unknown": 1,
+   "plans": 1,
+   "fee_receipt": 3,
+   "tsr": 1
+  },
+  "97": {
+   "unknown": 1,
+   "other": 8,
+   "fee_receipt": 5,
+   "plans": 3,
+   "administrative": 2,
+   "tsr": 1
+  },
+  "104": {
+   "other": 61,
+   "unknown": 6,
+   "fee_receipt": 7,
+   "administrative": 4,
+   "plans": 3,
+   "rai_letter": 3,
+   "substantive_response": 3,
+   "extension_request": 2,
+   "tsr": 1
+  }
+ },
+ "seq_rai_items": {
+  "92": 19,
+  "104": 20
+ },
+ "elapsed_s": 63.8,
+ "caveat": "heuristic extraction; confidence is judgment; corpus absence = none in the December 2026 public portal corpus"
+}

@@ -1,0 +1,75 @@
+{
+  "title": "ZQM Observatory - Permit Intelligence snapshot history",
+  "license": "UNDECIDED",
+  "license_note": "UNDECIDED - pending owner decision on the open/commercial boundary; do not redistribute as open data",
+  "method": "permit_intel heuristic extraction over public agency records; confidence labeled per record; human verification required before operational use; snapshot diff of document SHA-256 fingerprint and RAI-item status inventories against the previous snapshot",
+  "generated_at": "2026-12-14T04:59:41+00:00",
+  "generated_at_clamped": false,
+  "generated_at_note": "generated_at computed after collection and is at or after the latest retrieval timestamp contained in this snapshot",
+  "latest_snapshot": "2026-12-14",
+  "latest_snapshot_id": "2026-12-14",
+  "latest_snapshot_date": "2026-12-14",
+  "snapshot_count": 1,
+  "snapshots": [
+    {
+      "date": "2026-12-14",
+      "snapshot_id": "2026-12-14",
+      "snapshot_revision": 1,
+      "generated_at": "2026-12-14T04:59:41+00:00",
+      "generated_at_clamped": false,
+      "generated_at_note": "generated_at computed after collection and is at or after the latest retrieval timestamp contained in this snapshot",
+      "live": true,
+      "source": "Florida WMD public permit-metadata surfaces (per-district adapters; public agency records; document downloads not fetched where robots disallows) plus records already in the local database",
+      "sources": [
+        "https://geoweb.sfwmd.gov/agsext1/rest/services/Regulation_ApplicationPermits/EnvironmentalResourceApplications_RegPermitting/MapServer/16/query",
+        "https://permitting.sjrwmd.com/restapi-nw/api/custom/search/prmtDocs/0/333789/1/0/0",
+        "https://permitting.sjrwmd.com/restapi-sr/api/custom/search/prmtDocs/0/255794/1/0/0",
+        "https://permitting.sjrwmd.com/restapi/api/custom/search/prmtDocs/0/15570/104/0/0",
+        "https://permitting.sjrwmd.com/restapi/api/custom/search/prmtDocs/0/15570/92/0/0",
+        "https://permitting.sjrwmd.com/restapi/api/custom/search/prmtDocs/0/15570/97/0/0"
+      ],
+      "retrieval_dates": [
+        "2026-12-14"
+      ],
+      "retrieved_at_range": {
+        "earliest": "2026-12-14T04:21:45.860028+00:00",
+        "latest": "2026-12-14T04:59:41+00:00"
+      },
+      "method": "permit_intel heuristic extraction over public agency records; confidence labeled per record; human verification required before operational use; snapshot diff of document SHA-256 fingerprint and RAI-item status inventories against the previous snapshot",
+      "counts": {
+        "permits": 6,
+        "permits_demo": 0,
+        "permits_live": 5,
+        "permits_mixed_demo_live": 1,
+        "permits_without_documents": 0,
+        "documents": 233,
+        "documents_demo": 10,
+        "documents_live": 223,
+        "rai_items": 20,
+        "rai_items_demo": 20,
+        "rai_items_live": 0,
+        "rai_items_unknown_provenance": 0,
+        "rai_by_status": {
+          "unresolved_gap": 20
+        },
+        "geo_features": 15
+      },
+      "change_counts": {
+        "new_documents": 0,
+        "revised_documents": 0,
+        "removed_documents": 0,
+        "rai_status_changes": 0,
+        "new_rai_items": 0,
+        "removed_rai_items": 0
+      },
+      "license": "UNDECIDED",
+      "status": "ok",
+      "collection_status": "ok",
+      "collection_failures": 0,
+      "is_baseline": true,
+      "previous_snapshot": null,
+      "previous_snapshot_date": null,
+      "path": "snapshots/2026-12-14"
+    }
+  ]
+}
