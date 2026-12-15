@@ -3,7 +3,7 @@
 **Date:** 2026-12-15  
 **Repository:** https://github.com/ZQM-Computing/zqm-observatory.git  
 **Local path:** d:\zqm-computing\zqm-observatory  
-**Active branch:** developing/permit-intelligence (local HEAD, ahead 12, not pushed);  
+**Active branch:** developing/permit-intelligence (local HEAD, ahead 13, not pushed);  
 **main:** 0f208fd (PR #107, merged 2026-12-15T16:53:58Z)  
 **Scope:** All Observatory capability groups, including SIGINT (now in scope)
 
@@ -11,7 +11,7 @@
 
 ## 1. Executive Summary
 
-The local clone was fetched and pruned, and local `main` was fast-forwarded to `origin/main` `0f208fd` (PR #107, merged 2026-12-15T16:53:58Z). GitHub has 40 remote heads and the clone has 40 remote-tracking refs. The active branch `developing/permit-intelligence` is at local HEAD, ahead 9 (`359c3db`, `182e96f`, `b981dce`, `96bb7d2`, `e11a7f4`, `dbcfdad`, `75738fe`, `7495f36`, `73d55b6`) and not pushed; its remote is still `36611f6`. Only `main` and `developing/permit-intelligence` exist as local branches; the other 38 remote branches are available as remote-tracking refs but not checked out. No stashes exist.
+The local clone was fetched and pruned, and local `main` was fast-forwarded to `origin/main` `0f208fd` (PR #107, merged 2026-12-15T16:53:58Z). GitHub has 40 remote heads and the clone has 40 remote-tracking refs. The active branch `developing/permit-intelligence` is at local HEAD, ahead 13 (`359c3db`, `182e96f`, `b981dce`, `96bb7d2`, `e11a7f4`, `dbcfdad`, `75738fe`, `7495f36`, `73d55b6`, `7240db3`, `9724897`, `ca24dfe`, plus this refresh) and not pushed; its remote is still `36611f6`. Only `main` and `developing/permit-intelligence` exist as local branches; the other 38 remote branches are available as remote-tracking refs but not checked out. No stashes exist.
 
 However, the repository is not a production system. It is a Stage 0 / working prototype containing eight tracked capability areas with highly uneven implementation maturity:
 
@@ -43,11 +43,11 @@ However, the repository is not a production system. It is a Stage 0 / working pr
   insertions, 8 deletions). Local `main` was fast-forwarded to it during this
   review.
 - `origin/developing/permit-intelligence` is `36611f6`. The active local
-  branch is local HEAD, ahead 11 (`359c3db`, `182e96f`, `b981dce`, `96bb7d2`,
-  `e11a7f4`, `dbcfdad`, `75738fe`, `7495f36`, `73d55b6`, `7240db3`, and this
-  summary refresh) and not pushed.
+  branch is local HEAD, ahead 12 (`359c3db`, `182e96f`, `b981dce`, `96bb7d2`,
+  `e11a7f4`, `dbcfdad`, `75738fe`, `7495f36`, `73d55b6`, `7240db3`,
+  `9724897`, `ca24dfe`) and not pushed.
 - `main` is 0 commits behind `origin/main` and 0 ahead after the fast-forward.
-- `developing/permit-intelligence` is 0 commits behind but 12 ahead of
+- `developing/permit-intelligence` is 0 commits behind but 13 ahead of
   `origin/developing/permit-intelligence`.
 - `main` and the active branch differ by PR #104's 100-file publication, PR
   #105's 42-file backfill, PR #106's 1-file regression test, PR #107's
@@ -325,7 +325,7 @@ Despite complete governance machinery (source-rights register, release gates, va
 - **Create Phase A branch:** `git checkout -b phase-a-stabilization` from `developing/permit-intelligence`
 - **Commit or remove** the untracked exposure-classification file
 - **Draft SIGINT source model** alongside existing permit model
-- `main` is current at `0f208fd` (PR #107); the active branch is ahead 9 and not pushed.
+- `main` is current at `0f208fd` (PR #107); the active branch is ahead 12 and not pushed.
 
 ---
 
@@ -342,7 +342,7 @@ Individual names, emails, phones, addresses of private citizens: **out of scope*
 
 ## 9. Latest Local Work — Document Reference Modes (2026-12-15)
 
-Commit `359c3db` on local `developing/permit-intelligence` was ahead 1 at that point, not pushed. Current local HEAD is `7240db3` plus this summary refresh, ahead 12 and not pushed.
+Commit `359c3db` on local `developing/permit-intelligence` was ahead 1 at that point, not pushed. Current local HEAD is `7240db3` plus this summary refresh, ahead 13 and not pushed.
 
 - Added `documents.source_document_id` and `documents.reference_mode`
   (`live_direct` / `local_copy` / `unknown`).
@@ -371,7 +371,7 @@ check. A local copy can still be stale or incomplete.
 ## 10. Latest Local Work — Harvest and Monitor Ingest (2026-12-15)
 
 Commits `359c3db` and `182e96f` are on local
-`developing/permit-intelligence`; HEAD is local (ahead 9, not pushed).
+`developing/permit-intelligence`; HEAD is local (ahead 12, not pushed; current HEAD `ca24dfe`).
 
 - Added `permit_intel.harvest.run_harvest()`: walks every enabled
   watchlist entry, fetches through the existing collectors, ingests
@@ -397,7 +397,7 @@ deployment, and publication are not performed. `harvest` is a local
 monitor/ingest loop, not a production scheduler.
 
 - `docs/exposure-classification-2026-12-15.md` (346 lines) — present locally, not committed, not part of PR #93. Contains PII/remediation findings for demo fixtures, synthetic layer `live` flag bugs, and public page license-undecided violations.
-- `MASTER_SUMMARY_OF_FINDINGS.md` — 510 lines in working tree (478 at
+- `MASTER_SUMMARY_OF_FINDINGS.md` — about 510 lines in working tree (478 at
   commit `73d55b6`); edited during this verification.
 
 ### Test status
@@ -445,7 +445,7 @@ This section records the state at 15:25Z; §12 supersedes the PR #93 and
   PR is needed for it.
 - PR #93 is CLOSED as superseded; its blueprint and service inventory are
   byte-identical to `origin/main` (diff exit 0). No rebase is needed.
-- Local `developing/permit-intelligence` HEAD is local (ahead 12, not
+- Local `developing/permit-intelligence` HEAD is local (ahead 13, not
   pushed); local `main` has been fast-forwarded to `0f208fd` and the
   summary was committed at `7240db3` plus this refresh. §12 supersedes
   the `c4aa4d0`, `93fae33`, and `019853f` facts above.
