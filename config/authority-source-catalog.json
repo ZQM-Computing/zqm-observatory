@@ -538,7 +538,12 @@
         "User-supplied candidate endpoint; not independently runtime-verified in this change.",
         "Native CRS and layer IDs must be confirmed from service/layer metadata before adapter configuration.",
         "No request has been made; source remains blocked pending rights, privacy, terms and access review."
-      ]
+      ],
+      "layer_names_claim": [
+        "Pending",
+        "Currently Permitted"
+      ],
+      "claims_verification_status": "unverified_user_supplied"
     },
     {
       "id": "srwmd-erp-mapserver",
@@ -566,7 +571,13 @@
         "User-supplied candidate endpoint; shared host claim is unverified here.",
         "Do not infer that service folders or layer schemas are interchangeable across districts.",
         "No request has been made; source remains blocked pending rights, privacy, terms and access review."
-      ]
+      ],
+      "layer_names_claim": [
+        "ERP Boundaries",
+        "Pending",
+        "Currently Permitted"
+      ],
+      "claims_verification_status": "unverified_user_supplied"
     },
     {
       "id": "nwfwmd-erp-mapserver",
@@ -593,7 +604,8 @@
       "notes": [
         "User-supplied candidate endpoint; shared host claim is unverified here.",
         "No request has been made; source remains blocked pending rights, privacy, terms and access review."
-      ]
+      ],
+      "claims_verification_status": "unverified_user_supplied"
     },
     {
       "id": "swfwmd-regulation-mapserver",
@@ -633,7 +645,10 @@
         "User-supplied candidate; operating-hours claim, layer IDs, CRS, maxRecordCount and pagination support are not verified.",
         "The stated availability window is a scheduling hint only and must not be enforced until confirmed from current official metadata or operator documentation.",
         "No request has been made; source remains blocked pending rights, privacy, terms and access review."
-      ]
+      ],
+      "supports_pagination_claim": false,
+      "max_record_count_claim": 1000,
+      "claims_verification_status": "unverified_user_supplied"
     },
     {
       "id": "fdep-ogc-api-records",
