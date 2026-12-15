@@ -434,6 +434,13 @@ This section records the state at 15:25Z; §12 supersedes the PR #93 and
   metadata field counts: DEP 40/39/33, SJRWMD 45; party/personal-data
   review fields 6/1/2/7; location-precision review fields 4/10/12/0.
   This is direct source metadata, not a local copy.
+- PR #106 ("Add NWFWMD official-domain regression test") merged at
+  2026-12-15T16:14:19Z as `019853f`; `origin/main` is now `019853f`.
+  The test asserts that both the nwfwmd authority and the nwfwmd-prmtdocs
+  source carry an nwfwater.com URL and neither still contains nwfwm.com.
+  The targeted registry suite is 27/27 on main; CI (product-structure,
+  markdownlint, link check, CodeRabbit) is green and the PR was mergeable
+  CLEAN.
 - Florida registry on `origin/main`: 12 authorities, 35 source systems,
   9 context sources; coverage 5 not_assessed / 7 partial / 23 unknown;
   integration 3 integrated_verified / 1 partial / 1 built_dark / 30
