@@ -7,6 +7,7 @@ import hashlib
 import json
 import os
 import re
+import stat
 import sys
 import time
 from datetime import datetime, timezone
@@ -111,17 +112,22 @@ def validate_authorization(source, now=None):
 
 def validate_private_root(path):
     resolved = path.expanduser().resolve()
+    if resolved == Path(resolved.anchor):
+        raise ValueError("filesystem root cannot be used as private capture storage")
     try:
         resolved.relative_to(ROOT)
     except ValueError:
         pass
     else:
         raise ValueError("private capture root must be outside the Git repository")
-    resolved.mkdir(parents=True, exist_ok=True, mode=0o700)
-    try:
+    if resolved.exists():
+        if not resolved.is_dir():
+            raise ValueError("private capture root is not a directory")
+        if stat.S_IMODE(resolved.stat().st_mode) & 0o077:
+            raise ValueError("existing private capture root has group/other permissions; secure it before use")
+    else:
+        resolved.mkdir(parents=True, exist_ok=False, mode=0o700)
         os.chmod(resolved, 0o700)
-    except OSError:
-        pass
     if not resolved.is_dir():
         raise ValueError("private capture root is not a directory")
     return resolved
@@ -182,6 +188,8 @@ def metadata_facts(payload, layer_id):
         raise ValueError("invalid live maxRecordCount")
     if advanced.get("supportsPagination") is not True:
         raise ValueError("source does not advertise pagination support")
+    if "Query" not in str(payload.get("capabilities", "")):
+        raise ValueError("source metadata does not advertise Query capability")
     return {
         "id": payload["id"], "name": payload["name"], "object_id_field": oid,
         "max_record_count": max_records, "supports_pagination": True,
@@ -239,7 +247,17 @@ def collect(source, private_root, run_id, resume=False, opener=None, max_records
     if max_records is not None and max_records < 0:
         raise ValueError("--max-records must be non-negative")
     root = validate_private_root(private_root)
-    run_dir = root / source["id"] / run_id
+    source_dir = root / source["id"]
+    source_dir.mkdir(parents=True, exist_ok=True, mode=0o700)
+    if source_dir.resolve().parent != root.resolve():
+        raise ValueError("source storage path escapes private root")
+    try:
+        os.chmod(source_dir, 0o700)
+    except OSError:
+        pass
+    run_dir = source_dir / run_id
+    if run_dir.exists() and run_dir.resolve().parent != source_dir.resolve():
+        raise ValueError("run storage path escapes source directory")
     if run_dir.exists() and not resume:
         raise FileExistsError("run exists; use --resume with the same run ID")
     run_dir.mkdir(parents=True, exist_ok=True, mode=0o700)
@@ -260,8 +278,8 @@ def collect(source, private_root, run_id, resume=False, opener=None, max_records
             "where": "1=1", "returnIdsOnly": "true", "returnGeometry": "false", "f": "json",
         })
         object_ids = ids_payload.get("objectIds")
-        if not isinstance(object_ids, list) or any(value is None for value in object_ids):
-            raise ValueError("ArcGIS did not return a valid objectIds array")
+        if not isinstance(object_ids, list) or any(not isinstance(value, (int, str)) or isinstance(value, bool) or (isinstance(value, str) and not value.strip()) for value in object_ids):
+            raise ValueError("ArcGIS did not return a valid scalar objectIds array")
         if ids_payload.get("exceededTransferLimit") is True or len(object_ids) >= 1_000_000:
             raise ValueError("object ID response may be truncated by the ArcGIS one-million-ID ceiling; refusing completeness claim")
         if len(object_ids) != len(set(object_ids)):
@@ -308,6 +326,8 @@ def collect(source, private_root, run_id, resume=False, opener=None, max_records
             if len(returned_ids) != len(set(returned_ids)) or set(returned_ids) != set(batch):
                 raise ValueError("returned feature IDs do not exactly match requested IDs")
             relpath = Path("pages") / ("page-%06d.json" % page_number)
+            if (run_dir / relpath).exists():
+                raise ValueError("orphan page file exists without a committed manifest entry; manual recovery required")
             atomic_write(run_dir / relpath, raw)
             manifest.setdefault("pages", []).append({
                 "page_number": page_number, "path": str(relpath),
