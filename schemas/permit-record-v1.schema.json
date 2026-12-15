@@ -1,0 +1,463 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zqmlabs.com/schemas/observatory/permit-record-v1.schema.json",
+  "title": "Observatory Permit Intelligence Record",
+  "description": "Normalized permit-domain record retaining source identity, provenance, lifecycle history and access controls. Not a source acquisition authorization.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_id",
+    "entity_type",
+    "authority_id",
+    "source_observation",
+    "native_identifiers",
+    "access",
+    "rights",
+    "observed_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "entity_type": {
+      "enum": [
+        "application",
+        "project",
+        "site",
+        "location",
+        "permit",
+        "authorization",
+        "document",
+        "inspection",
+        "compliance_case",
+        "enforcement_action",
+        "amendment",
+        "renewal",
+        "transfer",
+        "exemption",
+        "delegation"
+      ]
+    },
+    "authority_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "program_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_id",
+        "source_url",
+        "retrieved_at",
+        "reference_status"
+      ],
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "collection_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_updated_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "retrieved_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "metadata_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "reference_status": {
+          "enum": [
+            "unverified",
+            "reachable",
+            "record_resolved",
+            "stale",
+            "not_found",
+            "blocked",
+            "source_error",
+            "retired"
+          ]
+        },
+        "retrieval_mode": {
+          "enum": [
+            "portal_navigation",
+            "metadata_lookup",
+            "authorized_api",
+            "manual_reference"
+          ]
+        }
+      }
+    },
+    "native_identifiers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "namespace",
+          "value"
+        ],
+        "properties": {
+          "namespace": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value": {
+            "type": "string",
+            "minLength": 1
+          },
+          "identifier_type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "relationship_type",
+          "target_record_id",
+          "link_status"
+        ],
+        "properties": {
+          "relationship_type": {
+            "enum": [
+              "application_for",
+              "authorizes",
+              "concerns_project",
+              "concerns_site",
+              "located_at",
+              "document_of",
+              "amends",
+              "renews",
+              "transfers",
+              "inspected_under",
+              "compliance_for",
+              "enforces",
+              "supersedes",
+              "related_to"
+            ]
+          },
+          "target_record_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "link_status": {
+            "enum": [
+              "verified",
+              "candidate",
+              "rejected"
+            ]
+          },
+          "evidence_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "lifecycle_events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "event_type",
+          "event_date",
+          "source_observation_id"
+        ],
+        "properties": {
+          "event_type": {
+            "enum": [
+              "submitted",
+              "received",
+              "completeness_determined",
+              "noticed",
+              "approved",
+              "issued",
+              "denied",
+              "withdrawn",
+              "amended",
+              "renewed",
+              "transferred",
+              "extended",
+              "suspended",
+              "reinstated",
+              "expired",
+              "terminated",
+              "inspected",
+              "violation_found",
+              "corrective_action",
+              "enforcement_opened",
+              "enforcement_closed",
+              "other"
+            ]
+          },
+          "event_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "source_observation_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "prior_state": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "new_state": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "document_reference": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "official_url",
+        "access_classification",
+        "content_copy_authorized"
+      ],
+      "properties": {
+        "agency_document_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "document_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "document_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "official_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "access_classification": {
+          "enum": [
+            "public_portal",
+            "public_download",
+            "restricted",
+            "redacted",
+            "unknown"
+          ]
+        },
+        "content_copy_authorized": {
+          "type": "boolean"
+        },
+        "content_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "availability_checked_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      }
+    },
+    "access": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "classification",
+        "public_display_allowed"
+      ],
+      "properties": {
+        "classification": {
+          "enum": [
+            "public",
+            "internal",
+            "customer",
+            "project",
+            "restricted",
+            "unknown"
+          ]
+        },
+        "public_display_allowed": {
+          "type": "boolean"
+        },
+        "personal_data_present": {
+          "type": "boolean"
+        },
+        "redaction_required": {
+          "type": "boolean"
+        }
+      }
+    },
+    "rights": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "automated_capture",
+        "transformation",
+        "public_display",
+        "raw_redistribution",
+        "derived_redistribution"
+      ],
+      "properties": {
+        "automated_capture": {
+          "enum": [
+            "unknown",
+            "allowed",
+            "denied",
+            "conditional"
+          ]
+        },
+        "transformation": {
+          "enum": [
+            "unknown",
+            "allowed",
+            "denied",
+            "conditional"
+          ]
+        },
+        "public_display": {
+          "enum": [
+            "unknown",
+            "allowed",
+            "denied",
+            "conditional"
+          ]
+        },
+        "raw_redistribution": {
+          "enum": [
+            "unknown",
+            "allowed",
+            "denied",
+            "conditional"
+          ]
+        },
+        "derived_redistribution": {
+          "enum": [
+            "unknown",
+            "allowed",
+            "denied",
+            "conditional"
+          ]
+        },
+        "evidence_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "effective_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "expiration_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "status": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "coverage_notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
