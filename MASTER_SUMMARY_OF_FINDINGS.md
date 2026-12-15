@@ -379,11 +379,13 @@ monitor/ingest loop, not a production scheduler.
   (local HEAD): **280 tests, 4.133s, OK**.
 - No live agency systems were contacted by the tests; the suite is offline.
 - PR #93 has no CI checks; PRs #90/#92/#89 have green relevant checks.
+- PR #93 is now CLOSED as superseded; its blueprint and service inventory
+  are byte-identical to `origin/main`.
 
-## 11. Repository Status Update — 2026-12-15 15:25Z
+## 11. Repository Status Update — 2026-12-15 15:25Z (superseded by §12)
 
-This section supersedes earlier statements about PR #94/#104 status and
-`origin/main`.
+This section records the state at 15:25Z; §12 supersedes the PR #93 and
+`origin/main` facts in this section.
 
 - PR #94 ("feat: establish Florida authority and source coverage registry")
   merged at 2026-12-15T09:10:45Z as squash commit `bbbedd0` (5 files,
@@ -393,23 +395,65 @@ This section supersedes earlier statements about PR #94/#104 status and
   deletions). It added the permit-intelligence working set, the complete
   system blueprint, and the Florida registry to main. The PR describes
   itself as a source-control publication, not a production deployment.
-- `origin/main` still contains `https://www.nwfwm.com/` as the NWFWMD
-  evidence URL at `config/florida-authority-source-registry.json` line 548.
-  The local fix `a9a79b8` (URL -> `https://www.nwfwater.com/`, validator
-  hardening, regression tests) is not in `origin/main` and has not been
-  pushed. A follow-up PR is required for the URL and any remaining
-  validator edge cases.
-- PR #93 (blueprint) is still an open draft at `af80976`, base
-  `developing/permit-intelligence`; its CI is green (product-structure,
-  markdownlint, link check) but it is not merged and its head is not in
-  `origin/main`. It needs rebase/review after the PR #104 merge.
+- PR #105 ("sync: backfill PR #103 content missing from publish #104")
+  merged at 2026-12-15T15:34:49Z as `c4aa4d0` (42 files, 13,028
+  insertions, 35 deletions). It backfilled PR #103 content missing from
+  PR #104, corrected the NWFWMD source evidence URL from
+  `https://www.nwfwm.com/` to `https://nwfwater.com/`, and expanded the
+  registry. `origin/main` is `c4aa4d0`; its CI is green (Product
+  validation, Prose, and Observatory workspace validation at
+  15:34:52Z).
+- The NWFWMD authority evidence still uses `https://www.nwfwater.com/`;
+  the source uses `https://nwfwater.com/` (no `www`). That is consistent
+  with the official domain but not byte-identical. A regression test was
+  added locally as `d538634` on worktree branch
+  `fix/nwfwater-registry-regression`, asserting both URLs contain
+  `nwfwater.com` and neither contains `nwfwm.com`. The test is not pushed.
+- `a9a79b8` (validator hardening + URL + tests) is based on old PR head
+  `d283f7d`; it is not in main. The URL half is superseded by PR #105;
+  the validator hardening still has no PR.
+- PR #93 is CLOSED as superseded; its blueprint and service inventory are
+  byte-identical to `origin/main` (diff exit 0). No rebase is needed.
 - Local `developing/permit-intelligence` HEAD is local (ahead 4, not
-  pushed); local `main` is current at `93fae33`. `MASTER_SUMMARY_OF_FINDINGS.md`
-  is committed at local HEAD.
-- Critical follow-ups: (a) replace the NWFWMD URL on main and add a
-  regression test; (b) review the rights status of PR #104's public
-  inclusion of UNDECIDED-licensed snapshot data; (c) rebase/merge PR #93
-  after main updates; (d) this review performed no live collection, adapter
-  activation, production deployment, or public data publication.
+  pushed); local `main` is `93fae33` and needs a fast-forward to
+  `c4aa4d0`. `MASTER_SUMMARY_OF_FINDINGS.md` is committed at local HEAD.
+- Critical follow-ups: (a) push/merge the regression test branch and
+  open a PR for the validator hardening; (b) resolve the rights status of
+  the UNDECIDED-licensed snapshot data still included in public main
+  (see §12); (c) push the local development branch only with approval;
+  (d) this review performed no live record collection, adapter activation,
+  production deployment, or public data publication.
+
+## 12. Live Reference Verification and Data-Publication Gap — 2026-12-15 16:10Z
+
+- Live metadata reference verified with
+  `scripts/live_source_reference.py --output ... --strict`:
+  4 sources OK, 0 errors, 0 aggregate counts; no feature records,
+  attachments, or documents requested. DEP contributed three layers
+  (mapdirect PA, ERP PA, issued permits 2007-present) and SJRWMD one;
+  metadata field counts: DEP 40/39/33, SJRWMD 45; party/personal-data
+  review fields 6/1/2/7; location-precision review fields 4/10/12/0.
+  This is direct source metadata, not a local copy.
+- Florida registry on `origin/main`: 12 authorities, 35 source systems,
+  9 context sources; coverage 5 not_assessed / 7 partial / 23 unknown;
+  integration 3 integrated_verified / 1 partial / 1 built_dark / 30
+  not_started; 0 approved source operations; no statewide completeness
+  claim. Validator returns `valid: true`, no errors.
+- Full suite on the c4aa4d0 worktree with `d538634`: 278 tests, 4 skipped,
+  8 errors. All 8 are symlink-specific Windows tests (symlink creation
+  denied, WinError 1314), unrelated to the added regression test. PR
+  #105 CI at 15:34:52Z was green.
+- Data-publication gap: `permit-intelligence/data/observatory/snapshots/
+  manifest.json` still says `license: UNDECIDED` and "do not redistribute
+  as open data", but the snapshot is present in public `origin/main`.
+  `config/source-rights.json` has 39 source entries and contains no entry
+  for the snapshot or `permit-intelligence/data`; therefore the public
+  inclusion is not backed by a recorded rights decision. This is the
+  unresolved contradiction. Required before any further public publication:
+  either (a) an explicit owner authorization recorded in the register with
+  the exact license/redistribution scope, or (b) remove/quarantine the
+  snapshot from public main. No change was made in this step.
+- No live collection, adapter activation, production deployment, or public
+  data publication was performed.
 
 **End of master summary.** This document should be treated as a living draft; update it after Phase A remediation and before beginning Phase B SIGINT implementation.
