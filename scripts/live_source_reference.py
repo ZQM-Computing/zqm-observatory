@@ -19,6 +19,8 @@ DEFAULT_CONFIG = ROOT / "config" / "live-florida-source-reference.json"
 MAX_RESPONSE_BYTES = 2_000_000
 TIMEOUT_SECONDS = 20
 USER_AGENT = "ZQM-Observatory-Live-Source-Reference/1.0 (+https://github.com/ZQM-Computing/zqm-observatory)"
+PARTY_FIELD_MARKERS = ("APPLICANT", "PERMITTEE", "OWNER", "FIRSTNAME", "LASTNAME", "MIDDLENAME", "COMPANY", "JOB_TITLE", "PARTY", "CONTACT", "CREATED_USER", "LAST_EDITED_USER", "EDITOR", "REVIEWER")
+LOCATION_FIELD_MARKERS = ("ADDRESS", "LATITUDE", "LONGITUDE", "COORD", "GEOMETRY", "LOCATION")
 ALLOWED_ENDPOINTS = {
     "https://ca.dep.state.fl.us/arcgis/rest/services/Map_Direct/Program_Support/MapServer/19",
     "https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/3",
@@ -87,6 +89,8 @@ def summarize_metadata(payload: Any, expected_layer_id: int) -> dict[str, Any]:
         "schema_last_edit_utc": _epoch_utc(editing.get("schemaLastEditDate")),
         "field_count": len(fields),
         "fields": [{"name": item.get("name"), "type": item.get("type"), "alias": item.get("alias")} for item in fields],
+        "party_or_personal_data_review_fields": [item["name"] for item in fields if any(marker in item["name"].upper() for marker in PARTY_FIELD_MARKERS)],
+        "location_precision_review_fields": [item["name"] for item in fields if any(marker in item["name"].upper() for marker in LOCATION_FIELD_MARKERS)],
     }
 
 def parse_count(payload: Any) -> int:
