@@ -44,6 +44,19 @@ class AuthoritySourceCatalogTests(unittest.TestCase):
         ipac = next(s for s in CATALOG["sources"] if s["id"] == "usfws-ipac-location-api")
         self.assertEqual(ipac["access_model"], "public_api_key_policy_unresolved")
 
+    def test_all_sources_have_fail_closed_approval_and_host_limits(self):
+        for source in CATALOG["sources"]:
+            self.assertEqual(source["approval_status"], "unapproved")
+            self.assertTrue(source["host_group"])
+            self.assertEqual(source["operational_constraints"]["concurrency"], 1)
+            self.assertLessEqual(source["operational_constraints"]["max_requests_per_second"], 2)
+
+    def test_approved_source_requires_explicit_rights(self):
+        catalog = copy.deepcopy(CATALOG)
+        source = catalog["sources"][0]
+        source["approval_status"] = "approved"
+        self.assertTrue(any("cannot be approved" in e for e in validate_documents(catalog, AUTHORITIES, RIGHTS)))
+
     def test_endpoint_not_runtime_tested(self):
         self.assertFalse(any(s["endpoint_status"] == "endpoint_runtime_tested" for s in CATALOG["sources"]))
 
