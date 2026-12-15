@@ -1019,7 +1019,79 @@
         "The service describes ERP applications supplied by applicants and permitted by SJRWMD; spatial boundary quality may vary with applicant-supplied location maps.",
         "The service description says it includes a current set of FDEP 10/2 self-certification permits, replaced nightly from an FDEP FTP source, but only where they have also been processed through SJRWMD E-Reg. This is a scoped subset, not a statewide or complete ERP denominator.",
         "The service metadata exposes a query operation, but live record retrieval, native-ID reconciliation, date coverage, update cadence, and parity against SJRWMD's permit search have not been tested.",
-        "Public service visibility does not establish automated capture or redistribution rights; all operation rights remain unknown."
+        "Public service visibility does not establish automated capture or redistribution rights; all operation rights remain unknown.",
+        "The layer schema includes candidate reconciliation attributes CUR_PRMT_ID, OFFCL_PRMT_ID, SEQ_NO, SITE_ID, FDEP_ID, DTL_APP_NO, PRMT_STAGE, PRMT_STTS, DISC_PRMT_STTS, PRMT_APP_PROC_STTS_CD, PRMT_DECISION_DT, PRMT_EXPIR_DT, CMPLNC_STTS, RECEIVINGWB, IMPAIREDWB, PROJ_ACRES, and EDIT_DATE. These are source fields, not yet validated as stable/unique keys or current values.",
+        "The source has no attachments. Its polygon geometry is based on applicant-supplied location maps, and SJRWMD warns that map quality can vary; do not represent these polygons as surveyed parcel boundaries or legal wetland boundaries."
+      ],
+      "rights_state": "unknown",
+      "operation_rights": {
+        "automated_capture": "unknown",
+        "transformation": "unknown",
+        "public_display": "unknown",
+        "raw_redistribution": "unknown",
+        "derived_redistribution": "unknown"
+      },
+      "evidence_date": "2026-12-15",
+      "freshness": "not_measured"
+    },
+    {
+      "id": "fdep-erp-arcgis-pending-layer",
+      "authority_id": "fdep",
+      "programs": [
+        "environmental_resource_permitting",
+        "state_404"
+      ],
+      "name": "FDEP ERP public ArcGIS feature layer — Pending",
+      "url": "https://ca.dep.state.fl.us/arcgis/rest/services/External_Services/FDEP_ERP/MapServer/1",
+      "discovery": "verified",
+      "access": "observed_public_interface",
+      "integration": "not_started",
+      "coverage": "unknown",
+      "parity": "not_measured",
+      "documents": "metadata_only",
+      "evidence_urls": [
+        "https://ca.dep.state.fl.us/arcgis/rest/services/External_Services/FDEP_ERP/MapServer/1",
+        "https://ca.dep.state.fl.us/arcgis/rest/services/External_Services/FDEP_ERP/MapServer"
+      ],
+      "limitations": [
+        "This is the Pending layer in the same DEP ERP map service as the Currently Permitted layer; keep the two lifecycle slices separate and do not treat either as the full DEP PA system.",
+        "The parent service explicitly excludes permit types DE, EE, ME, and FD-07. Field-level schema and live record counts for the Pending layer have not been independently measured.",
+        "DEP states the Water Permitting Portal includes applications currently under review and provides file links where available; exact one-to-one correspondence with this map layer has not been tested.",
+        "No source-level completeness denominator, historical coverage, document completeness, or record parity has been established."
+      ],
+      "rights_state": "unknown",
+      "operation_rights": {
+        "automated_capture": "unknown",
+        "transformation": "unknown",
+        "public_display": "unknown",
+        "raw_redistribution": "unknown",
+        "derived_redistribution": "unknown"
+      },
+      "evidence_date": "2026-12-15",
+      "freshness": "not_measured"
+    },
+    {
+      "id": "sjrwmd-cup-stations-feature-service",
+      "authority_id": "sjrwmd",
+      "programs": [
+        "consumptive_use_or_water_use"
+      ],
+      "name": "SJRWMD Consumptive Use Permit station lookup FeatureServer",
+      "url": "https://services.arcgis.com/s8wtJX9suxFen6TA/ArcGIS/rest/services/Consumption_Use_Permit__CUP/FeatureServer",
+      "discovery": "verified",
+      "access": "observed_public_interface",
+      "integration": "not_started",
+      "coverage": "unknown",
+      "parity": "not_measured",
+      "documents": "metadata_only",
+      "evidence_urls": [
+        "https://services.arcgis.com/s8wtJX9suxFen6TA/ArcGIS/rest/services/Consumption_Use_Permit__CUP/FeatureServer"
+      ],
+      "limitations": [
+        "This is a station-level spatial/lookup surface associated with Consumptive Use Permits, not a complete permit/application/document register. Do not count station features as permits.",
+        "The published lookup documentation describes CUR_PRMT_ID as an internal unique permit ID used as a foreign key, while OFFCL_PRMT_ID alone is not unique and must be interpreted with SEQ_NO in that documented station context.",
+        "The documented LINK field points to an internal permit document; public reachability and authorization to retrieve or redistribute linked documents have not been established.",
+        "Field semantics and identifier uniqueness must be revalidated for each layer before using them as cross-source identity rules."
       ],
       "rights_state": "unknown",
       "operation_rights": {
