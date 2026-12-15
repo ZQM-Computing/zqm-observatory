@@ -4,6 +4,7 @@ import {
   ArrowUpRight,
   CheckCircle2,
   Layers,
+  FileSearch,
   MapPin,
   Radio,
   SlidersHorizontal,
@@ -55,6 +56,7 @@ import {
   MapPanel,
   PrepPanel,
 } from "./panels";
+import { PermitPanel } from "./permit-panel";
 import { Field } from "./shared";
 import "./workspace.css";
 const TABS = [
@@ -63,6 +65,7 @@ const TABS = [
   { name: "Field Collection", icon: MapPin, detail: "Capture & review" },
   { name: "Coverage Analysis", icon: Radio, detail: "Find & rank gaps" },
   { name: "Map Workspace", icon: Layers, detail: "Draw & collaborate" },
+  { name: "Permit Intelligence", icon: FileSearch, detail: "Permits & source evidence" },
 ] as const;
 type Tab = (typeof TABS)[number]["name"] | "Project & Sync";
 
@@ -446,6 +449,14 @@ export function Observatory() {
               setDraft={setDraft}
               selection={selection}
               token={token}
+            />
+          )}
+          {tab === "Permit Intelligence" && (
+            <PermitPanel
+              token={token}
+              setToken={setToken}
+              busy={busy}
+              perform={perform}
             />
           )}
           {tab === "Project & Sync" && (
