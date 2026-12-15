@@ -17,6 +17,8 @@ from reconcile_fdep_pa import (  # noqa: E402
     reconcile,
     validate_config_object,
     validate_extract_manifest,
+    compare_candidate,
+    _parse_date,
 )
 
 
@@ -106,10 +108,15 @@ class FdepPaReconciliationTests(unittest.TestCase):
         self.assertNotIn("Synthetic", json.dumps(report))
         self.assertNotIn("Example LLC", json.dumps(report))
 
-    def test_category_distributions_are_separate_by_source(self):
+    def test_category_profiles_emit_aggregate_counts_not_source_values(self):
         report = reconcile(self.left, self.right)
-        self.assertEqual(report["sources"][STATEWIDE_SOURCE]["category_distribution"]["PROGRAM_ABBREV"]["ERP"], 3)
-        self.assertEqual(report["sources"][ERP_SOURCE]["category_distribution"]["PROGRAM_ABBREV"]["ERP"], 4)
+        statewide = report["sources"][STATEWIDE_SOURCE]["category_profile"]["PROGRAM_ABBREV"]
+        erp = report["sources"][ERP_SOURCE]["category_profile"]["PROGRAM_ABBREV"]
+        self.assertEqual(statewide["present"], 4)
+        self.assertEqual(erp["present"], 5)
+        self.assertGreaterEqual(statewide["distinct_nonblank"], 1)
+        self.assertNotIn("ERP", json.dumps(statewide))
+        self.assertNotIn("ERP", json.dumps(erp))
 
     def test_unmatched_key_counts_are_reported_without_values(self):
         report = reconcile(self.left, self.right)
@@ -118,6 +125,23 @@ class FdepPaReconciliationTests(unittest.TestCase):
         self.assertEqual(app["right_unmatched_distinct_keys"], 1)
         self.assertEqual(app["left_unmatched_records"], 0)
         self.assertEqual(app["right_unmatched_records"], 1)
+
+    def test_candidate_report_counts_missing_key_rows_separately(self):
+        result = compare_candidate([{"ID": None}, {"ID": "A"}], [{"ID": "B"}], ["ID"], ["ID"])
+        self.assertEqual(result["left_missing_key_records"], 1)
+        self.assertEqual(result["right_missing_key_records"], 0)
+        self.assertTrue(result["unmatched_record_totals_exclude_missing_key_records"])
+
+    def test_candidate_rules_reject_mismatched_key_widths(self):
+        config = load_config(ROOT / "config/fdep-pa-reconciliation.json")
+        config["candidate_rules"][0]["right"] = ["APP_NO", "SITE_ID"]
+        with self.assertRaisesRegex(ValueError, "equal-width"):
+            validate_config_object(config)
+
+    def test_arcgis_epoch_milliseconds_are_not_misread_as_seconds_for_older_dates(self):
+        parsed = _parse_date(100_000_000)
+        self.assertEqual(parsed.year, 1970)
+        self.assertEqual(parsed.month, 1)
 
     def test_missing_extract_manifest_is_explicitly_unverified(self):
         report = reconcile(self.left, self.right)
