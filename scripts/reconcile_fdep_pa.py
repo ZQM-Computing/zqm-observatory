@@ -129,8 +129,8 @@ def _parse_date(value: Any) -> datetime | None:
     try:
         if isinstance(value, (int, float)) or re.fullmatch(r"-?\d+(\.\d+)?", str(value).strip()):
             number = float(value)
-            seconds = number / 1000 if abs(number) >= 100_000_000_000 else number
-            return datetime.fromtimestamp(seconds, tz=timezone.utc)
+            # ArcGIS date fields are Unix epoch milliseconds, including older dates.
+            return datetime.fromtimestamp(number / 1000, tz=timezone.utc)
         parsed = datetime.fromisoformat(str(value).strip().replace("Z", "+00:00"))
         return parsed.replace(tzinfo=timezone.utc) if parsed.tzinfo is None else parsed.astimezone(timezone.utc)
     except (ValueError, OverflowError, OSError):
@@ -153,10 +153,16 @@ def date_profiles(records: list[dict[str, Any]], fields: Iterable[str]) -> dict[
 
 
 def category_profiles(records: list[dict[str, Any]], fields: Iterable[str]) -> dict[str, Any]:
+    """Report category cardinality only; never copy source values into a report."""
     result: dict[str, Any] = {}
     for field in fields:
-        counts = Counter(str(record[field]).strip() for record in records if _nonblank(record.get(field)))
-        result[field] = dict(sorted(counts.items(), key=lambda item: item[0]))
+        values = [_normalise(record.get(field)) for record in records]
+        present = [value for value in values if value is not None]
+        result[field] = {
+            "present": len(present),
+            "null_or_blank": len(records) - len(present),
+            "distinct_nonblank": len(set(present)),
+        }
     return result
 
 
@@ -189,6 +195,9 @@ def compare_candidate(
         "right_unmatched_records": sum(count for key, count in right_counts.items() if key not in overlap),
         "left_records_in_unique_candidate_pairs": len(unique_overlap),
         "right_records_in_unique_candidate_pairs": len(unique_overlap),
+        "left_missing_key_records": sum(key is None for key in left_keys),
+        "right_missing_key_records": sum(key is None for key in right_keys),
+        "unmatched_record_totals_exclude_missing_key_records": True,
         "decision": "candidate_only_not_merged",
         "normalization": "trim_and_casefold_only",
         "warning": "Field-name similarity and unique value overlap do not prove shared identifier semantics.",
@@ -241,6 +250,8 @@ def validate_config_object(config: Any) -> dict[str, Any]:
             values = rule.get(side)
             if not isinstance(values, list) or not values or any(not isinstance(item, str) for item in values):
                 raise ValueError(f"candidate rule {rule['id']} must define non-empty {side} fields")
+        if len(rule["left"]) != len(rule["right"]):
+            raise ValueError(f"candidate rule {rule['id']} must use equal-width left and right keys")
     if len(ids) != len(set(ids)):
         raise ValueError("candidate rule ids must be unique")
     return config
@@ -353,7 +364,7 @@ def reconcile(
                 "record_count": len(statewide),
                 "field_profile": field_profile(statewide, left_source["profile_fields"]),
                 "date_profile": date_profiles(statewide, left_source["date_fields"]),
-                "category_distribution": category_profiles(statewide, left_source["category_fields"]),
+                "category_profile": category_profiles(statewide, left_source["category_fields"]),
             },
             right_id: {
                 "record_count": len(erp),
