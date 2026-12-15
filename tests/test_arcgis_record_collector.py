@@ -103,6 +103,10 @@ class ArcgisRecordCollectorTests(unittest.TestCase):
         self.assertEqual(sleeps, [0.5])
         with self.assertRaisesRegex(ValueError, "500 ms safety floor"):
             RequestPacer(0.2, clock=clock, sleep=sleep)
+        with self.assertRaisesRegex(ValueError, "finite"):
+            RequestPacer(float("nan"), clock=clock, sleep=sleep)
+        with self.assertRaisesRegex(ValueError, "finite"):
+            RequestPacer(True, clock=clock, sleep=sleep)
 
     def test_request_pacer_adapts_then_stops_on_sustained_latency(self):
         pacer = RequestPacer(0.5)
