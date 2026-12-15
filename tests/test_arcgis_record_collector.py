@@ -4,7 +4,7 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 from scripts.collect_arcgis_records import (
-    ALLOWED_ENDPOINTS, stable_batches, validate_authorization, validate_private_root, validate_source,
+    ALLOWED_ENDPOINTS, metadata_facts, stable_batches, validate_authorization, validate_private_root, validate_source,
 )
 
 
@@ -43,6 +43,19 @@ class ArcgisRecordCollectorTests(unittest.TestCase):
         self.assertFalse(validate_authorization(source, now)[0])
         source["authorization_expires_utc"] = "2026-12-14T00:00:00Z"
         self.assertFalse(validate_authorization(source, now)[0])
+
+    def test_mapserver_oid_field_is_discovered_from_real_arcgis_field_type(self):
+        payload = {
+            "id": 19, "name": "PA", "fields": [
+                {"name": "APP_PER_NO", "type": "esriFieldTypeString"},
+                {"name": "OBJECTID", "type": "esriFieldTypeOID"},
+            ],
+            "maxRecordCount": 4000,
+            "advancedQueryCapabilities": {"supportsPagination": True},
+        }
+        facts = metadata_facts(payload, 19)
+        self.assertEqual(facts["object_id_field"], "OBJECTID")
+        self.assertEqual(facts["max_record_count"], 4000)
 
     def test_batches_are_bounded_and_lossless(self):
         values = list(range(1, 1004))
