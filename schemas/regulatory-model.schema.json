@@ -5,6 +5,12 @@
   "$comment": "Schema defines structure only. It does not authorize collection, storage, processing, display, or redistribution.",
   "oneOf": [
     {
+      "$ref": "#/$defs/authority"
+    },
+    {
+      "$ref": "#/$defs/source"
+    },
+    {
       "$ref": "#/$defs/case"
     },
     {
@@ -538,7 +544,9 @@
             "verified_manual",
             "spatial_overlap_only",
             "name_similarity",
-            "unknown"
+            "unknown",
+            "probabilistic_linkage",
+            "spatial_intersection_only"
           ]
         },
         "confidence": {
@@ -561,6 +569,300 @@
           "items": {
             "type": "string"
           }
+        },
+        "assertion_method": {
+          "enum": [
+            "explicit_native_reference",
+            "official_cross_reference",
+            "verified_manual",
+            "probabilistic_linkage",
+            "spatial_intersection_only",
+            "name_similarity",
+            "unknown"
+          ]
+        },
+        "confidence_score": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "authority": {
+      "type": "object",
+      "required": [
+        "object_type",
+        "authority_id",
+        "legal_name",
+        "tier",
+        "statutory_mandates",
+        "programs",
+        "jurisdiction_geometry_ref",
+        "verification_status"
+      ],
+      "properties": {
+        "object_type": {
+          "const": "authority"
+        },
+        "authority_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "legal_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tier": {
+          "enum": [
+            "federal",
+            "state",
+            "regional_wmd",
+            "county",
+            "municipal",
+            "special_district"
+          ]
+        },
+        "statutory_mandates": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "programs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "jurisdiction_geometry_ref": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "dataset_id",
+              "source_url",
+              "vintage"
+            ],
+            "properties": {
+              "dataset_id": {
+                "type": "string"
+              },
+              "source_url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "vintage": {
+                "type": "string"
+              },
+              "native_crs": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "geometry_hash": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^([a-fA-F0-9]{64})?$"
+              }
+            }
+          }
+        },
+        "verification_status": {
+          "enum": [
+            "candidate",
+            "under_review",
+            "verified",
+            "suspended",
+            "retired"
+          ]
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "delegation_edges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/relationship"
+          }
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "object_type",
+        "source_id",
+        "authority_id",
+        "protocol",
+        "endpoint_uri",
+        "approval_status",
+        "endpoint_verification_status",
+        "host_group",
+        "rights_register_source_id",
+        "rights_assessment"
+      ],
+      "properties": {
+        "object_type": {
+          "const": "source"
+        },
+        "source_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "authority_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "protocol": {
+          "type": "string",
+          "minLength": 1
+        },
+        "endpoint_uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "approval_status": {
+          "enum": [
+            "unapproved",
+            "under_review",
+            "approved",
+            "suspended"
+          ]
+        },
+        "endpoint_verification_status": {
+          "enum": [
+            "not_tested",
+            "metadata_verified",
+            "runtime_verified",
+            "retired"
+          ]
+        },
+        "host_group": {
+          "type": "string",
+          "minLength": 1
+        },
+        "native_srid": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "rights_register_source_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rights_assessment": {
+          "type": "object",
+          "required": [
+            "operations",
+            "legal_review"
+          ],
+          "properties": {
+            "operations": {
+              "type": "object",
+              "required": [
+                "automated_capture",
+                "raw_storage",
+                "transformation",
+                "fact_extraction",
+                "public_display",
+                "raw_redistribution",
+                "derived_redistribution",
+                "commercial_use",
+                "spatial_join"
+              ],
+              "properties": {
+                "automated_capture": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "raw_storage": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "transformation": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "fact_extraction": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "public_display": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "raw_redistribution": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "derived_redistribution": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "commercial_use": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                },
+                "spatial_join": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "legal_review": {
+              "type": "object",
+              "required": [
+                "status"
+              ],
+              "properties": {
+                "status": {
+                  "enum": [
+                    "not_reviewed",
+                    "in_review",
+                    "approved",
+                    "rejected",
+                    "expired"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "operational_constraints": {
+          "type": "object"
+        },
+        "privacy_controls": {
+          "type": "object"
         }
       }
     }
