@@ -1138,6 +1138,111 @@
       },
       "evidence_date": "2026-12-15",
       "freshness": "not_measured"
+    },
+    {
+      "id": "fdep-open-data-erp-spgp-layer",
+      "authority_id": "fdep",
+      "programs": [
+        "environmental_resource_permitting",
+        "state_404"
+      ],
+      "name": "FDEP OpenData ERP — State Programmatic General Permit (2012-present)",
+      "url": "https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/0",
+      "discovery": "verified",
+      "access": "observed_public_interface",
+      "integration": "not_started",
+      "coverage": "unknown",
+      "parity": "not_measured",
+      "documents": "metadata_only",
+      "evidence_urls": [
+        "https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/layers",
+        "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/finding-erp-permit-dep-internet"
+      ],
+      "limitations": [
+        "This layer is explicitly limited to ERP/Beaches and Coastal Systems projects eligible for the State Programmatic General Permit (SPGP), not all ERP or Section 404 projects.",
+        "DEP states that an issued SPGP authorizes the permitted project on behalf of both FDEP and USACE; denied or ineligible activities require a separate Corps application. Preserve joint-authority/authorization relationships and avoid double-counting one project as two independent permits.",
+        "Record counts, historical completeness, document links, parity, freshness, and source-specific operation rights have not been measured."
+      ],
+      "rights_state": "unknown",
+      "operation_rights": {
+        "automated_capture": "unknown",
+        "transformation": "unknown",
+        "public_display": "unknown",
+        "raw_redistribution": "unknown",
+        "derived_redistribution": "unknown"
+      },
+      "evidence_date": "2026-12-15",
+      "freshness": "not_measured"
+    },
+    {
+      "id": "fdep-open-data-erp-issued-2007-layer",
+      "authority_id": "fdep",
+      "programs": [
+        "environmental_resource_permitting",
+        "state_404"
+      ],
+      "name": "FDEP OpenData ERP — issued permits (2007-present)",
+      "url": "https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/1",
+      "discovery": "verified",
+      "access": "observed_public_interface",
+      "integration": "not_started",
+      "coverage": "unknown",
+      "parity": "not_measured",
+      "documents": "metadata_only",
+      "evidence_urls": [
+        "https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/layers",
+        "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/finding-erp-permit-dep-internet"
+      ],
+      "limitations": [
+        "The layer is described as DEP ERP permits issued 2007-present from PA for ERP and Beaches and Coastal Systems programs, excluding permit types DE, EE, ME, and FD-07.",
+        "This is an issued-permit slice; it does not establish coverage of pending applications, exempt/self-certified activities, denied/withdrawn records, amendments, inspections, enforcement, or the excluded permit types.",
+        "The published layer shares the FWPP service description and fields, but its independent record count, freshness, document coverage, and parity against PA/EDMS have not been measured."
+      ],
+      "rights_state": "unknown",
+      "operation_rights": {
+        "automated_capture": "unknown",
+        "transformation": "unknown",
+        "public_display": "unknown",
+        "raw_redistribution": "unknown",
+        "derived_redistribution": "unknown"
+      },
+      "evidence_date": "2026-12-15",
+      "freshness": "not_measured"
+    },
+    {
+      "id": "fdep-open-data-erp-pa-layer",
+      "authority_id": "fdep",
+      "programs": [
+        "environmental_resource_permitting",
+        "state_404"
+      ],
+      "name": "FDEP OpenData ERP — PA applications (program-filtered)",
+      "url": "https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/3",
+      "discovery": "verified",
+      "access": "observed_public_interface",
+      "integration": "not_started",
+      "coverage": "unknown",
+      "parity": "not_measured",
+      "documents": "metadata_only",
+      "evidence_urls": [
+        "https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/layers",
+        "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/finding-erp-permit-dep-internet"
+      ],
+      "limitations": [
+        "The layer is described as statewide Permit Application Tracking System/PA coverage only where Program is Environmental Resource Permitting or Beaches and Coastal Systems; do not interpret it as all DEP program areas or all permit authorizations.",
+        "The published schema exposes APP_NO, SITE_ID, PROJ_NO, PP_PROJECT_ID, received/begin/due/end dates, inspection status, office/district, county, and location fields. Field-level semantics and matching to other DEP layers require validation.",
+        "This is an application-processing representation, not proof of issued-permit, compliance/enforcement, document, or exempt-activity completeness. Record counts, update cadence, and parity remain unmeasured."
+      ],
+      "rights_state": "unknown",
+      "operation_rights": {
+        "automated_capture": "unknown",
+        "transformation": "unknown",
+        "public_display": "unknown",
+        "raw_redistribution": "unknown",
+        "derived_redistribution": "unknown"
+      },
+      "evidence_date": "2026-12-15",
+      "freshness": "not_measured"
     }
   ],
   "context_sources": [
