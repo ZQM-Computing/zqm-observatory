@@ -49,6 +49,11 @@ DEP's delegation register lists Broward ERP (effective 2001-07-19), Miami-Dade s
 - [FDEP ERP public ArcGIS feature layer](https://ca.dep.state.fl.us/arcgis/rest/services/External_Services/FDEP_ERP/MapServer/2): the public `Currently Permitted` layer exposes a query interface and metadata fields for permit/application identifiers, project/permittee, status, dates, location, and document links when available. The service description explicitly excludes permit types DE, EE, ME, and FD-07; it is a useful metadata-source candidate, not a complete ERP mirror. Record retrieval, parity, freshness, and operation-specific rights remain unverified.
 - [Permit Application Subscription Service (PASS)](https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/finding-erp-permit-dep-internet): future application notifications, not a complete historical mirror.
 
+## SJRWMD native source surfaces
+
+- [SJRWMD public Permit Search](https://secure.sjrwmd.com/agws10/sjrprmt/default.aspx?grs=2-1): public search options include ERP, Consumptive Use, and Water Well Construction, with a `DOWNLOAD ALL` control. The portal disclaims suitability for other purposes and directs users to the Bureau of Regulatory Support for further documentation; obtain agency clarification before relying on exports or republishing derived data.
+- [SJRWMD ERP public ArcGIS FeatureServer](https://services.arcgis.com/s8wtJX9suxFen6TA/ArcGIS/rest/services/Environmental_Resource_Permit_ERP/FeatureServer): a separate spatial source for ERP applications. Its metadata says applicant-supplied maps can vary in quality and that the FDEP 10/2 subset is refreshed nightly but only includes permits also processed through SJRWMD E-Reg. It is not a complete ERP denominator; record parity and rights remain unverified.
+
 ## Environmental context catalogs
 
 The registry separately tracks the Florida Geospatial Open Data Portal, DEP Geospatial Open Data, SFWMD GIS/open data, and SWFWMD open data. These are context datasets, not permit authorities. Initial themes are flood protection, elevation, hydrography, wetlands, land cover, water quality, environmental monitoring, and natural systems. Each dataset requires its own steward, item ID, vintage, spatial scale, license/terms, and intended-use review.
