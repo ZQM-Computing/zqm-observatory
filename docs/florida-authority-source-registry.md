@@ -126,6 +126,21 @@ Source: [DEP OpenData ERP MapServer layers](https://ags.dep.state.fl.us/arcgis/r
 
 The DEP ERP ArcGIS service publishes both `Pending` (layer 1) and `Currently Permitted` (layer 2). They should be registered and measured separately. The parent service description excludes DE, EE, ME, and FD-07 from the public layers. DEP's public guidance separately describes applications under review, public file links, Water Permitting Portal searches, EDMS/Nexus documents, and PASS notifications. These are distinct discovery/document/notification surfaces, not evidence that one layer is a complete lifecycle mirror.
 
+### Additional DEP ERP lifecycle and jurisdiction layers
+
+A live metadata review of the DEP OpenData ERP MapServer identifies additional layers beyond the SPGP, issued-permit, and PA-application representations already registered:
+
+| Layer | Source role | Validation boundary |
+| --- | --- | --- |
+| 4 — ERP compliance and enforcement facilities (ERPce) | Statewide subset of DEP's COMET facilities and activities | Not the complete COMET system or a complete enforcement-action register. Facilities are not permits or enforcement events. |
+| 5 — ERP conservation easement points | Point coverage of regulatory conservation easements | DEP says to use this with a separate conservation-easement areas layer. Points are not legal easement boundaries or recorded instruments. |
+| 6 — ERP site inspection status | Site-level status categories for inspection tracking | Not a complete inspection-event history, inspection reports, compliance determinations, or enforcement register. A status category alone does not prove a violation. |
+| 7 — ERP delegation areas for Broward/SFWMD | Delegated-area geography and retained-project exceptions | DEP metadata says boundaries were compiled/published in 2016. Treat as dated jurisdiction context, not a current legal boundary without checking the operative agreement and amendments. |
+
+These layers add separate lifecycle and jurisdictional evidence classes. They must not be collapsed into the permit table or used as permit-count denominators. Register and reconcile facilities, sites, applications, permits, easements, inspections, compliance events, enforcement actions, and delegation areas as separate entity types. Preserve source layer ID and metadata date. The four additional layers remain metadata-observed only: no feature records were fetched, no collection or redistribution rights are approved, and coverage/freshness/parity remain unmeasured.
+
+Source: [DEP OpenData ERP MapServer layer metadata](https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/layers).
+
 ### Environmental intelligence boundaries
 
 Use permit attributes such as receiving/impaired waterbody, acreage, and geometry as source-reported facts. Join them to independently sourced wetlands, hydrography, flood, elevation, water-quality and land-cover datasets only through versioned spatial/temporal joins that retain source vintage, CRS, scale, overlap metric, and uncertainty. A spatial intersection indicates proximity/overlap under the chosen geometry and dataset; it does not prove a permit caused flooding, wetland loss, pollution, or ecological degradation.
