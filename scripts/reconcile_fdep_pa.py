@@ -211,6 +211,17 @@ def validate_config_object(config: Any) -> dict[str, Any]:
             values = source.get(group)
             if not isinstance(values, list) or any(not isinstance(item, str) for item in values):
                 raise ValueError(f"sources.{key}.{group} must be an array of field names")
+    if sources["statewide_pa"]["source_id"] != STATEWIDE_SOURCE or sources["erp_pa"]["source_id"] != ERP_SOURCE:
+        raise ValueError("reconciliation config source IDs do not match the supported DEP PA source pair")
+    left_fields = set(sources["statewide_pa"]["fields"].values())
+    right_fields = set(sources["erp_pa"]["fields"].values())
+    for rule in config.get("candidate_rules", []):
+        if not isinstance(rule, dict):
+            continue
+        if any(field not in left_fields for field in rule.get("left", [])):
+            raise ValueError(f"candidate rule {rule.get('id')} references an unmapped statewide PA field")
+        if any(field not in right_fields for field in rule.get("right", [])):
+            raise ValueError(f"candidate rule {rule.get('id')} references an unmapped ERP PA field")
     rules = config.get("candidate_rules")
     if not isinstance(rules, list) or not rules:
         raise ValueError("reconciliation config must define candidate_rules")
@@ -349,6 +360,7 @@ def reconcile(
             "network_requests_made": 0,
             "identity_semantics_verified": False,
             "source_rights_verified": False,
+            "extract_manifest_complete": extraction["status"] == "complete",
             "publication_authorized": False,
             "statewide_permit_completeness_established": False,
         },
