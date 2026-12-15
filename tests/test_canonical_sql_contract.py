@@ -1,0 +1,33 @@
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SQL = (ROOT / "sql" / "canonical-regulatory-model.postgis.sql").read_text(encoding="utf-8")
+
+
+class CanonicalSqlContractTests(unittest.TestCase):
+    def test_five_core_entities_and_relationship_edges_exist(self):
+        for table in ("authorities", "sources", "regulatory_cases", "regulatory_records", "regulatory_events", "record_relationships"):
+            self.assertRegex(SQL, rf"CREATE TABLE IF NOT EXISTS observatory\\.{table}\\b")
+
+    def test_native_and_derived_geometries_are_separate(self):
+        self.assertIn("native_geom geometry(Geometry)", SQL)
+        self.assertIn("native_srid integer", SQL)
+        self.assertIn("geom_4326 geometry(Geometry, 4326)", SQL)
+        self.assertIn("legal_boundary_assertion boolean NOT NULL DEFAULT false CHECK (legal_boundary_assertion = false)", SQL)
+
+    def test_source_gate_fails_closed(self):
+        self.assertIn("approval_status = 'approved'", SQL)
+        self.assertIn("rights_assessment #>> '{operations,automated_capture}' = 'true'", SQL)
+        self.assertIn("rights_assessment #>> '{operations,raw_storage}' = 'true'", SQL)
+        self.assertIn("rights_assessment #>> '{operations,transformation}' = 'true'", SQL)
+
+    def test_identity_uses_native_unique_keys_not_geometry(self):
+        self.assertIn("UNIQUE (authority_id, native_case_id)", SQL)
+        self.assertIn("UNIQUE (source_id, native_record_id, record_type)", SQL)
+        self.assertIn("UNIQUE (record_uid, event_type, occurred_at, sequence_no)", SQL)
+        self.assertNotRegex(SQL, r"UNIQUE\\s*\\([^)]*(?:geom|geometry)[^)]*\\)")
+
+    def test_spatial_overlap_cannot_verify_identity(self):
+        self.assertIn("assertion_method <> 'spatial_intersection_only' OR review_status <> 'verified'", SQL)
