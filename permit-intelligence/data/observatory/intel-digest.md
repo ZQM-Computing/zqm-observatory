@@ -53,7 +53,8 @@ Method: permit_intel heuristic extraction over public agency records; confidence
 
 ## Provenance, license, collection
 
-- License: UNDECIDED (UNDECIDED - pending owner decision on the open/commercial boundary; do not redistribute as open data)
+- License: UNDECIDED (UNDECIDED - not for public consumption; may be made available for documenting platform development history. Redistribution as open data is not authorized)
+- Publication scope: platform-development-history-documentation-only. Not for public consumption; may be made available for documenting the history of development of the platform.
 - Source: Florida WMD public permit-metadata surfaces (per-district adapters; public agency records; document downloads not fetched where robots disallows) plus records already in the local database
 - Retrieval dates (records in database): 2026-12-14
 - Generated: 2026-12-14T04:59:41+00:00 (snapshot 2026-12-14, date 2026-12-14, revision 1)
