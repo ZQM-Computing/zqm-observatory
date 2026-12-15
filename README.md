@@ -182,6 +182,7 @@ Every question travels the same cycle: **Direction → Collection → Processing
 - [Machine-readable source rights register](docs/source-rights-register.md) — conservative decisions and validation rules.
 - [Permit Intelligence source-access and mirror review](docs/permit-intelligence-source-access-mirror-review-2026-12-15.md) — public-record mirror policy, district-specific access evidence, and parity requirements.
 - [Machine-readable Permit Intelligence source-access manifest](config/permit-intelligence-source-access.json) — current five-district access observations and operation-specific rights status.
+- [Record/document provenance contract](docs/permit-intelligence-record-document-provenance.md) — item-level identity, retrieval, completeness, rights, exemptions, and derived-claim evidence.
 - [Metadata-only source preflight](docs/metadata-only-source-preflight.md) — bounded ArcGIS metadata inspection; no feature collection.
 - [Item-level Volusia source audit](docs/item-level-source-audit.md) — layer semantics, staleness, rights gaps, and exclusions.
 - [Geospatial repository integration map](docs/geospatial-repository-integration.md) — proposed handoffs and the evidence needed before calling them integrated.
