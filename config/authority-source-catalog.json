@@ -1,0 +1,356 @@
+{
+  "schema_version": 1,
+  "catalog_status": "official_portal_discovery_not_endpoint_validation",
+  "inventory_as_of": "2026-12-15",
+  "policy": {
+    "collection_authorized": false,
+    "publication_authorized": false,
+    "authenticated_session_automation_allowed": false,
+    "captcha_or_access_control_bypass_allowed": false,
+    "unlinked_identifier_enumeration_allowed": false,
+    "bulk_download_preferred_when_officially_provided": true
+  },
+  "source_count": 20,
+  "sources": [
+    {
+      "id": "usace-saj-public-notices",
+      "authority_id": "usace-saj",
+      "name": "USACE Jacksonville District regulatory public notices",
+      "source_url": "https://www.saj.usace.army.mil/Missions/Regulatory/Public-Notices/",
+      "source_kind": "public_notice_web_page",
+      "data_classes": "public_notice",
+      "access_model": "public_page",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "landing_page_only",
+      "rights_register_source_id": "usace-saj-public-notices",
+      "collection_authorized": false,
+      "notes": [
+        "Public notices for standard permits and administrative penalties; not a complete permit-record API.",
+        "Public notice page is discoverable; no machine-readable bulk interface verified."
+      ]
+    },
+    {
+      "id": "epa-echo-web-services",
+      "authority_id": "epa-region-4",
+      "name": "EPA ECHO public web services",
+      "source_url": "https://echo.epa.gov/tools/web-services",
+      "source_kind": "rest_api_documentation",
+      "data_classes": "facility_permit_compliance",
+      "access_model": "public_get_api",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
+      "rights_register_source_id": "epa-echo-web-services",
+      "collection_authorized": false,
+      "notes": [
+        "EPA documents query-only REST-like GET services; for large volumes EPA directs users to ECHO data downloads.",
+        "Select program-specific services and bulk-download products; confirm Florida state-delegated permit scope."
+      ]
+    },
+    {
+      "id": "usfws-ipac-location-api",
+      "authority_id": "usfws-florida-ecological-services",
+      "name": "USFWS IPaC Location API",
+      "source_url": "https://ipac.ecosphere.fws.gov/location/api",
+      "source_kind": "rest_api_documentation",
+      "data_classes": "species_habitat_consultation",
+      "access_model": "public_api_key_policy_unresolved",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
+      "rights_register_source_id": "usfws-ipac-location-api",
+      "collection_authorized": false,
+      "notes": [
+        "Official API documentation says an API key may be required in the future; verify current terms and authentication before use.",
+        "No production requests until API-key policy, terms, and sensitive-species handling are reviewed."
+      ]
+    },
+    {
+      "id": "usfws-ecosphere-data-services",
+      "authority_id": "usfws-florida-ecological-services",
+      "name": "USFWS ECOSphere data services",
+      "source_url": "https://ecos.fws.gov/ecp/services",
+      "source_kind": "rest_api_documentation",
+      "data_classes": "listed_species_critical_habitat_consultation",
+      "access_model": "public_rest_services",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
+      "rights_register_source_id": "usfws-ecosphere-data-services",
+      "collection_authorized": false,
+      "notes": [
+        "ECOSphere publishes reports and REST data services for listed species and consultation data.",
+        "Species records and sensitive locations require privacy and ecological sensitivity review."
+      ]
+    },
+    {
+      "id": "noaa-efh-mapper",
+      "authority_id": "noaa-fisheries-southeast",
+      "name": "NOAA Fisheries Essential Fish Habitat Mapper",
+      "source_url": "https://www.fisheries.noaa.gov/resource/map/essential-fish-habitat-mapper",
+      "source_kind": "gis_download_catalog",
+      "data_classes": "essential_fish_habitat",
+      "access_model": "public_map_and_download",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "landing_page_only",
+      "rights_register_source_id": "noaa-efh-mapper",
+      "collection_authorized": false,
+      "notes": [
+        "Official mapper provides reports and links to downloadable GIS data.",
+        "Verify dataset vintage, species/program coverage, and data-specific use constraints."
+      ]
+    },
+    {
+      "id": "noaa-sero-data-inventory",
+      "authority_id": "noaa-fisheries-southeast",
+      "name": "NOAA Fisheries Southeast externally published datasets",
+      "source_url": "https://www.fisheries.noaa.gov/inport/stats/SERO/data-sets",
+      "source_kind": "metadata_catalog",
+      "data_classes": "critical_habitat_marine_species",
+      "access_model": "public_metadata_catalog",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "landing_page_only",
+      "rights_register_source_id": "noaa-sero-data-inventory",
+      "collection_authorized": false,
+      "notes": [
+        "Southeast Regional Office publishes a catalog of externally published datasets and metadata.",
+        "Catalog entries may have different owners, licenses, and access conditions; assess each dataset separately."
+      ]
+    },
+    {
+      "id": "fema-nfhl-map-service",
+      "authority_id": "fema-region-4",
+      "name": "FEMA National Flood Hazard Layer Map Service",
+      "source_url": "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer",
+      "source_kind": "arcgis_map_service",
+      "data_classes": "effective_flood_hazard",
+      "access_model": "public_arcgis_rest",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
+      "rights_register_source_id": "fema-nfhl-map-service",
+      "collection_authorized": false,
+      "notes": [
+        "FEMA NFHL is the effective flood-hazard geospatial database supporting NFIP.",
+        "Preserve effective map vintage and panel identifiers; distinguish effective from preliminary data."
+      ]
+    },
+    {
+      "id": "fdep-erp-permit-search",
+      "authority_id": "fdep",
+      "name": "FDEP ERP and State 404 permit discovery portal",
+      "source_url": "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/finding-erp-permit-dep-internet",
+      "source_kind": "permit_search_and_document_discovery",
+      "data_classes": "erp_applications_permits_documents",
+      "access_model": "public_search_portal",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "landing_page_only",
+      "rights_register_source_id": "fdep-erp-permit-search",
+      "collection_authorized": false,
+      "notes": [
+        "FDEP documents Water Permitting Portal, MapDirect, PA search, Nexus/EDMS, and PASS notifications; shared WMD portal coverage begins in 2007 and excludes exempt projects.",
+        "Portal page does not establish automated access rights; document repositories and source agency differ."
+      ]
+    },
+    {
+      "id": "fdep-gis-open-data",
+      "authority_id": "fdep",
+      "name": "FDEP GIS and Open Data portal discovery",
+      "source_url": "https://floridadep.gov/otis/enterprise-application-services/gis",
+      "source_kind": "open_data_portal",
+      "data_classes": "environmental_gis_layers",
+      "access_model": "public_open_data_portal",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "landing_page_only",
+      "rights_register_source_id": "fdep-gis-open-data",
+      "collection_authorized": false,
+      "notes": [
+        "Official FDEP GIS page identifies MapDirect and the Open Data Portal for publicly available GIS data.",
+        "Resolve each portal item to its native service and assess license, attribution, fields, and update cadence."
+      ]
+    },
+    {
+      "id": "fdep-npdes-permit-lists",
+      "authority_id": "fdep",
+      "name": "FDEP NPDES stormwater permit lists",
+      "source_url": "https://floridadep.gov/water/stormwater/content/find-permit",
+      "source_kind": "permit_list_portal",
+      "data_classes": "npdes_stormwater_permits",
+      "access_model": "public_search_and_download",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "landing_page_only",
+      "rights_register_source_id": "fdep-npdes-permit-lists",
+      "collection_authorized": false,
+      "notes": [
+        "FDEP lists NPDES construction, industrial, and MS4 permit search resources.",
+        "Confirm actual linked datasets, publication delay, current format, and source-specific rights."
+      ]
+    },
+    {
+      "id": "fwc-geospatial-open-data",
+      "authority_id": "fwc",
+      "name": "FWC Geospatial Open Data Portal",
+      "source_url": "https://geodata.myfwc.com/",
+      "source_kind": "open_data_portal",
+      "data_classes": "wildlife_species_habitat_management_areas",
+      "access_model": "public_open_data_portal",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "landing_page_only",
+      "rights_register_source_id": "fwc-geospatial-open-data",
+      "collection_authorized": false,
+      "notes": [
+        "FWC states the portal contains data developed, owned, or paid for by FWC; downloads include GIS formats.",
+        "FWC warns data may be in Web Mercator; check each dataset's CRS, intended use, sensitivity, and vintage."
+      ]
+    },
+    {
+      "id": "fdacs-geospatial-open-data",
+      "authority_id": "fdacs",
+      "name": "FDACS Geospatial Open Data Portal",
+      "source_url": "https://geodata.fdacs.gov/",
+      "source_kind": "open_data_portal",
+      "data_classes": "agriculture_forestry_aquaculture_pesticide_program_context",
+      "access_model": "public_open_data_portal",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "landing_page_only",
+      "rights_register_source_id": "fdacs-geospatial-open-data",
+      "collection_authorized": false,
+      "notes": [
+        "Official FDACS geospatial portal provides categorized datasets and downloadable formats.",
+        "Specific regulatory permit records and license terms require item-level discovery."
+      ]
+    },
+    {
+      "id": "fdoh-wastewater-gis-layer",
+      "authority_id": "fdoh",
+      "name": "Florida Department of Health wastewater GIS layer",
+      "source_url": "https://maps.floridahealth.gov/server/rest/services/FLWMI/FLWMI_Wastewater/MapServer/0",
+      "source_kind": "arcgis_map_layer",
+      "data_classes": "onsite_sewage_wastewater_context",
+      "access_model": "public_arcgis_rest",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
+      "rights_register_source_id": "fdoh-wastewater-gis-layer",
+      "collection_authorized": false,
+      "notes": [
+        "Official ArcGIS layer metadata describes wastewater information including septic permit data and utility information.",
+        "Sensitive parcel associations, source vintage, record semantics, and redistribution rights are unresolved."
+      ]
+    },
+    {
+      "id": "nwfwmd-gis-data-directory",
+      "authority_id": "nwfwmd",
+      "name": "NWFWMD GIS Data Directory and Open Data",
+      "source_url": "https://nwfwater.com/data-publications/gis-mapping/gis-data-directory/",
+      "source_kind": "open_data_catalog",
+      "data_classes": "water_resources_flood_hydrology_environmental_gis",
+      "access_model": "public_catalog_and_download",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "landing_page_only",
+      "rights_register_source_id": "nwfwmd-gis-data-directory",
+      "collection_authorized": false,
+      "notes": [
+        "NWFWMD publishes a GIS data directory and directs users to its Open Data site.",
+        "Resolve actual current portal item and per-dataset terms; avoid custom large exports."
+      ]
+    },
+    {
+      "id": "srwmd-gis-data",
+      "authority_id": "srwmd",
+      "name": "SRWMD GIS Data and Document Center",
+      "source_url": "https://www.mysuwanneeriver.com/154/GIS-Data",
+      "source_kind": "public_bulk_download_catalog",
+      "data_classes": "water_resources_environmental_gis",
+      "access_model": "public_bulk_download",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "landing_page_only",
+      "rights_register_source_id": "srwmd-gis-data",
+      "collection_authorized": false,
+      "notes": [
+        "SRWMD describes downloadable shapefile archives with metadata distributed through its Document Center.",
+        "Use existing bulk packages; preserve projection/datum metadata and assess item-level rights."
+      ]
+    },
+    {
+      "id": "sjrwmd-gis-data",
+      "authority_id": "sjrwmd",
+      "name": "SJRWMD GIS Data and Open Data discovery",
+      "source_url": "https://ra.sjrwmd.com/data/gis/",
+      "source_kind": "open_data_catalog",
+      "data_classes": "water_resources_environmental_gis",
+      "access_model": "public_subset_query_and_download",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "landing_page_only",
+      "rights_register_source_id": "sjrwmd-gis-data",
+      "collection_authorized": false,
+      "notes": [
+        "SJRWMD directs users to ArcGIS Hub/Open Data for subset queries and Shapefile/KML/File Geodatabase output; CUP and WWCR are commonly available.",
+        "ERP bulk package not confirmed; its published terms disclaim warranties and do not establish blanket reuse permission."
+      ]
+    },
+    {
+      "id": "swfwmd-open-data",
+      "authority_id": "swfwmd",
+      "name": "SWFWMD Geospatial Open Data Portal",
+      "source_url": "https://data-swfwmd.opendata.arcgis.com/",
+      "source_kind": "open_data_portal",
+      "data_classes": "environmental_resource_permits_land_use_hydrology",
+      "access_model": "public_open_data_portal",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "landing_page_only",
+      "rights_register_source_id": "swfwmd-open-data",
+      "collection_authorized": false,
+      "notes": [
+        "SWFWMD identifies a Regulatory ZIP download application for permit data in its Open Data portal.",
+        "Confirm exact permit package contents, vintage, license, and whether it covers all program classes."
+      ]
+    },
+    {
+      "id": "sfwmd-gis-open-data",
+      "authority_id": "sfwmd",
+      "name": "SFWMD GIS and Geospatial Open Data Portal",
+      "source_url": "https://www.sfwmd.gov/science-data/gis",
+      "source_kind": "open_data_portal",
+      "data_classes": "water_management_environmental_gis",
+      "access_model": "public_open_data_portal",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "landing_page_only",
+      "rights_register_source_id": "sfwmd-gis-open-data",
+      "collection_authorized": false,
+      "notes": [
+        "SFWMD states its public GIS portal supports viewing and downloading spatial datasets and that sign-in is not required.",
+        "Resolve direct catalog URL and dataset-level terms; avoid treating map galleries as data feeds."
+      ]
+    },
+    {
+      "id": "volusia-connect-live-permits",
+      "authority_id": "volusia-county",
+      "name": "Volusia County Connect Live permitting and compliance portal",
+      "source_url": "https://www.volusia.org/services/growth-and-resource-management/building-and-zoning/permit-and-zoning-center/",
+      "source_kind": "permit_search_portal",
+      "data_classes": "building_zoning_permits_inspections_violations_contractors",
+      "access_model": "public_search_with_registered_transactions",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "landing_page_only",
+      "rights_register_source_id": "volusia-connect-live-permits",
+      "collection_authorized": false,
+      "notes": [
+        "Volusia states non-registered users can research permits, projects, cases, violations, and contractors; registered users can submit applications and schedule inspections.",
+        "Limit discovery to public research functions; do not automate authenticated contractor actions or assume a public API exists."
+      ]
+    },
+    {
+      "id": "nsb-energov-public-inquiry",
+      "authority_id": "new-smyrna-beach",
+      "name": "New Smyrna Beach EnerGov Citizen Self-Service and permit inquiry",
+      "source_url": "https://www.cityofnsb.com/598/Online-Permitting",
+      "source_kind": "permit_search_portal",
+      "data_classes": "building_permits_inspections_parcel_inquiry",
+      "access_model": "public_inquiry_with_authenticated_applications",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "landing_page_only",
+      "rights_register_source_id": "nsb-energov-public-inquiry",
+      "collection_authorized": false,
+      "notes": [
+        "City states general public can access Permit Inquiry and Parcel Inquiry; online permit applications and contractor functions require registration.",
+        "Do not create contractor accounts or automate gated applicant workflows; verify public inquiry terms and query limits."
+      ]
+    }
+  ]
+}
