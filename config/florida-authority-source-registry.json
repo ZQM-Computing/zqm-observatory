@@ -1380,6 +1380,107 @@
       },
       "evidence_date": "2026-12-15",
       "freshness": "not_measured"
+    },
+    {
+      "id": "fdep-mapdirect-pa-statewide-layer",
+      "authority_id": "fdep",
+      "programs": [
+        "permit_application_tracking_system"
+      ],
+      "name": "FDEP MapDirect — statewide Permit Application Tracking System (PA)",
+      "url": "https://ca.dep.state.fl.us/arcgis/rest/services/Map_Direct/Program_Support/MapServer/19",
+      "discovery": "verified",
+      "access": "observed_public_interface",
+      "integration": "not_started",
+      "coverage": "unknown",
+      "parity": "not_measured",
+      "documents": "metadata_only",
+      "evidence_urls": [
+        "https://ca.dep.state.fl.us/arcgis/rest/services/Map_Direct/Program_Support/MapServer/layers"
+      ],
+      "limitations": [
+        "DEP describes this as statewide coverage of its Permit Application Tracking System (PA). This is a broader source candidate than the ERP-filtered OpenData/ERP layer 3; the two are distinct service representations and must not be assumed equivalent or naively unioned.",
+        "Published metadata exposes project/site/party identifiers, permit/application numbers, program, received/action/issue/expiration/completion dates, party names, company, job title, and report-link fields. Field semantics, null rates, program coverage, record counts, and parity against PA/FWPP/EDMS are unmeasured.",
+        "Names, company/job-title, and location fields require field-level privacy and source-rights review before ingestion or display. Public interface access does not approve automated capture, transformation, public display, or redistribution."
+      ],
+      "rights_state": "unknown",
+      "operation_rights": {
+        "automated_capture": "unknown",
+        "transformation": "unknown",
+        "public_display": "unknown",
+        "raw_redistribution": "unknown",
+        "derived_redistribution": "unknown"
+      },
+      "evidence_date": "2026-12-15",
+      "freshness": "not_measured"
+    },
+    {
+      "id": "fdep-mapdirect-erp-conservation-easement-areas-layer",
+      "authority_id": "fdep",
+      "programs": [
+        "environmental_resource_permitting",
+        "conservation_easements"
+      ],
+      "name": "FDEP MapDirect — ERP conservation easement areas",
+      "url": "https://ca.dep.state.fl.us/arcgis/rest/services/Map_Direct/Program_Support/MapServer/16",
+      "discovery": "verified",
+      "access": "observed_public_interface",
+      "integration": "not_started",
+      "coverage": "unknown",
+      "parity": "not_measured",
+      "documents": "metadata_only",
+      "evidence_urls": [
+        "https://ca.dep.state.fl.us/arcgis/rest/services/Map_Direct/Program_Support/MapServer/layers"
+      ],
+      "limitations": [
+        "This is a polygon layer in the separate MapDirect Program Support service. It complements, but is not proven identical to, the points representation in the OpenData/ERP service. Preserve each service/layer lineage separately.",
+        "Metadata exposes EVENTKEY, SITE_ID, PROJ_NO, LEG_ACRE, REC_DATE, BOOKNO, PAGENO, COUNTY, and geometry. These attributes do not replace recorded instruments, legal descriptions, or title review; no attachments are exposed in the layer metadata.",
+        "Cross-match to point features only after confirming identifier semantics and source vintage. Record counts, document availability, freshness, and parity are unmeasured."
+      ],
+      "rights_state": "unknown",
+      "operation_rights": {
+        "automated_capture": "unknown",
+        "transformation": "unknown",
+        "public_display": "unknown",
+        "raw_redistribution": "unknown",
+        "derived_redistribution": "unknown"
+      },
+      "evidence_date": "2026-12-15",
+      "freshness": "not_measured"
+    },
+    {
+      "id": "fdep-mapdirect-managed-entities-layer",
+      "authority_id": "fdep",
+      "programs": [
+        "regulated_entity_registry",
+        "environmental_interests"
+      ],
+      "name": "FDEP MapDirect — managed entities and environmental interests",
+      "url": "https://ca.dep.state.fl.us/arcgis/rest/services/Map_Direct/Program_Support/MapServer/18",
+      "discovery": "verified",
+      "access": "observed_public_interface",
+      "integration": "not_started",
+      "coverage": "unknown",
+      "parity": "not_measured",
+      "documents": "metadata_only",
+      "evidence_urls": [
+        "https://ca.dep.state.fl.us/arcgis/rest/services/Map_Direct/Program_Support/MapServer/layers"
+      ],
+      "limitations": [
+        "This is a regulated-entity/environmental-interest context layer, not a permit or application register. It exposes managed-entity and environmental-interest identifiers, coordinate verification fields, collection/verifier usernames and affiliations, and comments.",
+        "Usernames, affiliations, and comments require field-level privacy review before ingestion or public display. Do not expose contributor/verifier details by default.",
+        "Potential joins to PA, permits, and facility layers require confirmed key semantics, source-vintage controls, and measured null/duplicate rates. Coverage, freshness, and parity are unmeasured."
+      ],
+      "rights_state": "unknown",
+      "operation_rights": {
+        "automated_capture": "unknown",
+        "transformation": "unknown",
+        "public_display": "unknown",
+        "raw_redistribution": "unknown",
+        "derived_redistribution": "unknown"
+      },
+      "evidence_date": "2026-12-15",
+      "freshness": "not_measured"
     }
   ],
   "context_sources": [
