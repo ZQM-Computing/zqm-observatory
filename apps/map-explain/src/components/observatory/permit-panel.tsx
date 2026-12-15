@@ -192,7 +192,7 @@ export function PermitPanel({
       <h1>
         Follow regulatory activity.
         <br />
-        <em>Keep the evidence attached.</em>
+        <em>Keep source lineage visible.</em>
       </h1>
       <p>
         Search the existing Permit Intelligence store through the authenticated
