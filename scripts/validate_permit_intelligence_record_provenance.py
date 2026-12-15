@@ -265,6 +265,15 @@ def validate_manifest(data: object) -> list[str]:
         if eligibility in {"eligible", "metadata_only"} and completeness in NON_PUBLISHABLE_COMPLETENESS:
             errors.append("non-complete source coverage cannot be publishable")
 
+    source_manifest_path = ROOT / "config" / "permit-intelligence-source-access.json"
+    try:
+        source_manifest = json.loads(source_manifest_path.read_text(encoding="utf-8"))
+        known_source_ids = {item.get("id") for item in source_manifest.get("sources", []) if isinstance(item, dict)}
+        if record.get("source_id") not in known_source_ids:
+            errors.append("record.source_id must match an id in the source-access manifest")
+    except (OSError, json.JSONDecodeError, AttributeError):
+        errors.append("cannot verify record.source_id against the source-access manifest")
+
     claims = data.get("derived_claims")
     if not isinstance(claims, list):
         errors.append("derived_claims must be an array")
@@ -302,8 +311,18 @@ def validate_manifest(data: object) -> list[str]:
                 evidence_classes.add(item["provenance_class"])
             if item.get("record_id") != record.get("record_id"):
                 errors.append(f"{ep}.record_id must identify this manifest's record")
-            if item.get("document_id") is not None and item.get("document_id") not in seen_docs:
-                errors.append(f"{ep}.document_id must identify a document in this record")
+            if item.get("document_id") is not None:
+                if item.get("document_id") not in seen_docs:
+                    errors.append(f"{ep}.document_id must identify a document in this record")
+                else:
+                    matched_doc = next((doc for doc in documents if isinstance(doc, dict) and doc.get("document_id") == item.get("document_id")), None)
+                    expected_class = matched_doc.get("provenance_class") if matched_doc else None
+                    if item.get("provenance_class") != expected_class:
+                        errors.append(f"{ep}.provenance_class must match the referenced document")
+            else:
+                expected_class = "live_agency_record" if record.get("provenance_class") == "live_agency_record" else "demo_fixture"
+                if item.get("provenance_class") != expected_class:
+                    errors.append(f"{ep}.provenance_class must match the record provenance")
         mixed = len(evidence_classes) > 1
         if claim.get("mixed_provenance") is not mixed:
             errors.append(f"{prefix}.mixed_provenance must explicitly match evidence provenance classes")
