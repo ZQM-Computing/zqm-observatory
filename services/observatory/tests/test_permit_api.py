@@ -61,8 +61,8 @@ class PermitReadStoreTests(unittest.TestCase):
         result = self.store.summary()
         self.assertEqual(result["total_records"], 4)
         self.assertEqual(result["demo_only_records"], 1)
-        self.assertEqual(result["live_monitored_only_records"], 1)
-        self.assertEqual(result["mixed_demo_and_live_records"], 1)
+        self.assertEqual(result["non_demo_only_records"], 1)
+        self.assertEqual(result["mixed_demo_and_non_demo_records"], 1)
         self.assertEqual(result["provenance_unknown_records"], 1)
         self.assertEqual(result["agency_count"], 3)
         self.assertEqual(result["county_count"], 3)
@@ -76,13 +76,15 @@ class PermitReadStoreTests(unittest.TestCase):
         self.assertNotIn("applicant_name", first)
         self.assertNotIn("lat", first)
         self.assertNotIn("lon", first)
+        self.assertIsNone(first["title"])
+        self.assertIsNone(first["source_url"])
         self.assertTrue(first["has_coordinates"])
         self.assertEqual(first["location_review_status"], "not_reviewed")
-        self.assertEqual(first["data_status"], "live_monitored")
+        self.assertEqual(first["data_status"], "non_demo_unverified")
         self.assertFalse(first["publication_authorized"])
         self.assertEqual(result["items"][1]["data_status"], "demo")
         self.assertEqual(result["items"][2]["data_status"], "provenance_unknown")
-        self.assertEqual(result["items"][3]["data_status"], "mixed_demo_and_live")
+        self.assertEqual(result["items"][3]["data_status"], "mixed_demo_and_non_demo")
 
     def test_filters_are_parameterized_and_bounded(self):
         result = self.store.list_permits(q="ERP", agency="FDEP", county="Volusia", status="Issued")
@@ -93,14 +95,6 @@ class PermitReadStoreTests(unittest.TestCase):
         self.assertEqual(self.store.list_permits(offset=-1)["offset"], 0)
         with self.assertRaises(ValueError):
             self.store.list_permits(q="x" * 121)
-
-    def test_source_links_reject_active_and_local_url_schemes(self):
-        from permit_api import safe_source_url
-        self.assertEqual(safe_source_url("https://agency.example/record"), "https://agency.example/record")
-        self.assertIsNone(safe_source_url("javascript:alert(1)"))
-        self.assertIsNone(safe_source_url("http://agency.example/record"))
-        self.assertIsNone(safe_source_url("https://user:pass@agency.example/record"))
-        self.assertIsNone(safe_source_url("https://localhost/record"))
 
     def test_database_is_read_only(self):
         with self.assertRaises(sqlite3.OperationalError):
