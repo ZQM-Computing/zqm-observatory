@@ -34,7 +34,7 @@ class LiveSourceReferenceTests(unittest.TestCase):
         result = summarize_metadata(payload, 19)
         self.assertEqual(result["spatial_reference_wkid"], 6439)
         self.assertEqual(result["max_record_count"], 4000)
-        self.assertEqual(result["field_count"], 1)
+        self.assertEqual(result["field_count"], 3)
         self.assertIn("2026-12-10", result["last_edit_utc"])
         self.assertIn("APPLICANT_NAME", result["party_or_personal_data_review_fields"])
         self.assertIn("STREET_ADDRESS", result["location_precision_review_fields"])
