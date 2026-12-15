@@ -78,6 +78,14 @@ class PermitReadStoreTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.store.list_permits(q="x" * 121)
 
+    def test_source_links_reject_active_and_local_url_schemes(self):
+        from permit_api import safe_source_url
+        self.assertEqual(safe_source_url("https://agency.example/record"), "https://agency.example/record")
+        self.assertIsNone(safe_source_url("javascript:alert(1)"))
+        self.assertIsNone(safe_source_url("http://agency.example/record"))
+        self.assertIsNone(safe_source_url("https://user:pass@agency.example/record"))
+        self.assertIsNone(safe_source_url("https://localhost/record"))
+
     def test_database_is_read_only(self):
         with self.assertRaises(sqlite3.OperationalError):
             with closing(self.store._connect()) as db:
