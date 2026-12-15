@@ -213,7 +213,11 @@ def verify_resume(run_dir, metadata_sha):
     if not isinstance(ids, list):
         raise ValueError("object ID snapshot is malformed")
     for page in manifest.get("pages", []):
-        path = run_dir / page["path"]
+        path = (run_dir / page["path"]).resolve()
+        try:
+            path.relative_to(run_dir.resolve())
+        except ValueError:
+            raise ValueError("checkpoint page path escapes the run directory")
         if not path.is_file() or sha256(path.read_bytes()) != page["sha256"]:
             raise ValueError("existing page checksum mismatch: " + page.get("path", "unknown"))
     return manifest, ids
@@ -243,6 +247,8 @@ def collect(source, private_root, run_id, resume=False, opener=None, max_records
     metadata_sha = sha256(metadata_raw)
     if resume:
         manifest, object_ids = verify_resume(run_dir, metadata_sha)
+        if manifest.get("requested_record_cap") != max_records:
+            raise ValueError("resume max-records setting differs from the original run")
     else:
         ids_payload, _ = request_json(url + "/query", opener, {
             "where": "1=1", "returnIdsOnly": "true", "returnGeometry": "false", "f": "json",
@@ -265,6 +271,7 @@ def collect(source, private_root, run_id, resume=False, opener=None, max_records
             "object_ids_sha256": sha256(ids_raw), "object_id_count": len(object_ids),
             "query_parameters": {"where": "1=1", "returnIdsOnly": True, "feature_out_fields": "*", "returnGeometry": True},
             "pages": [], "errors": [], "records_captured": 0, "pagination_complete": False,
+            "requested_record_cap": max_records,
         }
         write_json(run_dir / "manifest.json", manifest)
     if max_records is not None:
@@ -305,20 +312,23 @@ def collect(source, private_root, run_id, resume=False, opener=None, max_records
         write_json(run_dir / "manifest.json", manifest)
     final_metadata, final_raw = request_json(url + "?f=pjson", opener)
     final_facts = metadata_facts(final_metadata, source["layer_id"])
-    timestamp_available = facts.get("data_last_edit_date_ms") is not None
-    changed = (not timestamp_available) or final_facts.get("data_last_edit_date_ms") != facts.get("data_last_edit_date_ms")
+    start_marker = facts.get("data_last_edit_date_ms") or facts.get("last_edit_date_ms")
+    end_marker = final_facts.get("data_last_edit_date_ms") or final_facts.get("last_edit_date_ms")
+    timestamp_available = start_marker is not None and end_marker is not None
+    changed = timestamp_available and end_marker != start_marker
     expected = len(object_ids)
     captured = sum(item["returned_records"] for item in manifest.get("pages", []))
     capped = max_records is not None and max_records < manifest.get("object_id_count", 0)
-    complete = not capped and captured == expected and not changed
+    complete = not capped and captured == expected and timestamp_available and not changed
     manifest.update({
         "finished_at_utc": utc_now(), "final_metadata_sha256": sha256(final_raw),
         "final_data_last_edit_date_ms": final_facts.get("data_last_edit_date_ms"),
+        "source_edit_marker_available": timestamp_available,
         "source_data_changed_during_capture": changed,
         "source_change_check_available": timestamp_available,
         "pagination_complete": complete, "status": "complete" if complete else "partial_or_source_changed",
         "records_captured": captured, "expected_records": expected,
-        "partial_reason": None if complete else ("source data changed during capture" if changed else "record cap or incomplete page coverage"),
+        "partial_reason": None if complete else ("source data changed during capture" if changed else ("source edit timestamp unavailable" if not timestamp_available else "record cap or incomplete page coverage")),
     })
     write_json(run_dir / "manifest.json", manifest)
     return manifest
