@@ -50,6 +50,13 @@ class AuthoritySourceCatalogTests(unittest.TestCase):
                 self.assertEqual(source["discovery_status"], "user_supplied_candidate_not_verified")
                 self.assertEqual(source["endpoint_status"], "user_supplied_candidate_not_verified")
 
+    def test_wmd_service_metadata_claims_remain_unverified(self):
+        swfwmd = next(s for s in CATALOG["sources"] if s["id"] == "swfwmd-regulation-mapserver")
+        self.assertEqual(swfwmd["native_srid_claim"], 2882)
+        self.assertEqual(swfwmd["max_record_count_claim"], 1000)
+        self.assertFalse(swfwmd["supports_pagination_claim"])
+        self.assertEqual(swfwmd["claims_verification_status"], "unverified_user_supplied")
+
     def test_shared_wmd_endpoints_share_host_limit_group(self):
         ids = {"sjrwmd-erp-mapserver", "srwmd-erp-mapserver", "nwfwmd-erp-mapserver"}
         self.assertEqual({s["host_group"] for s in CATALOG["sources"] if s["id"] in ids}, {"permitting.sjrwmd.com"})
