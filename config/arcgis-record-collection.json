@@ -52,7 +52,9 @@
       "authorization_expires_utc": null,
       "personal_data_handling_authorized": false,
       "storage_encryption_verified": false,
-      "minimum_request_interval_seconds": 0.35
+      "minimum_request_interval_seconds": 0.35,
+      "delta_field": "LAST_EDITED_DATE",
+      "delta_overlap_seconds": 86400
     }
   ]
 }
