@@ -227,6 +227,25 @@ def request_json(url, opener, params=None, pacer=None):
     raise RuntimeError("rate-limit retry budget exhausted")
 
 
+def request_with_event_log(url, opener, run_dir, stage, params=None, pacer=None):
+    try:
+        return request_json(url, opener, params=params, pacer=pacer)
+    except Exception as exc:
+        event_path = run_dir / "operator-events.json"
+        try:
+            events = json.loads(event_path.read_text(encoding="utf-8")) if event_path.is_file() else []
+        except (OSError, ValueError):
+            events = []
+        events.append({
+            "stage": stage,
+            "error_type": type(exc).__name__,
+            "occurred_at_utc": utc_now(),
+            "action": "collection_stopped",
+        })
+        write_json(event_path, events)
+        raise
+
+
 def metadata_facts(payload, layer_id):
     if payload.get("id") != layer_id or not isinstance(payload.get("name"), str):
         raise ValueError("live metadata does not match registered layer")
@@ -351,7 +370,8 @@ def collect(source, private_root, run_id, resume=False, opener=None, max_records
     opener = opener or build_opener(NoRedirectHandler())
     interval = source.get("minimum_request_interval_seconds", 0.5)
     pacer = RequestPacer(interval)
-    metadata, metadata_raw = request_json(url + "?f=pjson", opener, pacer=pacer)
+    write_json(run_dir / "operator-events.json", [])
+    metadata, metadata_raw = request_with_event_log(url + "?f=pjson", opener, run_dir, "initial_metadata", pacer=pacer)
     facts = metadata_facts(metadata, source["layer_id"])
     metadata_sha = sha256(metadata_raw)
     if resume:
@@ -361,7 +381,7 @@ def collect(source, private_root, run_id, resume=False, opener=None, max_records
         if manifest.get("where_clause") != where_clause or manifest.get("delta_requested_since_epoch_ms") != modified_since_epoch_ms:
             raise ValueError("resume delta watermark differs from the original run")
     else:
-        ids_payload, _ = request_json(url + "/query", opener, {
+        ids_payload, _ = request_with_event_log(url + "/query", opener, run_dir, "object_id_snapshot", {
             "where": where_clause, "returnIdsOnly": "true", "returnGeometry": "false", "f": "json",
         }, pacer=pacer)
         object_ids = ids_payload.get("objectIds")
@@ -403,7 +423,7 @@ def collect(source, private_root, run_id, resume=False, opener=None, max_records
         if page_number in completed:
             continue
         try:
-            payload, raw = request_json(url + "/query", opener, {
+            payload, raw = request_with_event_log(url + "/query", opener, run_dir, "feature_page_%06d" % page_number, {
                 "objectIds": ",".join(str(value) for value in batch),
                 "outFields": "*", "returnGeometry": "true", "f": "json",
             }, pacer=pacer)
@@ -438,7 +458,7 @@ def collect(source, private_root, run_id, resume=False, opener=None, max_records
             manifest["status"] = "interrupted"
             write_json(run_dir / "manifest.json", manifest)
             raise
-    final_metadata, final_raw = request_json(url + "?f=pjson", opener, pacer=pacer)
+    final_metadata, final_raw = request_with_event_log(url + "?f=pjson", opener, run_dir, "final_metadata", pacer=pacer)
     final_facts = metadata_facts(final_metadata, source["layer_id"])
     start_marker = facts.get("data_last_edit_date_ms") or facts.get("last_edit_date_ms")
     end_marker = final_facts.get("data_last_edit_date_ms") or final_facts.get("last_edit_date_ms")
