@@ -45,6 +45,23 @@ The manifest is updated atomically after every page. A completed run requires ex
 
 ## Usage (only after authorization)
 
+Full baseline:
+
+    python scripts/collect_arcgis_records.py \\
+      --source-id sjrwmd-erp-feature-layer \\
+      --private-root /secure/private/observatory-captures \\
+      --run-id sjrwmd-erp-baseline-20261215
+
+Incremental changes since a stored UTC epoch-millisecond watermark (one-day overlap by default):
+
+    python scripts/collect_arcgis_records.py \\
+      --source-id sjrwmd-erp-feature-layer \\
+      --private-root /secure/private/observatory-captures \\
+      --run-id sjrwmd-erp-delta-20261215 \\
+      --modified-since-epoch-ms 1765756800000
+
+Use the final successful source watermark from the previous completed run as the next requested watermark. Retain the overlap and deduplicate only in the downstream versioned record store; never discard the raw delta evidence. Delta mode is currently enabled only for SJRWMD ERP because `LAST_EDITED_DATE` is confirmed in its live schema.
+
     python scripts/collect_arcgis_records.py \
       --source-id fdep-mapdirect-pa-statewide-layer \
       --private-root /secure/private/observatory-captures \
@@ -75,7 +92,7 @@ The official SJRWMD GIS page points users to its ArcGIS Hub/Open Data site, whic
 
 The live SJRWMD ERP layer exposes `OBJECTID`, a maximum response size of 2,000, no attachments, and a record-level `LAST_EDITED_DATE` field. It supports pagination. The description says permit geometry is based on location maps supplied by applicants and warns that map type and quality vary; Observatory must preserve that provenance and must not treat every polygon as a survey-grade or legal boundary. This is a live service view of ERP applications, not proof of complete permit lifecycle or document coverage. The current service metadata's data-edit timestamp is 2026-12-10 20:37:43 UTC. A separate nightly replacement process for the FDEP 10/2 records is described in the service metadata, so record-level changes and upstream batch behavior need explicit reconciliation.
 
-The API collector currently captures an initial full object-ID snapshot and is resumable; it does not yet implement a record-level `LAST_EDITED_DATE` delta watermark. That is the next incremental-sync enhancement and must preserve an overlap window and reconcile deletions/withdrawals separately.
+The collector supports both a full object-ID baseline and a record-level delta run for sources with a verified delta field. For SJRWMD, `--modified-since-epoch-ms` filters on `LAST_EDITED_DATE` and defaults to a one-day overlap to absorb boundary timing and late-arriving edits. Repeated records in the overlap are expected and must be reconciled by stable source IDs downstream; the raw capture stage never overwrites or merges records. Delta runs do not discover deletions or withdrawn records removed from the service, so periodic full ID reconciliation and explicit tombstone handling remain required.
 
 ## Live schema notes (2026-12-15)
 
