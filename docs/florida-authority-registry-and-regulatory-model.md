@@ -15,7 +15,7 @@ Files:
 
 An activity may require independent local, regional, state, and federal authorizations. A permit from one authority does not establish that all other required authorizations have been obtained. Store each authority action as its own native record and link related records only with evidence.
 
-The five WMDs are separate authority records. Their legal/geographic footprints must be represented by official boundary geometry with source, vintage, and CRS. County membership lists are not a substitute for boundary geometry. The same applies to federal district boundaries, municipal limits, coastal jurisdiction, watersheds, and protected-resource areas.
+The five WMDs are separate authority records. The registry includes DEP's published whole- and partial-county coverage descriptions, but these are only an index; their legal/geographic footprints must be represented by official boundary geometry with source, vintage, and CRS. County membership lists are not a substitute for boundary geometry. DEP's current district page identifies Volusia County within SJRWMD. The same applies to federal district boundaries, municipal limits, coastal jurisdiction, watersheds, and protected-resource areas.
 
 ## Florida ERP routing
 
@@ -24,7 +24,7 @@ FDEP states that ERP applications and sovereignty submerged-lands authorizations
 - Broward and Hillsborough ERP delegations.
 - Miami-Dade sovereignty submerged-lands delegation only—not a blanket Miami-Dade ERP delegation.
 
-Volusia is included as a local authority, but is not labeled as an ERP-delegated local government based on the current FDEP published local delegation list. This does not imply that Volusia lacks other local permitting or delegated program responsibilities.
+Volusia is included as a local authority, but is not labeled as an ERP-delegated local government based on the current FDEP published local delegation list. Volusia's building/development authority must be mapped by service area: the City of New Smyrna Beach notes that Volusia County performs permitting and related functions for unincorporated county areas under an interlocal service-boundary agreement. This does not imply that Volusia lacks other local permitting or delegated program responsibilities.
 
 ## Important program-routing distinctions
 
@@ -85,7 +85,9 @@ The validator checks registry integrity, five WMD entries, delegation references
 ## Official reference sources
 
 - FDEP ERP coordination and WMD division of responsibilities: https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/environmental-resource-permitting
+- FDEP operating agreements: https://floridadep.gov/owper/water-policy/content/water-management-districts
 - FDEP operating agreements: https://floridadep.gov/ogc/ogc/content/operating-agreements
+- New Smyrna Beach building inspections and Volusia unincorporated-area service boundary: https://www.cityofnsb.com/69/Building-Inspections
 - FDEP local ERP delegation status: https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/erp-local-program-delegation
 - EPA Florida NPDES delegation: https://www.epa.gov/npdes-permits/florida-npdes-permits
 - DEP OSTDS transition: https://floridadep.gov/water/onsite-sewage/content/onsite-sewage-faq-permitting
