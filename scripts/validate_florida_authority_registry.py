@@ -150,9 +150,9 @@ def coverage_summary(data: dict[str, Any]) -> dict[str, Any]:
         "authority_count": len(authorities) if isinstance(authorities, list) else 0,
         "source_system_count": len(raw_sources) if isinstance(raw_sources, list) else 0,
         "context_source_count": len(contexts) if isinstance(contexts, list) else 0,
-        "integration_states": dict(sorted(Counter(s.get("integration") for s in sources).items())),
-        "access_states": dict(sorted(Counter(s.get("access") for s in sources).items())),
-        "coverage_states": dict(sorted(Counter(s.get("coverage") for s in sources).items())),
+        "integration_states": dict(sorted(Counter(s.get("integration", "<missing>") for s in sources).items(), key=lambda item: str(item[0]))),
+        "access_states": dict(sorted(Counter(s.get("access", "<missing>") for s in sources).items(), key=lambda item: str(item[0]))),
+        "coverage_states": dict(sorted(Counter(s.get("coverage", "<missing>") for s in sources).items(), key=lambda item: str(item[0]))),
         "rights_approved_source_operations": 0,
         "statewide_completeness_claimed": False,
         "note": "Inventory counts are not permit counts or coverage denominators. No statewide completeness or publication rights are established."
