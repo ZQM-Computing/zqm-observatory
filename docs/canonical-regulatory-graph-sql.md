@@ -32,7 +32,7 @@ No source is promoted by this change. In particular, the candidate FDEP, SJRWMD,
 
 ## Relationships
 
-`record_relationships` is an evidence-bearing edge table. Spatial intersection can create a co-occurrence candidate but cannot create a verified same-project relationship. Probabilistic linkage must remain an explicitly labeled candidate until independently reviewed; it must not rewrite case or record identity.
+`record_relationships` is an evidence-bearing edge table. Its `from_record_uid` and `to_record_uid` fields are foreign keys to native record identities; `assertion_method`, `confidence_score`, `review_status`, and `review_evidence` align with the canonical JSON Schema. Spatial intersection can create a co-occurrence candidate but cannot create a verified same-project relationship. Probabilistic linkage must remain an explicitly labeled candidate until independently reviewed; it must not rewrite case or record identity.
 
 ## Adapter contract
 
