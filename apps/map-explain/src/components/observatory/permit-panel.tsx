@@ -282,8 +282,14 @@ export function PermitPanel({
               ))}
             </div>
           )}
-          {items.length < total && (
+          {items.length < total && nextOffset <= 10_000 && (
             <button disabled={busy} onClick={loadMore}>Load next 50 records</button>
+          )}
+          {items.length < total && nextOffset > 10_000 && (
+            <p className="small">
+              The private review API caps offset pagination at 10,000 records.
+              Narrow the filters to inspect a smaller result set.
+            </p>
           )}
         </section>
       )}
