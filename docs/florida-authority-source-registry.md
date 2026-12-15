@@ -1,0 +1,76 @@
+# Florida authority and source registry
+
+**Reviewed:** 2026-12-15  
+**Status:** Initial inventory; not a complete statewide authority catalog and not a publication approval.
+
+The machine-readable source of truth is [`config/florida-authority-source-registry.json`](../config/florida-authority-source-registry.json). Validate it offline with:
+
+```bash
+python scripts/validate_florida_authority_registry.py
+python -m unittest tests/test_florida_authority_registry.py -v
+```
+
+## Scope
+
+The long-term destination remains a mirror of public permits and authorizations across Florida authorities and sectors. The first proving ground is environmental and water-management permitting. This registry currently inventories DEP, all five water management districts, the three local delegation entries listed by DEP, and the USACE Jacksonville District as an initial federal authority candidate. It is a starting inventory, not proof that every authority, portal, program, record type, or historical period has been discovered.
+
+Florida DEP states that ERP responsibilities are divided among DEP district offices, the five WMDs, and delegated local governments according to operating/delegation agreements. The source of authority is therefore program/activity-specific; a county or district boundary alone does not determine which agency issued a particular authorization. See [DEP's ERP coordination page](https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/environmental-resource-permitting) and [local delegation register](https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/erp-local-program-delegation).
+
+## Initial authority inventory
+
+| Authority | Initial program scope | Current registry assessment |
+| --- | --- | --- |
+| Florida DEP | ERP, State 404, submerged lands, water quality/wastewater, compliance/enforcement | Public search, EDMS/Nexus, Map Direct, Business Portal and PASS surfaces identified; adapters and record parity not established. |
+| NWFWMD | ERP, water use, water resources, flood protection, natural systems | Existing adapter verified against named permit/document-index records; metadata only. |
+| SRWMD | Same regional program families | Existing adapter verified against named permit/document-index records; metadata only. |
+| SJRWMD | Same regional program families | Existing deep vertical slice; document index metadata verified; document downloads are robots-disallowed. |
+| SWFWMD | ERP, WUP, WCP | Official portal says ERP moved to Appian on 2026-07-07 while WUP/WCP remain on WMIS. Existing collector remains fail-closed pending separate source-access verification. |
+| SFWMD | ERP, water use and related water-resource programs | Public ArcGIS ERP metadata verified; RegPermitting document/RAI surface remains login-walled in current collector evidence. |
+| Broward County | Limited delegated ERP | Delegation is listed by DEP; exact source system, delegated activities and coverage remain to be inventoried. |
+| Hillsborough County | Limited delegated ERP | Delegation is listed by DEP; exact source system, delegated activities and coverage remain to be inventoried. |
+| Miami-Dade County | Narrow sovereign submerged-lands consent delegation | Not general ERP delegation; exact source system and scope require verification. |
+| USACE Jacksonville District | Applicable federal Section 404 / Section 10 regulatory authorizations | Florida jurisdiction is confirmed; permit-search and document systems remain unassessed. |
+
+DEP's delegation register lists Broward ERP (effective 2001-07-19), Miami-Dade submerged-lands delegation (effective 1996-04-05), and Hillsborough ERP (effective 2012-02-09). These entries must not be generalized into county-wide environmental permit authority.
+
+## DEP public source surfaces
+
+- [Water Permitting Portal](https://flwaterpermits.com/): DEP says it supports WMD ERP and consumptive-use/water-use permit searches; its displayed data dates back to 2007 and excludes exempt activities.
+- [DEP EDMS / Information Portal](https://floridadep.gov/central/central/content/public-records): public records associated with permitted facilities and activities; program/facility search organization and record completeness need to be tested.
+- [Map Direct / ERP search guidance](https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/finding-erp-permit-dep-internet): DEP describes permit application/project and compliance information with document links.
+- [Permit Application Subscription Service (PASS)](https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/finding-erp-permit-dep-internet): future application notifications, not a complete historical mirror.
+
+## Environmental context catalogs
+
+The registry separately tracks the Florida Geospatial Open Data Portal, DEP Geospatial Open Data, SFWMD GIS/open data, and SWFWMD open data. These are context datasets, not permit authorities. Initial themes are flood protection, elevation, hydrography, wetlands, land cover, water quality, environmental monitoring, and natural systems. Each dataset requires its own steward, item ID, vintage, spatial scale, license/terms, and intended-use review.
+
+Useful official discovery sources:
+- [Florida Geospatial Open Data Portal](https://geodata.floridagio.gov/)
+- [Florida DEP Geospatial Open Data](https://geodata.dep.state.fl.us/)
+- [SFWMD GIS and open data](https://www.sfwmd.gov/science-data/gis)
+- [SWFWMD Geospatial Open Data](https://data-swfwmd.opendata.arcgis.com/)
+
+## Coverage-state model
+
+Every source system carries independent dimensions:
+
+- **Discovery:** discovered, verified, inventory incomplete, or not assessed.
+- **Access:** observed public interface, metadata only, blocked, not tested, or unknown.
+- **Integration:** integrated verified, partial, built dark, or not started.
+- **Coverage:** partial, unknown, not assessed, or not applicable.
+- **Parity:** sample metadata verified, not measured, or not applicable.
+- **Documents:** metadata only, blocked, not tested, partial, or not assessed.
+- **Rights:** independent operation decisions for automated capture, transformation, public display, raw redistribution, and derived redistribution.
+
+The validator intentionally rejects any non-unknown source operation-rights decision in this initial inventory. Record-level/source-item rights must be assessed in the existing `config/source-rights.json` workflow before an operation is enabled. Public-record status and an accessible search portal do not automatically authorize automated capture or redistribution.
+
+## Next work
+
+1. Expand the authority and program inventory from current operating/delegation agreements and the full state/county/municipal authority set.
+2. Identify exact portal/API/document systems and data stewards for each authority/program.
+3. Reconcile SWFWMD's Appian ERP transition with the existing collector contract without enabling collection until access is verified.
+4. Build source-specific record-type and date-range denominators; distinguish application, issued permit, amendment, inspection, compliance, enforcement, and document coverage.
+5. Establish a record-level source-parity harness before making any completeness or mirror-fidelity claim.
+6. Add local delegated and federal adapters only after their actual public interfaces and source terms are verified.
+
+The registry validator is structural only. It does not contact source systems, prove legal rights, measure live coverage, establish environmental causation, or authorize publication.
