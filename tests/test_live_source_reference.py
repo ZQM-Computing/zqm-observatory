@@ -30,12 +30,14 @@ class LiveSourceReferenceTests(unittest.TestCase):
             "maxRecordCount":4000,"hasAttachments":False,
             "advancedQueryCapabilities":{"supportsPagination":True,"supportsStatistics":True},
             "editingInfo":{"lastEditDate":1796935063520},
-            "fields":[{"name":"APP_PER_NO","type":"esriFieldTypeString","alias":"Application"}]}
+            "fields":[{"name":"APP_PER_NO","type":"esriFieldTypeString","alias":"Application"},{"name":"APPLICANT_NAME","type":"esriFieldTypeString","alias":"Applicant"},{"name":"STREET_ADDRESS","type":"esriFieldTypeString","alias":"Street"}]}
         result = summarize_metadata(payload, 19)
         self.assertEqual(result["spatial_reference_wkid"], 6439)
         self.assertEqual(result["max_record_count"], 4000)
         self.assertEqual(result["field_count"], 1)
         self.assertIn("2026-12-10", result["last_edit_utc"])
+        self.assertIn("APPLICANT_NAME", result["party_or_personal_data_review_fields"])
+        self.assertIn("STREET_ADDRESS", result["location_precision_review_fields"])
 
     def test_count_parser_rejects_feature_payloads(self):
         self.assertEqual(parse_count({"count":123}), 123)
