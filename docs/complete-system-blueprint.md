@@ -746,3 +746,238 @@ The following public references support the national coverage model and illustra
 ---
 
 **Non-goal:** this blueprint does not authorize live collection expansion, records requests, publication, outreach, merges, deployments, or changes to private infrastructure. Those require their own explicit operational and approval gates.
+
+
+## 14. Wider Observatory mission and pre-existing service capabilities
+
+The system-level scope is broader than permitting. The repository's mission defines three intelligence disciplines—GEOINT, OSINT, and public-source SIGINT—and applies them to safety context, situational awareness, operational awareness, security awareness, and family/community use. These are not five additional independent applications. They are product lenses over shared source, spatial, temporal, evidence, and publishing services.
+
+### 14.1 GEOINT — place, environment, infrastructure, and observation
+
+**Existing scope and source categories**
+- Topography, surface water, land cover, Earth-observation imagery, coastal and weather observations.
+- Administrative boundaries and aggregate demographic context.
+- Community-mapped roads, paths, parks, facilities, and points of interest.
+- State/local public data such as parks, trails, public facilities, transit stops/routes, and infrastructure.
+- District/permit boundaries and permit project geometries in the Observatory snapshot.
+- Existing browser map basemaps: OpenStreetMap raster tiles and USGS/USDA National Map orthoimagery; MapLibre provides the static snapshot map.
+
+**Existing engineering capabilities**
+- Vector import, normalization, validation, repair, reprojection, and GeoPackage export in the five-workspace app and private service.
+- Map styling, filtering, drawing, editing, point/line/polygon features, source lineage, project export, and local recovery.
+- Synthetic CI handoffs for read-only QGIS dataset QA, GeoParquet metadata/geometry checks with DuckDB Spatial aggregates, and GeoJSON-to-disposable-PostGIS validation.
+- Existing source research and item-level rights/semantics audit for Volusia parks, trails, transit, and related layers.
+
+**Not yet a general live GEOINT platform**
+- No evidence in this repository establishes a production PostGIS system of record, GeoServer deployment, OGC API, tile service, imagery catalog service, or national raster/COG processing service.
+- QGIS, GDAL, GeoPandas, GeoParquet, DuckDB, and PostGIS are not one deployed ETL runtime. Some are pinned synthetic CI handoffs; others are candidate integration patterns.
+- The Volusia trail and public recreation work is still source/rights/semantic/field-verification research. A layer's presence does not establish access, opening hours, safety, accessibility, current service, or route continuity.
+
+**Complete-system functions**
+- Place dossiers: select an address, parcel, project, watershed, facility, or map area and see its authoritative geographies, source layers, public records, temporal observations, and data gaps.
+- Environmental context: elevation, hydrology, flood, wetlands, land cover, coastal change, conservation, and infrastructure overlays with scale, vintage, CRS, resolution, and uncertainty visible.
+- Network context: routing and service-area analysis only when a valid network dataset and permitted routing semantics exist; straight-line distance must never be presented as a traversable route.
+- Change intelligence: compare dated imagery/layers and source versions, distinguishing observed change from classification or analyst inference.
+- Community context: aggregate services, recreation, access, and facility information with field verification and time-bounded status.
+
+### 14.2 OSINT — public records and institutional/entity context
+
+**Existing scope**
+- Public records, official registrations/filings, agency records, organizations, domains, and source-verifiable institutional facts.
+- Permit Intelligence already implements a constrained entity/party graph for applicant, engineer, environmental consultant, agent, landowner, contractor, and agency roles.
+
+**Complete-system functions**
+- Institutional dossiers built from public source records: agency, company, project, facility, public procurement, regulatory authorization, and published organizational relationships.
+- Entity resolution using official identifiers and source-backed aliases; preserve ambiguity between similarly named organizations.
+- Evidence graph with claim-level source links, retrieval date, source version, exact field/document passage, method, and confidence semantics.
+- Cross-domain search: find which public records, permits, notices, procurement events, and spatial features refer to the same project or authority.
+- Corrections, conflicting-source display, historical validity, and confidence review.
+
+**Hard boundaries**
+- Public-source OSINT does not mean unrestricted profiling. The current scope explicitly excludes private/credentialed/paywalled sources, private enrichment, individual tracking, and personal/child-identifying outputs.
+- Entity relationship extraction must remain evidence-backed and purpose-limited. Low-confidence name matches are candidate links, not established relationships.
+- Publicly displayed contact details remain subject to the source's publication context, exemptions, privacy review, and applicable rights; do not add private enrichment.
+
+### 14.3 Public-source SIGINT — institutional activity and change
+
+The Observatory scope defines SIGINT as systematic observation of publicly visible institutional and place-based change—not interception of private communications. Candidate signal types include public procurement feeds, hiring posts, press releases, public posts, public page changes, notices, and public-record updates.
+
+**Existing implementation**
+- Permit document fingerprinting and source-index change events.
+- Snapshot-to-snapshot change feeds and dated digest generation.
+- Demo-only opportunity radar with keyword/timing scoring and rationale.
+- Source collection health and failure accounting in Permit Intelligence.
+
+**Not implemented as a general signal platform**
+- The opportunity radar has no live procurement connector in the audited Permit Intelligence branch.
+- No general public-web change-monitoring fleet, signal ontology, source-wide subscription engine, or validated institutional signal scoring service was established by the inspected code.
+- No private-account, credentialed, or behind-login monitoring is permitted.
+
+**Complete-system functions**
+- Source subscriptions for public procurement, notices, agency agendas, official releases, hiring pages, and public project updates.
+- Signal normalization into event types with publisher, source URL, observed time, source effective time, affected institution/project/place, and supporting evidence.
+- Temporal correlation across permits, procurement, public notices, planning documents, and spatial change—showing candidate relationships and confidence, not asserting causation.
+- Explainable prioritization: relevance to a saved place/project/program, novelty, urgency, source reliability, and time sensitivity.
+- User-configured alerts and digest delivery, with quieting, deduplication, expiry, and correction controls.
+
+### 14.4 Safety, situational, operational, and family/community awareness
+
+These are product lenses identified in `docs/scope.md`, not verified deployed feature modules.
+
+| Product lens | Intended questions | Required evidence and controls |
+|---|---|---|
+| Safety context | What known hazards, closures, conditions, or constraints affect this place or route? | Authoritative, dated hazard/closure sources; clear distinction between hazard presence and individual safety; no unsupported safe/unsafe verdict |
+| Situational awareness | What is changing around this place now? | Current source timestamps, observed events, update cadence, stale/failed source disclosure |
+| Operational awareness | What public systems, facilities, services, and infrastructure are recorded as operating or changing? | Owner/operator source, status semantics, effective time, field verification where real-world availability matters |
+| Security awareness | What public institutional or infrastructure signals merit attention? | Public-only institutional signals, corroboration, source confidence, no private surveillance or individual tracking |
+| Family/community awareness | Which public places, amenities, programs, and activities are documented and suitable for a stated use? | Verified access, hours, entrances, route continuity, amenities, accessibility, date and observation method; do not infer suitability from map presence |
+
+Potential product surfaces include place briefings, community profiles, public-facility status maps, hazard/context explainers, infrastructure change briefs, and family-oriented public-space guides. These should be released as separately scoped, dated data products with their own source and verification gates—not as unqualified all-purpose safety scores.
+
+### 14.5 Product lifecycle and governance services
+
+The main repository already specifies a product lifecycle that should be treated as a core Observatory service:
+
+1. **Direction:** define the decision question, geography, audience, product owner, and shelf life.
+2. **Collection:** identify exact public source items and permitted operations; passive-only third-party collection.
+3. **Processing:** preserve raw inputs, normalized intermediates, transformation history, software versions, CRS, and hashes.
+4. **Analysis:** validate schema, geometry, temporal scope, joins, assumptions, and meaning; separate source facts from derived values.
+5. **Dissemination:** package each dated product with `product.json`, `sources.json`, `method.md`, and declared assets.
+6. **Feedback:** accept corrections and new evidence with dated provenance.
+7. **Governance:** review, approve, revise, retire, and preserve the history of claims and releases.
+
+The current product validator checks bundle structure, paths, JSON integrity, dates, source references, symlinks, declared assets, and review flags. The source-rights validator checks that declared permissions have evidence and explicit per-use decisions. Neither proves legal interpretation, factual accuracy, privacy safety, or scientific validity; those remain human gates.
+
+**Product status model recommended across Observatory**
+- `research_candidate`: source/question identified; no ingestion or use approval implied.
+- `access_review_required`: exact endpoint and access terms need review.
+- `rights_review_required`: intended operations are not yet evidenced.
+- `internal_only`: restricted internal analysis under a recorded decision.
+- `draft`: reproducible working product, not approved.
+- `review_required`: automated checks complete; human review pending.
+- `approved_with_conditions`: release only within recorded restrictions.
+- `published`: exact approved artifact/version is publicly available.
+- `corrected`: a later version supersedes a prior published claim/artifact.
+- `retired`: no longer current; preserve the historical record and reason.
+
+Keep access permission, rights permission, privacy approval, factual QA, and publication approval as separate axes. A source can be accessible but not redistributable; an artifact can pass tests but fail privacy review; a product can be internally useful but not public.
+
+### 14.6 Release integrity, signed attestations, and history checkpoints
+
+The repository contains a substantial release-integrity subsystem beyond ordinary CI:
+
+- Deterministic product build and comparison tooling.
+- Baseline registry and change-review rules.
+- Release evidence bundle construction and verification.
+- Ed25519 signed release attestations.
+- Hash-linked append-only release-history records.
+- Signed checkpoint creation and verification, trusted public-key fingerprints, monotonic sequence/high-water state, freshness checks, concurrency locking, and fail-closed rollback handling.
+
+These are implemented as repository tools and regression tests. They are not equivalent to a deployed independent trust service. The release-history contract explicitly states that an independently administered anchor/checkpoint service, separate trust domain, external state/delivery, and clean-host recovery are not established merely by local signing/verifier scripts. A locally signed checkpoint stored beside a writable history is not an independent anchor.
+
+**Complete-system function**
+Every public product and production release should have a verifiable chain:
+`source manifest → collection/build run → transformations → QA/privacy/rights reviews → exact artifact hashes → reviewer approvals → signed release attestation → independently anchored history checkpoint → publication receipt → correction/rollback record`.
+
+The verifier should be runnable by a separate clean environment with pinned trust roots. Missing, stale, regressed, or unverifiable evidence must block release acceptance. Trust-root rotation and independent anchor administration remain controlled, human-approved operations.
+
+### 14.7 Geospatial interoperability and external repository services
+
+The Observatory's integration work is an interoperability layer, not just a list of cookbook references.
+
+| Integration | Existing proof in repository | Proper complete-system role |
+|---|---|---|
+| QGIS Resources | Pinned, read-only dataset QA CLI executed against synthetic fixtures in CI | Desktop/analyst inspection and pre-ingest QA report |
+| GDAL / OGR | Documented candidate tooling and service dependencies for vector conversion | Format decoding, metadata inspection, reprojection, raster/vector conversion |
+| GeoPandas / Shapely / PyProj | Private vector prep implementation and candidate cookbook QA patterns | Python spatial normalization, geometry validation, joins and measurements |
+| GeoParquet | Pinned synthetic conversion and metadata validation | Columnar exchange format for large vector datasets with CRS/geometry metadata |
+| DuckDB Spatial | Pinned synthetic spatial query and aggregate QA handoff | Reproducible analytical scans and aggregate computation over files |
+| PostGIS | Disposable PostGIS CI handoff; row-level-security pattern executed and checked | Candidate durable spatial database and multi-tenant row isolation, after production design |
+| pgRouting | Candidate repository integration | Network routing only after valid graph/network semantics and access rights |
+| Rasterio / COG / STAC | Documented candidate branch in integration map | Raster processing, cloud-optimized imagery assets, and spatiotemporal cataloging |
+| OGC API / GeoServer | Research/candidate integration references | Interoperable feature/tile services only after actual API/service deployment and security design |
+
+The CI handoffs prove declared synthetic file/database contracts and pinned upstream examples. They do not prove a shared production database, national data lake, deployed GeoServer, OGC endpoint, or live imagery pipeline. Every production handoff must preserve source and output hashes, tool versions, CRS, schema, query/transform method, validation report, and rights scope.
+
+### 14.8 Public dashboard and publication surface
+
+The canonical Labs website repository contains a public Observatory page and static assets under `static/observatory/`. The inspected page describes a December 14, 2026 snapshot, and `app.js` loads four same-origin static files: district boundaries, permit polygons, derived permit points, and a summary JSON. MapLibre uses external OpenStreetMap raster tiles and USGS/USDA National Map imagery.
+
+This is a real static presentation artifact in the website source, distinct from the private collector dashboard and the local five-workspace application. Its functionality includes:
+- District integration-status choropleth and permit project polygons/centroid markers.
+- Toggleable district, boundary, and point layers.
+- Streets/aerial basemap switch, navigation/fullscreen, fit-to-permits and fit-to-Florida controls.
+- Summary counts and snapshot date from `summary.json`.
+- Permit/district popups with source, geometry, and provenance notes.
+- Table fallback when the map library is unavailable.
+
+**Limits and release controls**
+- It is a dated static snapshot, not a live feed or query API.
+- It contains only three permit features in the cited snapshot, all SJRWMD; the district layer covers the five Florida water management districts.
+- The snapshot explicitly includes mixed demo/live provenance for one record and demo RAI metrics; the UI must preserve those labels.
+- The snapshot's license is `UNDECIDED`; no open-data license or bulk redistribution permission is granted.
+- External basemap requests are runtime dependencies; attribution and availability must be tested.
+- The page's presence in the website source does not by itself prove the currently deployed artifact matches the repository head. Production artifact parity must be checked through the approved publisher and release evidence.
+
+**Complete-system direction**
+The public surface should be a read-only, minimized projection of reviewed product versions. It should expose source/date/coverage/freshness/limitations and correction history; never query private collector databases or expose internal dashboard endpoints. A future dynamic search API requires a separate security and authorization design, not a direct route to the Node 3 or private service.
+
+### 14.9 Existing service and deployment boundaries
+
+The current Observatory components are separate deployment classes:
+
+1. **Browser workspace:** static TypeScript/React app; core workflows run locally in the browser.
+2. **Optional private Python service:** loopback-bound by default at port 8789, bearer-token protected, SQLite-backed, same-origin API for project sync, vector preparation and GeoPackage export. It is not the public data API.
+3. **Permit Intelligence collector/analysis:** separate private collection and SQLite workflows, local dashboard, CLI, snapshots, and internal reports; not publicly exposed as a multi-tenant service.
+4. **Public site dashboard:** static Hugo-published page and JSON/GeoJSON snapshot assets; no dynamic Observatory API is established by the inspected code.
+5. **CI integration services:** ephemeral PostGIS, QGIS/GDAL, GeoParquet/DuckDB environments and pinned repository handoffs; they are test infrastructure, not persistent customer services.
+6. **Release-integrity tooling:** local/CI evidence generation, signatures and checkpoint verification; external independent anchor service remains unverified.
+
+The main Observatory scope and roadmap documents contain older Stage 0 / “nothing is live” language, while the separate Labs site repository contains a public static dashboard and dated data snapshot. This is a documentation/status discrepancy, not a reason to assume either a full live service or no public artifact. Reconcile the wording against the exact production artifact and publisher receipt before describing operational status.
+
+### 14.10 Unified service catalog and shared platform contracts
+
+The complete Observatory should expose shared platform capabilities once, then reuse them across all domains:
+
+- **Identity & authority service:** jurisdiction, organization, program, agency, and source-system registry.
+- **Source governance service:** source terms, access policy, rights decisions, privacy/exemption review, and permitted operations.
+- **Collection service:** adapter execution, scheduling, backfill, checkpoints, rate limits, run ledger, health, and parity.
+- **Evidence service:** immutable/versioned records, documents, event observations, provenance, claims, and corrections.
+- **Spatial service:** feature/coverage stores, CRS registry, spatial predicates, geocoding only from approved sources, geometry QA, and map-ready projections.
+- **Entity/project graph service:** source-backed entity resolution and time-bounded relationships.
+- **Intelligence service:** classification, extraction, change detection, signal correlation, scoring, and human review.
+- **Search/query service:** text, identifier, spatial, temporal, and graph queries with explicit query plans and coverage disclosures.
+- **Monitoring service:** saved searches, subscriptions, alerts, digest generation, and source-health notifications.
+- **Product/release service:** reproducible build, bundle validation, rights/privacy/QA reviews, signed evidence, release history, publication receipt, correction, and rollback.
+- **Workspace service:** projects, user layers, field observations, drafts, sync, conflict resolution, exports, and tenant boundaries.
+- **Presentation/API service:** public static products, authenticated professional workspaces, documented machine-readable APIs, and controlled export jobs.
+
+Do not implement these as separate microservices merely because they are listed separately. They are logical service contracts. Start with modular code and clear data/API boundaries; split deployment units only when scaling, isolation, or reliability justifies it.
+
+### 14.11 Cross-domain product examples
+
+These examples show how the existing domains combine without conflating evidence types:
+
+- **Place briefing:** parcel/jurisdiction + permits + public notices + environmental overlays + public facility context + dated source-health disclosure.
+- **Infrastructure watch:** mapped asset + issuing authority + permit/application lifecycle + procurement notices + imagery/source changes.
+- **Community conditions brief:** aggregate demographics + public facilities + trails/transit + field-verified access/hours + source freshness.
+- **Watershed project monitor:** watershed boundary + related projects/permits + agency documents + RAI obligations + change timeline.
+- **Public program tracker:** authority/program directory + applications/decisions + public agenda/notices + procurement and funding signals.
+- **Analyst workspace:** MapExplain query plan + Data Prep transformation + QGIS/GeoPandas QA + PostGIS/ DuckDB analysis + evidence-backed report and signed release bundle.
+
+No single combined score should collapse safety, environmental, legal, access, operational, or source-confidence dimensions into an opaque verdict. Present each measurement with its own source, date, method, uncertainty, and intended use.
+
+### 14.12 Additional stabilization findings and priority changes
+
+The wider audit changes the stabilization checklist:
+
+1. Reconcile the product mission across `docs/scope.md`, `docs/roadmap.md`, the README, and the public Observatory page. Remove obsolete “nothing live” statements only after production artifact parity is verified.
+2. Create a complete service/deployment inventory with owner, repository, runtime, data store, network exposure, auth model, secrets, backup/restore, monitoring, and current operational evidence.
+3. Distinguish public static dashboard, private local workbench service, Permit Intelligence collector/dashboard, ephemeral CI services, and release-integrity tools in architecture diagrams and threat models.
+4. Add a unified product catalog for GEOINT, OSINT, SIGINT, permitting, place/community briefs, and imagery products; each product needs its own source, rights, privacy, QA, and publication status.
+5. Promote the existing signed release-evidence chain into the common release gate, but do not claim independent tamper evidence until an external trust domain and recovery path are deployed and tested.
+6. Turn the existing synthetic geospatial handoffs into versioned, reusable contracts before connecting live source records.
+7. Audit public dashboard provenance and current production parity, including demo/live blending, snapshot date, external basemap dependency, and undecided license.
+8. Preserve the current no-private-data/no-individual-tracking boundaries across every domain and prevent game telemetry or unrelated customer data from entering Observatory.
+
+**Updated architecture conclusion:** Observatory is best understood as a source-governed geospatial intelligence platform with multiple domain products—not a permit scraper, not merely a map app, and not yet a deployed nationwide intelligence service. Its most valuable pre-existing work is the combination of spatial workspaces, public-source research discipline, geospatial QA handoffs, permit-document intelligence, product governance, and release-integrity tooling. The next design step is to unify these under shared service contracts and evidence lineage while keeping deployment and trust boundaries explicit.
