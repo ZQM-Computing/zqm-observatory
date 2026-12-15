@@ -1,0 +1,568 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zqmlabs.com/observatory/schemas/regulatory-model.schema.json",
+  "title": "ZQM Observatory canonical regulatory case, record, event, and relationship model",
+  "$comment": "Schema defines structure only. It does not authorize collection, storage, processing, display, or redistribution.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/case"
+    },
+    {
+      "$ref": "#/$defs/record"
+    },
+    {
+      "$ref": "#/$defs/event"
+    },
+    {
+      "$ref": "#/$defs/relationship"
+    }
+  ],
+  "$defs": {
+    "provenance": {
+      "type": "object",
+      "required": [
+        "authority_id",
+        "source_id",
+        "source_url",
+        "retrieved_at",
+        "source_vintage",
+        "content_hash",
+        "rights_register_source_id"
+      ],
+      "properties": {
+        "authority_id": {
+          "type": "string"
+        },
+        "source_id": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "record_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "retrieved_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "source_vintage": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_updated_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "content_hash": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "rights_register_source_id": {
+          "type": "string"
+        },
+        "transformation_lineage": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "operation",
+              "software",
+              "version",
+              "executed_at"
+            ],
+            "properties": {
+              "operation": {
+                "type": "string"
+              },
+              "software": {
+                "type": "string"
+              },
+              "version": {
+                "type": "string"
+              },
+              "executed_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "parameters_hash": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "spatial_feature": {
+      "type": "object",
+      "required": [
+        "geometry_role",
+        "original_geometry",
+        "original_crs",
+        "geometry_quality",
+        "legal_boundary_assertion"
+      ],
+      "properties": {
+        "geometry_role": {
+          "enum": [
+            "applicant_site",
+            "project_boundary",
+            "review_area",
+            "impact_area",
+            "parcel_reference",
+            "facility_point",
+            "watershed_context",
+            "jurisdiction_boundary",
+            "unknown"
+          ]
+        },
+        "original_geometry": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "original_crs": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "normalized_geometry": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "normalized_crs": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "geometry_quality": {
+          "enum": [
+            "agency_verified",
+            "applicant_supplied",
+            "digitized_reference",
+            "derived",
+            "unknown"
+          ]
+        },
+        "legal_boundary_assertion": {
+          "const": false
+        },
+        "geometry_notes": {
+          "type": "string"
+        }
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "required": [
+        "classification",
+        "redaction_review_status",
+        "sensitive_location_review_status",
+        "mosaic_risk_review_status"
+      ],
+      "properties": {
+        "classification": {
+          "enum": [
+            "public",
+            "mixed",
+            "confidential",
+            "restricted",
+            "unknown"
+          ]
+        },
+        "redaction_review_status": {
+          "enum": [
+            "not_reviewed",
+            "passed",
+            "quarantined",
+            "failed",
+            "not_applicable"
+          ]
+        },
+        "sensitive_location_review_status": {
+          "enum": [
+            "not_reviewed",
+            "passed",
+            "quarantined",
+            "failed",
+            "not_applicable"
+          ]
+        },
+        "mosaic_risk_review_status": {
+          "enum": [
+            "not_reviewed",
+            "passed",
+            "quarantined",
+            "failed",
+            "not_applicable"
+          ]
+        },
+        "suppression_rule_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "lifecycle": {
+      "type": "object",
+      "required": [
+        "status_raw",
+        "status_normalized"
+      ],
+      "properties": {
+        "status_raw": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status_normalized": {
+          "enum": [
+            "pending",
+            "under_review",
+            "issued",
+            "active",
+            "expired",
+            "denied",
+            "withdrawn",
+            "suspended",
+            "revoked",
+            "closed",
+            "unknown"
+          ]
+        },
+        "effective_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "expires_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      }
+    },
+    "case": {
+      "type": "object",
+      "required": [
+        "object_type",
+        "case_uid",
+        "authority_id",
+        "native_case_id",
+        "program",
+        "lifecycle",
+        "provenance"
+      ],
+      "properties": {
+        "object_type": {
+          "const": "case"
+        },
+        "case_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "authority_id": {
+          "type": "string"
+        },
+        "native_case_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "program": {
+          "type": "string"
+        },
+        "project_label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lifecycle": {
+          "$ref": "#/$defs/lifecycle"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "spatial_features": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/spatial_feature"
+          }
+        },
+        "privacy": {
+          "$ref": "#/$defs/privacy"
+        }
+      }
+    },
+    "record": {
+      "type": "object",
+      "required": [
+        "object_type",
+        "record_uid",
+        "authority_id",
+        "source_id",
+        "native_record_id",
+        "record_type",
+        "lifecycle",
+        "provenance",
+        "privacy"
+      ],
+      "properties": {
+        "object_type": {
+          "const": "record"
+        },
+        "record_uid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "case_uid": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "authority_id": {
+          "type": "string"
+        },
+        "source_id": {
+          "type": "string"
+        },
+        "native_record_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "native_parent_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "record_type": {
+          "enum": [
+            "application",
+            "permit",
+            "authorization",
+            "verification",
+            "inspection",
+            "compliance",
+            "enforcement",
+            "notice",
+            "decision",
+            "staff_report",
+            "correspondence_metadata",
+            "attachment_metadata",
+            "complaint",
+            "exemption",
+            "other"
+          ]
+        },
+        "program": {
+          "type": "string"
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lifecycle": {
+          "$ref": "#/$defs/lifecycle"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "spatial_features": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/spatial_feature"
+          }
+        },
+        "privacy": {
+          "$ref": "#/$defs/privacy"
+        },
+        "attributes_raw": {
+          "type": "object"
+        },
+        "attributes_normalized": {
+          "type": "object"
+        },
+        "relationships": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/relationship"
+          }
+        }
+      }
+    },
+    "event": {
+      "type": "object",
+      "required": [
+        "object_type",
+        "event_uid",
+        "record_uid",
+        "event_type",
+        "occurred_at",
+        "provenance"
+      ],
+      "properties": {
+        "object_type": {
+          "const": "event"
+        },
+        "event_uid": {
+          "type": "string"
+        },
+        "record_uid": {
+          "type": "string"
+        },
+        "event_type": {
+          "enum": [
+            "submitted",
+            "received",
+            "accepted",
+            "completeness_determined",
+            "public_notice",
+            "comment_period_opened",
+            "comment_period_closed",
+            "issued",
+            "amended",
+            "transferred",
+            "renewed",
+            "expired",
+            "suspended",
+            "revoked",
+            "inspected",
+            "violation_recorded",
+            "enforcement_opened",
+            "enforcement_closed",
+            "withdrawn",
+            "denied",
+            "closed",
+            "reopened",
+            "other"
+          ]
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "effective_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "status_before": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status_after": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "details": {
+          "type": "object"
+        }
+      }
+    },
+    "relationship": {
+      "type": "object",
+      "required": [
+        "relationship_type",
+        "from_uid",
+        "to_uid",
+        "match_basis",
+        "review_status"
+      ],
+      "properties": {
+        "relationship_type": {
+          "enum": [
+            "same_project_candidate",
+            "amends",
+            "renews",
+            "supersedes",
+            "transfers",
+            "inspects",
+            "enforces",
+            "references",
+            "located_within",
+            "overlaps",
+            "co_permits",
+            "consults_on",
+            "delegated_to",
+            "issued_by"
+          ]
+        },
+        "from_uid": {
+          "type": "string"
+        },
+        "to_uid": {
+          "type": "string"
+        },
+        "match_basis": {
+          "enum": [
+            "explicit_native_reference",
+            "official_cross_reference",
+            "verified_manual",
+            "spatial_overlap_only",
+            "name_similarity",
+            "unknown"
+          ]
+        },
+        "confidence": {
+          "enum": [
+            "high",
+            "medium",
+            "low",
+            "unscored"
+          ]
+        },
+        "review_status": {
+          "enum": [
+            "verified",
+            "pending_review",
+            "rejected"
+          ]
+        },
+        "review_evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
