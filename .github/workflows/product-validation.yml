@@ -38,7 +38,6 @@ on:
       - "scripts/audit_source_metadata.py"
       - "tests/**"
       - "permit-intelligence/**"
-      - "permit-intelligence/**"
       - ".github/workflows/product-validation.yml"
   push:
     branches: [main]
@@ -77,6 +76,7 @@ on:
       - "scripts/validate_florida_authority_registry.py"
       - "scripts/audit_source_metadata.py"
       - "tests/**"
+      - "permit-intelligence/**"
       - ".github/workflows/product-validation.yml"
 
 permissions:
