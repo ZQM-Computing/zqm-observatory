@@ -1103,6 +1103,41 @@
       },
       "evidence_date": "2026-12-15",
       "freshness": "not_measured"
+    },
+    {
+      "id": "srwmd-erp-arcgis-feature-service",
+      "authority_id": "srwmd",
+      "programs": [
+        "environmental_resource_permitting"
+      ],
+      "name": "Suwannee River WMD ERP public ArcGIS FeatureServer",
+      "url": "https://gis.srwmd.state.fl.us/arcgis/rest/services/RMGIS/RM_Permits_ERP/FeatureServer",
+      "discovery": "verified",
+      "access": "observed_public_interface",
+      "integration": "not_started",
+      "coverage": "unknown",
+      "parity": "not_measured",
+      "documents": "not_tested",
+      "evidence_urls": [
+        "https://gis.srwmd.state.fl.us/arcgis/rest/services/RMGIS/RM_Permits_ERP/FeatureServer",
+        "https://gis.srwmd.state.fl.us/arcgis/rest/services/RMGIS/RM_Permits_ERP/FeatureServer/layers"
+      ],
+      "limitations": [
+        "The public service describes one ERP permit feature class from the district's SDE environment; record counts, historical range, update cadence, and parity against the district's prmtDocs index have not been measured.",
+        "The published schema contains fields also present in the SJRWMD ERP feature service, including CUR_PRMT_ID, OFFCL_PRMT_ID, SEQ_NO, SITE_ID, PRMT_STAGE, PRMT_STTS, CMPLNC_STTS, FDEP_ID, and DTL_APP_NO. Similar field names do not establish shared identifier semantics or cross-district identity.",
+        "The public layer has no attachments. Document linkage, access rights, and record-level document completeness remain unverified.",
+        "Geometry, CRS, and applicant-supplied boundary accuracy require separate validation before spatial comparisons."
+      ],
+      "rights_state": "unknown",
+      "operation_rights": {
+        "automated_capture": "unknown",
+        "transformation": "unknown",
+        "public_display": "unknown",
+        "raw_redistribution": "unknown",
+        "derived_redistribution": "unknown"
+      },
+      "evidence_date": "2026-12-15",
+      "freshness": "not_measured"
     }
   ],
   "context_sources": [
