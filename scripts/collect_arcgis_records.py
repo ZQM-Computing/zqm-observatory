@@ -1,0 +1,358 @@
+#!/usr/bin/env python3
+"""Fail-closed, resumable capture of explicitly authorized ArcGIS permit layers."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlencode
+from urllib.request import HTTPRedirectHandler, Request, build_opener
+
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_CONFIG = ROOT / "config" / "arcgis-record-collection.json"
+MAX_RESPONSE_BYTES = 32 * 1024 * 1024
+TIMEOUT_SECONDS = 45
+MAX_RETRIES = 3
+USER_AGENT = "ZQM-Observatory-Authorized-Record-Collector/1.0 (+https://github.com/ZQM-Computing/zqm-observatory)"
+ALLOWED_ENDPOINTS = {
+    "https://ca.dep.state.fl.us/arcgis/rest/services/Map_Direct/Program_Support/MapServer/19",
+    "https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/3",
+    "https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/1",
+    "https://services.arcgis.com/s8wtJX9suxFen6TA/ArcGIS/rest/services/Environmental_Resource_Permit_ERP/FeatureServer/0",
+}
+
+
+class NoRedirectHandler(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def utc_now() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+def sha256(raw: bytes) -> str:
+    return hashlib.sha256(raw).hexdigest()
+
+
+def atomic_write(path: Path, raw: bytes) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+    temp = path.with_name(path.name + ".tmp")
+    fd = os.open(temp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    try:
+        with os.fdopen(fd, "wb") as stream:
+            stream.write(raw)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temp, path)
+        try:
+            os.chmod(path, 0o600)
+        except OSError:
+            pass
+    finally:
+        if temp.exists():
+            temp.unlink()
+
+
+def write_json(path: Path, value) -> bytes:
+    raw = (json.dumps(value, indent=2, sort_keys=True, ensure_ascii=False) + "\n").encode("utf-8")
+    atomic_write(path, raw)
+    return raw
+
+
+def validate_source(source):
+    if not isinstance(source, dict):
+        return None, "source entry must be an object"
+    url, layer_id = source.get("metadata_url"), source.get("layer_id")
+    if not isinstance(url, str) or not isinstance(layer_id, int) or isinstance(layer_id, bool):
+        return None, "metadata_url and integer layer_id are required"
+    if url not in ALLOWED_ENDPOINTS or not url.startswith("https://") or "?" in url or "#" in url:
+        return None, "metadata URL is not an exact approved HTTPS endpoint"
+    if url.rsplit("/", 1)[-1] != str(layer_id):
+        return None, "layer ID does not match metadata URL"
+    return url, None
+
+
+def validate_authorization(source, now=None):
+    if not isinstance(source, dict):
+        return False, "source entry is invalid"
+    if source.get("feature_query_authorized") is not True:
+        return False, "feature queries are not authorized for this source"
+    if source.get("raw_storage_authorized") is not True:
+        return False, "private raw-record storage is not authorized for this source"
+    if not isinstance(source.get("authorization_reference"), str) or not source["authorization_reference"].strip():
+        return False, "authorization reference is missing"
+    if not isinstance(source.get("approved_by"), str) or not source["approved_by"].strip():
+        return False, "approver identity is missing"
+    expiry = source.get("authorization_expires_utc")
+    if not isinstance(expiry, str) or not expiry.strip():
+        return False, "authorization expiry is missing"
+    try:
+        parsed = datetime.fromisoformat(expiry.replace("Z", "+00:00"))
+    except ValueError:
+        return False, "authorization expiry is not ISO-8601"
+    if parsed.tzinfo is None:
+        return False, "authorization expiry must include a timezone"
+    if parsed <= (now or datetime.now(timezone.utc)):
+        return False, "authorization has expired"
+    return True, "authorized"
+
+
+def validate_private_root(path):
+    resolved = path.expanduser().resolve()
+    try:
+        resolved.relative_to(ROOT)
+    except ValueError:
+        pass
+    else:
+        raise ValueError("private capture root must be outside the Git repository")
+    resolved.mkdir(parents=True, exist_ok=True, mode=0o700)
+    try:
+        os.chmod(resolved, 0o700)
+    except OSError:
+        pass
+    if not resolved.is_dir():
+        raise ValueError("private capture root is not a directory")
+    return resolved
+
+
+def request_json(url, opener, params=None):
+    body = urlencode(params).encode("ascii") if params is not None else None
+    headers = {"Accept": "application/json", "User-Agent": USER_AGENT}
+    if body is not None:
+        headers["Content-Type"] = "application/x-www-form-urlencoded"
+    request = Request(url, data=body, headers=headers, method="POST" if body is not None else "GET")
+    for attempt in range(MAX_RETRIES + 1):
+        try:
+            with opener.open(request, timeout=TIMEOUT_SECONDS) as response:
+                status = response.status
+                content_type = response.headers.get("Content-Type", "")
+                raw = response.read(MAX_RESPONSE_BYTES + 1)
+            if status != 200 or len(raw) > MAX_RESPONSE_BYTES:
+                raise ValueError("unexpected HTTP status or response exceeds 32 MiB")
+            if "json" not in content_type.lower() and "text/plain" not in content_type.lower():
+                raise ValueError("response content type is not JSON")
+            payload = json.loads(raw.decode("utf-8"))
+            if not isinstance(payload, dict) or "error" in payload:
+                raise ValueError("ArcGIS response is not a successful JSON object")
+            return payload, raw
+        except HTTPError as exc:
+            if exc.code not in (429, 500, 502, 503, 504) or attempt == MAX_RETRIES:
+                raise
+            retry = exc.headers.get("Retry-After") if exc.headers else None
+            delay = min(30, int(retry)) if retry and retry.isdigit() else min(2 ** attempt, 8)
+        except (URLError, TimeoutError, OSError):
+            if attempt == MAX_RETRIES:
+                raise
+            delay = min(2 ** attempt, 8)
+        time.sleep(delay)
+    raise RuntimeError("request retry budget exhausted")
+
+
+def metadata_facts(payload, layer_id):
+    if payload.get("id") != layer_id or not isinstance(payload.get("name"), str):
+        raise ValueError("live metadata does not match registered layer")
+    fields = payload.get("fields")
+    if not isinstance(fields, list):
+        raise ValueError("live metadata has no field list")
+    advanced = payload.get("advancedQueryCapabilities")
+    advanced = advanced if isinstance(advanced, dict) else {}
+    editing = payload.get("editingInfo")
+    editing = editing if isinstance(editing, dict) else {}
+    oid = payload.get("objectIdField") or payload.get("objectIdFieldName")
+    max_records = payload.get("maxRecordCount")
+    names = {item.get("name") for item in fields if isinstance(item, dict)}
+    if not isinstance(oid, str) or oid not in names:
+        raise ValueError("object ID field is missing from live field schema")
+    if not isinstance(max_records, int) or max_records < 1:
+        raise ValueError("invalid live maxRecordCount")
+    if advanced.get("supportsPagination") is not True:
+        raise ValueError("source does not advertise pagination support")
+    return {
+        "id": payload["id"], "name": payload["name"], "object_id_field": oid,
+        "max_record_count": max_records, "supports_pagination": True,
+        "supports_order_by": advanced.get("supportsOrderBy"),
+        "has_attachments": payload.get("hasAttachments"),
+        "geometry_type": payload.get("geometryType"),
+        "last_edit_date_ms": editing.get("lastEditDate"),
+        "data_last_edit_date_ms": editing.get("dataLastEditDate"),
+        "schema_last_edit_date_ms": editing.get("schemaLastEditDate"),
+        "field_names": sorted(name for name in names if isinstance(name, str)),
+    }
+
+
+def stable_batches(values, size):
+    if size < 1:
+        raise ValueError("batch size must be positive")
+    return [values[i:i + size] for i in range(0, len(values), size)]
+
+
+def verify_resume(run_dir, metadata_sha):
+    manifest_path, ids_path = run_dir / "manifest.json", run_dir / "object-ids.json"
+    if not manifest_path.is_file() or not ids_path.is_file():
+        raise ValueError("resume requires manifest and object ID snapshot")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    ids_raw = ids_path.read_bytes()
+    if sha256(ids_raw) != manifest.get("object_ids_sha256"):
+        raise ValueError("object ID snapshot checksum mismatch")
+    if manifest.get("metadata_sha256") != metadata_sha:
+        raise ValueError("source metadata changed; start a new capture")
+    ids = json.loads(ids_raw.decode("utf-8")).get("object_ids")
+    if not isinstance(ids, list):
+        raise ValueError("object ID snapshot is malformed")
+    for page in manifest.get("pages", []):
+        path = run_dir / page["path"]
+        if not path.is_file() or sha256(path.read_bytes()) != page["sha256"]:
+            raise ValueError("existing page checksum mismatch: " + page.get("path", "unknown"))
+    return manifest, ids
+
+
+def collect(source, private_root, run_id, resume=False, opener=None, max_records=None):
+    authorized, reason = validate_authorization(source)
+    if not authorized:
+        raise PermissionError(reason)
+    url, reason = validate_source(source)
+    if reason:
+        raise ValueError(reason)
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,79}", run_id):
+        raise ValueError("run ID must be a simple 1-80 character slug")
+    root = validate_private_root(private_root)
+    run_dir = root / source["id"] / run_id
+    if run_dir.exists() and not resume:
+        raise FileExistsError("run exists; use --resume with the same run ID")
+    run_dir.mkdir(parents=True, exist_ok=True, mode=0o700)
+    try:
+        os.chmod(run_dir, 0o700)
+    except OSError:
+        pass
+    opener = opener or build_opener(NoRedirectHandler())
+    metadata, metadata_raw = request_json(url + "?f=pjson", opener)
+    facts = metadata_facts(metadata, source["layer_id"])
+    metadata_sha = sha256(metadata_raw)
+    if resume:
+        manifest, object_ids = verify_resume(run_dir, metadata_sha)
+    else:
+        ids_payload, _ = request_json(url + "/query", opener, {
+            "where": "1=1", "returnIdsOnly": "true", "returnGeometry": "false", "f": "json",
+        })
+        object_ids = ids_payload.get("objectIds")
+        if not isinstance(object_ids, list) or any(value is None for value in object_ids):
+            raise ValueError("ArcGIS did not return a valid objectIds array")
+        if ids_payload.get("exceededTransferLimit") is True:
+            raise ValueError("object ID response exceeded transfer limit")
+        if len(object_ids) != len(set(object_ids)):
+            raise ValueError("object ID snapshot contains duplicates")
+        object_ids = sorted(object_ids, key=lambda value: (isinstance(value, str), str(value)))
+        ids_raw = (json.dumps({"object_ids": object_ids}, separators=(",", ":")) + "\n").encode("utf-8")
+        atomic_write(run_dir / "object-ids.json", ids_raw)
+        write_json(run_dir / "source-metadata.json", metadata)
+        manifest = {
+            "schema_version": 1, "source_id": source["id"], "run_id": run_id,
+            "status": "initializing", "started_at_utc": utc_now(),
+            "metadata_url": url, "metadata_sha256": metadata_sha, "metadata_facts": facts,
+            "object_ids_sha256": sha256(ids_raw), "object_id_count": len(object_ids),
+            "query_parameters": {"where": "1=1", "returnIdsOnly": True, "feature_out_fields": "*", "returnGeometry": True},
+            "pages": [], "errors": [], "records_captured": 0, "pagination_complete": False,
+        }
+        write_json(run_dir / "manifest.json", manifest)
+    if max_records is not None:
+        if max_records < 0:
+            raise ValueError("--max-records must be non-negative")
+        object_ids = object_ids[:max_records]
+        manifest["requested_record_cap"] = max_records
+    batch_size = min(facts["max_record_count"], 500)
+    batches = stable_batches(object_ids, batch_size)
+    completed = {item["page_number"] for item in manifest.get("pages", [])}
+    for page_number, batch in enumerate(batches, start=1):
+        if page_number in completed:
+            continue
+        payload, raw = request_json(url + "/query", opener, {
+            "objectIds": ",".join(str(value) for value in batch),
+            "outFields": "*", "returnGeometry": "true", "f": "json",
+        })
+        features = payload.get("features")
+        if not isinstance(features, list) or payload.get("exceededTransferLimit") is True:
+            raise ValueError("page response is missing features or reports exceededTransferLimit")
+        returned_ids = []
+        for feature in features:
+            attrs = feature.get("attributes") if isinstance(feature, dict) else None
+            if not isinstance(attrs, dict) or facts["object_id_field"] not in attrs:
+                raise ValueError("feature lacks registered object ID")
+            returned_ids.append(attrs[facts["object_id_field"]])
+        if len(returned_ids) != len(set(returned_ids)) or set(returned_ids) != set(batch):
+            raise ValueError("returned feature IDs do not exactly match requested IDs")
+        relpath = Path("pages") / ("page-%06d.json" % page_number)
+        atomic_write(run_dir / relpath, raw)
+        manifest.setdefault("pages", []).append({
+            "page_number": page_number, "path": str(relpath),
+            "requested_ids": len(batch), "returned_records": len(features),
+            "sha256": sha256(raw), "captured_at_utc": utc_now(),
+        })
+        manifest["records_captured"] = sum(item["returned_records"] for item in manifest["pages"])
+        manifest["status"] = "running"
+        write_json(run_dir / "manifest.json", manifest)
+    final_metadata, final_raw = request_json(url + "?f=pjson", opener)
+    final_facts = metadata_facts(final_metadata, source["layer_id"])
+    changed = final_facts.get("data_last_edit_date_ms") != facts.get("data_last_edit_date_ms")
+    expected = len(object_ids)
+    captured = sum(item["returned_records"] for item in manifest.get("pages", []))
+    capped = max_records is not None and max_records < manifest.get("object_id_count", 0)
+    complete = not capped and captured == expected and not changed
+    manifest.update({
+        "finished_at_utc": utc_now(), "final_metadata_sha256": sha256(final_raw),
+        "final_data_last_edit_date_ms": final_facts.get("data_last_edit_date_ms"),
+        "source_data_changed_during_capture": changed,
+        "pagination_complete": complete, "status": "complete" if complete else "partial_or_source_changed",
+        "records_captured": captured, "expected_records": expected,
+        "partial_reason": None if complete else ("source data changed during capture" if changed else "record cap or incomplete page coverage"),
+    })
+    write_json(run_dir / "manifest.json", manifest)
+    return manifest
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
+    parser.add_argument("--source-id", required=True)
+    parser.add_argument("--private-root", type=Path, required=True)
+    parser.add_argument("--run-id", default=datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ"))
+    parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--max-records", type=int)
+    args = parser.parse_args()
+    try:
+        config = json.loads(args.config.read_text(encoding="utf-8"))
+        if config.get("schema_version") != 1 or not isinstance(config.get("sources"), list):
+            raise ValueError("invalid authorization registry")
+        matches = [item for item in config["sources"] if item.get("id") == args.source_id]
+        if len(matches) != 1:
+            raise ValueError("source ID absent or duplicated")
+        source = matches[0]
+        # Gate is checked before any network request or storage creation.
+        ok, reason = validate_authorization(source)
+        if not ok:
+            raise PermissionError(reason)
+        manifest = collect(source, args.private_root, args.run_id, args.resume, max_records=args.max_records)
+    except PermissionError as exc:
+        print("BLOCKED: " + str(exc), file=sys.stderr)
+        return 3
+    except (OSError, UnicodeError, json.JSONDecodeError, ValueError, HTTPError, URLError) as exc:
+        print("ERROR: " + str(exc), file=sys.stderr)
+        return 2
+    print(json.dumps({
+        "source_id": manifest["source_id"], "run_id": manifest["run_id"],
+        "status": manifest["status"], "records_captured": manifest["records_captured"],
+        "pagination_complete": manifest["pagination_complete"],
+        "source_data_changed_during_capture": manifest["source_data_changed_during_capture"],
+    }, indent=2))
+    return 0 if manifest["status"] == "complete" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
