@@ -12,7 +12,9 @@ on:
       - "docs/source-rights-register.md"
       - "docs/item-level-source-audit.md"
       - "docs/metadata-only-source-preflight.md"
+      - "docs/florida-authority-source-registry.md"
       - "config/source-rights.json"
+      - "config/florida-authority-source-registry.json"
       - "templates/**"
       - "scripts/validate_products.py"
       - "scripts/build_synthetic_product.py"
@@ -32,6 +34,7 @@ on:
       - "config/change-review-rules.example.json"
       - "docs/synthetic-pipeline.md"
       - "scripts/validate_source_rights.py"
+      - "scripts/validate_florida_authority_registry.py"
       - "scripts/audit_source_metadata.py"
       - "tests/**"
       - ".github/workflows/product-validation.yml"
@@ -89,6 +92,8 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Validate source rights register
         run: python scripts/validate_source_rights.py
+      - name: Validate Florida authority and source registry
+        run: python scripts/validate_florida_authority_registry.py
       - name: Verify metadata preflight CLI
         run: python scripts/audit_source_metadata.py --help
       - name: Validate published product bundles
