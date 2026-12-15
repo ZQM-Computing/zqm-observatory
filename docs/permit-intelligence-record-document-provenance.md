@@ -29,7 +29,7 @@ The contract separates four layers:
 
 ## Document rules
 
-Every document has a stable `document_id`, agency document identifier where supplied, title, original HTTPS URL, retrieval status, and provenance class. Record `sha256` only when original bytes are actually stored; set `bytes_stored` consistently. Extracted text is a separate reference and must never be presented as original bytes. A missing, blocked, inaccessible, or unchecked document must retain that exact state and limitation.
+Every document has a stable `document_id`, agency document identifier where supplied, title, original HTTPS URL, retrieval status, and provenance class. It also carries its own five-operation rights decision, exemption review, and publication eligibility; record-level decisions do not automatically authorize an individual attachment. Record `sha256` only when original bytes are actually stored; set `bytes_stored` consistently. Extracted text is a separate reference and must never be presented as original bytes. A missing, blocked, inaccessible, or unchecked document must retain that exact state and limitation.
 
 ## Completeness and access states
 
@@ -47,7 +47,7 @@ Every derived claim must identify the exact record and/or document and field pat
 
 ## Publication gate
 
-- `eligible` requires complete record retrieval, cleared exemption review, and permitted evidence for all five operations.
+- Record `eligible` requires complete record retrieval, cleared exemption review, and permitted evidence for all five operations. Each document independently requires retrieved original bytes, cleared exemption review, and all five operations permitted before its own `eligible` disposition.
 - `metadata_only` requires metadata-only completeness, cleared exemption review, and permitted automated capture and public display; no document bytes or extracted text may be exposed.
 - `blocked` and `review_required` are non-publishable.
 - Any stale, partial, inaccessible, failed, unchecked, mixed-provenance, or rights-undetermined item remains non-publishable until specifically reviewed.
