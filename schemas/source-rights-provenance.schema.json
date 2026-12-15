@@ -1,9 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://zqmlabs.com/observatory/schemas/source-rights-provenance.schema.json",
-  "title": "ZQM Observatory source rights and provenance register",
+  "title": "ZQM Observatory canonical source-rights register",
   "type": "object",
-  "additionalProperties": false,
   "required": [
     "schema_version",
     "policy",
@@ -15,188 +14,193 @@
     },
     "policy": {
       "type": "object",
-      "additionalProperties": false,
       "required": [
         "default_decision",
-        "public_release_license",
-        "rights_are_operation_specific",
-        "no_inherited_permission"
+        "publication_requires_explicit_approval"
       ],
       "properties": {
         "default_decision": {
-          "const": "deny"
+          "const": "BLOCKED_PENDING_REVIEW"
         },
-        "public_release_license": {
-          "const": "CC-BY-4.0"
-        },
-        "rights_are_operation_specific": {
+        "publication_requires_explicit_approval": {
           "const": true
-        },
-        "no_inherited_permission": {
-          "const": true
-        },
-        "notes": {
-          "type": "string"
         }
       }
     },
     "sources": {
       "type": "array",
+      "minItems": 1,
       "items": {
         "$ref": "#/$defs/source"
-      },
-      "minItems": 1
+      }
     }
   },
   "$defs": {
-    "decision": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "allowed",
-        "status",
-        "basis",
-        "evidence_refs",
-        "reviewed_at_utc",
-        "reviewer"
-      ],
-      "properties": {
-        "allowed": {
-          "type": "boolean"
-        },
-        "status": {
-          "enum": [
-            "not_reviewed",
-            "pending",
-            "approved",
-            "denied",
-            "expired",
-            "revoked",
-            "not_applicable"
-          ]
-        },
-        "basis": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "evidence_refs": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
-        "reviewed_at_utc": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "format": "date-time"
-        },
-        "reviewer": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "expires_at_utc": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "format": "date-time"
-        },
-        "conditions": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        }
-      }
-    },
-    "operations": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "discover",
-        "query",
-        "download",
-        "retain_raw",
-        "transform",
-        "derive_facts",
-        "display_public",
-        "redistribute_raw",
-        "redistribute_derived",
-        "commercial_use"
-      ],
-      "properties": {
-        "discover": {
-          "$ref": "#/$defs/decision"
-        },
-        "query": {
-          "$ref": "#/$defs/decision"
-        },
-        "download": {
-          "$ref": "#/$defs/decision"
-        },
-        "retain_raw": {
-          "$ref": "#/$defs/decision"
-        },
-        "transform": {
-          "$ref": "#/$defs/decision"
-        },
-        "derive_facts": {
-          "$ref": "#/$defs/decision"
-        },
-        "display_public": {
-          "$ref": "#/$defs/decision"
-        },
-        "redistribute_raw": {
-          "$ref": "#/$defs/decision"
-        },
-        "redistribute_derived": {
-          "$ref": "#/$defs/decision"
-        },
-        "commercial_use": {
-          "$ref": "#/$defs/decision"
-        }
-      }
-    },
     "source": {
       "type": "object",
-      "additionalProperties": false,
       "required": [
         "id",
-        "agency",
-        "jurisdiction",
-        "system",
-        "endpoint",
-        "record_classes",
-        "public_records_basis",
-        "upstream_rights",
-        "operations",
-        "access_controls",
-        "privacy",
-        "attachments",
-        "provenance",
-        "legal_review"
+        "title",
+        "publisher",
+        "service_url",
+        "intended_product",
+        "decision",
+        "layer_id",
+        "terms_url",
+        "terms_evidence",
+        "reviewed_at",
+        "reviewer",
+        "permitted_uses",
+        "required_attribution",
+        "unresolved_questions",
+        "metadata_review_only",
+        "rights_assessment"
       ],
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^[a-z0-9][a-z0-9-]+$"
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
         },
-        "agency": {
+        "title": {
           "type": "string",
           "minLength": 1
         },
+        "publisher": {
+          "type": "string",
+          "minLength": 1
+        },
+        "service_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "intended_product": {
+          "type": "string"
+        },
+        "decision": {
+          "enum": [
+            "APPROVED",
+            "APPROVED_WITH_CONDITIONS",
+            "INTERNAL_ONLY",
+            "BLOCKED_PENDING_REVIEW",
+            "REJECTED"
+          ]
+        },
+        "layer_id": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "terms_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "terms_evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reviewed_at": {
+          "type": "string",
+          "format": "date"
+        },
+        "reviewer": {
+          "type": "string"
+        },
+        "permitted_uses": {
+          "type": "object",
+          "required": [
+            "automated_capture",
+            "transformation",
+            "spatial_join",
+            "public_display",
+            "raw_redistribution",
+            "derived_redistribution"
+          ],
+          "properties": {
+            "automated_capture": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "transformation": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "spatial_join": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "public_display": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "raw_redistribution": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "derived_redistribution": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            }
+          }
+        },
+        "required_attribution": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unresolved_questions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "metadata_review_only": {
+          "type": "boolean"
+        },
+        "rights_assessment": {
+          "$ref": "#/$defs/rightsAssessment"
+        }
+      }
+    },
+    "rightsAssessment": {
+      "type": "object",
+      "required": [
+        "jurisdiction",
+        "source_system",
+        "public_records",
+        "copyright",
+        "operations",
+        "privacy",
+        "attachments",
+        "access",
+        "provenance",
+        "legal_review"
+      ],
+      "properties": {
         "jurisdiction": {
           "type": "object",
-          "additionalProperties": false,
           "required": [
             "country",
-            "state_or_province",
+            "state",
             "locality",
             "level"
           ],
@@ -204,7 +208,7 @@
             "country": {
               "type": "string"
             },
-            "state_or_province": {
+            "state": {
               "type": [
                 "string",
                 "null"
@@ -230,49 +234,16 @@
             }
           }
         },
-        "system": {
+        "source_system": {
           "type": "object",
-          "additionalProperties": false,
           "required": [
-            "name",
-            "platform",
-            "system_type"
-          ],
-          "properties": {
-            "name": {
-              "type": "string"
-            },
-            "platform": {
-              "type": "string"
-            },
-            "system_type": {
-              "enum": [
-                "arcgis_rest",
-                "ogc_api",
-                "socrata",
-                "ckan",
-                "bulk_download",
-                "web_portal",
-                "document_management",
-                "other"
-              ]
-            }
-          }
-        },
-        "endpoint": {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "url",
+            "type",
             "authentication",
-            "discovery_method",
-            "terms_url",
-            "last_verified_at_utc"
+            "official_endpoint"
           ],
           "properties": {
-            "url": {
-              "type": "string",
-              "format": "uri"
+            "type": {
+              "type": "string"
             },
             "authentication": {
               "enum": [
@@ -282,56 +253,27 @@
                 "unknown"
               ]
             },
-            "discovery_method": {
-              "enum": [
-                "official_catalog",
-                "official_api_documentation",
-                "official_public_portal",
-                "agency_response",
-                "other"
-              ]
-            },
-            "terms_url": {
-              "type": [
-                "string",
-                "null"
-              ],
-              "format": "uri"
-            },
-            "last_verified_at_utc": {
-              "type": [
-                "string",
-                "null"
-              ],
-              "format": "date-time"
+            "official_endpoint": {
+              "type": "boolean"
             }
           }
         },
-        "record_classes": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "minItems": 1
-        },
-        "public_records_basis": {
+        "public_records": {
           "type": "object",
-          "additionalProperties": false,
           "required": [
             "status",
             "authority",
-            "exemptions_reviewed",
-            "notes"
+            "exemptions_reviewed"
           ],
           "properties": {
             "status": {
               "enum": [
+                "unknown",
                 "not_assessed",
                 "public_records_law_applies",
                 "agency_designated_public",
                 "mixed",
-                "not_applicable",
-                "unknown"
+                "not_applicable"
               ]
             },
             "authority": {
@@ -348,65 +290,40 @@
             }
           }
         },
-        "upstream_rights": {
+        "copyright": {
           "type": "object",
-          "additionalProperties": false,
           "required": [
+            "status",
             "rights_holder",
-            "license_id",
-            "license_url",
-            "license_status",
-            "copyright_assessment",
-            "attribution_requirements",
+            "upstream_license",
+            "third_party_content_possible",
             "commercial_reuse_assessed"
           ],
           "properties": {
+            "status": {
+              "enum": [
+                "unknown",
+                "government_authored",
+                "third_party_authored",
+                "mixed",
+                "not_copyrightable_facts_only",
+                "public_domain_confirmed"
+              ]
+            },
             "rights_holder": {
               "type": [
                 "string",
                 "null"
               ]
             },
-            "license_id": {
+            "upstream_license": {
               "type": [
                 "string",
                 "null"
               ]
             },
-            "license_url": {
-              "type": [
-                "string",
-                "null"
-              ],
-              "format": "uri"
-            },
-            "license_status": {
-              "enum": [
-                "explicit_open_license",
-                "public_domain_confirmed",
-                "government_record_no_license_claim",
-                "third_party_rights",
-                "custom_terms",
-                "no_license_found",
-                "unknown",
-                "mixed"
-              ]
-            },
-            "copyright_assessment": {
-              "enum": [
-                "not_assessed",
-                "government_authored",
-                "third_party_authored",
-                "mixed",
-                "not_copyrightable_facts_only",
-                "unknown"
-              ]
-            },
-            "attribution_requirements": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
+            "third_party_content_possible": {
+              "type": "boolean"
             },
             "commercial_reuse_assessed": {
               "type": "boolean"
@@ -417,76 +334,76 @@
           }
         },
         "operations": {
-          "$ref": "#/$defs/operations"
-        },
-        "access_controls": {
           "type": "object",
-          "additionalProperties": false,
           "required": [
-            "public_endpoint",
-            "authentication_required",
-            "captcha_present",
-            "explicit_block_or_objection",
-            "bypass_prohibited",
-            "id_enumeration_prohibited",
-            "rate_limit_profile"
+            "automated_capture",
+            "raw_storage",
+            "transformation",
+            "fact_extraction",
+            "public_display",
+            "raw_redistribution",
+            "derived_redistribution",
+            "commercial_use"
           ],
           "properties": {
-            "public_endpoint": {
-              "type": "boolean"
+            "automated_capture": {
+              "type": [
+                "boolean",
+                "null"
+              ]
             },
-            "authentication_required": {
-              "type": "boolean"
+            "raw_storage": {
+              "type": [
+                "boolean",
+                "null"
+              ]
             },
-            "captcha_present": {
-              "type": "boolean"
+            "transformation": {
+              "type": [
+                "boolean",
+                "null"
+              ]
             },
-            "explicit_block_or_objection": {
-              "type": "boolean"
+            "fact_extraction": {
+              "type": [
+                "boolean",
+                "null"
+              ]
             },
-            "bypass_prohibited": {
-              "const": true
+            "public_display": {
+              "type": [
+                "boolean",
+                "null"
+              ]
             },
-            "id_enumeration_prohibited": {
-              "const": true
+            "raw_redistribution": {
+              "type": [
+                "boolean",
+                "null"
+              ]
             },
-            "rate_limit_profile": {
-              "type": "object",
-              "additionalProperties": false,
-              "required": [
-                "concurrency",
-                "minimum_interval_seconds",
-                "honor_retry_after",
-                "stop_on_sustained_latency"
-              ],
-              "properties": {
-                "concurrency": {
-                  "const": 1
-                },
-                "minimum_interval_seconds": {
-                  "type": "number",
-                  "minimum": 0.5
-                },
-                "honor_retry_after": {
-                  "const": true
-                },
-                "stop_on_sustained_latency": {
-                  "const": true
-                }
-              }
+            "derived_redistribution": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "commercial_use": {
+              "type": [
+                "boolean",
+                "null"
+              ]
             }
           }
         },
         "privacy": {
           "type": "object",
-          "additionalProperties": false,
           "required": [
             "classification",
             "protected_person_data",
-            "sensitive_location_data",
+            "sensitive_locations",
             "mosaic_risk_assessed",
-            "suppression_controls",
-            "personal_data_processing_allowed"
+            "controls"
           ],
           "properties": {
             "classification": {
@@ -506,7 +423,7 @@
                 "unknown"
               ]
             },
-            "sensitive_location_data": {
+            "sensitive_locations": {
               "enum": [
                 "absent_confirmed",
                 "present",
@@ -517,102 +434,131 @@
             "mosaic_risk_assessed": {
               "type": "boolean"
             },
-            "suppression_controls": {
+            "controls": {
               "type": "array",
               "items": {
                 "type": "string"
               }
-            },
-            "personal_data_processing_allowed": {
-              "type": "boolean"
             }
           }
         },
         "attachments": {
           "type": "object",
-          "additionalProperties": false,
           "required": [
-            "available",
+            "availability",
             "classes",
-            "raw_download_allowed",
-            "public_mirroring_allowed",
-            "ephemeral_extraction_allowed"
+            "download_allowed",
+            "ephemeral_extraction_allowed",
+            "public_mirroring_allowed"
           ],
           "properties": {
-            "available": {
-              "type": "boolean"
+            "availability": {
+              "enum": [
+                "available",
+                "unavailable",
+                "unknown"
+              ]
             },
             "classes": {
               "type": "array",
               "items": {
-                "enum": [
-                  "agency_authored_report",
-                  "applicant_plan",
-                  "architectural_drawing",
-                  "sealed_survey",
-                  "engineering_report",
-                  "photograph",
-                  "correspondence",
-                  "security_plan",
-                  "critical_infrastructure",
-                  "unknown",
-                  "other"
-                ]
+                "type": "string"
               }
             },
-            "raw_download_allowed": {
-              "type": "boolean"
-            },
-            "public_mirroring_allowed": {
+            "download_allowed": {
               "type": "boolean"
             },
             "ephemeral_extraction_allowed": {
               "type": "boolean"
+            },
+            "public_mirroring_allowed": {
+              "type": "boolean"
+            }
+          }
+        },
+        "access": {
+          "type": "object",
+          "required": [
+            "captcha_present",
+            "authentication_required",
+            "explicit_block_or_objection",
+            "bypass_prohibited",
+            "unlinked_id_enumeration_prohibited",
+            "request_concurrency",
+            "minimum_interval_seconds",
+            "honor_retry_after",
+            "stop_on_sustained_latency"
+          ],
+          "properties": {
+            "captcha_present": {
+              "type": "boolean"
+            },
+            "authentication_required": {
+              "type": "boolean"
+            },
+            "explicit_block_or_objection": {
+              "type": "boolean"
+            },
+            "bypass_prohibited": {
+              "const": true
+            },
+            "unlinked_id_enumeration_prohibited": {
+              "const": true
+            },
+            "request_concurrency": {
+              "const": 1
+            },
+            "minimum_interval_seconds": {
+              "type": "number",
+              "minimum": 0.5
+            },
+            "honor_retry_after": {
+              "const": true
+            },
+            "stop_on_sustained_latency": {
+              "const": true
             }
           }
         },
         "provenance": {
           "type": "object",
-          "additionalProperties": false,
           "required": [
-            "source_record_id_preserved",
-            "retrieved_at_required",
+            "source_record_id_required",
             "source_url_required",
+            "retrieved_at_required",
             "content_hash_required",
-            "schema_version_required",
-            "lineage_required"
+            "source_vintage_required",
+            "transformation_lineage_required"
           ],
           "properties": {
-            "source_record_id_preserved": {
-              "const": true
-            },
-            "retrieved_at_required": {
+            "source_record_id_required": {
               "const": true
             },
             "source_url_required": {
               "const": true
             },
+            "retrieved_at_required": {
+              "const": true
+            },
             "content_hash_required": {
               "const": true
             },
-            "schema_version_required": {
+            "source_vintage_required": {
               "const": true
             },
-            "lineage_required": {
+            "transformation_lineage_required": {
               "const": true
             }
           }
         },
         "legal_review": {
           "type": "object",
-          "additionalProperties": false,
           "required": [
             "status",
-            "review_scope",
+            "scope",
             "reviewer",
-            "reviewed_at_utc",
-            "next_review_at_utc",
-            "notes"
+            "reviewed_at",
+            "next_review_at"
           ],
           "properties": {
             "status": {
@@ -625,23 +571,10 @@
                 "expired"
               ]
             },
-            "review_scope": {
+            "scope": {
               "type": "array",
               "items": {
-                "enum": [
-                  "access",
-                  "public_records",
-                  "exemptions",
-                  "copyright",
-                  "license",
-                  "commercial_use",
-                  "privacy",
-                  "sensitive_locations",
-                  "attachments",
-                  "retention",
-                  "redistribution",
-                  "terms_of_service"
-                ]
+                "type": "string"
               }
             },
             "reviewer": {
@@ -650,19 +583,19 @@
                 "null"
               ]
             },
-            "reviewed_at_utc": {
+            "reviewed_at": {
               "type": [
                 "string",
                 "null"
               ],
-              "format": "date-time"
+              "format": "date"
             },
-            "next_review_at_utc": {
+            "next_review_at": {
               "type": [
                 "string",
                 "null"
               ],
-              "format": "date-time"
+              "format": "date"
             },
             "notes": {
               "type": "string"
