@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import re
 from collections import Counter
@@ -227,10 +228,82 @@ def validate_config_object(config: Any) -> dict[str, Any]:
     return config
 
 
+def validate_extract_manifest(
+    manifest: Any,
+    statewide_count: int,
+    erp_count: int,
+) -> dict[str, Any]:
+    if manifest is None:
+        return {
+            "status": "not_provided",
+            "sources": {},
+            "note": "Extraction provenance is absent; record counts describe only the supplied files.",
+        }
+    if not isinstance(manifest, dict) or manifest.get("schema_version") != 1:
+        raise ValueError("extract manifest must be an object with schema_version 1")
+    source_entries = manifest.get("sources")
+    if not isinstance(source_entries, dict):
+        raise ValueError("extract manifest must define sources")
+    expected = {
+        STATEWIDE_SOURCE: statewide_count,
+        ERP_SOURCE: erp_count,
+    }
+    result: dict[str, Any] = {}
+    for source_id, actual_count in expected.items():
+        item = source_entries.get(source_id)
+        if not isinstance(item, dict):
+            raise ValueError(f"extract manifest is missing {source_id}")
+        retrieved = item.get("retrieved_at_utc")
+        metadata_url = item.get("service_metadata_url")
+        metadata_retrieved = item.get("service_metadata_retrieved_at_utc")
+        query_parameters = item.get("query_parameters")
+        returned = item.get("returned_record_count")
+        pagination_complete = item.get("pagination_complete")
+        errors = item.get("errors")
+        if not isinstance(retrieved, str) or not retrieved.strip():
+            raise ValueError(f"{source_id}: retrieved_at_utc is required")
+        if not isinstance(metadata_url, str) or not metadata_url.startswith("https://"):
+            raise ValueError(f"{source_id}: service_metadata_url must be HTTPS")
+        if not isinstance(metadata_retrieved, str) or not metadata_retrieved.strip():
+            raise ValueError(f"{source_id}: service_metadata_retrieved_at_utc is required")
+        if not isinstance(query_parameters, dict):
+            raise ValueError(f"{source_id}: query_parameters must be an object")
+        if not isinstance(returned, int) or isinstance(returned, bool) or returned < 0:
+            raise ValueError(f"{source_id}: returned_record_count must be a non-negative integer")
+        if not isinstance(pagination_complete, bool):
+            raise ValueError(f"{source_id}: pagination_complete must be boolean")
+        if not isinstance(errors, list):
+            raise ValueError(f"{source_id}: errors must be an array")
+        query_hash = hashlib.sha256(
+            json.dumps(query_parameters, sort_keys=True, separators=(",", ":")).encode("utf-8")
+        ).hexdigest()
+        count_matches = returned == actual_count
+        complete = count_matches and pagination_complete and len(errors) == 0
+        result[source_id] = {
+            "retrieved_at_utc": retrieved,
+            "service_metadata_url": metadata_url,
+            "service_metadata_retrieved_at_utc": metadata_retrieved,
+            "service_metadata_sha256": item.get("service_metadata_sha256"),
+            "query_parameters_sha256": query_hash,
+            "returned_record_count": returned,
+            "input_record_count": actual_count,
+            "record_count_matches": count_matches,
+            "pagination_complete": pagination_complete,
+            "error_count": len(errors),
+            "status": "complete" if complete else "partial_or_inconsistent",
+        }
+    return {
+        "status": "complete" if all(item["status"] == "complete" for item in result.values()) else "partial_or_inconsistent",
+        "sources": result,
+        "note": "Query parameter values are not copied into the report; preserve the source manifest privately for reproducibility.",
+    }
+
+
 def reconcile(
     statewide: list[dict[str, Any]],
     erp: list[dict[str, Any]],
     config: dict[str, Any] | None = None,
+    extract_manifest: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     if not isinstance(statewide, list) or not isinstance(erp, list):
         raise TypeError("both inputs must be record lists")
@@ -244,6 +317,7 @@ def reconcile(
         rule["id"]: compare_candidate(statewide, erp, rule["left"], rule["right"])
         for rule in config["candidate_rules"]
     }
+    extraction = validate_extract_manifest(extract_manifest, len(statewide), len(erp))
     return {
         "schema_version": 1,
         "tool": "fdep-pa-offline-reconciliation",
@@ -264,6 +338,7 @@ def reconcile(
             },
         },
         "candidate_reconciliation": candidates,
+        "extract_manifest": extraction,
         "controls": {
             "records_merged": 0,
             "records_written": 0,
@@ -291,10 +366,12 @@ def main() -> int:
     parser.add_argument("--statewide-pa", required=True, type=Path, help="Local export of DEP MapDirect Program Support layer 19")
     parser.add_argument("--erp-pa", required=True, type=Path, help="Local export of DEP OpenData ERP layer 3")
     parser.add_argument("--output", required=True, type=Path, help="Output JSON report path")
+    parser.add_argument("--manifest", type=Path, help="Optional private extraction manifest with counts, timestamps, query-parameter hash inputs, pagination, and errors")
     args = parser.parse_args()
     try:
         config = load_config(args.config)
-        report = reconcile(load_records(args.statewide_pa), load_records(args.erp_pa), config)
+        manifest = json.loads(args.manifest.read_text(encoding="utf-8")) if args.manifest else None
+        report = reconcile(load_records(args.statewide_pa), load_records(args.erp_pa), config, manifest)
     except (OSError, json.JSONDecodeError, csv.Error, ValueError, TypeError) as exc:
         parser.error(str(exc))
     args.output.parent.mkdir(parents=True, exist_ok=True)
