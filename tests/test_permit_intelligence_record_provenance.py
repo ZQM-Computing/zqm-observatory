@@ -70,6 +70,7 @@ class RecordProvenanceTests(unittest.TestCase):
 
     def test_mixed_live_demo_claim_must_be_explicit_and_reviewed(self):
         data = copy.deepcopy(self.example)
+        data["record"]["provenance_class"] = "live_agency_record"
         data["derived_claims"] = [{
             "claim_id": "claim-1",
             "text": "Illustrative relationship",
@@ -89,6 +90,7 @@ class RecordProvenanceTests(unittest.TestCase):
 
     def test_mixed_provenance_can_never_be_auto_approved(self):
         data = copy.deepcopy(self.example)
+        data["record"]["provenance_class"] = "live_agency_record"
         data["derived_claims"] = [{
             "claim_id": "claim-2",
             "text": "Illustrative relationship",
