@@ -37,7 +37,7 @@ class ArcgisRecordCollectorTests(unittest.TestCase):
     def test_authorization_requires_query_storage_evidence_and_expiry(self):
         now = datetime(2026, 12, 15, tzinfo=timezone.utc)
         source = {
-            "feature_query_authorized": True, "raw_storage_authorized": True, "personal_data_handling_authorized": True,
+            "feature_query_authorized": True, "raw_storage_authorized": True, "personal_data_handling_authorized": True, "storage_encryption_verified": True,
             "authorization_reference": "review-record-123", "approved_by": "reviewer",
             "authorization_expires_utc": (now + timedelta(days=30)).isoformat(),
         }
@@ -46,6 +46,9 @@ class ArcgisRecordCollectorTests(unittest.TestCase):
         self.assertFalse(validate_authorization(source, now)[0])
         source["raw_storage_authorized"] = True
         source["personal_data_handling_authorized"] = False
+        self.assertFalse(validate_authorization(source, now)[0])
+        source["personal_data_handling_authorized"] = True
+        source["storage_encryption_verified"] = False
         self.assertFalse(validate_authorization(source, now)[0])
 
     def test_expired_or_timezone_naive_authorization_is_rejected(self):
