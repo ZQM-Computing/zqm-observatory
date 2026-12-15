@@ -5,7 +5,7 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 from scripts.collect_arcgis_records import (
-    ALLOWED_ENDPOINTS, collect, metadata_facts, stable_batches, validate_authorization, validate_private_root, validate_source,
+    ALLOWED_ENDPOINTS, RequestPacer, collect, metadata_facts, retry_after_seconds, stable_batches, validate_authorization, validate_private_root, validate_source,
 )
 
 
@@ -74,6 +74,24 @@ class ArcgisRecordCollectorTests(unittest.TestCase):
         facts = metadata_facts(payload, 19)
         self.assertEqual(facts["object_id_field"], "OBJECTID")
         self.assertEqual(facts["max_record_count"], 4000)
+
+    def test_request_pacer_enforces_minimum_interval(self):
+        now = [0.0]
+        sleeps = []
+        def clock():
+            return now[0]
+        def sleep(seconds):
+            sleeps.append(seconds)
+            now[0] += seconds
+        pacer = RequestPacer(0.35, clock=clock, sleep=sleep)
+        pacer.wait()
+        pacer.wait()
+        self.assertEqual(sleeps, [0.35])
+
+    def test_retry_after_supports_seconds_and_http_date(self):
+        self.assertEqual(retry_after_seconds("12"), 12)
+        self.assertIsNotNone(retry_after_seconds("Wed, 21 Oct 2037 07:28:00 GMT"))
+        self.assertIsNone(retry_after_seconds("not-a-date"))
 
     def test_batches_are_bounded_and_lossless(self):
         values = list(range(1, 1004))
