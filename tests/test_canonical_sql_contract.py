@@ -38,6 +38,52 @@ class CanonicalSqlContractTests(unittest.TestCase):
         self.assertIn("rights_assessment #>> '{operations,raw_storage}' = 'true'", SQL)
         self.assertIn("rights_assessment #>> '{operations,transformation}' = 'true'", SQL)
 
+    def test_schema_ddl_is_structurally_complete(self):
+        self.assertIn("CREATE TABLE IF NOT EXISTS observatory.regulatory_cases", SQL)
+        self.assertIn("content_sha256 char(64) NOT NULL CHECK (content_sha256 ~ '^[a-fA-F0-9]{64}
+        self.assertIn("UNIQUE (authority_id, native_case_id)", SQL)
+        self.assertIn("UNIQUE (source_id, native_record_id, record_type)", SQL)
+        self.assertIn("UNIQUE (record_uid, event_type, occurred_at, sequence_no)", SQL)
+        self.assertNotIn("UNIQUE (native_geom", SQL)
+        self.assertNotIn("UNIQUE (geom_4326", SQL)
+
+    def test_spatial_overlap_cannot_verify_identity(self):
+        self.assertIn("assertion_method <> 'spatial_intersection_only' OR review_status <> 'verified'", SQL)
+
+
+if __name__ == "__main__":
+    unittest.main()
+)", SQL)
+        self.assertIn("jsonb_typeof(attributes_raw) = 'object'", SQL)
+        self.assertIn("jsonb_typeof(attributes_normalized) = 'object'", SQL)
+        self.assertNotIn("jsonb_typeof(raw_attributes)", SQL)
+        self.assertNotIn("jsonb_typeof(normalized_attributes)", SQL)
+        self.assertNotIn("^[a-fA-F0-9]{64}\\n", SQL)
+
+        # Check balanced parentheses while ignoring SQL comments and quoted strings.
+        depth = 0
+        in_string = False
+        i = 0
+        while i < len(SQL):
+            char = SQL[i]
+            if not in_string and char == "-" and i + 1 < len(SQL) and SQL[i + 1] == "-":
+                newline = SQL.find("\\n", i)
+                i = len(SQL) if newline < 0 else newline
+                continue
+            if char == "'":
+                if in_string and i + 1 < len(SQL) and SQL[i + 1] == "'":
+                    i += 2
+                    continue
+                in_string = not in_string
+            elif not in_string and char == "(":
+                depth += 1
+            elif not in_string and char == ")":
+                depth -= 1
+                self.assertGreaterEqual(depth, 0, "closing parenthesis without opener")
+            i += 1
+        self.assertFalse(in_string, "unterminated SQL string")
+        self.assertEqual(depth, 0, "unbalanced SQL parentheses")
+
     def test_identity_uses_native_unique_keys_not_geometry(self):
         self.assertIn("UNIQUE (authority_id, native_case_id)", SQL)
         self.assertIn("UNIQUE (source_id, native_record_id, record_type)", SQL)
