@@ -27,7 +27,15 @@
       "notes": [
         "Public notices for standard permits and administrative penalties; not a complete permit-record API.",
         "Public notice page is discoverable; no machine-readable bulk interface verified."
-      ]
+      ],
+      "approval_status": "unapproved",
+      "host_group": "unresolved-host",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "metadata_first_then_source_specific_review",
+        "availability_window": null
+      }
     },
     {
       "id": "epa-echo-web-services",
@@ -44,7 +52,15 @@
       "notes": [
         "EPA documents query-only REST-like GET services; for large volumes EPA directs users to ECHO data downloads.",
         "Select program-specific services and bulk-download products; confirm Florida state-delegated permit scope."
-      ]
+      ],
+      "approval_status": "unapproved",
+      "host_group": "unresolved-host",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "metadata_first_then_source_specific_review",
+        "availability_window": null
+      }
     },
     {
       "id": "usfws-ipac-location-api",
@@ -61,7 +77,15 @@
       "notes": [
         "Official API documentation says an API key may be required in the future; verify current terms and authentication before use.",
         "No production requests until API-key policy, terms, and sensitive-species handling are reviewed."
-      ]
+      ],
+      "approval_status": "unapproved",
+      "host_group": "unresolved-host",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "metadata_first_then_source_specific_review",
+        "availability_window": null
+      }
     },
     {
       "id": "usfws-ecosphere-data-services",
@@ -78,7 +102,15 @@
       "notes": [
         "ECOSphere publishes reports and REST data services for listed species and consultation data.",
         "Species records and sensitive locations require privacy and ecological sensitivity review."
-      ]
+      ],
+      "approval_status": "unapproved",
+      "host_group": "unresolved-host",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "metadata_first_then_source_specific_review",
+        "availability_window": null
+      }
     },
     {
       "id": "noaa-efh-mapper",
@@ -95,7 +127,15 @@
       "notes": [
         "Official mapper provides reports and links to downloadable GIS data.",
         "Verify dataset vintage, species/program coverage, and data-specific use constraints."
-      ]
+      ],
+      "approval_status": "unapproved",
+      "host_group": "unresolved-host",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "metadata_first_then_source_specific_review",
+        "availability_window": null
+      }
     },
     {
       "id": "noaa-sero-data-inventory",
@@ -112,7 +152,15 @@
       "notes": [
         "Southeast Regional Office publishes a catalog of externally published datasets and metadata.",
         "Catalog entries may have different owners, licenses, and access conditions; assess each dataset separately."
-      ]
+      ],
+      "approval_status": "unapproved",
+      "host_group": "unresolved-host",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "metadata_first_then_source_specific_review",
+        "availability_window": null
+      }
     },
     {
       "id": "fema-nfhl-map-service",
@@ -129,7 +177,15 @@
       "notes": [
         "FEMA NFHL is the effective flood-hazard geospatial database supporting NFIP.",
         "Preserve effective map vintage and panel identifiers; distinguish effective from preliminary data."
-      ]
+      ],
+      "approval_status": "unapproved",
+      "host_group": "unresolved-host",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "metadata_first_then_source_specific_review",
+        "availability_window": null
+      }
     },
     {
       "id": "fdep-erp-permit-search",
@@ -146,7 +202,15 @@
       "notes": [
         "FDEP documents Water Permitting Portal, MapDirect, PA search, Nexus/EDMS, and PASS notifications; shared WMD portal coverage begins in 2007 and excludes exempt projects.",
         "Portal page does not establish automated access rights; document repositories and source agency differ."
-      ]
+      ],
+      "approval_status": "unapproved",
+      "host_group": "unresolved-host",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "metadata_first_then_source_specific_review",
+        "availability_window": null
+      }
     },
     {
       "id": "fdep-gis-open-data",
@@ -163,7 +227,15 @@
       "notes": [
         "Official FDEP GIS page identifies MapDirect and the Open Data Portal for publicly available GIS data.",
         "Resolve each portal item to its native service and assess license, attribution, fields, and update cadence."
-      ]
+      ],
+      "approval_status": "unapproved",
+      "host_group": "unresolved-host",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "metadata_first_then_source_specific_review",
+        "availability_window": null
+      }
     },
     {
       "id": "fdep-npdes-permit-lists",
@@ -180,7 +252,15 @@
       "notes": [
         "FDEP lists NPDES construction, industrial, and MS4 permit search resources.",
         "Confirm actual linked datasets, publication delay, current format, and source-specific rights."
-      ]
+      ],
+      "approval_status": "unapproved",
+      "host_group": "unresolved-host",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "metadata_first_then_source_specific_review",
+        "availability_window": null
+      }
     },
     {
       "id": "fwc-geospatial-open-data",
@@ -197,7 +277,15 @@
       "notes": [
         "FWC states the portal contains data developed, owned, or paid for by FWC; downloads include GIS formats.",
         "FWC warns data may be in Web Mercator; check each dataset's CRS, intended use, sensitivity, and vintage."
-      ]
+      ],
+      "approval_status": "unapproved",
+      "host_group": "unresolved-host",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "metadata_first_then_source_specific_review",
+        "availability_window": null
+      }
     },
     {
       "id": "fdacs-geospatial-open-data",
@@ -214,7 +302,15 @@
       "notes": [
         "Official FDACS geospatial portal provides categorized datasets and downloadable formats.",
         "Specific regulatory permit records and license terms require item-level discovery."
-      ]
+      ],
+      "approval_status": "unapproved",
+      "host_group": "unresolved-host",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "metadata_first_then_source_specific_review",
+        "availability_window": null
+      }
     },
     {
       "id": "fdoh-wastewater-gis-layer",
@@ -231,7 +327,15 @@
       "notes": [
         "Official ArcGIS layer metadata describes wastewater information including septic permit data and utility information.",
         "Sensitive parcel associations, source vintage, record semantics, and redistribution rights are unresolved."
-      ]
+      ],
+      "approval_status": "unapproved",
+      "host_group": "unresolved-host",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "metadata_first_then_source_specific_review",
+        "availability_window": null
+      }
     },
     {
       "id": "nwfwmd-gis-data-directory",
@@ -248,7 +352,15 @@
       "notes": [
         "NWFWMD publishes a GIS data directory and directs users to its Open Data site.",
         "Resolve actual current portal item and per-dataset terms; avoid custom large exports."
-      ]
+      ],
+      "approval_status": "unapproved",
+      "host_group": "unresolved-host",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "metadata_first_then_source_specific_review",
+        "availability_window": null
+      }
     },
     {
       "id": "srwmd-gis-data",
@@ -265,7 +377,15 @@
       "notes": [
         "SRWMD describes downloadable shapefile archives with metadata distributed through its Document Center.",
         "Use existing bulk packages; preserve projection/datum metadata and assess item-level rights."
-      ]
+      ],
+      "approval_status": "unapproved",
+      "host_group": "unresolved-host",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "metadata_first_then_source_specific_review",
+        "availability_window": null
+      }
     },
     {
       "id": "sjrwmd-gis-data",
@@ -282,7 +402,15 @@
       "notes": [
         "SJRWMD directs users to ArcGIS Hub/Open Data for subset queries and Shapefile/KML/File Geodatabase output; CUP and WWCR are commonly available.",
         "ERP bulk package not confirmed; its published terms disclaim warranties and do not establish blanket reuse permission."
-      ]
+      ],
+      "approval_status": "unapproved",
+      "host_group": "unresolved-host",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "metadata_first_then_source_specific_review",
+        "availability_window": null
+      }
     },
     {
       "id": "swfwmd-open-data",
@@ -299,7 +427,15 @@
       "notes": [
         "SWFWMD identifies a Regulatory ZIP download application for permit data in its Open Data portal.",
         "Confirm exact permit package contents, vintage, license, and whether it covers all program classes."
-      ]
+      ],
+      "approval_status": "unapproved",
+      "host_group": "unresolved-host",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "metadata_first_then_source_specific_review",
+        "availability_window": null
+      }
     },
     {
       "id": "sfwmd-gis-open-data",
@@ -316,7 +452,15 @@
       "notes": [
         "SFWMD states its public GIS portal supports viewing and downloading spatial datasets and that sign-in is not required.",
         "Resolve direct catalog URL and dataset-level terms; avoid treating map galleries as data feeds."
-      ]
+      ],
+      "approval_status": "unapproved",
+      "host_group": "unresolved-host",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "metadata_first_then_source_specific_review",
+        "availability_window": null
+      }
     },
     {
       "id": "volusia-connect-live-permits",
@@ -333,7 +477,15 @@
       "notes": [
         "Volusia states non-registered users can research permits, projects, cases, violations, and contractors; registered users can submit applications and schedule inspections.",
         "Limit discovery to public research functions; do not automate authenticated contractor actions or assume a public API exists."
-      ]
+      ],
+      "approval_status": "unapproved",
+      "host_group": "unresolved-host",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "metadata_first_then_source_specific_review",
+        "availability_window": null
+      }
     },
     {
       "id": "nsb-energov-public-inquiry",
@@ -350,7 +502,15 @@
       "notes": [
         "City states general public can access Permit Inquiry and Parcel Inquiry; online permit applications and contractor functions require registration.",
         "Do not create contractor accounts or automate gated applicant workflows; verify public inquiry terms and query limits."
-      ]
+      ],
+      "approval_status": "unapproved",
+      "host_group": "unresolved-host",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "metadata_first_then_source_specific_review",
+        "availability_window": null
+      }
     },
     {
       "id": "sjrwmd-erp-mapserver",
