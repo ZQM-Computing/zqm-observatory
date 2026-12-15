@@ -18,6 +18,8 @@ class CanonicalSqlContractTests(unittest.TestCase):
 
     def test_source_gate_fails_closed(self):
         self.assertIn("approval_status = 'approved'", SQL)
+        self.assertIn("COALESCE(", SQL)
+        self.assertIn("false\n    ) AS ingestion_allowed", SQL)
         self.assertIn("rights_assessment #>> '{operations,automated_capture}' = 'true'", SQL)
         self.assertIn("rights_assessment #>> '{operations,raw_storage}' = 'true'", SQL)
         self.assertIn("rights_assessment #>> '{operations,transformation}' = 'true'", SQL)
