@@ -507,8 +507,6 @@
       "type": "object",
       "required": [
         "relationship_type",
-        "from_uid",
-        "to_uid",
         "review_status",
         "assertion_method",
         "confidence_score",
