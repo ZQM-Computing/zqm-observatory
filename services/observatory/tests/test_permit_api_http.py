@@ -83,6 +83,8 @@ class PermitApiHttpTests(unittest.TestCase):
         self.assertNotIn("applicant_name", item)
         self.assertNotIn("lat", item)
         self.assertNotIn("lon", item)
+        self.assertIsNone(item["title"])
+        self.assertIsNone(item["source_url"])
         self.assertTrue(item["has_coordinates"])
         self.assertFalse(item["publication_authorized"])
 
