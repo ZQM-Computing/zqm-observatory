@@ -397,7 +397,7 @@ deployment, and publication are not performed. `harvest` is a local
 monitor/ingest loop, not a production scheduler.
 
 - `docs/exposure-classification-2026-12-15.md` (346 lines) — present locally, not committed, not part of PR #93. Contains PII/remediation findings for demo fixtures, synthetic layer `live` flag bugs, and public page license-undecided violations.
-- `MASTER_SUMMARY_OF_FINDINGS.md` — 508 lines in working tree (478 at
+- `MASTER_SUMMARY_OF_FINDINGS.md` — 510 lines in working tree (478 at
   commit `73d55b6`); edited during this verification.
 
 ### Test status
