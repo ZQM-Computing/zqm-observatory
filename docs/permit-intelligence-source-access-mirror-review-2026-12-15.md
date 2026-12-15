@@ -43,16 +43,16 @@ Public accessibility is evidence of access, not by itself a blanket redistributi
 
 ## Publication classifications
 
-|  Material |  Current classification |  Required treatment |
-| ---| ---| ---| 
-|  Agency permit index fields and status |  Public-record mirror candidate, source-specific verification required |  Preserve original values and source provenance; show last checked time and coverage gaps |
-|  Agency-hosted documents |  Public-record mirror candidate only when the exact document is publicly retrievable and not exempt/restricted |  Prefer original agency link; retain original bytes only when access and reuse conditions permit |
-|  Extracted text from an agency document |  Derived representation of a source record |  Link to exact source document; retain extraction method/version; never imply OCR/text is the original |
-|  Applicant/agent/consultant contact details in a verified public record |  Public-record field, not automatically a leak |  Preserve when present in the public source and not exempt; do not enrich with private contact data |
-|  Observatory entity graph, RAI labels, confidence scores, risk flags, spatial joins |  Observatory-derived intelligence |  Clearly label as computed/extracted/analyst-reviewed; cite evidence and confidence |
-|  Demo fixtures, synthetic geometry, invented records |  Demonstration data |  Keep visibly labeled demo; never blend with live agency records |
-|  Login-walled, robots-disallowed, access-denied, or otherwise restricted material |  Not available for automated mirror on current evidence |  Show limitation and official access route; never bypass controls |
-|  Internal database, logs, service configuration, private network details, credentials, operator paths |  Internal operational/security information |  Keep out of public repositories, bundles, APIs, and client-side assets |
+|Material|Current classification|Required treatment|
+|---|---|---|
+|Agency permit index fields and status|Public-record mirror candidate, source-specific verification required|Preserve original values and source provenance; show last checked time and coverage gaps|
+|Agency-hosted documents|Public-record mirror candidate only when the exact document is publicly retrievable and not exempt/restricted|Prefer original agency link; retain original bytes only when access and reuse conditions permit|
+|Extracted text from an agency document|Derived representation of a source record|Link to exact source document; retain extraction method/version; never imply OCR/text is the original|
+|Applicant/agent/consultant contact details in a verified public record|Public-record field, not automatically a leak|Preserve when present in the public source and not exempt; do not enrich with private contact data|
+|Observatory entity graph, RAI labels, confidence scores, risk flags, spatial joins|Observatory-derived intelligence|Clearly label as computed/extracted/analyst-reviewed; cite evidence and confidence|
+|Demo fixtures, synthetic geometry, invented records|Demonstration data|Keep visibly labeled demo; never blend with live agency records|
+|Login-walled, robots-disallowed, access-denied, or otherwise restricted material|Not available for automated mirror on current evidence|Show limitation and official access route; never bypass controls|
+|Internal database, logs, service configuration, private network details, credentials, operator paths|Internal operational/security information|Keep out of public repositories, bundles, APIs, and client-side assets|
 
 ## Mirror acceptance contract
 
