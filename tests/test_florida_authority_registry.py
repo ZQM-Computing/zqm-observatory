@@ -66,6 +66,17 @@ class FloridaAuthorityRegistryTests(unittest.TestCase):
         self.assertTrue(any("DE, EE, ME, and FD-07" in item for item in source["limitations"]))
         self.assertTrue(all(value == "unknown" for value in source["operation_rights"].values()))
 
+    def test_sjrwmd_native_sources_keep_coverage_and_rights_unverified(self):
+        sources = {item["id"]: item for item in self.registry["source_systems"]}
+        search = sources["sjrwmd-public-permit-search"]
+        feature = sources["sjrwmd-erp-arcgis-feature-service"]
+        self.assertTrue(any("may not be suitable for other purposes" in item for item in search["limitations"]))
+        self.assertTrue(any("only where they have also been processed through SJRWMD E-Reg" in item for item in feature["limitations"]))
+        for source in (search, feature):
+            self.assertEqual(source["coverage"], "unknown")
+            self.assertEqual(source["parity"], "not_measured")
+            self.assertTrue(all(value == "unknown" for value in source["operation_rights"].values()))
+
     def test_duplicate_source_id_is_rejected(self):
         data = copy.deepcopy(self.registry)
         data["source_systems"].append(copy.deepcopy(data["source_systems"][0]))
