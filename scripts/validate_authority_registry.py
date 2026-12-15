@@ -24,6 +24,7 @@ ROLES = {
     "oversight", "consultation", "review_authority", "program_administrator",
     "data_provider", "standards_setter", "response_authority",
 }
+RELATIONSHIP_TYPES = {"operating_agreement", "delegation", "shared_program_administration", "oversight", "consultation"}
 DELEGATION_STATES = {
     "active_operating_agreement", "adopted_delegation", "county_specific_transition",
     "expired", "unknown", "under_review",
@@ -64,14 +65,14 @@ def validate_document(document: object) -> list[str]:
             if policy.get(key) != expected:
                 errors.append(f"policy.{key} must equal {expected!r}")
     authorities = document.get("authorities")
-    delegations = document.get("delegations")
+    relationships = document.get("authority_relationships")
     routing = document.get("program_routing")
     if not isinstance(authorities, list) or not authorities:
         return errors + ["authorities must be a non-empty array"]
     if document.get("authority_count") != len(authorities):
         errors.append("authority_count must equal authorities array length")
-    if not isinstance(delegations, list) or not isinstance(routing, list):
-        return errors + ["delegations and program_routing must be arrays"]
+    if not isinstance(relationships, list) or not isinstance(routing, list):
+        return errors + ["authority_relationships and program_routing must be arrays"]
 
     ids: set[str] = set()
     by_id: dict[str, dict] = {}
@@ -116,8 +117,8 @@ def validate_document(document: object) -> list[str]:
         errors.append("Volusia and New Smyrna Beach proving-ground authorities must remain registered")
 
     delegation_ids: set[str] = set()
-    for i, delegation in enumerate(delegations):
-        label = f"delegations[{i}]"
+    for i, delegation in enumerate(relationships):
+        label = f"authority_relationships[{i}]"
         if not isinstance(delegation, dict):
             errors.append(f"{label} must be an object")
             continue
@@ -126,17 +127,19 @@ def validate_document(document: object) -> list[str]:
             errors.append(f"{label}.id must be unique")
         else:
             delegation_ids.add(did)
-        if delegation.get("delegator") not in ids or delegation.get("delegate") not in ids:
+        if delegation.get("from_authority") not in ids or delegation.get("to_authority") not in ids:
             errors.append(f"{label} must reference registered authorities")
+        if delegation.get("relationship_type") not in RELATIONSHIP_TYPES:
+            errors.append(f"{label}.relationship_type is invalid")
         if delegation.get("status") not in DELEGATION_STATES:
             errors.append(f"{label}.status is invalid")
         refs = delegation.get("source_refs")
         if not isinstance(refs, list) or not refs or any(not https_url(ref) for ref in refs):
             errors.append(f"{label}.source_refs must contain HTTPS evidence URLs")
     dep_wmd = {
-        d.get("delegate") for d in delegations
-        if isinstance(d, dict) and d.get("delegator") == "fdep" and d.get("program") == "ERP"
-        and d.get("delegate") in wmd_ids
+        d.get("to_authority") for d in relationships
+        if isinstance(d, dict) and d.get("from_authority") == "fdep" and d.get("program") == "ERP"
+        and d.get("relationship_type") == "operating_agreement" and d.get("to_authority") in wmd_ids
     }
     if dep_wmd != wmd_ids:
         errors.append("DEP/WMD ERP operating-agreement registry must cover all five WMDs")
@@ -171,7 +174,7 @@ def main() -> int:
         for error in errors:
             print(f"ERROR: {error}", file=sys.stderr)
         return 1
-    print(f"OK: {len(document['authorities'])} candidate authorities, {len(document['delegations'])} delegation records, {len(document['program_routing'])} program-routing rules; collection/publication remain disabled.")
+    print(f"OK: {len(document['authorities'])} candidate authorities, {len(document['authority_relationships'])} authority relationships, {len(document['program_routing'])} program-routing rules; collection/publication remain disabled.")
     return 0
 
 
