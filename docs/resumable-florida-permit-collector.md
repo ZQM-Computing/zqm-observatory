@@ -29,7 +29,7 @@ After authorization is independently recorded for a source, the collector:
 
 A page is accepted only when returned feature IDs exactly match the requested ID batch, there are no duplicate IDs, and the server has not indicated a transfer-limit condition. A short page is not silently accepted as completion.
 
-The method follows Esri's documented object-ID query workflow and record-set limits. If the source returns an incomplete object-ID list or any page reports a transfer-limit condition, the collector fails closed rather than claiming completeness.
+The method follows Esri's documented object-ID query workflow and record-set limits. If the source returns an incomplete object-ID list, reaches the documented one-million-object-ID ceiling, or any page reports a transfer-limit condition, the collector fails closed rather than claiming completeness.
 
 ## Private storage and evidence
 
@@ -41,7 +41,7 @@ Each run contains:
 - pages/page-XXXXXX.json: unmodified ArcGIS query responses.
 - manifest.json: metadata fingerprints, query description, page hashes, counts, timestamps, and completion status.
 
-The manifest is updated atomically after every page. A completed run requires exact page coverage of the ID snapshot and an unchanged source data edit timestamp. A capped run is always partial. Resume the same run ID after interruption; do not reuse a run ID for a new source snapshot.
+The manifest is updated atomically after every page. A completed run requires exact page coverage of the ID snapshot and an unchanged source data edit timestamp. If a source does not expose a usable data/edit timestamp, the run remains partial even when every ID was retrieved; the collector will not invent a consistency guarantee. A capped run is always partial. Resuming also requires the same record cap as the original run. Resume the same run ID after interruption; do not reuse a run ID for a new source snapshot.
 
 ## Usage (only after authorization)
 
