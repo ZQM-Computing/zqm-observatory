@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from datetime import date
 import re
 import sys
 from pathlib import Path
@@ -123,8 +124,8 @@ def validate_document(document: object) -> list[str]:
             errors.append(f"{label} must be an object")
             continue
         did = delegation.get("id")
-        if not isinstance(did, str) or did in delegation_ids:
-            errors.append(f"{label}.id must be unique")
+        if not isinstance(did, str) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", did) or did in delegation_ids:
+            errors.append(f"{label}.id must be unique lowercase kebab-case")
         else:
             delegation_ids.add(did)
         if delegation.get("from_authority") not in ids or delegation.get("to_authority") not in ids:
@@ -133,6 +134,16 @@ def validate_document(document: object) -> list[str]:
             errors.append(f"{label}.relationship_type is invalid")
         if delegation.get("status") not in DELEGATION_STATES:
             errors.append(f"{label}.status is invalid")
+        for field in ("program", "scope"):
+            if not isinstance(delegation.get(field), str) or not delegation[field].strip():
+                errors.append(f"{label}.{field} must be non-empty")
+        effective_date = delegation.get("effective_date")
+        if effective_date is not None:
+            try:
+                if date.fromisoformat(effective_date).isoformat() != effective_date:
+                    raise ValueError("not canonical")
+            except (TypeError, ValueError):
+                errors.append(f"{label}.effective_date must be null or ISO YYYY-MM-DD")
         refs = delegation.get("source_refs")
         if not isinstance(refs, list) or not refs or any(not https_url(ref) for ref in refs):
             errors.append(f"{label}.source_refs must contain HTTPS evidence URLs")
