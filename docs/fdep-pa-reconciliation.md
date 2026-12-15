@@ -30,10 +30,15 @@ python scripts/reconcile_fdep_pa.py \
   --config config/fdep-pa-reconciliation.json \
   --statewide-pa /path/to/authorized-mapdirect-pa-export.json \
   --erp-pa /path/to/authorized-erp-pa-export.json \
-  --output build/fdep-pa-reconciliation/report.json
+  --output build/fdep-pa-reconciliation/report.json \\
+  --manifest /path/to/private-extraction-manifest.json
 ```
 
 It makes no network requests. It emits record counts, null rates, distinct counts, duplicate excess, date ranges, non-personal program distributions, and candidate key overlap. It does not emit raw attribute values.
+
+When an extraction manifest is supplied, it checks that each source records retrieval time, service-metadata URL and SHA-256 fingerprint, query parameters, returned record count, pagination completion, and extraction errors. Query-parameter values are not copied into the report; only a SHA-256 digest is included. A source is marked complete only when its returned count matches the supplied file, pagination is complete, and the error list is empty. Without a manifest, provenance status is explicitly `not_provided`.
+
+The manifest is a private sidecar. Preserve it with the authorized source export in restricted storage; do not commit raw exports or manifests containing sensitive query filters to Git.
 
 ## Interpretation
 
