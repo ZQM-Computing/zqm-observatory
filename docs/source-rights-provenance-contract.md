@@ -21,7 +21,7 @@ A public-records law is not a universal copyright license. A government disclaim
 
 All operations are denied until a specific decision is recorded with a basis, evidence references, reviewer, review timestamp, and (where applicable) expiry. Missing or unknown information is not approval. The four newly registered FDEP/SJRWMD permit layers remain unreviewed and blocked; existing Volusia source decisions are preserved.
 
-The Observatory's desired CC BY 4.0 public release is an output policy only. Do not write `CC-BY-4.0` into an upstream source license field unless the upstream source actually grants it or the legal basis for that specific government-authored dataset has been assessed and recorded. A mixed dataset inherits the most restrictive applicable component unless records/fields are separated and independently evaluated. The legacy `permitted_uses` fields remain the release decision surface; `rights_assessment.operations` records the distinct legal basis and scope for capture, storage, transformation, fact extraction, display, redistribution, and commercial use. Both must agree before an operation is enabled.
+The Observatory's desired CC BY 4.0 public release is an output policy only. Do not write `CC-BY-4.0` into an upstream source license field unless the upstream source actually grants it or the legal basis for that specific government-authored dataset has been assessed and recorded. A mixed dataset inherits the most restrictive applicable component unless records/fields are separated and independently evaluated. The legacy `permitted_uses` fields remain the release decision surface; `rights_assessment.operations` records the distinct legal basis and scope for capture, storage, transformation, spatial joins, fact extraction, display, redistribution, and commercial use. The validator rejects a legacy product permission unless its corresponding operation-specific rights decision is explicitly true. Both must agree before an operation is enabled.
 
 ## Operation matrix
 
@@ -32,6 +32,7 @@ The Observatory's desired CC BY 4.0 public release is an output policy only. Do 
 | download | Retrieve bulk files or attachments | Yes |
 | retain_raw | Persist original source payloads | Yes |
 | transform | Normalize/reproject/clean | Yes |
+| spatial_join | Combine records or geometries across sources | Yes |
 | derive_facts | Extract factual attributes/measurements | Yes |
 | display_public | Show source material in public workspace | Yes |
 | redistribute_raw | Republish original source records/files | Yes |
