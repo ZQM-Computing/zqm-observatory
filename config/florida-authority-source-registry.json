@@ -545,7 +545,7 @@
       "parity": "sample_metadata_verified",
       "documents": "metadata_only",
       "evidence_urls": [
-        "https://www.nwfwm.com/"
+        "https://nwfwater.com/"
       ],
       "limitations": [
         "Evidence dated 2026-12-13; metadata index and project details verified for named permits only.",
