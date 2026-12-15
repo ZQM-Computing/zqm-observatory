@@ -2,7 +2,7 @@
 
 ## Scope and maturity
 
-This is a **seeded, non-exhaustive authority inventory**, not a statewide coverage claim. The initial register contains 21 federal, state, regional, county, and municipal authorities; nine program/delegation relationships; and five routing rules. Every authority remains a candidate pending authority-by-authority verification. The register does not authorize collection, retention, transformation, display, or publication.
+This is a **seeded, non-exhaustive authority inventory**, not a statewide coverage claim. The initial register contains 21 federal, state, regional, county, and municipal authorities; nine program/authority relationships; and five routing rules. Every authority remains a candidate pending authority-by-authority verification. The register does not authorize collection, retention, transformation, display, or publication.
 
 Files:
 - `config/authority-registry.json`: authority candidates, program roles, evidence URLs, jurisdiction geometry requirements, delegations, and routing rules.
@@ -19,7 +19,7 @@ The five WMDs are separate authority records. Their legal/geographic footprints 
 
 ## Florida ERP routing
 
-FDEP states that ERP applications and sovereignty submerged-lands authorizations are processed by either DEP district offices or one of the five WMDs, with operating agreements defining which agency processes each application type. Some local governments have program-specific delegations. The registry therefore records:
+FDEP states that ERP applications and sovereignty submerged-lands authorizations are processed by either DEP district offices or one of the five WMDs, with operating agreements defining which agency processes each application type. Some local governments have program-specific delegations. The registry therefore distinguishes operating agreements, legal delegations, and shared program administration. It records:
 - Five DEP/WMD ERP operating-agreement relationships.
 - Broward and Hillsborough ERP delegations.
 - Miami-Dade sovereignty submerged-lands delegation only—not a blanket Miami-Dade ERP delegation.
@@ -38,7 +38,7 @@ Volusia is included as a local authority, but is not labeled as an ERP-delegated
 
 The model deliberately separates:
 
-1. **Authority** — agency, tier, statutory/program role, geographic footprint, and delegation relationships.
+1. **Authority** — agency, tier, statutory/program role, geographic footprint, and authority relationships.
 2. **Source** — a particular portal, API, dataset, or document repository. Source rights remain in the separate source-rights register.
 3. **Case** — the agency's native application or regulatory matter.
 4. **Record** — application, permit, authorization, inspection, compliance item, enforcement action, notice, decision, staff report, or attachment metadata.
