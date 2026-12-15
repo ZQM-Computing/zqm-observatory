@@ -1,0 +1,176 @@
+{
+  "demo": true,
+  "label": "DEMO DATA - SJRWMD permit 15570 sequences 92/97/104 (real public-record excerpts, bounded set)",
+  "generated_from": "~/workspace/documents/surge-deep/ extracted .txt corpus (Dec 2026 public portal corpus)",
+  "notes": [
+    "All records are demo (is_demo=1) and must be labeled demo wherever displayed.",
+    "Permit 15570 is a St. Johns River Water Management District (SJRWMD) Environmental Resource Permit (ERP).",
+    "Sequence 92 was issued 2026-05-28; the petition is not final.",
+    "Sequences 92, 97, and 104 are the only permitted sequences with no Technical Staff Report (TSR) posted in the Dec 2026 public portal corpus - absence in that corpus is not proof no TSR exists elsewhere.",
+    "Fee receipts exist in the record and must never count as substantive RAI responses.",
+    "No extracted .txt excerpts for sequences 97 or 104 were present in the bounded corpus inspected, so those demo permits carry no documents rather than fabricated or misassigned ones (rai58/rai72 excerpts belong to sequences 58/72 and were not relabeled).",
+    "Excerpts are real document text, truncated to ~60KB where noted; a private citizen's street address/email were redacted in one excerpt.",
+    "ZQM is a portfolio pen name for Alex Zelenski, not an LLC or entity."
+  ],
+  "permits": [
+    {
+      "agency": "SJRWMD",
+      "permit_no": "15570",
+      "source_url": "https://www.sjrwmd.com/permitting/",
+      "is_demo": 1,
+      "id": "SJRWMD-15570-92",
+      "sequence": "92",
+      "title": "UF Surge Area Flooding (demo)",
+      "applicant_name": "University of Florida",
+      "status": "issued - petition not final",
+      "county": "Alachua",
+      "lat": null,
+      "lon": null,
+      "status_note": "Demo: seq 92 issued 2026-05-28, petition not final; no TSR posted in Dec 2026 public portal corpus.",
+      "documents": [
+        {
+          "title": "Notice of Receipt - ERP application 15570-92 (demo excerpt)",
+          "doc_type": "correspondence",
+          "classification": "administrative",
+          "classification_confidence": 0.9,
+          "published_at": "2025-08-19",
+          "file": "92_notice_of_receipt.txt",
+          "source_url": null,
+          "source_document_id": "8601559",
+          "note": "District notice listing 15570-92 UF Surge Area Flooding among received ERP applications."
+        },
+        {
+          "title": "ERP Application Form - Individual/Conceptual Approval (demo excerpt)",
+          "doc_type": "application",
+          "classification": "administrative",
+          "classification_confidence": 0.8,
+          "published_at": null,
+          "file": "92_application_form.txt",
+          "source_url": null,
+          "source_document_id": "8599884",
+          "note": "Application form text; filing date not stated in excerpt."
+        },
+        {
+          "title": "Section E Supplemental Information - Stormwater Management System (demo excerpt)",
+          "doc_type": "supplemental_information",
+          "classification": "other",
+          "classification_confidence": 0.7,
+          "published_at": null,
+          "file": "92_section_e_supplemental.txt",
+          "source_url": null,
+          "source_document_id": "8599878",
+          "note": "Stormwater supplemental checklist/information from the application package."
+        },
+        {
+          "title": "Geotechnical Site Exploration Summary - UF Surge Area (demo excerpt, truncated)",
+          "doc_type": "report",
+          "classification": "other",
+          "classification_confidence": 0.8,
+          "published_at": "2024-11-11",
+          "file": "92_geotechnical_report.txt",
+          "source_url": null,
+          "source_document_id": "8599880",
+          "note": "Prepared for JBPro, Nov 2024. Excerpt truncated to ~60KB."
+        },
+        {
+          "title": "Request for Additional Information (RAI) - 15570-92 (demo excerpt)",
+          "doc_type": "rai_letter",
+          "classification": "rai_letter",
+          "classification_confidence": 0.95,
+          "published_at": "2025-09-17",
+          "file": "92_rai_letter_2025-09-17.txt",
+          "source_url": null,
+          "source_document_id": "8629801",
+          "note": "District RAI letter with numbered items; primary extraction fixture."
+        },
+        {
+          "title": "DHR Review email - 15570-92 (demo excerpt)",
+          "doc_type": "correspondence",
+          "classification": "administrative",
+          "classification_confidence": 0.8,
+          "published_at": "2025-09-22",
+          "file": "92_dhr_review_email.txt",
+          "source_url": null,
+          "source_document_id": "8632795",
+          "note": "Historic-preservation (DHR) review correspondence."
+        },
+        {
+          "title": "District partial RAI response determination - 15570-92 (demo excerpt)",
+          "doc_type": "correspondence",
+          "classification": "rai_letter",
+          "classification_confidence": 0.85,
+          "published_at": "2026-01-08",
+          "file": "92_partial_response_determination.txt",
+          "source_url": null,
+          "source_document_id": "8731557",
+          "note": "District deems Dec 9, 2025 RAI response Partial; lists comments still requiring response. Classified rai_letter because it requests further information; it is NOT an applicant substantive response."
+        },
+        {
+          "title": "District letter re public comments - 15570-92 (demo excerpt)",
+          "doc_type": "correspondence",
+          "classification": "administrative",
+          "classification_confidence": 0.85,
+          "published_at": "2026-02-04",
+          "file": "92_public_comment_letter.txt",
+          "source_url": null,
+          "source_document_id": "8757142",
+          "note": "District response to a commenter; private-citizen street address/email redacted in this demo excerpt."
+        },
+        {
+          "title": "Fee Receipt P135132 - Application Fee 15570-92 (demo excerpt)",
+          "doc_type": "fee_receipt",
+          "classification": "fee_receipt",
+          "classification_confidence": 0.98,
+          "published_at": "2026-04-13",
+          "file": "92_fee_receipt.txt",
+          "source_url": null,
+          "source_document_id": "8817752",
+          "note": "Fee receipt only. Must NEVER classify or reconcile as a substantive RAI response."
+        },
+        {
+          "title": "Petition for Administrative Hearing - Permit No. 15570-92 (demo excerpt)",
+          "doc_type": "petition",
+          "classification": "other",
+          "classification_confidence": 0.9,
+          "published_at": null,
+          "file": "92_petition_for_hearing.txt",
+          "source_url": null,
+          "source_document_id": "8879265",
+          "note": "Petition concerning proposed issuance; filing date not stated in excerpt head. Permit issued 2026-05-28, petition not final (per project brief)."
+        }
+      ]
+    },
+    {
+      "agency": "SJRWMD",
+      "permit_no": "15570",
+      "source_url": "https://www.sjrwmd.com/permitting/",
+      "is_demo": 1,
+      "id": "SJRWMD-15570-97",
+      "sequence": "97",
+      "title": "SJRWMD 15570 sequence 97 (demo - title not in extracted corpus)",
+      "applicant_name": null,
+      "status": "permitted - no TSR posted in Dec 2026 public portal corpus",
+      "county": null,
+      "lat": null,
+      "lon": null,
+      "status_note": "Demo placeholder from project brief only; no document excerpts in bounded corpus - do not treat as verified permit detail.",
+      "documents": []
+    },
+    {
+      "agency": "SJRWMD",
+      "permit_no": "15570",
+      "source_url": "https://www.sjrwmd.com/permitting/",
+      "is_demo": 1,
+      "id": "SJRWMD-15570-104",
+      "sequence": "104",
+      "title": "SJRWMD 15570 sequence 104 (demo - title not in extracted corpus)",
+      "applicant_name": null,
+      "status": "permitted - no TSR posted in Dec 2026 public portal corpus",
+      "county": null,
+      "lat": null,
+      "lon": null,
+      "status_note": "Demo placeholder from project brief only; no document excerpts in bounded corpus - do not treat as verified permit detail.",
+      "documents": []
+    }
+  ]
+}

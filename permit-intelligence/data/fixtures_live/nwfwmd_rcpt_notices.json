@@ -1,0 +1,144 @@
+{
+ "_recorded": {
+  "endpoint": "https://permitting.sjrwmd.com/restapi-nw/api/custom/search/NWRcptNoticesList/",
+  "retrieved_at": "2026-12-14T04:45:43+00:00",
+  "note": "Recorded live response trimmed to first 15 of 216 rows (recvDt range in full response 2026-11-30 to 2026-12-11). Public-record metadata only."
+ },
+ "rows": [
+  {
+   "curId": 334122,
+   "projNm": "Latitude Margaritaville WaterSound",
+   "cntyNm": "Bay",
+   "recvDt": "2026-12-11 16:54:24.0",
+   "ruleTpAlias": "WUP Individual(40A-2) <  1 mgd",
+   "applNm": "LMWS, LLC",
+   "fullAppNo": "2E-005-294884-6"
+  },
+  {
+   "curId": 333921,
+   "projNm": "Dolomite Inc. Wash Station",
+   "cntyNm": "Jackson",
+   "recvDt": "2026-11-30 11:08:41.0",
+   "ruleTpAlias": "WUP Individual(40A-2) <  1 mgd",
+   "applNm": "Baxter's Asphalt & Concrete, Inc. d/b/a/ Dolomite, Inc.",
+   "fullAppNo": "2E-063-333921-1"
+  },
+  {
+   "curId": 334115,
+   "projNm": "Pineview Gully Improvements",
+   "cntyNm": "Santa Rosa",
+   "recvDt": "2026-12-11 09:45:01.0",
+   "ruleTpAlias": "ERP Permit Determination/Exemption",
+   "applNm": "Santa Rosa County, Soil Conservation Department",
+   "fullAppNo": "PDEX-113-334115-1"
+  },
+  {
+   "curId": 334114,
+   "projNm": "Northside Shoppes Ph 2",
+   "cntyNm": "Leon",
+   "recvDt": "2026-12-11 08:55:39.0",
+   "ruleTpAlias": "ERP Individual",
+   "applNm": "Meadows TLH Commercial, LLC",
+   "fullAppNo": "IND-073-334114-1"
+  },
+  {
+   "curId": 334111,
+   "projNm": "SR 369 (US 319) from south of L.L. Wallace Road to south of SR 61 Intersection, FPID No. 219881-4-52-01 ",
+   "cntyNm": "Leon",
+   "recvDt": "2026-12-11 08:00:00.0",
+   "ruleTpAlias": "ERP Individual",
+   "applNm": "Florida Department of Transportation",
+   "fullAppNo": "IND-073-334111-1"
+  },
+  {
+   "curId": 334112,
+   "projNm": "Olson Ridge Subdivision",
+   "cntyNm": "Leon",
+   "recvDt": "2026-12-11 08:00:00.0",
+   "ruleTpAlias": "ERP Individual",
+   "applNm": "Rudnick Development",
+   "fullAppNo": "IND-073-316499-2"
+  },
+  {
+   "curId": 334108,
+   "projNm": "Brookchase and Ascend at Pathstone",
+   "cntyNm": "Escambia",
+   "recvDt": "2026-12-10 14:24:54.0",
+   "ruleTpAlias": "ERP Individual",
+   "applNm": "KRI Reserve at Riverstone",
+   "fullAppNo": "IND-033-286367-22"
+  },
+  {
+   "curId": 334106,
+   "projNm": "7-Eleven",
+   "cntyNm": "Jackson",
+   "recvDt": "2026-12-10 11:08:53.0",
+   "ruleTpAlias": "ERP Individual",
+   "applNm": "Creighton Properties FL, LLC",
+   "fullAppNo": "IND-063-334106-1"
+  },
+  {
+   "curId": 334103,
+   "projNm": "Chase Bank - Tiger Point",
+   "cntyNm": "Santa Rosa",
+   "recvDt": "2026-12-10 10:08:42.0",
+   "ruleTpAlias": "ERP Permit Determination/Exemption",
+   "applNm": "Kimley-horn and Associates",
+   "fullAppNo": "PDEX-113-334103-1"
+  },
+  {
+   "curId": 334098,
+   "projNm": "KOA Cottondale RV Park",
+   "cntyNm": "Jackson",
+   "recvDt": "2026-12-10 09:33:44.0",
+   "ruleTpAlias": "ERP Individual",
+   "applNm": "DOT Energy Solutions, Inc.",
+   "fullAppNo": "IND-063-334098-1"
+  },
+  {
+   "curId": 334075,
+   "projNm": "Buffer Farms Subdivision",
+   "cntyNm": "Gulf",
+   "recvDt": "2026-12-09 14:34:18.0",
+   "ruleTpAlias": "ERP Individual",
+   "applNm": "Buffer Farms Homeowners Association, Inc. ",
+   "fullAppNo": "IND-045-318380-2"
+  },
+  {
+   "curId": 334054,
+   "projNm": "Chick-fil-A Nine Mile Relo",
+   "cntyNm": "Escambia",
+   "recvDt": "2026-12-08 14:45:24.0",
+   "ruleTpAlias": "ERP Individual",
+   "applNm": "Grass Roots Properties, Inc. ",
+   "fullAppNo": "IND-033-332391-2"
+  },
+  {
+   "curId": 334052,
+   "projNm": "Wakulla Correctional Institution BOQ",
+   "cntyNm": "Wakulla",
+   "recvDt": "2026-12-08 13:35:30.0",
+   "ruleTpAlias": "ERP Individual",
+   "applNm": "Florida Department of Corrections",
+   "fullAppNo": "IND-129-8258-2"
+  },
+  {
+   "curId": 334034,
+   "projNm": "Bayside Hideaway",
+   "cntyNm": "Santa Rosa",
+   "recvDt": "2026-12-08 08:00:00.0",
+   "ruleTpAlias": "ERP Individual",
+   "applNm": "68 Ventures",
+   "fullAppNo": "IND-113-334034-1"
+  },
+  {
+   "curId": 334030,
+   "projNm": "FPID No. 453153-1-52-01 SR 291 (Davis Hwy) from E Gregory St to Hart Dr",
+   "cntyNm": "Escambia",
+   "recvDt": "2026-12-07 16:07:43.0",
+   "ruleTpAlias": "ERP Permit Determination/Exemption",
+   "applNm": "FDOT - D3 District Env Permits Coordinator",
+   "fullAppNo": "PDEX-033-334030-1"
+  }
+ ]
+}

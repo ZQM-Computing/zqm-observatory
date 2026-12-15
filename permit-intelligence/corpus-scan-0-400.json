@@ -1,0 +1,39 @@
+{
+ "files_scanned": 400,
+ "negligible_text": 30,
+ "classification_distribution": {
+  "unknown": 42,
+  "rai_letter": 13,
+  "other": 153,
+  "fee_receipt": 41,
+  "administrative": 88,
+  "substantive_response": 10,
+  "partial_response": 4,
+  "plans": 17,
+  "permit_issued": 15,
+  "tsr": 17
+ },
+ "rai_letters": 13,
+ "rai_items_total": 147,
+ "rai_items_per_letter_max": 51,
+ "rai_letters_with_zero_items": 0,
+ "disciplines": {
+  "stormwater": 98,
+  "water quality/nutrients": 4,
+  "general": 15,
+  "geotechnical/karst": 3,
+  "wetlands/environmental": 17,
+  "floodplain": 6,
+  "species/wildlife": 2,
+  "legal/administrative": 2
+ },
+ "fee_receipt_docs": 41,
+ "seq_classification": {
+  "92": {},
+  "97": {},
+  "104": {}
+ },
+ "seq_rai_items": {},
+ "elapsed_s": 69.5,
+ "caveat": "heuristic extraction; confidence is judgment; corpus absence = none in the December 2026 public portal corpus"
+}

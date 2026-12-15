@@ -60,7 +60,7 @@ preserves newer local edits for a later push. Tokens remain memory-only.
 The [private Python service](services/observatory/README.md) adds bounded vector
 format conversion and conflict-aware shared projects. No paid API or new
 recurring service is required. The [build-out mapping](docs/observatory-workspaces-build.md)
-identifies implemented prototype behavior and deferred specification items.
+identifies implemented prototype behavior and deferred specification items. The [complete-system blueprint](docs/complete-system-blueprint.md) audits existing workspaces and Permit Intelligence features and defines the nationwide source-first target architecture. The [service and deployment inventory](docs/service-deployment-inventory.md) records current repository ownership, Cloudflare deployment boundaries, private-service limits, and stabilization gaps.
 
 Starter Providence data is invented. User-supplied records remain unverified;
 source rights and publication remain blocked. This is a reviewable engineering

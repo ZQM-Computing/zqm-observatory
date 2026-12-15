@@ -1,0 +1,43 @@
+{
+ "_recorded": {
+  "endpoint": "https://geoweb.sfwmd.gov/agsext1/rest/services/Regulation_ApplicationPermits/EnvironmentalResourceApplications_RegPermitting/MapServer/16/query",
+  "method": "POST (form-encoded ArcGIS query operation)",
+  "where": "PERMIT_NO='48-110135-P'",
+  "retrieved_at": "2026-12-14T04:46:06+00:00",
+  "note": "Recorded live response, attributes trimmed to the fields the parser requests (applicant street address/postal/GlobalID/shape measures dropped). Public-record metadata only; geometry not requested. geoweb.sfwmd.gov/robots.txt returned HTTP 404 (no robots restrictions) on 2026-12-14."
+ },
+ "payload": {
+  "displayFieldName": "PROJECT_NAME",
+  "features": [
+   {
+    "attributes": {
+     "APP_NO": "240102-41833",
+     "PERMIT_NO": "48-110135-P",
+     "APP_PERMIT_NO": "240102-41833_48-110135-P",
+     "PROJECT_NAME": "Hamlin Nwc Lot 1 Outback",
+     "MostRecentApp": "240102-41833",
+     "AppType": "NEW",
+     "AppTypeDesc": "New",
+     "PermitFamily": "ERP",
+     "PermitSubFamilyDesc": "Individual",
+     "PermitType": "IND",
+     "ApplicantName": "Hamlin Retail Partners North, LLC",
+     "ApplicantCompanyName": "Scott Boyd",
+     "AppStatus": "Resolved-Completed",
+     "PermitStatus": "Approved",
+     "LandUse": "Commercial",
+     "ProjectAcres": 2.5,
+     "PermitAcres": 2.5,
+     "AppReceivedDate": 1704258000000,
+     "AppFinalActionDate": 1715054400000,
+     "LegalCompDate": 1712289600000,
+     "IssueDate": 1715054400000,
+     "PermitExpirationDate": 1872820800000,
+     "City": "Winter Garden",
+     "State": "FL",
+     "Link": "https://www.sfwmd.gov/regpermitting"
+    }
+   }
+  ]
+ }
+}

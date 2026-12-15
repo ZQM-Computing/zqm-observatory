@@ -1,0 +1,19 @@
+{
+ "_recorded": {
+  "endpoint": "https://permitting.sjrwmd.com/restapi-nw/api/custom/search/projectDtls/333789",
+  "retrieved_at": "2026-12-14T04:45:43+00:00",
+  "note": "Recorded live response, fields trimmed. Public-record metadata only."
+ },
+ "project": {
+  "curId": 333789,
+  "offclId": 333789,
+  "seqNo": 1,
+  "fullAppNo": "IND-113-333789-1",
+  "projNm": "Mayburn Bridge Road Subdivision",
+  "applicantNm": "Walther Land Group, LLC",
+  "ownerNm": "Walther Land Group, LLC",
+  "prmtStts": "Pending",
+  "recvDt": 1794978000000,
+  "dcsnDt": null
+ }
+}

@@ -1,0 +1,838 @@
+[DEMO EXCERPT - ZQM Permit Intelligence demo data. Source document 8599880 from the Dec 2026 public portal corpus; truncated.]
+
+        SUMMARY REPORT OF A
+    GEOTECHNICAL SITE EXPLORATION
+
+
+UF SURGE AREA STORMWATER IMPROVEMENTS
+  GAINESVILLE, ALACHUA COUNTY, FLORIDA
+
+         GSE PROJECT NO. 16779
+
+
+
+
+              Prepared For:
+                JBPRO
+
+            NOVEMBER 2024
+                                                                                        November 11, 2024
+
+Elizabeth McAlister, E.I.
+JBPro
+3530 NW 43rd Street
+Gainesville, Florida 32606
+
+Subject:            Summary Report of a Geotechnical Site Exploration
+                    UF Surge Area Stormwater Improvements
+                    Gainesville, Alachua County, Florida
+                    GSE Project No. 16779
+
+GSE Engineering & Consulting, Inc. (GSE) is pleased to submit this geotechnical site exploration
+report for the above referenced project.
+
+Presented herein are the findings and conclusions of our exploration, including the geotechnical
+parameters and recommendations to assist with stormwater management design.
+
+GSE appreciates this opportunity to have assisted you on this project. If you have any questions or
+comments concerning this report, please contact us.
+
+Sincerely,
+GSE Engineering & Consulting, Inc.
+
+
+                                                                         Kenneth L Digitally signed by
+                                                                                   Kenneth L Hill
+
+                                                                         Hill      Date: 2024.11.12
+                                                                                   14:40:52 -05'00'
+
+
+
+
+Jack G. Hardy, E.I.                                                    Kenneth L. Hill, P.E.
+Staff Engineer                                                         Principal Engineer
+                                                                       Florida Registration No. 40146
+JGH/KLH:tlf
+Q:\Projects\16779 UF Surge Area Stormwater Improvements\16779.docx
+
+
+Distribution: Addressee (1 – Electronic)
+              File (1)
+
+
+
+
+                                          GSE Engineering & Consulting, Inc.
+                                              5590 SW 64th Street, Suite B
+                                               Gainesville, Florida 32608
+                                       (352) 377-3233 Phone  (352) 377-0335 Fax
+                                                www.gseengineering.com
+Summary Report of a Geotechnical Site Exploration                                                                       November 11, 2024
+UF Surge Area Stormwater Improvements
+Gainesville, Alachua County, Florida
+GSE Project No. 16779
+
+                                                   TABLE OF CONTENTS
+LIST OF FIGURES ........................................................................................................................ ii
+1.0    INTRODUCTION ............................................................................................................ 1-1
+   1.1   General ......................................................................................................................... 1-1
+   1.2   Project Description....................................................................................................... 1-1
+   1.3   Purpose......................................................................................................................... 1-1
+2.0    FIELD AND LABORATORY TESTS ............................................................................ 2-1
+   2.1    General Description ..................................................................................................... 2-1
+   2.2    Auger Borings .............................................................................................................. 2-1
+   2.3    Soil Laboratory Tests ................................................................................................... 2-1
+3.0    FINDINGS ........................................................................................................................ 3-1
+   3.1    Surface Conditions ....................................................................................................... 3-1
+   3.2    Subsurface Conditions ................................................................................................. 3-1
+   3.3    Review of Published Data............................................................................................ 3-2
+   3.4    Laboratory Soil Analysis ............................................................................................. 3-5
+4.0    EVALUATION AND RECOMMENDATIONS ............................................................. 4-1
+   4.1   General ......................................................................................................................... 4-1
+   4.2   Groundwater ................................................................................................................ 4-1
+   4.3   Stormwater Management ............................................................................................. 4-1
+   4.4   Fill Suitability .............................................................................................................. 4-3
+5.0    FIELD DATA ................................................................................................................... 5-1
+   5.1    Auger Boring Logs ...................................................................................................... 5-2
+   5.2    Laboratory Results ....................................................................................................... 5-3
+   5.3    Key to Soil Classification ............................................................................................ 5-4
+6.0    LIMITATIONS ................................................................................................................. 6-1
+   6.1   Warranty ...................................................................................................................... 6-1
+   6.2   Auger Borings .............................................................................................................. 6-1
+   6.3   Site Figures .................................................................................................................. 6-1
+   6.4   Unanticipated Soil Conditions ..................................................................................... 6-1
+   6.5   Misinterpretation of Soil Engineering Report.............................................................. 6-1
+
+                                                       LIST OF FIGURES
+Figure
+        1. Project Site Location Map
+        2. Site Plan Showing Approximate Locations of Field Tests
+
+
+
+
+                                                                      ii
+Summary Report of a Geotechnical Site Exploration                                   November 11, 2024
+UF Surge Area Stormwater Improvements
+Gainesville, Alachua County, Florida
+GSE Project No. 16779
+
+                                           1.0      INTRODUCTION
+
+1.1    General
+GSE Engineering & Consulting, Inc. (GSE) has completed this geotechnical exploration for the
+UF Surge Area Stormwater Improvements located in Gainesville, Alachua County, Florida. This
+exploration was performed in accordance with GSE Proposal No. 2024-254 dated April 19, 2024.
+Mr. Kyle Willems, P.E., Design and Operations Manager of JBPro, authorized our services on
+October 16, 2024.
+
+1.2    Project Description
+This project will consist of stormwater drainage improvements at the UF Surge Area located at the
+northwest corner of the Natural Area Drive and SW Archer Road intersection in Gainesville,
+Alachua County, Florida (Figure 1).
+
+Elizabeth McAlister, E.I., with JBPro. provided information about the project and a site plan
+illustrating the locations of the proposed improvements and requested seven (7) soil borings. Three
+new stormwater management facilities (SMFs) will be located in the southern portion of the Surge
+Area around existing buildings. We understand two buildings will be demolished ahead of the new
+SMF construction.
+
+A recent aerial photograph of the site was obtained. The site plan and aerial photograph were used
+in preparation of this exploration and report.
+
+1.3    Purpose
+The purpose of this geotechnical exploration was to determine the general subsurface conditions,
+evaluate these conditions with respect to the proposed construction, and prepare geotechnical
+parameters and recommendations to assist with stormwater management design.
+
+
+
+
+                                                      1-1
+Summary Report of a Geotechnical Site Exploration                                    November 11, 2024
+UF Surge Area Stormwater Improvements
+Gainesville, Alachua County, Florida
+GSE Project No. 16779
+
+                              2.0       FIELD AND LABORATORY TESTS
+
+2.1    General Description
+The procedures used for field sampling and testing are in general accordance with industry
+standards of care and established geotechnical engineering practices for this geographic region.
+This exploration consisted of performing seven (7) auger borings to depths of 15 feet below land
+surface (bls) in the area of the proposed stormwater management facilities.
+
+The soil borings were performed at the approximate locations as shown on Figure 2. The borings
+were located at the site using the provided site plan and obvious site features as reference. The
+boring locations should be considered approximate. The soil borings were performed on October
+30, 2024.
+
+2.2    Auger Borings
+The auger borings were performed in accordance with ASTM D1452. The borings were performed
+with flight auger equipment that was rotated into the ground in a manner that reduces soil
+disturbance. After penetrating to the required depth, the auger was retracted and the soils collected
+on the auger flights were field classified and placed in sealed containers. Representative samples
+of each stratum were retained from the auger boring. Results from the auger borings are provided
+in Section 5.1.
+
+2.3    Soil Laboratory Tests
+The soil samples recovered from the soil borings were returned to our laboratory and examined to
+confirm the field descriptions. Representative samples were then selected for laboratory testing.
+The laboratory tests consisted of seven (7) percent soil fines passing the No. 200 sieve
+determinations, seven (7) natural moisture content determinations, and five (5) constant head
+hydraulic conductivity tests. These tests were performed in order to aid in classifying the soils and
+to further evaluate their engineering properties. The laboratory tests are provided in Section 5.2.
+
+
+
+
+                                                    2-1
+Summary Report of a Geotechnical Site Exploration                                                November 11, 2024
+UF Surge Area Stormwater Improvements
+Gainesville, Alachua County, Florida
+GSE Project No. 16779
+
+                                                3.0    FINDINGS
+
+3.1      Surface Conditions
+Mr. Jack Hardy, E.I. with GSE visited the site on October 25, 2024 to observe the site conditions
+and mark the boring locations.
+
+The site consists of landscaped grassy areas and is developed with multiple buildings associated
+with the University of Florida (UF). The site is bordered by undeveloped wooded land to the east
+and west. State Road 24 (SW Archer Road) borders the site to the south. Additional undeveloped
+wooded land and Natural Area Drive border the site to the north.
+
+The topography at the site is gently sloping toward the south from the north. Regional topography
+is gently sloping towards the northeast from the southwest. The Gainesville East USGS
+Topographic Map and USGS LIDAR data accessed through the Florida Geographic Information
+Office (FGIO) website indicates the ground surface elevations at the site are near elevations 85 to
+95 feet 1,2 NGVD.
+
+3.2      Subsurface Conditions
+The locations of the auger borings are provided on Figure 2. Complete logs for the borings are
+provided in Section 5.1. Descriptions for the soils encountered are accompanied by the Unified
+Soil Classification System symbol (SM, SP-SM, etc.) and are based on visual examination of the
+recovered soil samples and the laboratory tests performed. Stratification boundaries between the
+soil types should be considered approximate, as the actual transition between soil types may be
+gradual.
+
+The auger borings located in the proposed stormwater management facilities indicate the soils
+across these areas are relatively consistent. The auger borings initially penetrated 0.5 to 5.5 feet of
+a near-surface sandy stratum consisting of poorly graded sand, sand with silt, and sand with clay
+(SP, SP-SM, SP-SC). This was underlain by clay-rich soils consisting of very clayey sand, sandy
+clay, clay with sand, clay, and clay with limestone (SC/CL, CL/CH) to the explored depths of 15
+feet bls. The auger borings located near the southern portion of the stormwater management facility
+(borings A-6 and A-7) encountered clayey sands (SC) underlying the clay-rich soils at depths
+ranging from approximately 6.5 to 15 feet bls.
+
+A perched water table was encountered in borings A-1 and A-5 at approximately 5 feet and 10 feet
+bls, respectively. The groundwater table was encountered in boring A-3 at approximately 3 feet
+bls. The groundwater table was not encountered in the remaining auger borings at the time of our
+investigation.
+
+
+
+
+1
+    United States Geological Survey, Gainesville East Quadrangle, 2024
+2
+    Florida Geographic Information Office (FGIO) website https://www.floridagio.gov/pages/lidar-resources
+                                                        3-1
+Summary Report of a Geotechnical Site Exploration                                                  November 11, 2024
+UF Surge Area Stormwater Improvements
+Gainesville, Alachua County, Florida
+GSE Project No. 16779
+
+3.3      Review of Published Data
+The site is mapped as five soil series by the Soil Conservation Service (SCS) Soil Survey for
+Alachua County 3. The western portion of the site is mapped as Blichton sand, the central portion
+is mapped as Millhopper-Urban land complex, the eastern portion is mapped as Lochloosa fine
+sand, and portions of the northeastern corner are mapped as Bonneau fine sand and Monteocha
+fine sand. The following soil descriptions are from the Soil Survey.
+
+Blichton sand, 2 to 5 percent slopes - This gently sloping, poorly drained soil is on gently rolling
+uplands. Slopes are slightly convex. The areas are mostly irregular in shape and elongated and
+range from about 10 to 40 acres.
+
+Typically, the surface layer is dark grayish brown sand about 6 inches thick. It is about 3 percent
+nodules of ironstone and fragments and nodules of phosphatic limestone. The subsurface layer
+extends to a depth of 28 inches. The upper 7 inches is grayish brown sand, and it has about 2
+percent nodules of ironstone and fragments of phosphatic limestone. The next 15 inches is light
+brownish gray loamy sand. The subsoil extends to a depth of 80 inches or more. The upper 6 inches
+is dark gray sandy clay loam and is about 4 percent nodules of ironstone and fragments of
+phosphatic limestone. The next 28 inches is dark gray sandy clay loam that is about 10 percent
+plinthite and about 3 percent nodules of ironstone and weathered phosphatic limestone. The lower
+18 inches is gray sandy clay loam that has dark reddish brown mottles.
+
+Included with this soil in mapping are small areas of Bivans and Lochloosa soils. Small areas of
+poorly drained soils that have a 10- to 18-inch, black or very dark gray sandy surface layer over a
+sandy clay subsoil are also included. Small areas of Blichton soils that have slopes of 0 to 2 percent
+or 5 to 8 percent are included in a few areas. A few areas mapped as Blichton soils contain less
+than 5 percent plinthite. Total included areas are about 12 percent or less.
+
+In this Blichton soil, the subsurface layer and the upper part of the subsoil are saturated by a
+perched water table for 1 to 4 months during most years. Surface runoff is medium. The available
+water capacity is low in the sandy surface and subsurface layers and low to medium in the loamy
+subsoil. Permeability is rapid in the sandy surface and subsurface layers and slow to moderately
+slow in the loamy subsoil. Natural fertility is low to medium, and organic matter content is
+moderately low to moderate.
+
+Millhopper-Urban land complex, 0 to 5 percent slopes - This complex consists of moderately
+well drained, nearly level to gently sloping Millhopper soils and Urban land. The areas are irregular
+in shape and range from about 15 to 250 acres. This complex is within most urbanized areas of the
+county.
+
+About 50 to 85 percent of each delineation is open areas of Millhopper soils. These open areas are
+vacant lots or are used for gardens, lawns, parks, or playgrounds. They are either too small or so
+intermingled with areas of Urban land that it is impractical to map them separately. About 20 to
+30 percent of the soils in these open areas have been modified by cutting, grading, and spreading
+of soil material during urban related construction and development.
+
+
+
+
+3
+    Soil Survey of Alachua County, Florida. Soil Conservation Service, U.S. Department of Agriculture.
+                                                         3-2
+Summary Report of a Geotechnical Site Exploration                                      November 11, 2024
+UF Surge Area Stormwater Improvements
+Gainesville, Alachua County, Florida
+GSE Project No. 16779
+
+About 15 to 50 percent of each delineation is Urban land. Urban land consists of areas covered
+with buildings, streets, parking lots, sidewalks, and other structures. The Urban land of this map
+unit is generally developed on Millhopper sand or fine sand.
+
+Typically, the surface layer of Millhopper soils is dark grayish brown sand about 9 inches thick.
+The subsurface layer is yellowish brown to pale brown sand about 49 inches thick. The subsoil
+extends to a depth of 80 inches or more. The upper 6 inches is yellowish brown, mottled loamy
+sand, and the lower 16 inches is gray, mottled sandy clay loam.
+
+The Millhopper soils have a water table that is 40 to 60 inches below the surface for 1 to 4 months
+and is at a depth of 60 to 72 inches or 2 to 4 months during most years. The available water capacity
+is low in the surface and subsurface layers and low to medium in the subsoil. Permeability is rapid
+in the surface and subsurface layers, and it is slow to moderate in the subsoil. Natural fertility is
+low. Organic matter content is low to moderately low.
+
+Lochloosa fine sand, 2 to 5 percent slopes - This gently sloping, somewhat poorly drained soil is
+in small and large areas on the rolling uplands. Slopes are slightly convex. The areas are irregular
+in shape and range from about 10 to 100 acres.
+
+Typically, the surface layer is dark gray fine sand about 7 inches thick. The subsurface layer is
+yellowish brown loamy sand or sand to a depth of 31 inches. It has light gray and yellowish brown
+mottles below a depth of 21 inches. The subsoil extends to 76 inches. The upper 4 inches is dark
+gray, mottled fine sandy loam; the next 19 inches is gray sandy loam; and the lower 22 inches is
+gray sandy clay loam. Between depths of 76 and 83 inches, the underlying material is mixed light
+gray and greenish gray sandy clay loam.
+
+Included with this soil are small areas of Blichton, Bonneau, Kendrick, Micanopy, and Millhopper
+soils. Also included in some delineations are small areas of soils that are similar to Lochloosa soils
+except that the clay content of the subsoil decreased by more than 20 percent of its maximum
+within a depth of 60 inches. Also included are small areas of soils that are similar to Lochloosa
+soils but have 5 to 20 percent weathered rock fragments in the subsoil. The rock fragments are 2
+to 76 millimeters in diameter. A few areas have small inclusions of Lochloosa soils that have 5 to
+8 percent slopes. Siliceous limestone boulders and sinkholes are in some areas and are shown by
+appropriate symbols. Total included areas are about 15 percent.
+
+This Lochloosa soil has a water table that is about 30 to 40 inches below the surface for 1 to 4
+months during most years. The water table rises to a depth of 20 to 30 inches for 1 to 3 weeks.
+Surface runoff is slow. The available water capacity is low to medium in the sandy surface and
+subsurface layers and medium in the subsoil. Permeability is rapid in the surface and subsurface
+layers, moderate in the upper part of the subsoil, and slow in the lower part. Natural fertility is low
+in the sandy surface and subsurface layers and low to medium in the loamy subsoil. Organic matter
+content is low to moderately low in the surface layer.
+
+Bonneau fine sand, 2 to 5 percent slopes - This gently sloping, moderately well drained soil is in
+small to relatively large areas of uplands. Slopes are generally slightly convex. The areas are
+irregular in shape and range from about 10 to 40 acres.
+
+
+
+
+                                                    3-3
+Summary Report of a Geotechnical Site Exploration                                    November 11, 2024
+UF Surge Area Stormwater Improvements
+Gainesville, Alachua County, Florida
+GSE Project No. 16779
+
+Typically, the surface layer is dark gray fine sand about 9 inches thick. The subsurface layer is
+brownish yellow fine sand to a depth of 29 inches. The subsoil extends to a depth of 84 inches or
+more. The upper 9 inches is yellowish brown fine sandy loam; the next 22 inches is mottled gray
+and brownish yellow sandy clay loam; the next 15 inches is gray and yellowish brown sandy clay
+loam; and the lower 9 inches is gray, mottled sandy clay loam.
+
+Included with this soil are small areas of Arredondo, Kendrick, Lochloosa, Micanopy, and
+Millhopper soils. Some areas include Bonneau soils that have slopes of 0 to 2 percent or 5 to 8
+percent. Also included in the Orange Heights area are about 50 acres of soils that are similar to the
+Bonneau soil but are more than 5 percent plinthite. Limestone boulders and sinkholes are in some
+areas and are shown by appropriate symbols. Total included areas are about 20 percent or less.
+
+This Bonneau soil has a water table that is at a depth of 40 to 60 inches for 1 to 3 months and at a
+depth of 60 to 72 inches for 2 to 3 months during most years. The water table may be perched at a
+depth of about 36 to 40 inches for less than 1 month during some years. Surface runoff is slow.
+Permeability is moderately rapid to rapid in the sandy surface and subsurface layers. Permeability
+is moderately slow to moderate in the upper part of the subsoil and very slow to slow in the lower
+part. The available water capacity is low in the sandy surface and subsurface layers and medium
+in the subsoil. Natural fertility is low in the sandy layers and medium in the loamy subsoil. Organic
+matter content is low to moderately low in the surface layer.
+
+Monteocha loamy sand - This nearly level, very poorly drained soil is in wet ponds and shallow
+depressional areas in the flatwoods. Slopes are less than 2 percent. It is in relatively small areas
+that range from about 8 to 35 acres.
+
+Typically, the surface layer is black loamy sand about 12 inches thick. The subsurface layer is light
+brownish gray sand to a depth of 18 inches. The upper part of the subsoil is brown sand to a depth
+of 48 inches. Below this a subsoil of fine sandy loam extends to a depth of 85 inches. The upper
+11 inches is grayish brown, and the lower 26 inches is light brownish gray. Between 85 and 94
+inches the underlying material is light gray sand.
+
+Included with this soil in mapping are small areas of Placid, Samsula, and Surrency soils. Included
+are soils that have characteristics which are similar to Monteocha soils but which have the dark
+brown subsoil layer below a depth of 30 inches. In the center of some mapped areas there is a thin
+1- to 5-inch covering of well decomposed organic material on the surface. Total included areas are
+20 percent or less.
+
+This Monteocha soil has a water table that is within 10 inches of the surface for more than 6 months
+during most years. Most areas are covered with water for more than 4 months. Available water
+capacity is high to very high in the surface layer and medium in the subsurface layer and subsoil.
+Permeability is rapid in the surface layer, moderately rapid to rapid in the subsurface layer and
+upper part of the subsoil, and moderately slow to moderate in the lower part. Natural fertility is
+medium in the surface layer and low in the subsurface layer and subsoil. Organic matter content is
+high to very high in the surface layer.
+
+
+
+
+                                                    3-4
+Summary Report of a Geotechnical Site Exploration                                     November 11, 2024
+UF Surge Area Stormwater Improvements
+Gainesville, Alachua County, Florida
+GSE Project No. 16779
+
+3.4    Laboratory Soil Analysis
+Selected soil samples recovered from the soil borings were analyzed for the percent soil fines
+passing the No. 200 sieve, natural moisture content, and hydraulic conductivity. Samples selected
+for laboratory testing were collected at depths ranging from 0 to 13.5 feet bls. These tests were
+performed to confirm visual soil classification and evaluate their engineering properties. The
+complete laboratory report is provided in Section 5.2.
+
+The laboratory tests indicate the tested soils consist of poorly graded sand, sand with silt, clayey
+sand, and very clayey sand (SP, SP-SM, SC, SC/CL). The tested poorly graded sand (SP) contains
+approximately 2.3 percent soil fines passing the No. 200 sieve with a natural moisture content of
+about 11 percent. The tested sand with silt (SP-SM) contains approximately 6.1 to 10 percent soil
+fines passing the No. 200 sieve with natural moisture contents of about 9.4 to 20 percent. The
+tested clayey sand (SC) contains approximately 29 percent soil fines passing the No. 200 sieve
+with a natural moisture content of about 24 percent. The tested very clayey sand (SC/CL) contains
+approximately 41 percent soil fines passing the No. 200 sieve with a natural moisture content of
+about 20 percent.
+
+The constant head hydraulic conductivity test results indicate the near-surface sand (SP) has a
+hydraulic conductivity value of 107 feet per day. This soil appears to be a very coarse fill material.
+The tested sand with silt (SP-SM) has hydraulic conductivity values of 2.2 to 7.2 feet per day.
+Tests were not conducted on the deeper clayey sand due to the limitations of the test method on
+soils having moderate to high fines content, but these soils are expected to have permeability values
+at least one order of magnitude lower than the sandy soils.
+
+
+
+
+                                                    3-5
+Summary Report of a Geotechnical Site Exploration                                   November 11, 2024
+UF Surge Area Stormwater Improvements
+Gainesville, Alachua County, Florida
+GSE Project No. 16779
+
+                        4.0       EVALUATION AND RECOMMENDATIONS
+
+4.1    General
+The following recommendations are made based upon our understanding of the proposed
+construction, a review of the attached soil borings and laboratory test data, and experience with
+similar projects and subsurface conditions. If plans or the location of proposed construction
+changes from those discussed previously, GSE requests the opportunity to review and possibly
+amend our recommendations with respect to those changes.
+
+The performance of site improvements may be sensitive to their post-construction relationship to
+site groundwater levels, seepage zones, or soil/rock characteristics exposed at final site grades.
+GSE recommends that use of boring information for final design of all site improvements be
+predicated on proper horizontal and vertical control of borings.
+
+In this section of the report, we present our geotechnical parameters and recommendations to assist
+with building foundation, stormwater management, and pavement designs as well as our general
+site preparation guidelines.
+
+4.2    Groundwater
+A perched water table was encountered in borings A-1 and A-5 at approximately 5 feet and 10 feet
+bls respectively. The groundwater table was encountered in boring A-3 at approximately 3 feet
+bls. The groundwater table was not encountered in the remaining auger borings at the time of our
+investigation. You should expect water to perch on top of the clay-rich soils after periods of heavy
+and seasonal rainfall.
+
+4.3    Stormwater Management
+The soil conditions at the stormwater management facility are relatively consistent; initially
+penetrating 0.5 to 5.5 feet of a near-surface sandy stratum consisting of poorly graded sand, sand
+with silt, and sand with clay (SP, SP-SM, SP-SC). This was underlain by clay-rich soils consisting
+of very clayey sand, sandy clay, clay with sand, clay, and clay with limestone (SC/CL, CL/CH) to
+the explored depths of 15 feet bls. The auger borings located near the southern portion of the
+stormwater management facility (borings A-6 and A-7) encountered clayey sands (SC) underlying
+the clay-rich soils at depths ranging from approximately 6.5 to 15 feet bls.
+
+A perched water table was encountered in borings A-1 and A-5 at approximately 5 feet and 10 feet
+bls, respectively. The groundwater table was encountered in boring A-3 at approximately 3 feet
+bls. The groundwater table was not encountered in the remaining auger borings at the time of our
+investigation. We anticipate the seasonal high groundwater table to be perched on the very clayey
+sands and clays.
+
+The laboratory permeability tests indicate the near-surface sand (SP) has a hydraulic conductivity
+value of 107 feet per day. This soil appears to be a very coarse fill material and in our opinion
+should be disregarded in the basin recovery model. The tested sand with silt (SP-SM) has hydraulic
+conductivity values of 2.2 to 7.2 feet per day. Tests were not conducted on the deeper clayey sand
+due to the limitations of the test method on soils having moderate to high fines content, but these
+soils are expected to have permeability values at least one order of magnitude lower than the sandy
+soils. The underlying very clayey sand, sandy clay, clay with sand, and clay are expected to be
+confining soils.
+
+                                                    4-1
+Summary Report of a Geotechnical Site Exploration                                   November 11, 2024
+UF Surge Area Stormwater Improvements
+Gainesville, Alachua County, Florida
+GSE Project No. 16779
+
+Based upon our findings and test results, our recommended soil parameters for the stormwater
+management design in the explored areas are presented below. The recommended parameters
+consider the results of the permeability tests, wash 200 determinations, and our experience with
+these types of soils. The parameters below do not consider a factor of safety.
+
+Existing Northern Stormwater Management Facility (A-1, A-2)
+   1. Base elevation of effective or mobilized aquifer (average depth of confining layer) equal
+       to 2.5 feet bls.
+   2. Unsaturated vertical infiltration rate of 4 feet per day (consider average native conditions).
+   3. Horizontal hydraulic conductivity equal to 7 feet per day.
+   4. Specific yield (fillable porosity) of 20 percent.
+   5. Average seasonal high groundwater table depth equal to 2 feet bls.
+   6. Average seasonal low groundwater table depth equal to 2.5 feet bls
+
+Proposed Western Stormwater Management Facility (A-3, A-5, A-7)
+   1. Base elevation of effective or mobilized aquifer (average depth of confining layer) equal
+      to 2.5 feet bls.
+   2. Unsaturated vertical infiltration rate of 4 feet per day.
+   3. Horizontal hydraulic conductivity equal to 6.5 feet per day.
+   4. Specific yield (fillable porosity) of 20 percent.
+   5. Average seasonal high groundwater table depth equal to 2 feet bls.
+   6. Average seasonal low groundwater table depth equal to 2.5 feet bls
+
+Proposed Central Stormwater Management Facility (A-4)
+   1. Base elevation of effective or mobilized aquifer (average depth of confining layer) equal
+      to 6 feet bls.
+   2. Unsaturated vertical infiltration rate of 1.5 feet per day.
+   3. Horizontal hydraulic conductivity equal to 2.2 feet per day.
+   4. Specific yield (fillable porosity) of 20 percent.
+   5. Average seasonal high groundwater table depth equal to 3.5 feet bls.
+   6. Average seasonal low groundwater table depth equal to 6 feet bls
+
+Proposed Eastern Stormwater Management Facility (A-6)
+   1. Base elevation of effective or mobilized aquifer (average depth of confining layer) equal
+      to 5 feet bls.
+   2. Unsaturated vertical infiltration rate of 4 feet per day.
+   3. Horizontal hydraulic conductivity equal to 6 feet per day.
+   4. Specific yield (fillable porosity) of 20 percent.
+   5. Average seasonal high groundwater table depth equal to 2 feet bls.
+   6. Average seasonal low groundwater table depth equal to 5 feet bls.
+
+
+
+                                                    4-2
+Summary Report of a Geotechnical Site Exploration                                      November 11, 2024
+UF Surge Area Stormwater Improvements
+Gainesville, Alachua County, Florida
+GSE Project No. 16779
+
+In areas where clay-rich soils are present at the basin bottom, we recommend these soils be
+undercut a minimum of 2 feet and backfilled with the on-site sands and sands with silt (SP, SP-
+SM) having a maximum of 12 percent soil fines passing the No. 200 sieve. The intent of this
+undercutting and replacement is to provide a more uniform sand “blanket” at the basin bottom that
+allows the migration of water to the deeper deposits of sand. This sand blanket will also reduce the
+potential for clay-fines leaching out of the soils when water is present in the basin that can result
+in a thin layer of confining type material on the basin bottom that can reduce the effectiveness of
+the basin.
+
+4.4    Fill Suitability
+The soils encountered at this site within the explored depths range from sands (SP) to clays
+(CL/CH). A discussion of the suitability for reuse as structural fill for each soil classification
+according to the Unified Soil Classification System (USCS) designation is provided below.
+
+SP, SP-SM – Sands (SP) and sand with silt (SP-SM) have less than 5 percent and 12 percent soil
+fines passing the No. 200 sieve, respectively, and are typically well draining soils that are suitable
+for reuse as structural fill. The sands with silt may require moisture conditioning (drying) to make
+the material more workable. These soils will require stockpiling and drying before they are reused
+if they are excavated from below the water table.
+
+SM – Silty sands (SM) can have between 12 percent and 50 percent soil fines passing the No. 200
+sieve. Silty sands are typically non-plastic or have low plasticity, and can be reused as structural
+fill with precautions. Silty sands can be moisture sensitive and difficult to work and compact and
+can rut if the moisture content is near or above the optimum moisture content. We recommend
+these soils be moisture conditioned (dried) so that the moisture content during use is at or below
+the optimum moisture content. Aerating and exposure to the sun is typically the most effective
+methods of drying these soils. It may not be practical to reuse these materials during the wet season,
+as frequent rain showers may not allow these soils to dry to a workable moisture content. Suitable
+silty sands are limited to soil having less than 30 percent soil fines passing the No. 200 sieve. Silty
+sands with more than 30 percent soil fines are especially moisture sensitive, and are not
+recommended for reuse as structural fill. These soils will behave more as sandy silt, and for this
+reason, very silty sands having more than 30 percent soil fines passing the No. 200 sieve have been
+assigned a dual classification of SM/ML. Silty sand soils that are excavated from below the water
+table are not recommended for reuse as structural fill due to the amount of time that will be required
+to dry these soils to a workable condition.
+
+
+
+
+                                                    4-3
+Summary Report of a Geotechnical Site Exploration                                    November 11, 2024
+UF Surge Area Stormwater Improvements
+Gainesville, Alachua County, Florida
+GSE Project No. 16779
+
+SC – Clayey sand (SC) soils can have between 12 percent and 50 percent soil fines passing the
+No. 200 sieve. Clayey sands can have a high range of plasticity, varying from a PI of 7 or greater
+and plotting above the A-line to highly plastic. Friable clayey sands are typically suitable for use
+as structural fill with precautions. Clayey sands will be moisture sensitive and difficult to work
+and compact and can rut during placement if the moisture content is near or above the natural
+moisture content. We recommend these soils be moisture conditioned (dried) so that the moisture
+content during use is at or below the optimum moisture content. Aerating and exposure to the sun
+is typically the most effective methods of drying these soils. It may not be practical to reuse these
+materials during the wet season, as frequent rain showers may not allow these soils to dry to a
+workable moisture content. Suitable clayey sands are limited to soil having less than 30 percent
+soil fines passing the No. 200 sieve. Clayey sands with more than 30 percent soil fines passing the
+No. 200 sieve are especially moisture sensitive and are typically highly plastic, and are not
+recommended for reuse as structural fill. These soils will behave more as sandy clay, and for this
+reason, very clayey sands having more than 30 percent soil fines passing the No. 200 sieve have
+been assigned a dual classification of SC/CH or SC/CL. Clayey sand soils that are excavated from
+below the water table are not recommended for reuse as structural fill due to the amount of time
+that will be required to dry these soils to a workable condition.
+
+ML, MH, CL, CH – Silts and clays are not suitable materials for reuse as structural fill.
+
+When using on-site soils as fill materials, we recommend the silty and clayey sand soils (SM, SC)
+be used in the lower depths of the fill. Sand and sand with silt (SP, SP-SM) should be used in the
+upper portions of the fill. We recommend a minimum of 2 feet of sand (SP, SP-SM) cover the silty
+and clayey sand fill materials to reduce the potential for soggy surface conditions due to the low
+permeability characteristics of the silty and clayey sand materials.
+
+
+
+
+                                                    4-4
+Summary Report of a Geotechnical Site Exploration                November 11, 2024
+UF Surge Area Stormwater Improvements
+Gainesville, Alachua County, Florida
+GSE Project No. 16779
+
+                                              5.0   FIELD DATA
+
+
+
+
+                                                     5-1
+Summary Report of a Geotechnical Site Exploration         November 11, 2024
+UF Surge Area Stormwater Improvements
+Gainesville, Alachua County, Florida
+GSE Project No. 16779
+
+5.1    Auger Boring Logs
+
+
+
+
+                                                    5-2
+                                                                                                                                                GSE Engineering
+                                                                                                                                                5590 SW 64th St
+                                                                                                                                                Gainesville, FL 32608
+                                                                                                                                                Telephone: 3523773233
+
+                                                                                                               CLIENT JBPro                                                                    PROJECT NAME UF Surge Area Stormwater Improvements
+                                                                                                               PROJECT NUMBER 16779                                                            PROJECT LOCATION Gainesville, Alachua County, Florida
+
+                                                                                                                        DATE PERFORMED 10/30/2024 BORING NUMBER A-1                                      DATE PERFORMED 10/30/2024 BORING NUMBER A-2
+                                                                                                                        DRILLING CONTRACTOR Whitaker Drilling, Inc.                                      DRILLING CONTRACTOR Whitaker Drilling, Inc.
+                                                                                                                        GROUND WATER LEVELS:                           LOGGED BY WDI                     GROUND WATER LEVELS:                           LOGGED BY WDI
+                                                                                                                            AT TIME OF DRILLING 5.0 ft, perched CHECKED BY JH                                AT TIME OF DRILLING          NE            CHECKED BY JH
+                                                                                                                            ESTIMATED SEASONAL HIGH 4.0 ft, perched                                          ESTIMATED SEASONAL HIGH 0.0 ft, perched
+                                                                                                                        NOTES                                                                            NOTES
+                                                                                                                                  SAMPLE TYPE
+
+
+
+
+                                                                                                                                                                                                                   SAMPLE TYPE
+                                                                                                                        GRAPHIC
+
+
+
+
+                                                                                                                                                                                                         GRAPHIC
+                                                                                                                                    NUMBER
+
+
+
+
+                                                                                                                                                                                                                     NUMBER
+                                                                                                               DEPTH
+
+
+
+
+                                                                                                                                                                                                DEPTH
+                                                                                                                          LOG
+
+
+
+
+                                                                                                                                                                                                           LOG
+                                                                                                                 (ft)
+
+
+
+
+                                                                                                                                                                                                  (ft)
+                                                                                                                                                      MATERIAL DESCRIPTION                                                             MATERIAL DESCRIPTION
+
+
+                                                                                                                0.0                                                                              0.0
+                                                                                                                                                (SP) Brown SAND                                                                  (SC/CL) Gray, brown, and orange very
+                                                                                                                                                                                                                                 clayey SAND
+
+                                                                                                                                                %PASS-200 = 2.3
+                                                                                                                                                MC = 11
+                                                                                                                                       AU       kh = 107 ft/day
+                                                                                                                                        1
+                                                                                                                                       PS
+                                                                                                                2.5                                                                              2.5
+                                                                                                                                                                                                                        AU
+                                                                                                                                                                                                                         1       %PASS-200 = 41
+                                                                                                                                                                                                                                 MC = 20
+AB 2 PORTRAIT - GINT STD US.GDT - 11/8/24 16:23 - C:\USERS\WORKROOM.GSEENGINEERING\DESKTOP\16779 BORINGS.GPJ
+
+
+
+
+                                                                                                                                                                                        4.5
+                                                                                                                                                (CL/CH) Green and orange CLAY
+                                                                                                                5.0                                                                              5.0                                                                     5.0
+                                                                                                                                                                                                                                 (CL/CH) Gray and orange CLAY with
+                                                                                                                                                                                                                                 limestone
+
+                                                                                                                                                                                                                        AU
+                                                                                                                                                                                                                         2
+
+
+                                                                                                                                       AU
+                                                                                                                7.5                     2                                                        7.5
+
+
+
+
+                                                                                                               10.0                                                                             10.0                                                                     10.0
+                                                                                                                                                                                                                                 (CL/CH) Orange and green CLAY
+
+                                                                                                                                                                                        11.0
+                                                                                                                                                (SC/CL) Gray, green, and orange very
+                                                                                                                                                clayey SAND
+
+                                                                                                                                                                                                                        AU
+                                                                                                               12.5                                                                             12.5                     3
+
+
+                                                                                                                                       AU
+                                                                                                                                        3                                                                                                                                13.5
+                                                                                                                                                                                                                        AU       (CL/CH) Gray, brown, and orange sandy
+                                                                                                                                                                                                                         4       CLAY with trace limestone
+
+
+                                                                                                               15.0                                                                     15.0 15.0                                                                        15.0
+                                                                                                                                                     Bottom of borehole at 15.0 feet.                                                 Bottom of borehole at 15.0 feet.
+
+
+                                                                                                                                                          (Continued Next Page)
+                                                                                                                                                GSE Engineering
+                                                                                                                                                5590 SW 64th St
+                                                                                                                                                Gainesville, FL 32608
+                                                                                                                                                Telephone: 3523773233
+
+                                                                                                               CLIENT JBPro                                                                    PROJECT NAME UF Surge Area Stormwater Improvements
+                                                                                                               PROJECT NUMBER 16779                                                            PROJECT LOCATION Gainesville, Alachua County, Florida
+
+                                                                                                                        DATE PERFORMED 10/30/2024 BORING NUMBER A-3                                      DATE PERFORMED 10/30/2024 BORING NUMBER A-4
+                                                                                                                        DRILLING CONTRACTOR Whitaker Drilling, Inc.                                      DRILLING CONTRACTOR Whitaker Drilling, Inc.
+                                                                                                                        GROUND WATER LEVELS:                           LOGGED BY WDI                     GROUND WATER LEVELS:                           LOGGED BY WDI
+                                                                                                                            AT TIME OF DRILLING          NE            CHECKED BY JH                         AT TIME OF DRILLING          NE            CHECKED BY JH
+                                                                                                                            ESTIMATED SEASONAL HIGH 2.0 ft, perched                                          ESTIMATED SEASONAL HIGH 5.5 ft, perched
+                                                                                                                        NOTES                                                                            NOTES
+                                                                                                                                  SAMPLE TYPE
+
+
+
+
+                                                                                                                                                                                                                   SAMPLE TYPE
+                                                                                                                        GRAPHIC
+
+
+
+
+                                                                                                                                                                                                         GRAPHIC
+                                                                                                                                    NUMBER
+
+
+
+
+                                                                                                                                                                                                                     NUMBER
+                                                                                                               DEPTH
+
+
+
+
+                                                                                                                                                                                                DEPTH
+                                                                                                                          LOG
+
+
+
+
+                                                                                                                                                                                                           LOG
+                                                                                                                 (ft)
+
+
+
+
+                                                                                                                                                                                                  (ft)
+                                                                                                                                                      MATERIAL DESCRIPTION                                                             MATERIAL DESCRIPTION
+
+
+                                                                                                                0.0                                                                              0.0
+                                                                                                                                                (SP-SM) Pale brown SAND with silt                                                (SP-SM) Gray and orange SAND with silt
+
+                                                                                                                                       AU
+                                                                                                                                        1
+                                                                                                                                                %PASS-200 = 8.5                                                         AU
+                                                                                                                                       PS
+                                                                                                                                                MC = 9.4                                                                 1
+                                                                                                                                                kh = 7.2 ft/day
+
+                                                                                                                2.5                                                                     2.5      2.5
+                                                                                                                                                (CL/CH) Gray and orange sandy CLAY                                      AU       %PASS-200 = 8.0
+                                                                                                                                                                                                                         2       MC = 12
+                                                                                                                                                                                                                        PS       kh = 2.2 ft/day                          3.5
+                                                                                                                                                                                                                                 (SP-SC) Gray and orange SAND with clay
+AB 2 PORTRAIT - GINT STD US.GDT - 11/8/24 16:23 - C:\USERS\WORKROOM.GSEENGINEERING\DESKTOP\16779 BORINGS.GPJ
+
+
+
+
+                                                                                                                                       AU
+                                                                                                                                        2
+
+                                                                                                                5.0                                                                              5.0
+
+
+                              
+
+[demo excerpt truncated at ~60KB; full document in source corpus]

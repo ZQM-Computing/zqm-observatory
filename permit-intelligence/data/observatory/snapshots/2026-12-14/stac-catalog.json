@@ -1,0 +1,2770 @@
+{
+  "type": "Catalog",
+  "stac_version": "1.0.0",
+  "id": "zqm-observatory-permit-intelligence",
+  "title": "ZQM Observatory \u2014 Permit Intelligence (regulatory records)",
+  "description": "Public permit/RAI records structured as verifiable intelligence. Demo seed data is labeled is_demo; verify before claim.",
+  "generated_at": "2026-12-14T04:59:41+00:00",
+  "license": "UNDECIDED",
+  "items": [
+    {
+      "type": "Feature",
+      "stac_version": "1.0.0",
+      "id": "NWFWMD-333789-1",
+      "geometry": null,
+      "bbox": null,
+      "properties": {
+        "datetime": "2026-12-14T04:59:39+00:00",
+        "permit:agency": "NWFWMD",
+        "permit:status": "Pending",
+        "permit:county": null,
+        "observatory:line": "regulatory-records",
+        "observatory:method": "permit_intel heuristic extraction over public agency records; confidence labeled per record; human verification required before operational use",
+        "observatory:source": "https://permitting.sjrwmd.com/restapi-nw/api/custom/search/prmtDocs/0/333789/1/0/0",
+        "observatory:is_demo": false,
+        "observatory:provenance_status": "live_only",
+        "observatory:demo_document_count": 0,
+        "observatory:live_document_count": 11,
+        "observatory:rai_item_count": 0,
+        "observatory:permit_is_demo_flag": false,
+        "observatory:has_coordinates": false,
+        "observatory:coordinate_note": "no coordinates recorded and no verified public coordinate source ingested yet; geometry is null rather than invented",
+        "observatory:license": "UNDECIDED"
+      },
+      "assets": {
+        "document-222": {
+          "title": "[1588077] Application",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:59:37+00:00",
+          "observatory:sha256": "fced72051dd3ee8a86e2c1b0d99148a272c23d0166379baa7b02f8a573a5de8c",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/nwapps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_1588077"
+        },
+        "document-223": {
+          "title": "[1588069] Map",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:59:37+00:00",
+          "observatory:sha256": "9dd08a41ed06ffec8391d947df836798cabd07e2db805889ce7b5c4721fe5cf4",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/nwapps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_1588069"
+        },
+        "document-224": {
+          "title": "[1588070] Additional Material",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:59:37+00:00",
+          "observatory:sha256": "dc6b6761af0463026eb5c680b7d9cccc133ce9de3e4556d0d59ecbf0caa1b16c",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/nwapps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_1588070"
+        },
+        "document-225": {
+          "title": "[1588071] Additional Material:2",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:59:37+00:00",
+          "observatory:sha256": "19701e69f614172f2b619b0dc3086306979f4bd64cdee8094bd2f8739459d3b9",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/nwapps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_1588071"
+        },
+        "document-226": {
+          "title": "[1588072] Additional Material:3",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:59:37+00:00",
+          "observatory:sha256": "46d5e5d61c55d3b7396f77bd891948524ea2da526b2a475cb2a3e392231d1432",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/nwapps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_1588072"
+        },
+        "document-227": {
+          "title": "[1588073] Calculations",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:59:37+00:00",
+          "observatory:sha256": "052d2288ad8c314f0e7b8652531b0636f61d0c581402435955ad18aabfce7dcb",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/nwapps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_1588073"
+        },
+        "document-228": {
+          "title": "[1588074] Signatures",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:59:37+00:00",
+          "observatory:sha256": "19e5ea47a823f674b277e08eacd730b2fa35f96e08d3d5c1c752b3d004f63932",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/nwapps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_1588074"
+        },
+        "document-229": {
+          "title": "[1588075] Operational and Maintenance Documents",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:59:37+00:00",
+          "observatory:sha256": "334f9a382678c8b1dc6f867bae091076e10996e77de3a8cad038c0a074d84568",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/nwapps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_1588075"
+        },
+        "document-230": {
+          "title": "[1588076] Operational and Maintenance Documents:2",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:59:37+00:00",
+          "observatory:sha256": "efa2e1589f2ee9b115671da271636c057bdffaf66ede9bd777542f6631fad060",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/nwapps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_1588076"
+        },
+        "document-231": {
+          "title": "[1588068] Plans",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "plans",
+          "observatory:retrieved_at": "2026-12-14T04:59:37+00:00",
+          "observatory:sha256": "7b61374445292e6ddb8454ba9216e5335981d8ca20543cb0546a59853f6d966f",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/nwapps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_1588068"
+        },
+        "document-232": {
+          "title": "[1591772] Pending Application Correspondence :: Fee Receipt",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "fee_receipt",
+          "observatory:retrieved_at": "2026-12-14T04:59:37+00:00",
+          "observatory:sha256": "fc502b156b28d0d80a3c63a8699a05b7100e0d5308b98f7fb601ebabac6fa6e2",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/nwapps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_1591772"
+        }
+      },
+      "links": []
+    },
+    {
+      "type": "Feature",
+      "stac_version": "1.0.0",
+      "id": "SFWMD-49-116453-P-260326-62786",
+      "geometry": null,
+      "bbox": null,
+      "properties": {
+        "datetime": "2026-12-14T04:59:41+00:00",
+        "permit:agency": "SFWMD",
+        "permit:status": "Resolved-Completed / Approved",
+        "permit:county": null,
+        "observatory:line": "regulatory-records",
+        "observatory:method": "permit_intel heuristic extraction over public agency records; confidence labeled per record; human verification required before operational use",
+        "observatory:source": "https://geoweb.sfwmd.gov/agsext1/rest/services/Regulation_ApplicationPermits/EnvironmentalResourceApplications_RegPermitting/MapServer/16/query",
+        "observatory:is_demo": false,
+        "observatory:provenance_status": "live_only",
+        "observatory:demo_document_count": 0,
+        "observatory:live_document_count": 1,
+        "observatory:rai_item_count": 0,
+        "observatory:permit_is_demo_flag": false,
+        "observatory:has_coordinates": false,
+        "observatory:coordinate_note": "no coordinates recorded and no verified public coordinate source ingested yet; geometry is null rather than invented",
+        "observatory:license": "UNDECIDED"
+      },
+      "assets": {
+        "document-233": {
+          "title": "[260326-62786] Application record metadata snapshot (SFWMD GIS layer 16; not a permit document)",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "other",
+          "observatory:retrieved_at": "2026-12-14T04:59:41+00:00",
+          "observatory:sha256": "6b4dd70d54a8340463ce5503a13877cd11133591e4037659050675c6dec3ff40",
+          "observatory:is_demo": false,
+          "href": "https://geoweb.sfwmd.gov/agsext1/rest/services/Regulation_ApplicationPermits/EnvironmentalResourceApplications_RegPermitting/MapServer/16/query"
+        }
+      },
+      "links": []
+    },
+    {
+      "type": "Feature",
+      "stac_version": "1.0.0",
+      "id": "SJRWMD-15570-104",
+      "geometry": null,
+      "bbox": null,
+      "properties": {
+        "datetime": "2026-12-14T04:59:33+00:00",
+        "permit:agency": "SJRWMD",
+        "permit:status": "permitted - no TSR posted in Dec 2026 public portal corpus",
+        "permit:county": null,
+        "observatory:line": "regulatory-records",
+        "observatory:method": "permit_intel heuristic extraction over public agency records; confidence labeled per record; human verification required before operational use",
+        "observatory:source": "https://permitting.sjrwmd.com/restapi/api/custom/search/prmtDocs/0/15570/104/0/0",
+        "observatory:is_demo": false,
+        "observatory:provenance_status": "live_only",
+        "observatory:demo_document_count": 0,
+        "observatory:live_document_count": 97,
+        "observatory:rai_item_count": 0,
+        "observatory:permit_is_demo_flag": true,
+        "observatory:has_coordinates": false,
+        "observatory:coordinate_note": "no coordinates recorded and no verified public coordinate source ingested yet; geometry is null rather than invented",
+        "observatory:license": "UNDECIDED"
+      },
+      "assets": {
+        "document-114": {
+          "title": "[8752572] Application",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "2d9eab9b42c97a57461d427a478f37af709f6622bf9ba12d9464ee9fa3c95a38",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8752572"
+        },
+        "document-115": {
+          "title": "[8752564] Map",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "4b96dcbb8c07f5a088ac915319dea58a9d7e95afbe92ccda5b0de6ca88c95f10",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8752564"
+        },
+        "document-116": {
+          "title": "[8752565] Additional Material",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "9f42fa379a0314a5ec44681fe342be03618d55f8d71c3b53c7aaec6645dbe27b",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8752565"
+        },
+        "document-117": {
+          "title": "[8752566] Additional Material:2",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "5000e175eec80e514dd4972a04ef870a1a26ce13570dcf17fc53921ed03cd797",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8752566"
+        },
+        "document-118": {
+          "title": "[8776397] Plans:2",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "plans",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "74253b4b179bf1f193b10852fc6e6b9f0e698bfba389eacaa1b7524da2338037",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8776397"
+        },
+        "document-119": {
+          "title": "[8752568] Signatures",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "6f5632f70764ce56966d2fcb104b2d6b10f824b144dbe8f9e8b0e7dfb103abae",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8752568"
+        },
+        "document-120": {
+          "title": "[8752569] Operational and Maintenance Documents",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "2cea0299ac8f4b3766c4eff9c54f66383d3887313c182bb7b8966db966e17771",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8752569"
+        },
+        "document-121": {
+          "title": "[8752570] Plans",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "plans",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "e4cf1fe4c73dd1b82a51fa96457e8db4879bdaad873e3ec093671c83791f1d47",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8752570"
+        },
+        "document-122": {
+          "title": "[8752567] Bound Reports",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "ed847eefdcf19969a85cb5ad491730e94bdf88cc0034c6ef2ae45d5378cda426",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8752567"
+        },
+        "document-123": {
+          "title": "[8752591] Pending Application Correspondence :: Signed and Sealed Document",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "affa4be27615c0478f48f56ed88ba2b3d29df99684b0631eb3cd603550cff0d0",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8752591"
+        },
+        "document-124": {
+          "title": "[8760820] Pending Application Correspondence :: Fee Receipt",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "fee_receipt",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "085a3b8c91ae49b382b03676b68c0d382f8925ba3f70145660fe335b8ace35b9",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8760820"
+        },
+        "document-125": {
+          "title": "[8774994] Agency Correspondence - FWC Comments :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "cd5e4351eb412d8cbdde8688c5f172da1ca3230dbe1467141901a80a7d7cd99c",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8774994"
+        },
+        "document-126": {
+          "title": "[8779615] External Government Correspondence (DHR) :: Supporting Document",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "2403a012ba3ee4961c72c142094f147dd407639a7640fc5c208b7863cc373b24",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8779615"
+        },
+        "document-127": {
+          "title": "[8779616] External Government Correspondence (DHR) :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "7cc39bb3347160a4703d76b689483df8b13a6d1a04a10bfb712e2f881cff07a5",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8779616"
+        },
+        "document-128": {
+          "title": "[8836073] Partial RAI Response Comments :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "52702805d26c40b0b71bb29f96ca0abea1023545c0c79accbc8c2271ab52d758",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8836073"
+        },
+        "document-129": {
+          "title": "[8838461] Letter of Objection :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "dbefe4e939b6413aa5f8a0f7ffb82eaf04129391c815d44cff21e2a7fe7544ed",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8838461"
+        },
+        "document-130": {
+          "title": "[8838509] Letter of Objection :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "88bbf381109c1e0f040bca99575a7e0c4dd11dd25815c64c5c53708128868091",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8838509"
+        },
+        "document-131": {
+          "title": "[8838534] Letter of Objection :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "56a612dad6dabbbf49301760cafe711f2d36b75dc91fbc1f9f8043fbfa793125",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8838534"
+        },
+        "document-132": {
+          "title": "[8838535] Letter of Objection :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "f63453d10e6910f663606ebc7cbced6931590b764784918c6d1f79dd7ceacb56",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8838535"
+        },
+        "document-133": {
+          "title": "[8838641] Letter of Objection :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "dd52ba06b2f0df34c731af33ecafa5fa8fa4fd296195ff7c319408f46a7a2726",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8838641"
+        },
+        "document-134": {
+          "title": "[8838688] Letter of Objection :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "c3ab8cb329d77a5fcf094c467bf57b91e6d87221623f39466aa87b0de764f4e0",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8838688"
+        },
+        "document-135": {
+          "title": "[8839745] Letter of Objection :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "dffd239d53de5cbe54d3da3983a10891e38c00226614718f8ab8aed5e83fab0f",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8839745"
+        },
+        "document-136": {
+          "title": "[8839748] Letter of Objection :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "29d0b9c8b0d0a64b75838b61f7f49ea42da97461f23259af10dbeccd1d035f4c",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8839748"
+        },
+        "document-137": {
+          "title": "[8839749] Letter of Objection :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "602c8ff456a09976be3d5745bed11f3416e91303796911a3af1baacdcf25e96b",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8839749"
+        },
+        "document-138": {
+          "title": "[8843984] Letter of Objection :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "9de9abf43d6cf9cb225b5cac6b2cbceeb13e62f9cc5d6f47400025c8dce1b012",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8843984"
+        },
+        "document-139": {
+          "title": "[8843986] Letter of Objection :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "b426e766fd08b03640e7b5da1f3c94b80462451894d41e52fa56f8e459b74648",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8843986"
+        },
+        "document-140": {
+          "title": "[8847521] Letter of Objection :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "8abd67b255abb8f879edca5bb74879d16a59160875bb5bbfe73ccbbdc1f81823",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8847521"
+        },
+        "document-141": {
+          "title": "[8847574] RAI 90-day Warning Notice :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "rai_letter",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "6310a96ce397a928e511c2d7bca601171bb2c9c29762df3e3d28bb7718ed5564",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8847574"
+        },
+        "document-142": {
+          "title": "[8856647] Pending Application Correspondence :: Bound Reports",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "8df1c34711a5f5c5e4cafc371279fda5d7726872c018d2df3719eb4f37e0cf3a",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8856647"
+        },
+        "document-143": {
+          "title": "[8854713] Pending Application Correspondence :: Additional Material",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "5810d98abb4bf13daedba39cb92cb24fffd1f5f9241808ff9718fa061ffc63da",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8854713"
+        },
+        "document-144": {
+          "title": "[8854714] Pending Application Correspondence :: Additional Material",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "254d8d2a8beee83da6dbb366ae08a32053ac4f8e2b3f943b0988fed03b9f18f0",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8854714"
+        },
+        "document-145": {
+          "title": "[8854710] Pending Application Correspondence :: Plans",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "plans",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "55e41555e8217b8d0d128bf2fa2f1a5dd0ce10e65e68a22dbcd93dbe845b67bb",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8854710"
+        },
+        "document-146": {
+          "title": "[8854711] Pending Application Correspondence :: Signed and Sealed Document",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "9ac3dc39136708def6917ab83683837db5321e412c58271effbe37b52d47c082",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8854711"
+        },
+        "document-147": {
+          "title": "[8855047] Pending Application Correspondence :: Bound Reports",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "bd94793f036b7cccb83c2d9e06e9430a7deb33a2686e1fe71306321ca3c806d3",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8855047"
+        },
+        "document-148": {
+          "title": "[8855056] Pending Application Correspondence :: Bound Reports",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "4b2e9fe5176e6112df46e1e9a9fc39516a22b51d6eb0eeecb54cb6328d8aee94",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8855056"
+        },
+        "document-149": {
+          "title": "[8856749] Pending Application Correspondence :: Signed and Sealed Document",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "e65b37df5dfa7abb14b7d644ed7916b2c65b1e2e3a88b0b7690ea19cbaee89c3",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8856749"
+        },
+        "document-150": {
+          "title": "[8866073] Letter of Objection - Response :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "fab3a04fc4d55a7096c3581242bee3d206e0022fc998ba2110c7ccdbddceafd8",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8866073"
+        },
+        "document-151": {
+          "title": "[8866051] Letter of Objection - Response :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "2f70f00bd3e8f7fe45550e9d069686348449e4a5b548ff5bfefe00b4f442ea5c",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8866051"
+        },
+        "document-152": {
+          "title": "[8866050] Letter of Objection - Response :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "32001066445f76c6a81594dcbd98ee56ece2d08e4f32b0da942ef9c852d06184",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8866050"
+        },
+        "document-153": {
+          "title": "[8866049] Letter of Objection - Response :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "1dcf8c8207d3c6c2d0c4d5f6a60afe21247051191460d1fdd2c1544d41465df1",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8866049"
+        },
+        "document-154": {
+          "title": "[8866048] Letter of Objection - Response :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "3adfd948453d71388fcb5081a2ecebe14e13ba02e3de2d77bc3ca138ae9581e3",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8866048"
+        },
+        "document-155": {
+          "title": "[8866047] Letter of Objection - Response :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "1f0946c35d830f48dbc9b353d87e8941e75aa296065ba2759e2f43a81307da9b",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8866047"
+        },
+        "document-156": {
+          "title": "[8866045] Letter of Objection - Response :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "2352380f5436691ee5cc50c03e97885feea234c08515f706befca2829f0b6440",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8866045"
+        },
+        "document-157": {
+          "title": "[8866044] Letter of Objection - Response :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "97846f3eaff16292514f6fc4e75bf3179d5e52899154842c68fa133207aa4f27",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8866044"
+        },
+        "document-158": {
+          "title": "[8866043] Letter of Objection - Response :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "a8f5181e0d2bc74bacf6ed47e338e3493197f739d23faaa774b62fb89cd24dba",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8866043"
+        },
+        "document-159": {
+          "title": "[8866042] Letter of Objection - Response :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "03b78a9d2969981483bb374b7b72e585f97233575b447a1e7a3f42a518009897",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8866042"
+        },
+        "document-160": {
+          "title": "[8866041] Letter of Objection - Response :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "ff84a985b9168d97214f11baf053ea2b899780fa9ddcd5ed59e347912760ec39",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8866041"
+        },
+        "document-161": {
+          "title": "[8866046] Letter of Objection - Response :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "5055f839220dfa0d93c56320998c5146be1c6ae39b0fa966778d715b482ec241",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8866046"
+        },
+        "document-162": {
+          "title": "[8868720] Letter of Objection :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "8a6b98b59314c7eae30ba73ee93c96f8b2ab91e9646d87d24b60b32bc622fd1f",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8868720"
+        },
+        "document-163": {
+          "title": "[8870499] Letter of Objection - Response :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "3847e5eeab949b6f47cddd2757a2996b75f8642e1103fb5df6c226d054ba8a6c",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8870499"
+        },
+        "document-164": {
+          "title": "[8870500] Letter of Objection - Response :: Supporting Document",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "ee4720787192dc3516ec6803e278a9f86a09c6a4af7484601c983e890835d0e3",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8870500"
+        },
+        "document-165": {
+          "title": "[8898517] Letter of Support :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "bd184edf30bf31f324ee4f8050883046b834a5e6883075987eacee4d67009b65",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8898517"
+        },
+        "document-166": {
+          "title": "[8911224] Pending Application Correspondence :: Additional Material",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "d191bc4c5b973fba99877706edce308cdb42341f3007d6545d84aa2ef6aad7a4",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8911224"
+        },
+        "document-167": {
+          "title": "[8911271] Pending Application Correspondence :: Signed and Sealed Document",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "16083e90821e33cb16e248d0607168ced97ead5589945dc15940d4b04f718685",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8911271"
+        },
+        "document-168": {
+          "title": "[8911272] Pending Application Correspondence :: Additional Material",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "c90ee45f8731f746d1015bcc6ee5c4a4f5008d12502f78332a6ece187e0e34e5",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8911272"
+        },
+        "document-169": {
+          "title": "[8752563] Wetland Delineation and Impact Plan",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "b5d3935ac13ae98d4b04298f79bfce8d2224d5be214e6bded08c1fbbcbc193be",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8752563"
+        },
+        "document-170": {
+          "title": "[8778121] RAI :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "rai_letter",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "79aaa17147dd3bc7239adcebb3d65ef169272d73ea4b42c13b4caad6725a848e",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8778121"
+        },
+        "document-171": {
+          "title": "[8778122] RAI :: Supporting Document",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "rai_letter",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "e3446a2e178d6b33c3901945ee08a6a103c9b7b8cf0368f23d63d85c30f82362",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8778122"
+        },
+        "document-172": {
+          "title": "[8811418] RAI Response - Partial :: Additional Material",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "e0addaf0d0c1d7785eb9b536c184e69166f36101e15fdb98c71d131c5d4f1a4a",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8811418"
+        },
+        "document-173": {
+          "title": "[8811420] RAI Response - Partial :: Signed and Sealed Document",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "64fdb0c584a4843292597d38ae025355961f9dcce97d70d251f538954bcc53b9",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8811420"
+        },
+        "document-174": {
+          "title": "[8811416] RAI Response - Partial :: Additional Material",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "b5b4d06ed3c224ef272dcf91dd444bd544e714a806e1ece6c5f58c9b511c2d50",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8811416"
+        },
+        "document-175": {
+          "title": "[8811417] RAI Response - Partial :: Additional Material",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "5728ead9b6431ed32e23d21c1b73604e1eaf428b9ca8e3e73cecef000eee09ea",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8811417"
+        },
+        "document-176": {
+          "title": "[8811413] RAI Response - Partial :: Bound Reports",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "dfe82236dbf0886938fdef650ac7192ff5fa306abfb64a318e01f626f81177f1",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8811413"
+        },
+        "document-177": {
+          "title": "[8811419] RAI Response - Partial :: Bound Reports",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "ffaba8761f2e56d3bfec8579552211ecca4032a9f0c58dad044113ca47423eac",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8811419"
+        },
+        "document-178": {
+          "title": "[8816380] RAI Response - Partial :: Bound Reports",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "2903f550032592acd345f8677874a001a7ffa8cf5de842126bf829b06f3c82de",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8816380"
+        },
+        "document-179": {
+          "title": "[8811414] RAI Response - Partial :: Plans",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "plans",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "34c9594718c6b24b9e41db0204e7574cc145ac8581568c0c955e8ea97d7c4850",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8811414"
+        },
+        "document-180": {
+          "title": "[8849842] RAI Response Extension - Request :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "extension_request",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "1f9cb903cfd47b24fd4acbc9254f41298e5b0bc6625a76ac420afef63684b302",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8849842"
+        },
+        "document-181": {
+          "title": "[8854307] RAI Response :: Credit Transaction - Request",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "d46c059045040ff4d24b060afdfc6032ce0bb3703ad6574ba7d68b2861531b2c",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8854307"
+        },
+        "document-182": {
+          "title": "[8854307] Credit Transaction - Request",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "9058cfcb60ee15d280f82dc427988af32154d94a4545759de77ac95cd4b71d31",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8854307"
+        },
+        "document-183": {
+          "title": "[8878680] Supporting Document :: Comments",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "1606e78d6e4b76e0ba5cb60679fa17e823b984e43d3f85f99066b6db614e2024",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8878680"
+        },
+        "document-184": {
+          "title": "[8754839] Notice of Receipt - Wetland Impacts :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "administrative",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "7f812c5832a7c50c98b99e7ff4a32113906c2f0b808328d382440c4a3a4badd0",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8754839"
+        },
+        "document-185": {
+          "title": "[8754837] Notice of Receipt - Wetland Impacts :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "administrative",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "6a645ce263c1629f0c0f8e2ce8def0241cac9a484e51617976bb98164acf9f2f",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8754837"
+        },
+        "document-186": {
+          "title": "[8754838] Notice of Receipt - Wetland Impacts :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "administrative",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "c4b8fa474a309ad947fe3cc5ea3808ab6b0d7e07b0473edcc14a6ad87fa55b11",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8754838"
+        },
+        "document-187": {
+          "title": "[8912963] Objector/Interested Parties - Decision :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "02d861f91de64352279d830cb3a5b0063b66c7a829bfc47c35a559b465114b60",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8912963"
+        },
+        "document-188": {
+          "title": "[8912964] Objector/Interested Parties - Decision :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "01e292d08b20200772383d0d1d643c68596ecf124073a3050a21801c63e94488",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8912964"
+        },
+        "document-189": {
+          "title": "[8912965] Objector/Interested Parties - Decision :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "9e53eaade842d351432a7714960b44ce0efa4b9af70fae71557ebeed4173d985",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8912965"
+        },
+        "document-190": {
+          "title": "[8912966] Objector/Interested Parties - Decision :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "39954b6dc71d41d482743a8ee2938a0f61f34858a64968fd57f7a522d7808086",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8912966"
+        },
+        "document-191": {
+          "title": "[8912961] Objector/Interested Parties - Decision :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "b2d122b7c7bb90018e9c3a92a0d9fa4cc999840874458a73e6b8ac5eda2b772b",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8912961"
+        },
+        "document-192": {
+          "title": "[8912962] Objector/Interested Parties - Decision :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "d69899973e0441d829a5bf38ca098140a1b961539914d3d1c4b437f2608d2684",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8912962"
+        },
+        "document-193": {
+          "title": "[8912954] Objector/Interested Parties - Decision :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "7925277e9c102f6a037192a4494c36a4b3f59fb1855f41cc2fd957c1210e969b",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8912954"
+        },
+        "document-194": {
+          "title": "[8912955] Objector/Interested Parties - Decision :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "78adb19140bcebbf14a52e78c861f8d9d5c44b70adff3536d3546daa61daac4b",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8912955"
+        },
+        "document-195": {
+          "title": "[8912956] Objector/Interested Parties - Decision :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "d470482ad6bc1d865af8b67105b53cb2e3f747f23e9a9462914f355056dd7433",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8912956"
+        },
+        "document-196": {
+          "title": "[8912957] Objector/Interested Parties - Decision :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "bdac04a4fe267e21bf5f8a6a9e76615e7fa053c5cacaf360f67e07feb531a6e2",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8912957"
+        },
+        "document-197": {
+          "title": "[8912958] Objector/Interested Parties - Decision :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "e897dc2b3005c144cd6903ff379ed28462cd348d695366cd4bc2517ee5343950",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8912958"
+        },
+        "document-198": {
+          "title": "[8912959] Objector/Interested Parties - Decision :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "000dfbcd8a679ad462831fd0f9e36a74e136de4c18e4467b93111faf0900d952",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8912959"
+        },
+        "document-199": {
+          "title": "[8912960] Objector/Interested Parties - Decision :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "145badbd3a6d8049e8d7fe7b823303e2263a88a3cc9b6a245b00d7e491f8e813",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8912960"
+        },
+        "document-200": {
+          "title": "[8919527] Notice of Action Affidavit :: Supporting Document",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "65fa242a95faf9f8869d50a4712af6d08c171bb496acab37d93e24c2e61e1731",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8919527"
+        },
+        "document-201": {
+          "title": "[8919526] Notice of Action Affidavit :: Supporting Document",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "4e61fd7ecfc3681ebbfc29e42c7bf2f89f62e240bc23b2b0d93d2a5f0a1fa9b0",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&Rendition=Web&dDocName=EREG_8919526"
+        },
+        "document-202": {
+          "title": "[8912919] Permit :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "c0b06584c93f98b9696028b2fbcfd9716d4304c72228ee376e6a827db1d5f94c",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8912919"
+        },
+        "document-203": {
+          "title": "[8912922] Permit :: Supporting Document",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "08404b11b9c3b3ff26e61bd4a38b5cf9c15bf93961ea728b21fd687d3208673b",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8912922"
+        },
+        "document-204": {
+          "title": "[8933296] Supporting Document",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "65e098044d2acc2225cb0ce819b0b5c4f88d1c49305b71545003ea0ef04a7648",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&Rendition=Web&dDocName=EREG_8933296"
+        },
+        "document-205": {
+          "title": "[8811413] RAI Response - Partial :: Bound Reports",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "1605ba323e4c4bd586fd6c45248bffb66cc66546355ccb3e3ff0e9a9b44c4358",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8811413"
+        },
+        "document-206": {
+          "title": "[8811416] RAI Response - Partial :: Additional Material",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "e1d9c0cc5acf23e487cee84c1e4eb74770fa35d4ed0a72bfcacc75de5fda633b",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8811416"
+        },
+        "document-207": {
+          "title": "[8854710] Pending Application Correspondence :: Plans",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "plans",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "38a35341d1363dbbf52fd493f1201238a4ca40c937f60d0c3cda298377c7e5e5",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8854710"
+        },
+        "document-208": {
+          "title": "[8855056] Pending Application Correspondence :: Bound Reports",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "4e34d84f0ff528ff2a8bf1fda58eb1dd4c8b7a333a71e701e5fbac7ffd961c6f",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8855056"
+        },
+        "document-209": {
+          "title": "[8878680] Supporting Document :: Comments",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "2b35c3d6c18677e73d1b7e55d5c526a9eb2c991d10b0fc57836fcacceaac2ec0",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8878680"
+        },
+        "document-210": {
+          "title": "[8911224] Pending Application Correspondence :: Additional Material",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.862894+00:00",
+          "observatory:sha256": "5471310879f783ba1591e4fa951e1e8359ce9144649dd7fa9bb304dc29036f00",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8911224"
+        }
+      },
+      "links": []
+    },
+    {
+      "type": "Feature",
+      "stac_version": "1.0.0",
+      "id": "SJRWMD-15570-92",
+      "geometry": null,
+      "bbox": null,
+      "properties": {
+        "datetime": "2026-12-14T04:59:33+00:00",
+        "permit:agency": "SJRWMD",
+        "permit:status": "issued - petition not final",
+        "permit:county": "Alachua",
+        "observatory:line": "regulatory-records",
+        "observatory:method": "permit_intel heuristic extraction over public agency records; confidence labeled per record; human verification required before operational use",
+        "observatory:source": "https://permitting.sjrwmd.com/restapi/api/custom/search/prmtDocs/0/15570/92/0/0",
+        "observatory:is_demo": false,
+        "observatory:provenance_status": "mixed_demo_and_live",
+        "observatory:demo_document_count": 10,
+        "observatory:live_document_count": 80,
+        "observatory:rai_item_count": 20,
+        "observatory:permit_is_demo_flag": true,
+        "observatory:has_coordinates": false,
+        "observatory:coordinate_note": "no coordinates recorded and no verified public coordinate source ingested yet; geometry is null rather than invented",
+        "observatory:license": "UNDECIDED"
+      },
+      "assets": {
+        "document-1": {
+          "title": "Notice of Receipt - ERP application 15570-92 (demo excerpt)",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "administrative",
+          "observatory:retrieved_at": "2026-12-14T04:40:50+00:00",
+          "observatory:sha256": "f05312a7eca8d33d4c64d03bcf59d6222220fab2868315d260269bef6ce9c3ab",
+          "observatory:is_demo": true,
+          "href": "local://documents/1"
+        },
+        "document-2": {
+          "title": "ERP Application Form - Individual/Conceptual Approval (demo excerpt)",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "administrative",
+          "observatory:retrieved_at": "2026-12-14T04:40:50+00:00",
+          "observatory:sha256": "70a6c7eb880c24c4454727c9657c94889d17d8886d3c046a78af9a001c83a7d5",
+          "observatory:is_demo": true,
+          "href": "local://documents/2"
+        },
+        "document-3": {
+          "title": "Section E Supplemental Information - Stormwater Management System (demo excerpt)",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "other",
+          "observatory:retrieved_at": "2026-12-14T04:40:50+00:00",
+          "observatory:sha256": "6e7c61b7b64cdcffdcd9dc11f82307dc7478d1bd9add4f764650f926a861c385",
+          "observatory:is_demo": true,
+          "href": "local://documents/3"
+        },
+        "document-4": {
+          "title": "Geotechnical Site Exploration Summary - UF Surge Area (demo excerpt, truncated)",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "other",
+          "observatory:retrieved_at": "2026-12-14T04:40:50+00:00",
+          "observatory:sha256": "5afba87ab0032211ad0b31e5a0b706deb83e6ecd05cbdf2d2f1513f7880fe8df",
+          "observatory:is_demo": true,
+          "href": "local://documents/4"
+        },
+        "document-5": {
+          "title": "Request for Additional Information (RAI) - 15570-92 (demo excerpt)",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "rai_letter",
+          "observatory:retrieved_at": "2026-12-14T04:40:50+00:00",
+          "observatory:sha256": "f6e49e0feb88a4114310ee22024d660455c3a6084b1a9351d97b82a0913b3bc4",
+          "observatory:is_demo": true,
+          "href": "local://documents/5"
+        },
+        "document-6": {
+          "title": "DHR Review email - 15570-92 (demo excerpt)",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "administrative",
+          "observatory:retrieved_at": "2026-12-14T04:40:50+00:00",
+          "observatory:sha256": "858af150641034a03952631063fcf254c3f0b5d32897e9c29286f336cbb74b6e",
+          "observatory:is_demo": true,
+          "href": "local://documents/6"
+        },
+        "document-7": {
+          "title": "District partial RAI response determination - 15570-92 (demo excerpt)",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "rai_letter",
+          "observatory:retrieved_at": "2026-12-14T04:40:50+00:00",
+          "observatory:sha256": "e4b5e403fa60395c08b1a57d046c6922b0148ae1fc75402cc1aad4ed9b8c4982",
+          "observatory:is_demo": true,
+          "href": "local://documents/7"
+        },
+        "document-8": {
+          "title": "District letter re public comments - 15570-92 (demo excerpt)",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "administrative",
+          "observatory:retrieved_at": "2026-12-14T04:40:50+00:00",
+          "observatory:sha256": "de1708f969434266c97577d38b3a13dfeaa2e0d73534fc0c5b4cd004f231e64f",
+          "observatory:is_demo": true,
+          "href": "local://documents/8"
+        },
+        "document-9": {
+          "title": "Fee Receipt P135132 - Application Fee 15570-92 (demo excerpt)",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "fee_receipt",
+          "observatory:retrieved_at": "2026-12-14T04:40:50+00:00",
+          "observatory:sha256": "c8244aefac4486e1616064df937b5fb45dd93540c6ade63f846be2c720985989",
+          "observatory:is_demo": true,
+          "href": "local://documents/9"
+        },
+        "document-10": {
+          "title": "Petition for Administrative Hearing - Permit No. 15570-92 (demo excerpt)",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "other",
+          "observatory:retrieved_at": "2026-12-14T04:40:50+00:00",
+          "observatory:sha256": "431b69b3ff0ac9a53caaef00c9c60dd34dbe984f45a7fee7009437d6308d1c62",
+          "observatory:is_demo": true,
+          "href": "local://documents/10"
+        },
+        "document-11": {
+          "title": "[8599881] Signatures",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "f741a5206d46b650520b4519aea2a668350e517ff08b7c8e564978d966aef012",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8599881"
+        },
+        "document-12": {
+          "title": "[8599877] Map",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "2606c0465e1968914a4081637288fe6cd74e50bbfae9423be21207017536d90a",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8599877"
+        },
+        "document-13": {
+          "title": "[8599880] Bound Reports:2",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "754773132528cf1adca725039cc95a5e01ac048903b6c546d9924fbf7044564f",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8599880"
+        },
+        "document-14": {
+          "title": "[8599879] Bound Reports",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "9a870c0e32baf35771f6de191116e40ece057fe1d1793186cc58fbe172fa863e",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8599879"
+        },
+        "document-15": {
+          "title": "[8599878] Additional Material",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "6b2d970b08821c933d7f50e0d9220d5f8005b61e0d798dce567574725a5ea35f",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8599878"
+        },
+        "document-16": {
+          "title": "[8599884] Application",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "f77b0068490a31785706cd0ff56ab44392f02424e94d25ec364e5675e48dac46",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8599884"
+        },
+        "document-17": {
+          "title": "[8599882] Plans",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "plans",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "420d910a087bbf6f41d309c398e7ae833bd7948664584507d430ce86836f99f9",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8599882"
+        },
+        "document-18": {
+          "title": "[8599883] Plans:2",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "plans",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "a2dfbbd745ec085617eabdc9d1de0d330ab9cb7baf996f5cd7317e77c6a986b5",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8599883"
+        },
+        "document-19": {
+          "title": "[8625932] External Government Correspondence (DHR) :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "5f54430e528d9facf5eba31bd1fba349a0ef026447c94928f15d056e6ea133ca",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8625932"
+        },
+        "document-20": {
+          "title": "[8627901] Pending Application Correspondence :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "4ca56c1e1abc73aee97e30c575bd6e97110cfd95a74abbec98e2dfd6b4d2525a",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8627901"
+        },
+        "document-21": {
+          "title": "[8627909] Pending Application Correspondence :: Supporting Document",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "be227efa9b9cefc20b999356f6646465b227700aa1d3f5c8c0a07b8f535e1280",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8627909"
+        },
+        "document-22": {
+          "title": "[8632033] External Government Correspondence (DHR) :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "59cd8393fea781496b33c4728ffa388b7b48b51b890ca7c1222ae771d719097d",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8632033"
+        },
+        "document-23": {
+          "title": "[8632032] External Government Correspondence (DHR) :: Supporting Document",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "d2bbc1b6a78f9218505b952fac35c32469a9415fc4dfd7cb87082f9e67959cec",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8632032"
+        },
+        "document-24": {
+          "title": "[8632796] Pending Application Correspondence :: Supporting Document",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "29aef10cc68a15f088e99d9fe03b8ffe2aac3e46bef1bf3ef0386cbd9bcdb14b",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8632796"
+        },
+        "document-25": {
+          "title": "[8632795] Pending Application Correspondence :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "a8b3f207cf692d64c1a741f7d6c44003a05d9027d971836635d791b756a47fca",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8632795"
+        },
+        "document-26": {
+          "title": "[8666162] Pending Application Correspondence :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "77e183f9952b31d12c609ec1b3630381d39de04289ec8dfdd1e834a6a346f6c3",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8666162"
+        },
+        "document-27": {
+          "title": "[8702123] RAI 90-day Warning Notice :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "rai_letter",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "c4f25720dffe4e5a581c872618865210c8344935eaeb961d2bf6364b47c4147c",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8702123"
+        },
+        "document-28": {
+          "title": "[8703683] Pending Application Correspondence :: Calculations",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "8053040f2c3874c8efbabc79f714ab984949d2e3ef33f1ab6c91994c2cfe4223",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8703683"
+        },
+        "document-29": {
+          "title": "[8703682] Pending Application Correspondence :: Bound Reports",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "2917cc05d6bd9435d773b5246cfbd24cff1136808bba738bd9673455a3fdf51e",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8703682"
+        },
+        "document-30": {
+          "title": "[8703680] Pending Application Correspondence :: Bound Reports",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "11765b59180e53be0f2f5471918fe5401185f18b02c7cddf80d27cc18b8b9e99",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8703680"
+        },
+        "document-31": {
+          "title": "[8703679] Pending Application Correspondence :: Bound Reports",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "2fa45af5239dcf4afb5710ce2bfe03af7cc08324f1be1558ebf6f533c3577ab9",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8703679"
+        },
+        "document-32": {
+          "title": "[8703677] Pending Application Correspondence :: Additional Material",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "36624c4beef87951db99f4bc9982e9157f79f74c4fb7f41cfac0e679fe32fa4c",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8703677"
+        },
+        "document-33": {
+          "title": "[8703681] Pending Application Correspondence",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "1dfd34196e2b9a17f06a6a784a8e7c5942240454e8d1aff655d4a6c4cdbcaff3",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8703681"
+        },
+        "document-34": {
+          "title": "[8703676] Pending Application Correspondence :: Signatures",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "dc86acf667f05dbd015183d44bfc6cd6c452d202016cd5ed3c41cb2584102676",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8703676"
+        },
+        "document-35": {
+          "title": "[8703678] Pending Application Correspondence :: Operational and Maintenance Documents",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "6d8d3244de5e86c7d79a583c5013683cec0721a1d24b3136cdc391b9320ab17e",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8703678"
+        },
+        "document-36": {
+          "title": "[8703684] Pending Application Correspondence :: Original Signed and Sealed Plans",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "plans",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "2b2929abbcc3351e3a2466a223037f024aee25a82a67fb63417d1f17934b0a2d",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8703684"
+        },
+        "document-37": {
+          "title": "[8703685] Pending Application Correspondence :: Original Signed and Sealed Plans",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "plans",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "187af3ef2d800b7dea8024c16b94fe9d25ce7614273d19ca95f50cc920337399",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8703685"
+        },
+        "document-38": {
+          "title": "[8724612] Letter of Objection :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "cc0efb5690c9e0bfcc71b0d6c438b24c37773a5fa7eb56146e2764f8998588bc",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8724612"
+        },
+        "document-39": {
+          "title": "[8730695] Letter of Objection :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "9420f097acd7e2ffe9f2953be97a348fbac8e91c25e3656097a090c9d66d3714",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8730695"
+        },
+        "document-40": {
+          "title": "[8731557] Partial RAI Response Comments :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "8323f17fa74d6540a62a8f95ba63c81c39c4a0cd9c6a09d3143b2a13c2709cf0",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8731557"
+        },
+        "document-41": {
+          "title": "[8730729] Letter of Objection :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "6a104d8589f689a470eb5440f354e5f4547a51901412553e65d518751204bd12",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8730729"
+        },
+        "document-42": {
+          "title": "[8730782] Letter of Objection :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "36cc271fefab62df6de66e0256915af656c941d1734be3146fa69904533468c0",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8730782"
+        },
+        "document-43": {
+          "title": "[8736009] Letter of Objection :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "bff51ab1652672e8911e3afde07dfd39b38e5d3681cd235914589392c333c3db",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8736009"
+        },
+        "document-44": {
+          "title": "[8746381] External Government Correspondence (DHR) :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "c62c6d6333b1916716b1d5c12877fedc0fcb279540f00b39b72f0e24d9b973d2",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8746381"
+        },
+        "document-45": {
+          "title": "[8746380] External Government Correspondence (DHR) :: Supporting Document",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "04f52c61a0937e25fa0c4cd33167217f5dd0d2daa6422f78735fa4915b32ef39",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8746380"
+        },
+        "document-46": {
+          "title": "[8757143] Letter of Objection - Response :: Supporting Document",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "bf5ce0fb74df345ff84a343e5aad1694151dffbd96725d97c2fa84bed640a1c5",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8757143"
+        },
+        "document-47": {
+          "title": "[8757142] Letter of Objection - Response :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "f7403b2891c1d824c1ba239be4496a1eade85de86d24ed2cadc51f568b23a566",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8757142"
+        },
+        "document-48": {
+          "title": "[8757416] Letter of Objection - Response :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "c0c81d12de60fded79fceb2aa1809ffceeb71ac01529d1bf0db340100f864a61",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8757416"
+        },
+        "document-49": {
+          "title": "[8757412] Letter of Objection - Response :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "261868f178babd300a039085b222a619d5e794a56b45e4235f64b37500b1b7da",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8757412"
+        },
+        "document-50": {
+          "title": "[8757407] Letter of Objection - Response :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "04515e9ab4957c3eee05170078a3fd1d2e4174c993fc695b33f279fa29e2b2ae",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8757407"
+        },
+        "document-51": {
+          "title": "[8757419] Letter of Objection - Response :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "f05bb8ccda6f97393afa6845e4122bcf1b5bc869b185ff89fda5e9710c0105a4",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8757419"
+        },
+        "document-52": {
+          "title": "[8757420] Letter of Objection - Response :: Supporting Document",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "d19be4d74b7e985689f3377633c639ce00e62ae30ae7c9717fa3735507ef7092",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8757420"
+        },
+        "document-53": {
+          "title": "[8757418] Letter of Objection - Response :: Supporting Document",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "c8768377ac55769c7bebbf39b55041dabf540694f6d4e8f5653b040d7f4e0f05",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8757418"
+        },
+        "document-54": {
+          "title": "[8757413] Letter of Objection - Response :: Supporting Document",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "3e229c5d1abe61da9bddb12d4c14a0ed35551ca487d14164ebcce118d8ae6a59",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8757413"
+        },
+        "document-55": {
+          "title": "[8757410] Letter of Objection - Response :: Supporting Document",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "6c611e9b40a93d4e5c4c8419a9d23c2962224180182b1b7f270da11982b56034",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8757410"
+        },
+        "document-56": {
+          "title": "[8778896] Letter of Objection :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "acb4f66ae8c77c8c2585dd03aa84d4fe2538cb95c8b4250a8ba568f2aadb19e5",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8778896"
+        },
+        "document-57": {
+          "title": "[8779226] Letter of Objection :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "07c1982303eb2b8464352b5271206d025ae7228769f6b9a73b0e1eb578a075e8",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8779226"
+        },
+        "document-58": {
+          "title": "[8809201] Pending Application Correspondence :: Bound Reports",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "dea9e651a981e8c02f75d7d1c4d89e70154c4a9d2724548256045ece9f9e3c99",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8809201"
+        },
+        "document-59": {
+          "title": "[8842315] Letter of Objection - Response :: Supporting Document",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "0bc876d4b960b715cebff2f35cee1501a339720bfc7c80be03a4af0844a2e3c9",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8842315"
+        },
+        "document-60": {
+          "title": "[8842326] Letter of Objection - Response :: Supporting Document",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "4648386969884343868c3c0f4811253758e4a834b37cf6c52876d39db2c352a2",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8842326"
+        },
+        "document-61": {
+          "title": "[8842313] Letter of Objection - Response :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "2a60df018d5829efbdbf91dcae8cdfbd5e2bc2d491e599aa039dae9900c581ef",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8842313"
+        },
+        "document-62": {
+          "title": "[8842325] Letter of Objection - Response :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "8d278c977a680ee06b581340ff51a4898277ae9eb780cb79956ca7680ab249c0",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8842325"
+        },
+        "document-63": {
+          "title": "[8857331] ACOE 401 WQ Certification Notice :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "d89342d5a4b9d192c18243f34cf3dab03d1b382271883acdc4d3710c8e337f73",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8857331"
+        },
+        "document-64": {
+          "title": "[8879265] Petition for Administrative Hearing :: Supporting Document",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "69bc42e0d1c0fa917061a5d915d0e5ae017251b04b80864419b253ba67609acb",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8879265"
+        },
+        "document-65": {
+          "title": "[8922260] Pending Application Correspondence :: Additional Material",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "5c2534df68bcd08a6031ed68629a0049d11e371075782da4f590b424dc44165f",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8922260"
+        },
+        "document-66": {
+          "title": "[9001750] Pending Application Correspondence :: Supporting Document",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "5f9185922e4ddaf292a6c8ad8500c1d75e612e47cdec93c2db345517a94643e4",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_9001750"
+        },
+        "document-67": {
+          "title": "[9001751] Pending Application Correspondence :: Supporting Document",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "34c5042719579d4cef394d68303ef7aa95ed95eb262d97372bb6b64c12e105ab",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_9001751"
+        },
+        "document-68": {
+          "title": "[8629801] RAI :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "rai_letter",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "216568e713a56cfe0c08e1e7bb2cde99aa681b99c95a199b753d09bdd6826c63",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8629801"
+        },
+        "document-69": {
+          "title": "[8629802] RAI :: Supporting Document",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "rai_letter",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "4997e946726878e8917c8dc502d1bc55b070d59cfa88013019cecf25f1e9624d",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8629802"
+        },
+        "document-70": {
+          "title": "[8703674] RAI Response - Partial :: Additional Material",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "b60fc6a146e0b88f0e588194f378dccdc36241b4a2f2fc02b3a7ed47434f7946",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8703674"
+        },
+        "document-71": {
+          "title": "[8798923] RAI Response - Partial :: Additional Material",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "168958ddbd5fef5deb67ccc20ff9ff55d0ced8e03604488990384102e16b0093",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8798923"
+        },
+        "document-72": {
+          "title": "[8798924] RAI Response - Partial :: Additional Material",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "e7e8b13b28ff180c733cc9ba94a2f077fbbad9b5b3dd65f956a51b72e9a98588",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8798924"
+        },
+        "document-73": {
+          "title": "[8798922] RAI Response - Partial :: Bound Reports",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "aa519ce9403cb17ec863222da7caaf309cfbad38e45cc4b7a64ff2b81c9c68b0",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8798922"
+        },
+        "document-74": {
+          "title": "[8798921] RAI Response - Partial :: Plans",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "plans",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "9357d6d628adb824ec7a3510fbc7eae2d0158e9e1537d083a13b9412a59546c7",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8798921"
+        },
+        "document-75": {
+          "title": "[8817752] RAI Response :: Fee Receipt",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "fee_receipt",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "27937a5e2c6ccec1bf42f1484802f74cd655d3fed024343ab453b72897369cc9",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8817752"
+        },
+        "document-76": {
+          "title": "[8601557] Notice of Receipt - Wetland Impacts :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "administrative",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "0b9f5d265d3900d24f0f06f8b18285705e690fe7a3342a5515326ebb0b9450f2",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8601557"
+        },
+        "document-77": {
+          "title": "[8601559] Notice of Receipt - Wetland Impacts :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "administrative",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "cfee4073f653fa4d0497527c1eb1d1e7e39b7cc13294b12aa0c0a00d6d3c5ed7",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8601559"
+        },
+        "document-78": {
+          "title": "[8601558] Notice of Receipt - Wetland Impacts :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "administrative",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "64b8849d7e9828c9297a56d38e63289e352994db7a109051859071aab2ce255a",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8601558"
+        },
+        "document-79": {
+          "title": "[8857365] Objector/Interested Parties - Decision :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "be136f9041d200e86586afb68e1e6c385b3acc49aa8de7de447886fdbedcaebd",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8857365"
+        },
+        "document-80": {
+          "title": "[8857366] Objector/Interested Parties - Decision :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "1deeeaa430d541aa7b8958efa340aa4df4caf67c515b530f5f25f36d7ba24f52",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8857366"
+        },
+        "document-81": {
+          "title": "[8857364] Objector/Interested Parties - Decision :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "d2c619e8efccbb3297ad2eb833c7c55f70558c4829fa9f778426f8b23a8dc3ae",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8857364"
+        },
+        "document-82": {
+          "title": "[8857363] Objector/Interested Parties - Decision :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "f017566072a108c155383c2671dd2fdfc9f333e54f6c7c67592df51c775dc01e",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8857363"
+        },
+        "document-83": {
+          "title": "[8857361] Objector/Interested Parties - Decision :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "6c1b69634fb8b81758087db9b9a08cd14665ed6e67b6b0e5e04fa3ec6c525e4b",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8857361"
+        },
+        "document-84": {
+          "title": "[8857360] Objector/Interested Parties - Decision :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "e662373556689eb782663bc9e29fab61eccd509353155b00f0b8bb8e7810a9aa",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8857360"
+        },
+        "document-85": {
+          "title": "[8857362] Objector/Interested Parties - Decision :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "f28fb4ddc6b5632b037262e56b18593c8ddc8ae77c7581b25e2c5972a958ee9f",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8857362"
+        },
+        "document-86": {
+          "title": "[8857399] Permit :: Supporting Document",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "84d87596e8420a909ee79694e413ab87e09ee09f8bb1264633c8713e18f2d393",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8857399"
+        },
+        "document-87": {
+          "title": "[8857396] Permit :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "37c4bb61b4f55de596d241eb93bc5996e53177c7fa27766bdcffb6307815f5a7",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8857396"
+        },
+        "document-88": {
+          "title": "[8703678] Pending Application Correspondence :: Operational and Maintenance Documents",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "2f20ae7fe7a115bb2876c5c0bbbe7ca24b466a9ded12c0f25fa43dba552b034f",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8703678"
+        },
+        "document-89": {
+          "title": "[8798922] RAI Response - Partial :: Bound Reports",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "1ae5a607b77a5da0fe90fc5cfe362a1385c25920dfb1d56bcffa1e84c7dc483b",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8798922"
+        },
+        "document-90": {
+          "title": "[8798921] RAI Response - Partial :: Plans",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "plans",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.860028+00:00",
+          "observatory:sha256": "5944c5fa0cf445ca9822977495b1d596c94bbb9a733da00299c8c2c8f5e2c101",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8798921"
+        }
+      },
+      "links": []
+    },
+    {
+      "type": "Feature",
+      "stac_version": "1.0.0",
+      "id": "SJRWMD-15570-97",
+      "geometry": null,
+      "bbox": null,
+      "properties": {
+        "datetime": "2026-12-14T04:59:33+00:00",
+        "permit:agency": "SJRWMD",
+        "permit:status": "permitted - no TSR posted in Dec 2026 public portal corpus",
+        "permit:county": null,
+        "observatory:line": "regulatory-records",
+        "observatory:method": "permit_intel heuristic extraction over public agency records; confidence labeled per record; human verification required before operational use",
+        "observatory:source": "https://permitting.sjrwmd.com/restapi/api/custom/search/prmtDocs/0/15570/97/0/0",
+        "observatory:is_demo": false,
+        "observatory:provenance_status": "live_only",
+        "observatory:demo_document_count": 0,
+        "observatory:live_document_count": 23,
+        "observatory:rai_item_count": 0,
+        "observatory:permit_is_demo_flag": true,
+        "observatory:has_coordinates": false,
+        "observatory:coordinate_note": "no coordinates recorded and no verified public coordinate source ingested yet; geometry is null rather than invented",
+        "observatory:license": "UNDECIDED"
+      },
+      "assets": {
+        "document-91": {
+          "title": "[8657316] Additional Material",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.861716+00:00",
+          "observatory:sha256": "02a23e5ecd637330f80199c616275ea3f21665e4bdccbc4c302862d59fd4d69b",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8657316"
+        },
+        "document-92": {
+          "title": "[8657320] Plans:2",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "plans",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.861716+00:00",
+          "observatory:sha256": "f7c3697de9e880317a1c5e6665681f1ab974c51d8fdf5f645f37f01f3621cee6",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8657320"
+        },
+        "document-93": {
+          "title": "[8657319] Plans",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "plans",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.861716+00:00",
+          "observatory:sha256": "0a356fa1cffe39acee889a842d9c0f6bb640a1ef0046c65c797a882e3e321bb7",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8657319"
+        },
+        "document-94": {
+          "title": "[8657318] Signatures",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.861716+00:00",
+          "observatory:sha256": "f66dcd55707934eb030a3636cf2737f1a2032b65ce5f84a536dc91d3a41cd935",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8657318"
+        },
+        "document-95": {
+          "title": "[8657317] Bound Reports",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.861716+00:00",
+          "observatory:sha256": "8eb21277c9b5067bea3a5cf67925e7993202bf4be6c4cdfd3c2dd03c7c83105f",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8657317"
+        },
+        "document-96": {
+          "title": "[8657321] Application",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.861716+00:00",
+          "observatory:sha256": "a9bc58931200383ad117cf508e51253ced9c7712bd6c29f6e07a2a1df21fc421",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8657321"
+        },
+        "document-97": {
+          "title": "[8657314] Map",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.861716+00:00",
+          "observatory:sha256": "15e9302ac349e5336c737465ce420819c6948194f75631c1e46eccf2e25e0752",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8657314"
+        },
+        "document-98": {
+          "title": "[8657315] Map:2",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.861716+00:00",
+          "observatory:sha256": "be45f73a0fc38ba07c96b3e41747361313e7d37458437a35e02c74612c485f96",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8657315"
+        },
+        "document-99": {
+          "title": "[8657360] Pending Application Correspondence :: Plans",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "plans",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.861716+00:00",
+          "observatory:sha256": "62cc9d70600b3795b696799357894352b7fc5a184832694de94191d83832cd5e",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8657360"
+        },
+        "document-100": {
+          "title": "[8657391] Pending Application Correspondence :: Calculations",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.861716+00:00",
+          "observatory:sha256": "960e8400ed13b541973e23420125e1a781bc32c5e992f005dc09f046881d5736",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8657391"
+        },
+        "document-101": {
+          "title": "[8657416] Pending Application Correspondence :: Signed and Sealed Document",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.861716+00:00",
+          "observatory:sha256": "a76cc7b4164779da37fac036882a6e7f1a68a835da78153490935cd2e4edf733",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8657416"
+        },
+        "document-102": {
+          "title": "[8662356] Pending Application Correspondence :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.861716+00:00",
+          "observatory:sha256": "7263ece8fa11f35ff8ceeed749f2e7c3dde3abbf38f831613c47c12f93b6b39e",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8662356"
+        },
+        "document-103": {
+          "title": "[8662357] Pending Application Correspondence :: Map",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.861716+00:00",
+          "observatory:sha256": "cd13dab33f458c64f6b5777497ac238d009add65d533b915eca509eb827dc499",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8662357"
+        },
+        "document-104": {
+          "title": "[8665174] RAI :: Supporting Document",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "rai_letter",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.861716+00:00",
+          "observatory:sha256": "f1bcb7103218772ccd4bf5a2d3b8656bbe0bf800c0552b99e5971af09b008330",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8665174"
+        },
+        "document-105": {
+          "title": "[8665171] RAI :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "rai_letter",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.861716+00:00",
+          "observatory:sha256": "487a15b1019d57199178bcb2b3551f02263fee46d34876df5338fe6a61780a68",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8665171"
+        },
+        "document-106": {
+          "title": "[8665331] RAI Response :: Fee Receipt",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "fee_receipt",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.861716+00:00",
+          "observatory:sha256": "28f78df5fa6947135df9ffe08753b5f3b122ed9839e80c7fce138403d900f948",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8665331"
+        },
+        "document-107": {
+          "title": "[8925304] Notice of Action Affidavit :: Supporting Document",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.861716+00:00",
+          "observatory:sha256": "bd31b13412826a91a9104ff33e02df68dc9a3a7c3ffe75b3f3a03203f8dbbe0b",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&Rendition=Web&dDocName=EREG_8925304"
+        },
+        "document-108": {
+          "title": "[8925305] Notice of Action Affidavit :: Supporting Document",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.861716+00:00",
+          "observatory:sha256": "30a1f7f0dd69fa627bab57be95385e008c4023db36f35d3e1bbb66f82db985ea",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8925305"
+        },
+        "document-109": {
+          "title": "[8666234] Permit :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.861716+00:00",
+          "observatory:sha256": "c0b962d7f01659d111c787145aae9ecefa3cc99043a2e926e5b34305e93dbaca",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8666234"
+        },
+        "document-110": {
+          "title": "[8666236] Permit :: Supporting Document",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.861716+00:00",
+          "observatory:sha256": "2e5f34b2437be2cfe558486cfc022daad5ea4cc43128be7cf44a3452ee492172",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8666236"
+        },
+        "document-111": {
+          "title": "[8657317] Bound Reports",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.861716+00:00",
+          "observatory:sha256": "a44afc133159cdfc3ef6e7650f4cda37e86f82e8066da7e6b549f16688e9c2b5",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8657317"
+        },
+        "document-112": {
+          "title": "[8657319] Plans",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "plans",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.861716+00:00",
+          "observatory:sha256": "2f865af58c7a681fa3d61cfb707fe1269757c81ca61f44737f22f3c2f2feb085",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8657319"
+        },
+        "document-113": {
+          "title": "[8657360] Pending Application Correspondence :: Plans",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "plans",
+          "observatory:retrieved_at": "2026-12-14T04:21:45.861716+00:00",
+          "observatory:sha256": "da90aa62658669739e6e89573d7af492c7b10b09cc6f2b00d4ff0b52a8daeaf0",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/apps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_8657360"
+        }
+      },
+      "links": []
+    },
+    {
+      "type": "Feature",
+      "stac_version": "1.0.0",
+      "id": "SRWMD-ERP-075-255794-1",
+      "geometry": null,
+      "bbox": null,
+      "properties": {
+        "datetime": "2026-12-14T04:59:35+00:00",
+        "permit:agency": "SRWMD",
+        "permit:status": null,
+        "permit:county": null,
+        "observatory:line": "regulatory-records",
+        "observatory:method": "permit_intel heuristic extraction over public agency records; confidence labeled per record; human verification required before operational use",
+        "observatory:source": "https://permitting.sjrwmd.com/restapi-sr/api/custom/search/prmtDocs/0/255794/1/0/0",
+        "observatory:is_demo": false,
+        "observatory:provenance_status": "live_only",
+        "observatory:demo_document_count": 0,
+        "observatory:live_document_count": 11,
+        "observatory:rai_item_count": 0,
+        "observatory:permit_is_demo_flag": false,
+        "observatory:has_coordinates": false,
+        "observatory:coordinate_note": "no coordinates recorded and no verified public coordinate source ingested yet; geometry is null rather than invented",
+        "observatory:license": "UNDECIDED"
+      },
+      "assets": {
+        "document-211": {
+          "title": "[527888] Application",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:59:35+00:00",
+          "observatory:sha256": "e815d289ac675142f064d3676e6f63f44ed58ac78f1d2ed3269ddcaf9eba8d5a",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/srapps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_527888"
+        },
+        "document-212": {
+          "title": "[527886] Calculations",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:59:35+00:00",
+          "observatory:sha256": "799bc0eab9efbcee7b9c6999155fbe46335b5fab085356dd80c001eb2f6c9666",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/srapps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_527886"
+        },
+        "document-213": {
+          "title": "[527884] Bound Reports",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:59:35+00:00",
+          "observatory:sha256": "9d0aac2564389950a038db0c096c1c0524ca28f3989172e3c6d20f931e4473f7",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/srapps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_527884"
+        },
+        "document-214": {
+          "title": "[527881] Signatures",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:59:35+00:00",
+          "observatory:sha256": "7ba2e1b567f01cb972856e25d35480c42403522044dc256f1f2961c97429e077",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/srapps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_527881"
+        },
+        "document-215": {
+          "title": "[527885] Signatures:2",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:59:35+00:00",
+          "observatory:sha256": "a0e85f8b0507cb2b99db05a808617e0c116002dcbaa72db7c208dd3976854621",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/srapps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_527885"
+        },
+        "document-216": {
+          "title": "[527882] Operational and Maintenance Documents",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:59:35+00:00",
+          "observatory:sha256": "457bdd23b651915a0115e06189417debf143ed304bd632ffd2839fc916277290",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/srapps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_527882"
+        },
+        "document-217": {
+          "title": "[527887] Plans",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "plans",
+          "observatory:retrieved_at": "2026-12-14T04:59:35+00:00",
+          "observatory:sha256": "51adbfadba8d1979b9ccf1a36e01c757bf7ef05bf272172c474ffa2e64162e83",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/srapps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_527887"
+        },
+        "document-218": {
+          "title": "[527883] Operational and Maintenance Documents:2",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:59:35+00:00",
+          "observatory:sha256": "459fb71efd2ba9019b9b5319d067799a19a070c1c3285633d44a25fd60e1f6df",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/srapps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_527883"
+        },
+        "document-219": {
+          "title": "[531983] Agency Correspondence - Outside Agency Comments :: Supporting Document",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "unknown",
+          "observatory:retrieved_at": "2026-12-14T04:59:35+00:00",
+          "observatory:sha256": "a30816b6a5c2c93a75775e78a7a18823fac2a6101708eb9065b5d088d687bd65",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/srapps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_531983"
+        },
+        "document-220": {
+          "title": "[530150] RAI :: Main/Cover Letter",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "rai_letter",
+          "observatory:retrieved_at": "2026-12-14T04:59:35+00:00",
+          "observatory:sha256": "5be58e8b9e5c3acad415be26169a544a30f8a66f75c4c8c4db2f113dc2d80402",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/srapps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_530150"
+        },
+        "document-221": {
+          "title": "[530151] RAI :: Supporting Document",
+          "roles": [
+            "source-record"
+          ],
+          "permit:classification": "rai_letter",
+          "observatory:retrieved_at": "2026-12-14T04:59:35+00:00",
+          "observatory:sha256": "62baad49ae32b6771036a2360e0266ebe3d982c682a7be3a98383c83cda75f5c",
+          "observatory:is_demo": false,
+          "href": "https://permitting.sjrwmd.com/srapps/idcplg?IdcService=GET_FILE&coreContentOnly=1&RevisionSelectionMethod=Latest&allowInterrupt=1&dDocName=EREG_530151"
+        }
+      },
+      "links": []
+    }
+  ],
+  "links": [],
+  "license_note": "UNDECIDED - pending owner decision on the open/commercial boundary; do not redistribute as open data",
+  "observatory:source": "Florida WMD public permit-metadata surfaces (per-district adapters; public agency records; document downloads not fetched where robots disallows) plus records already in the local database",
+  "observatory:sources": [
+    "https://geoweb.sfwmd.gov/agsext1/rest/services/Regulation_ApplicationPermits/EnvironmentalResourceApplications_RegPermitting/MapServer/16/query",
+    "https://permitting.sjrwmd.com/restapi-nw/api/custom/search/prmtDocs/0/333789/1/0/0",
+    "https://permitting.sjrwmd.com/restapi-sr/api/custom/search/prmtDocs/0/255794/1/0/0",
+    "https://permitting.sjrwmd.com/restapi/api/custom/search/prmtDocs/0/15570/104/0/0",
+    "https://permitting.sjrwmd.com/restapi/api/custom/search/prmtDocs/0/15570/92/0/0",
+    "https://permitting.sjrwmd.com/restapi/api/custom/search/prmtDocs/0/15570/97/0/0"
+  ],
+  "observatory:retrieval_dates": [
+    "2026-12-14"
+  ],
+  "observatory:retrieved_at_range": {
+    "earliest": "2026-12-14T04:21:45.860028+00:00",
+    "latest": "2026-12-14T04:59:41+00:00"
+  },
+  "observatory:method": "permit_intel heuristic extraction over public agency records; confidence labeled per record; human verification required before operational use; snapshot diff of document SHA-256 fingerprint and RAI-item status inventories against the previous snapshot",
+  "observatory:snapshot_date": "2026-12-14",
+  "observatory:snapshot_id": "2026-12-14",
+  "observatory:snapshot_revision": 1,
+  "observatory:generated_at_clamped": false,
+  "observatory:generated_at_note": "generated_at computed after collection and is at or after the latest retrieval timestamp contained in this snapshot",
+  "observatory:live": true,
+  "observatory:collection_status": "ok",
+  "observatory:collection_note": "live WMD permit-metadata collection (robots-checked, rate-limited, per-district adapters): 4 ok, 0 partial, 0 failed, 1 skipped-disabled of 5 watchlist entries",
+  "observatory:collection_failures": []
+}

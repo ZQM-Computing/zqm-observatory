@@ -1,0 +1,43 @@
+{
+ "_recorded": {
+  "endpoint": "https://geoweb.sfwmd.gov/agsext1/rest/services/Regulation_ApplicationPermits/EnvironmentalResourceApplications_RegPermitting/MapServer/16/query",
+  "method": "POST (form-encoded ArcGIS query operation)",
+  "where": "PERMIT_NO='49-116453-P'",
+  "retrieved_at": "2026-12-14T04:45:35+00:00",
+  "note": "Recorded live response, attributes trimmed to the fields the parser requests (applicant street address/postal/GlobalID/shape measures dropped). Public-record metadata only; geometry not requested. geoweb.sfwmd.gov/robots.txt returned HTTP 404 (no robots restrictions) on 2026-12-14."
+ },
+ "payload": {
+  "displayFieldName": "PROJECT_NAME",
+  "features": [
+   {
+    "attributes": {
+     "APP_NO": "260326-62786",
+     "PERMIT_NO": "49-116453-P",
+     "APP_PERMIT_NO": "260326-62786_49-116453-P",
+     "PROJECT_NAME": "Cross Prairie Parkway Extension from the C-31 Canal to Nolte",
+     "MostRecentApp": "260326-62786",
+     "AppType": "NEW",
+     "AppTypeDesc": "New",
+     "PermitFamily": "ERP",
+     "PermitSubFamilyDesc": "Individual",
+     "PermitType": "IND",
+     "ApplicantName": "Osceola County Board of County Commissioners",
+     "ApplicantCompanyName": "Medhat Hassan",
+     "AppStatus": "Resolved-Completed",
+     "PermitStatus": "Approved",
+     "LandUse": "Transportation",
+     "ProjectAcres": 43.32,
+     "PermitAcres": 43.32,
+     "AppReceivedDate": 1774929600000,
+     "AppFinalActionDate": 1796360400000,
+     "LegalCompDate": 1791518400000,
+     "IssueDate": 1796360400000,
+     "PermitExpirationDate": 1954126800000,
+     "City": "Kissimmee",
+     "State": "FL",
+     "Link": "https://www.sfwmd.gov/regpermitting"
+    }
+   }
+  ]
+ }
+}

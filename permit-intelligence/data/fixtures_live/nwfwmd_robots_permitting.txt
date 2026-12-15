@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /apps
+Disallow: /nwapps
+Disallow: /srapps
