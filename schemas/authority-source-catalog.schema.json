@@ -113,14 +113,16 @@
               "official_source_page_found",
               "official_endpoint_confirmed",
               "retired",
-              "rejected"
+              "rejected",
+              "user_supplied_candidate_not_verified"
             ]
           },
           "endpoint_status": {
             "enum": [
               "landing_page_only",
               "documented_or_visible_endpoint_not_runtime_tested",
-              "endpoint_runtime_tested"
+              "endpoint_runtime_tested",
+              "user_supplied_candidate_not_verified"
             ]
           },
           "rights_register_source_id": {
