@@ -11,7 +11,8 @@
       "authorization_reference": null,
       "approved_by": null,
       "authorization_expires_utc": null,
-      "personal_data_handling_authorized": false
+      "personal_data_handling_authorized": false,
+      "storage_encryption_verified": false
     },
     {
       "id": "fdep-open-data-erp-pa-layer",
@@ -22,7 +23,8 @@
       "authorization_reference": null,
       "approved_by": null,
       "authorization_expires_utc": null,
-      "personal_data_handling_authorized": false
+      "personal_data_handling_authorized": false,
+      "storage_encryption_verified": false
     },
     {
       "id": "fdep-open-data-erp-issued-permits-layer",
@@ -33,7 +35,8 @@
       "authorization_reference": null,
       "approved_by": null,
       "authorization_expires_utc": null,
-      "personal_data_handling_authorized": false
+      "personal_data_handling_authorized": false,
+      "storage_encryption_verified": false
     },
     {
       "id": "sjrwmd-erp-feature-layer",
@@ -44,7 +47,8 @@
       "authorization_reference": null,
       "approved_by": null,
       "authorization_expires_utc": null,
-      "personal_data_handling_authorized": false
+      "personal_data_handling_authorized": false,
+      "storage_encryption_verified": false
     }
   ]
 }
