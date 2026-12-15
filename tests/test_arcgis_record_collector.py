@@ -5,7 +5,7 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 from scripts.collect_arcgis_records import (
-    ALLOWED_ENDPOINTS, RequestPacer, collect, metadata_facts, retry_after_seconds, stable_batches, validate_authorization, validate_private_root, validate_source,
+    ALLOWED_ENDPOINTS, RequestPacer, build_where_clause, collect, metadata_facts, retry_after_seconds, stable_batches, validate_authorization, validate_private_root, validate_source,
 )
 
 
@@ -74,6 +74,20 @@ class ArcgisRecordCollectorTests(unittest.TestCase):
         facts = metadata_facts(payload, 19)
         self.assertEqual(facts["object_id_field"], "OBJECTID")
         self.assertEqual(facts["max_record_count"], 4000)
+
+    def test_sjrwmd_delta_query_uses_verified_field_and_overlap(self):
+        source = {"delta_field": "LAST_EDITED_DATE", "delta_overlap_seconds": 86400}
+        where, effective, overlap, field = build_where_clause(source, 1765756800000)
+        self.assertEqual(field, "LAST_EDITED_DATE")
+        self.assertEqual(overlap, 86400)
+        self.assertEqual(effective, 1765670400000)
+        self.assertIn("LAST_EDITED_DATE >= TIMESTAMP", where)
+
+    def test_delta_query_rejects_unverified_fields_and_invalid_overlap(self):
+        with self.assertRaisesRegex(ValueError, "no verified delta field"):
+            build_where_clause({}, 1765756800000)
+        with self.assertRaisesRegex(ValueError, "overlap"):
+            build_where_clause({"delta_field": "LAST_EDITED_DATE"}, 1765756800000, 604801)
 
     def test_request_pacer_enforces_minimum_interval(self):
         now = [0.0]
