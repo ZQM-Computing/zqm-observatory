@@ -34,6 +34,19 @@ class FdepPaReconciliationTests(unittest.TestCase):
         self.assertIn("PK_PROJECT", report["sources"][STATEWIDE_SOURCE]["field_profile"])
         self.assertNotIn("PP_PROJECT_ID", report["candidate_reconciliation"])
 
+    def test_config_records_source_pagination_and_identifier_field_type_differences(self):
+        config = load_config(ROOT / "config/fdep-pa-reconciliation.json")
+        statewide = config["sources"]["statewide_pa"]["metadata"]
+        erp = config["sources"]["erp_pa"]["metadata"]
+        self.assertEqual(statewide["max_record_count"], 4000)
+        self.assertEqual(erp["max_record_count"], 1000)
+        self.assertTrue(statewide["supports_pagination"])
+        self.assertTrue(erp["supports_pagination"])
+        self.assertFalse(statewide["has_attachments"])
+        self.assertFalse(erp["has_attachments"])
+        self.assertIn("length=8", statewide["candidate_key_field_types"]["AK_SITE"])
+        self.assertIn("length=30", erp["candidate_key_field_types"]["SITE_ID"])
+
     def test_invalid_config_fails_closed(self):
         with self.assertRaisesRegex(ValueError, "schema_version 1"):
             validate_config_object({"schema_version": 2})
