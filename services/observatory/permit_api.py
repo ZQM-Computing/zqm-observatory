@@ -63,19 +63,32 @@ class PermitReadStore:
             with closing(self._connect()) as conn:
                 row = conn.execute(
                     """
+                    WITH provenance AS (
+                        SELECT p.id,
+                               SUM(CASE WHEN d.is_demo = 1 THEN 1 ELSE 0 END) AS docs_demo,
+                               SUM(CASE WHEN d.is_demo = 0 THEN 1 ELSE 0 END) AS docs_live
+                        FROM permits p
+                        LEFT JOIN documents d ON d.permit_id = p.id
+                        GROUP BY p.id
+                    )
                     SELECT COUNT(*) AS total,
-                           SUM(CASE WHEN is_demo = 1 THEN 1 ELSE 0 END) AS demo,
-                           SUM(CASE WHEN is_demo = 0 THEN 1 ELSE 0 END) AS source_records,
-                           COUNT(DISTINCT NULLIF(agency, '')) AS agencies,
-                           COUNT(DISTINCT NULLIF(county, '')) AS counties,
-                           MAX(last_seen) AS latest_observation
-                    FROM permits
+                           SUM(CASE WHEN COALESCE(v.docs_demo, 0) > 0 AND COALESCE(v.docs_live, 0) = 0 THEN 1 ELSE 0 END) AS demo_only,
+                           SUM(CASE WHEN COALESCE(v.docs_live, 0) > 0 AND COALESCE(v.docs_demo, 0) = 0 THEN 1 ELSE 0 END) AS live_only,
+                           SUM(CASE WHEN COALESCE(v.docs_demo, 0) > 0 AND COALESCE(v.docs_live, 0) > 0 THEN 1 ELSE 0 END) AS mixed,
+                           SUM(CASE WHEN COALESCE(v.docs_demo, 0) = 0 AND COALESCE(v.docs_live, 0) = 0 THEN 1 ELSE 0 END) AS unknown,
+                           COUNT(DISTINCT NULLIF(p.agency, '')) AS agencies,
+                           COUNT(DISTINCT NULLIF(p.county, '')) AS counties,
+                           MAX(p.last_seen) AS latest_observation
+                    FROM permits p
+                    LEFT JOIN provenance v ON v.id = p.id
                     """
                 ).fetchone()
                 return {
                     "total_records": int(row["total"] or 0),
-                    "demo_records": int(row["demo"] or 0),
-                    "unreviewed_source_records": int(row["source_records"] or 0),
+                    "demo_only_records": int(row["demo_only"] or 0),
+                    "live_monitored_only_records": int(row["live_only"] or 0),
+                    "mixed_demo_and_live_records": int(row["mixed"] or 0),
+                    "provenance_unknown_records": int(row["unknown"] or 0),
                     "agency_count": int(row["agencies"] or 0),
                     "county_count": int(row["counties"] or 0),
                     "latest_observation": row["latest_observation"],
@@ -118,19 +131,37 @@ class PermitReadStore:
                 total = conn.execute("SELECT COUNT(*) FROM permits" + where, args).fetchone()[0]
                 rows = conn.execute(
                     """
-                    SELECT id, agency, permit_no, sequence, title, status, county,
-                           source_url, first_seen, last_seen, is_demo,
-                           CASE WHEN lat IS NOT NULL AND lon IS NOT NULL THEN 1 ELSE 0 END AS has_coordinates
-                    FROM permits
-                    """ + where + """
-                    ORDER BY COALESCE(last_seen, '') DESC, id ASC
+                    SELECT p.id, p.agency, p.permit_no, p.sequence, p.title, p.status, p.county,
+                           p.source_url, p.first_seen, p.last_seen,
+                           CASE WHEN p.lat IS NOT NULL AND p.lon IS NOT NULL THEN 1 ELSE 0 END AS has_coordinates,
+                           COALESCE(v.docs_demo, 0) AS docs_demo,
+                           COALESCE(v.docs_live, 0) AS docs_live
+                    FROM permits p
+                    LEFT JOIN (
+                        SELECT permit_id,
+                               SUM(CASE WHEN is_demo = 1 THEN 1 ELSE 0 END) AS docs_demo,
+                               SUM(CASE WHEN is_demo = 0 THEN 1 ELSE 0 END) AS docs_live
+                        FROM documents
+                        GROUP BY permit_id
+                    ) v ON v.permit_id = p.id
+                    """ + where.replace("agency", "p.agency").replace("county", "p.county").replace("status", "p.status") + """
+                    ORDER BY COALESCE(p.last_seen, '') DESC, p.id ASC
                     LIMIT ? OFFSET ?
                     """,
                     [*args, limit, offset],
                 ).fetchall()
                 items = []
                 for row in rows:
-                    is_demo = bool(row["is_demo"])
+                    docs_demo = int(row["docs_demo"] or 0)
+                    docs_live = int(row["docs_live"] or 0)
+                    if docs_demo and docs_live:
+                        data_status = "mixed_demo_and_live"
+                    elif docs_demo:
+                        data_status = "demo"
+                    elif docs_live:
+                        data_status = "live_monitored"
+                    else:
+                        data_status = "provenance_unknown"
                     items.append({
                         "id": row["id"],
                         "agency": row["agency"],
@@ -142,8 +173,7 @@ class PermitReadStore:
                         "source_url": safe_source_url(row["source_url"]),
                         "first_seen": row["first_seen"],
                         "last_seen": row["last_seen"],
-                        "is_demo": is_demo,
-                        "data_status": "demo" if is_demo else "unreviewed_source_record",
+                        "data_status": data_status,
                         "has_coordinates": bool(row["has_coordinates"]),
                         "location_review_status": "not_reviewed",
                         "publication_authorized": False,
