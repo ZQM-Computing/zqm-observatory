@@ -46,7 +46,8 @@ def validate_registry(data: dict[str, Any]) -> list[str]:
         errors.append("schema_version must be 1")
     if data.get("registry_id") != "florida-environmental-water-management":
         errors.append("unexpected registry_id")
-    if data.get("scope", {}).get("completeness_claim") != "none":
+    scope = data.get("scope")
+    if not isinstance(scope, dict) or scope.get("completeness_claim") != "none":
         errors.append("initial registry must not claim statewide completeness")
 
     authorities = data.get("authorities")
@@ -60,6 +61,12 @@ def validate_registry(data: dict[str, Any]) -> list[str]:
 
     authority_ids = [item.get("id") for item in authorities if isinstance(item, dict)]
     source_ids = [item.get("id") for item in sources if isinstance(item, dict)]
+    for index, item in enumerate(authorities):
+        if isinstance(item, dict) and (not isinstance(item.get("id"), str) or not item["id"].strip()):
+            errors.append(f"authority at index {index}: id is required")
+    for index, item in enumerate(sources):
+        if isinstance(item, dict) and (not isinstance(item.get("id"), str) or not item["id"].strip()):
+            errors.append(f"source at index {index}: id is required")
     if len(authority_ids) != len(set(authority_ids)):
         errors.append("authority ids must be unique")
     if len(source_ids) != len(set(source_ids)):
@@ -67,6 +74,9 @@ def validate_registry(data: dict[str, Any]) -> list[str]:
     authority_set = set(authority_ids)
 
     states = data.get("controlled_states", {})
+    if not isinstance(states, dict):
+        errors.append("controlled_states must be an object")
+        states = {}
     for source in sources:
         if not isinstance(source, dict):
             errors.append("each source_system must be an object")
@@ -113,7 +123,14 @@ def validate_registry(data: dict[str, Any]) -> list[str]:
         if not isinstance(evidence, list) or not evidence:
             errors.append(f"{aid}: at least one evidence_url is required")
 
-    for context in data.get("context_sources", []):
+    contexts = data.get("context_sources", [])
+    if not isinstance(contexts, list):
+        errors.append("context_sources must be an array")
+        contexts = []
+    for index, context in enumerate(contexts):
+        if not isinstance(context, dict):
+            errors.append(f"context source at index {index} must be an object")
+            continue
         if context.get("rights") != "unknown":
             errors.append(f"{context.get('id', '<missing-id>')}: context-source rights must remain unknown")
         if not str(context.get("url", "")).startswith("https://"):
@@ -123,13 +140,16 @@ def validate_registry(data: dict[str, Any]) -> list[str]:
 
 
 def coverage_summary(data: dict[str, Any]) -> dict[str, Any]:
-    sources = data.get("source_systems", [])
+    raw_sources = data.get("source_systems", [])
+    sources = [source for source in raw_sources if isinstance(source, dict)] if isinstance(raw_sources, list) else []
+    authorities = data.get("authorities", [])
+    contexts = data.get("context_sources", [])
     return {
         "registry_id": data.get("registry_id"),
         "reviewed_on": data.get("reviewed_on"),
-        "authority_count": len(data.get("authorities", [])),
-        "source_system_count": len(sources),
-        "context_source_count": len(data.get("context_sources", [])),
+        "authority_count": len(authorities) if isinstance(authorities, list) else 0,
+        "source_system_count": len(raw_sources) if isinstance(raw_sources, list) else 0,
+        "context_source_count": len(contexts) if isinstance(contexts, list) else 0,
         "integration_states": dict(sorted(Counter(s.get("integration") for s in sources).items())),
         "access_states": dict(sorted(Counter(s.get("access") for s in sources).items())),
         "coverage_states": dict(sorted(Counter(s.get("coverage") for s in sources).items())),
