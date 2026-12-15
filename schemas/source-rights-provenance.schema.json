@@ -343,7 +343,8 @@
             "public_display",
             "raw_redistribution",
             "derived_redistribution",
-            "commercial_use"
+            "commercial_use",
+            "spatial_join"
           ],
           "properties": {
             "automated_capture": {
@@ -389,6 +390,12 @@
               ]
             },
             "commercial_use": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "spatial_join": {
               "type": [
                 "boolean",
                 "null"
