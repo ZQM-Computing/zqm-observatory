@@ -3,14 +3,15 @@
 **Date:** 2026-12-15  
 **Repository:** https://github.com/ZQM-Computing/zqm-observatory.git  
 **Local path:** d:\zqm-computing\zqm-observatory  
-**Active branch:** developing/permit-intelligence (commit 36611f6, synced with origin/developing/permit-intelligence)  
+**Active branch:** developing/permit-intelligence (local HEAD, ahead 4, not pushed);  
+**main:** 93fae33 (PR #104, merged 2026-12-15T15:21:30Z)  
 **Scope:** All Observatory capability groups, including SIGINT (now in scope)
 
 ---
 
 ## 1. Executive Summary
 
-The local clone's active branch is fully synchronized with GitHub after `git fetch --all --prune` and a fast-forward of local `main`. GitHub has 27 remote heads and the clone has 27 remote-tracking refs; `origin/main` is `36e346c`, and the active branch `developing/permit-intelligence` at `36611f6` matches its remote exactly. Only `main` and `developing/permit-intelligence` exist as local branches; the other 25 remote branches are available as remote-tracking refs but not checked out. No stashes exist.
+The local clone was fetched and pruned, and local `main` was fast-forwarded to `origin/main` `93fae33` (PR #104, merged 2026-12-15T15:21:30Z). GitHub has 27 remote heads and the clone has 27 remote-tracking refs. The active branch `developing/permit-intelligence` is at local HEAD, ahead 4 (`359c3db`, `182e96f`, `b981dce`, and the summary commit) and not pushed; its remote is still `36611f6`. Only `main` and `developing/permit-intelligence` exist as local branches; the other 25 remote branches are available as remote-tracking refs but not checked out. No stashes exist.
 
 However, the repository is not a production system. It is a Stage 0 / working prototype containing eight tracked capability areas with highly uneven implementation maturity:
 
@@ -37,17 +38,19 @@ However, the repository is not a production system. It is a Stage 0 / working pr
 - Local branches are only `main` and `developing/permit-intelligence`. The
   other 25 remote branches are available as remote-tracking refs but are not
   checked out locally.
-- `origin/main` is `36e346c` (Merge PR #84, dependabot geopandas bump).
-  Local `main` was fast-forwarded from `e5985ad` to `36e346c` during this
-  review. It is now current.
-- `origin/developing/permit-intelligence` is `36611f6`. The active branch is
-  at the same commit and is fully synced.
+- `origin/main` is `93fae33` ("publish: complete Observatory system to main
+  (#104)"), merged 2026-12-15T15:21:30Z (137 files, 49,088 insertions, 3
+  deletions). Local `main` was fast-forwarded to it during this review.
+- `origin/developing/permit-intelligence` is `36611f6`. The active local
+  branch is local HEAD, ahead 4 (`359c3db`, `182e96f`, `b981dce`, and the summary commit) and not
+  pushed.
 - `main` is 0 commits behind `origin/main` after the fast-forward.
-- `developing/permit-intelligence` is 0 commits behind and 0 ahead of
+- `developing/permit-intelligence` is 0 commits behind but 3 ahead of
   `origin/developing/permit-intelligence`.
-- `main` and `origin/developing/permit-intelligence` differ by 1 commit: the
-  Permit Intelligence snapshot commit `36611f6` (126 files, 45,763 insertions).
-- No stashes exist. The working tree is clean except for seven untracked drafts:
+- `main` and the active branch differ by PR #104's 137-file publication plus
+  the three local commits; they are not the same line.
+- No stashes exist. The working tree is clean except for untracked review
+  drafts and local artifacts:
   `MASTER_SUMMARY_OF_FINDINGS.md`,
   `docs/exposure-classification-2026-12-15.md`,
   `docs/canonical-architecture-service-contracts.md`,
@@ -253,7 +256,7 @@ PR #93's blueprint mixes verified code (5 Florida adapters, classification engin
 
 ### 5.3 No data product has been published
 
-Despite complete governance machinery (source-rights register, release gates, validation scripts, attestation/checkpoint infrastructure), the root `data/` directory is intentionally empty and no product has passed the gate. `permit-intelligence/data` contains the demo and 2026-12-14 snapshot working data, but it has not been published. The first product must pass Stage 2 gates before `DATA-LICENSE` and publication can occur.
+Despite complete governance machinery (source-rights register, release gates, validation scripts, attestation/checkpoint infrastructure), the root `data/` directory is intentionally empty and no product has passed the gate. `permit-intelligence/data` contains the demo and 2026-12-14 snapshot working data. Before 2026-12-15 it had not been published; PR #104 then merged a 137-file snapshot and the Florida registry to `origin/main`. The merged snapshot manifest still records `license: UNDECIDED` and says not to redistribute as open data, so this is a source-control publication requiring a rights decision, not an approved open-data release or a deployment. The first product must pass Stage 2 gates before `DATA-LICENSE` and publication can occur.
 
 ### 5.4 Missing `docs/FULL_HISTORY.md`
 
@@ -268,8 +271,8 @@ Despite complete governance machinery (source-rights register, release gates, va
 2. **Remediate the six classification findings** — public page UNDECIDED data, demo fixture PII, synthetic `live` flags, incomplete demo provenance, page copy inconsistencies.
 3. **Resolve missing `docs/FULL_HISTORY.md`** referenced by `history.py`.
 4. **Establish canonical data models** — authority, source, permit, event, document, evidence. SIGINT needs its own source model (procurement posting, page change, hiring post, press release) distinct from permit records.
-5. **Local `main` is already fast-forwarded** to `36e346c` (`origin/main`)
-   during this review. No further merge is needed for `main`.
+5. **Local `main` is fast-forwarded** to `93fae33` (`origin/main`, PR #104)
+   during this review. No further fast-forward is needed for `main`.
 
 ### Phase B — SIGINT implementation (new, since SIGINT is in scope)
 
@@ -296,7 +299,7 @@ Despite complete governance machinery (source-rights register, release gates, va
 - **Create Phase A branch:** `git checkout -b phase-a-stabilization` from `developing/permit-intelligence`
 - **Commit or remove** the untracked exposure-classification file
 - **Draft SIGINT source model** alongside existing permit model
-- `main` is already current at `36e346c`; no further fast-forward needed.
+- `main` is current at `93fae33` (PR #104); the active branch is ahead 3 and not pushed.
 
 ---
 
@@ -342,7 +345,7 @@ check. A local copy can still be stale or incomplete.
 ## 10. Latest Local Work — Harvest and Monitor Ingest (2026-12-15)
 
 Commits `359c3db` and `182e96f` are on local
-`developing/permit-intelligence`; HEAD is `b1f082e` (ahead 3, not pushed).
+`developing/permit-intelligence`; HEAD is local (ahead 4, not pushed).
 
 - Added `permit_intel.harvest.run_harvest()`: walks every enabled
   watchlist entry, fetches through the existing collectors, ingests
@@ -361,20 +364,52 @@ Commits `359c3db` and `182e96f` are on local
 - Added `tests/test_harvest.py` (1 test): first run collects 10 documents,
   second run reports 0 new / 10 unchanged, and an unsupported SFWMD
   entry is recorded as a failed monitor row while SJRWMD still succeeds.
-  Full suite: 280 tests, 4.326s, OK.
+  Full suite: 280 tests, 4.133s, OK.
 
 Limits: offline fixtures only; live collection, adapter activation,
 deployment, and publication are not performed. `harvest` is a local
 monitor/ingest loop, not a production scheduler.
 
 - `docs/exposure-classification-2026-12-15.md` (346 lines) — present locally, not committed, not part of PR #93. Contains PII/remediation findings for demo fixtures, synthetic layer `live` flag bugs, and public page license-undecided violations.
-- `MASTER_SUMMARY_OF_FINDINGS.md` (379 lines) — this draft, not committed.
+- `MASTER_SUMMARY_OF_FINDINGS.md` (415 lines) — committed locally, not pushed.
 
 ### Test status
 
 - Permit Intelligence suite on `developing/permit-intelligence`
-  (`b1f082e`): **280 tests, 4.326s, OK**.
+  (local HEAD): **280 tests, 4.133s, OK**.
 - No live agency systems were contacted by the tests; the suite is offline.
 - PR #93 has no CI checks; PRs #90/#92/#89 have green relevant checks.
+
+## 11. Repository Status Update — 2026-12-15 15:25Z
+
+This section supersedes earlier statements about PR #94/#104 status and
+`origin/main`.
+
+- PR #94 ("feat: establish Florida authority and source coverage registry")
+  merged at 2026-12-15T09:10:45Z as squash commit `bbbedd0` (5 files,
+  1,935 insertions). It is in `origin/main`.
+- PR #104 ("publish: complete Observatory system to main") merged at
+  2026-12-15T15:21:30Z as `93fae33` (137 files, 49,088 insertions, 3
+  deletions). It added the permit-intelligence working set, the complete
+  system blueprint, and the Florida registry to main. The PR describes
+  itself as a source-control publication, not a production deployment.
+- `origin/main` still contains `https://www.nwfwm.com/` as the NWFWMD
+  evidence URL at `config/florida-authority-source-registry.json` line 548.
+  The local fix `a9a79b8` (URL -> `https://www.nwfwater.com/`, validator
+  hardening, regression tests) is not in `origin/main` and has not been
+  pushed. A follow-up PR is required for the URL and any remaining
+  validator edge cases.
+- PR #93 (blueprint) is still an open draft at `af80976`, base
+  `developing/permit-intelligence`; its CI is green (product-structure,
+  markdownlint, link check) but it is not merged and its head is not in
+  `origin/main`. It needs rebase/review after the PR #104 merge.
+- Local `developing/permit-intelligence` HEAD is local (ahead 4, not
+  pushed); local `main` is current at `93fae33`. `MASTER_SUMMARY_OF_FINDINGS.md`
+  is committed at local HEAD.
+- Critical follow-ups: (a) replace the NWFWMD URL on main and add a
+  regression test; (b) review the rights status of PR #104's public
+  inclusion of UNDECIDED-licensed snapshot data; (c) rebase/merge PR #93
+  after main updates; (d) this review performed no live collection, adapter
+  activation, production deployment, or public data publication.
 
 **End of master summary.** This document should be treated as a living draft; update it after Phase A remediation and before beginning Phase B SIGINT implementation.
