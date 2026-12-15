@@ -19,9 +19,9 @@ License for any derived data product: **UNDECIDED**.
   `https://permitting.sjrwmd.com/nwep/` (Angular SPA; title
   "ePermit"). The district site links it as "ERP Document Search",
   "Well Data Search", and "ePermit Log-on"
-  (https://nwfwater.com/permits/help/, accessed 2026-12-13), and
+  (<https://nwfwater.com/permits/help/>, accessed 2026-12-13), and
   describes public training for "the new NWFWMD ePermit Portal"
-  (https://nwfwater.com/permits/agriculture/, accessed 2026-12-13).
+  (<https://nwfwater.com/permits/agriculture/>, accessed 2026-12-13).
   Legacy surfaces also linked from nwfwater.com:
   `https://permitting.sjrwmd.com/nwepermitting/jsp/start.jsp`
   ("Permit Portal" / "E-Permitting Application"),
@@ -43,8 +43,8 @@ License for any derived data product: **UNDECIDED**.
   live program mix (below).
 - **GIS / open data (verified catalog; no permit layer found).**
   NWFWMD publishes an ArcGIS Hub open-data site,
-  https://nwfwmd-open-data-nwfwmd.hub.arcgis.com/ (linked as "Open
-  Data Site" from https://nwfwater.com/Data-Publications/GIS-Mapping/GIS-Data-Directory/,
+  <https://nwfwmd-open-data-nwfwmd.hub.arcgis.com/> (linked as "Open
+  Data Site" from <https://nwfwater.com/Data-Publications/GIS-Mapping/GIS-Data-Directory/>,
   accessed 2026-12-13 via search index). Its DCAT feed
   (`/api/feed/dcat-ap/2.0.1.json`, fetched 2026-12-13 after honoring
   the hub's crawl-delay) lists 29 datasets — basins, land use
@@ -60,12 +60,12 @@ License for any derived data product: **UNDECIDED**.
 
 `https://permitting.sjrwmd.com/robots.txt` (200):
 
-```
+```text
 User-agent: *
 Disallow: /apps
 Disallow: /nwapps
 Disallow: /srapps
-```
+```text
 
 So `/restapi-nw/` and `/nwep/` are allowed; document **downloads**
 (docUrl path `/nwapps/idcplg?...`) are robots-disallowed and are
@@ -74,13 +74,13 @@ So `/restapi-nw/` and `/nwep/` are allowed; document **downloads**
 
 `https://nwfwater.com/robots.txt` (200):
 
-```
+```text
 User-agent: *
 Disallow: /wp-admin/
 Allow: /wp-admin/admin-ajax.php
 
 Sitemap: https://nwfwater.com/wp-sitemap.xml
-```
+```text
 
 `https://nwfwmd-open-data-nwfwmd.hub.arcgis.com/robots.txt` (200):
 `Crawl-delay: 60` plus disallows for `/sites/`, `/admin/`,
@@ -95,7 +95,7 @@ used. Nothing was circumvented.
 Base: `https://permitting.sjrwmd.com`
 
 | Endpoint | Returns | Verified |
-|---|---|---|
+| --- | --- | --- |
 | `/restapi-nw/api/custom/search/prmtDocs/0/{offclId}/{seq}/0/0` | Document-metadata rows: `regDocId`, `docType`, `docName`, `docDt`/`uploadDt` epoch-ms, `docSize`, `webCmmnts`, `letterCmmnts`, `docDsc`, `docUrl` (`/nwapps/...`, not fetched), `fullAppNo`, `curId`, `offclId`, `seqNo`; `appNm` null | 333789-1 → 11 rows; 333293-1 → 11 rows |
 | `/restapi-nw/api/custom/search/projectDtls/{curId}` | `projNm`, `applicantNm`, `ownerNm`, `prmtStts`, `fullAppNo`, `recvDt`, decision/clock dates | 333789 → title/applicant/status below |
 | `/restapi-nw/api/custom/search/NWRcptNoticesList/` | Recent receipt notices: `projNm`, `applNm`, `cntyNm`, `recvDt`, `ruleTpAlias`, `fullAppNo`, `curId` | 216 rows, receipts 2026-11-30..2026-12-11 |

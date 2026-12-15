@@ -135,6 +135,7 @@ Use permit attributes such as receiving/impaired waterbody, acreage, and geometr
 The registry separately tracks the Florida Geospatial Open Data Portal, DEP Geospatial Open Data, SFWMD GIS/open data, and SWFWMD open data. These are context datasets, not permit authorities. Initial themes are flood protection, elevation, hydrography, wetlands, land cover, water quality, environmental monitoring, and natural systems. Each dataset requires its own steward, item ID, vintage, spatial scale, license/terms, and intended-use review.
 
 Useful official discovery sources:
+
 - [Florida Geospatial Open Data Portal](https://geodata.floridagio.gov/)
 - [Florida DEP Geospatial Open Data](https://geodata.dep.state.fl.us/)
 - [SFWMD GIS and open data](https://www.sfwmd.gov/science-data/gis)

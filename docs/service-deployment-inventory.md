@@ -20,7 +20,7 @@ Observatory currently consists of distinct artifacts that are not yet integrated
 ## 2. Repository ownership and source-of-truth map
 
 | Repository | Visibility / role | Observatory relationship | Operational classification |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `ZQM-Computing/zqm-observatory` | Public; default branch `main` | Canonical workbench, private service source, methods, product governance, geospatial QA handoffs, Permit Intelligence branch and tests | Primary Observatory application/domain repository |
 | `ZQM-Computing/zqm-labs` | Private; default branch `main` | Composite public-site publisher, Hugo assembly tree, Pages workflow, release manifest, Cloudflare router source | Production publisher; not the canonical Observatory application repository |
 | `ZQM-Labs/zqmlabs-site` | Public; default branch `main` | Canonical public content and Observatory static page/data assets | Content source imported by pinned revision |
@@ -32,7 +32,7 @@ Project Volusia and unrelated Labs/game backends are intentionally outside this 
 ### 2.1 Current source revisions observed
 
 | Source | Observed `main` revision |
-|---|---|
+| --- | --- |
 | `ZQM-Computing/zqm-observatory` | `36e346ceeb0d3e90bca86fd52a28ea8cffa3380a` |
 | `ZQM-Computing/zqm-labs` | `515deb64401400a30d7a0d7cec02f4edd8cfbb31` |
 | `ZQM-Labs/zqmlabs-site` | `21d1affaa2444a895eb625ca2880573d3681908c` |
@@ -45,7 +45,7 @@ The publisher workflow pins the canonical site at the observed current site revi
 ### 3.1 Public website and static Observatory dashboard
 
 | Attribute | Observed state |
-|---|---|
+| --- | --- |
 | Public origin | `https://zqmlabs.com` |
 | Pages project | `zqmlabs-site` |
 | Publisher repository | `ZQM-Computing/zqm-labs` |
@@ -74,7 +74,7 @@ The static dashboard can be publicly served without exposing the private collect
 ### 3.3 Five-workspace browser application
 
 | Attribute | Observed state |
-|---|---|
+| --- | --- |
 | Repository | `ZQM-Computing/zqm-observatory` |
 | Application | `apps/map-explain` |
 | Stack | React 19, TypeScript, browser application build |
@@ -89,7 +89,7 @@ The app should therefore be described as a repository-implemented local/browser 
 ### 3.4 Optional private Python project/preparation service
 
 | Attribute | Observed state |
-|---|---|
+| --- | --- |
 | Repository path | `services/observatory/` |
 | Runtime | Python 3.11+ standard-library HTTP server plus pinned GIS dependencies |
 | Storage | SQLite with WAL |
@@ -112,6 +112,7 @@ Permit Intelligence is developed in the Observatory domain but has a distinct pr
 **Verified deployment status:** repository evidence and prior private-runtime inspection establish local/private operation, not a public multi-tenant service. The Cloudflare inventory did not identify an Observatory-specific Worker, Pages Function binding, Access application, or public API route. No public connection to the private collector database is established.
 
 Operational facts still requiring direct private-host verification before calling this service production-ready:
+
 - Exact process/service identity and startup/restart behavior.
 - Database path, schema version, write ownership and concurrent access model.
 - Source-specific scheduler state and last successful run per adapter.
@@ -126,6 +127,7 @@ Do not publish private hostnames, filesystem paths, service names, dashboard por
 ## 4. Cloudflare control-plane observations
 
 Read-only Cloudflare inspection on 2026-12-15 found:
+
 - One active `zqmlabs.com` zone.
 - Pages project `zqmlabs-site` with production Git deployments disabled and preview deployments disabled.
 - Four deployed Workers in the account; none was named for Observatory.
@@ -138,7 +140,7 @@ These observations establish configuration at the time of inspection. They do no
 ## 5. CI, QA, and release-integrity services
 
 | Capability | Existing evidence | What it does not prove |
-|---|---|---|
+| --- | --- | --- |
 | Observatory unit/product validation | GitHub workflows for tests, product bundle validation, source-rights and source-access contracts | Live source correctness or release authorization |
 | QGIS dataset QA | Read-only pinned CLI handoff against synthetic fixture | A deployed QGIS server |
 | GeoParquet + DuckDB Spatial | Pinned conversion/query/aggregate handoff with synthetic data | Persistent analytical warehouse |
@@ -180,18 +182,21 @@ The publisher repository contains a monitoring setup guide describing possible U
 Use three explicit planes:
 
 ### Public presentation plane
+
 - Static site and static approved Observatory product snapshots on Cloudflare Pages.
 - Public routes render only signed/reviewed product versions.
 - No access to private collector or project databases.
 - Public status displays source date, snapshot date, coverage scope, known gaps, and correction history.
 
 ### Authenticated application plane
+
 - Dedicated Observatory application/API with Cloudflare Access or another explicit identity provider.
 - User/session identity, roles, organization/tenant boundaries, project permissions, audit events, quotas, and revocation.
 - API reads from curated product/query services, not private SQLite files or the collector's local dashboard.
 - Separate read and write scopes; all write actions carry actor, timestamp, reason and idempotency key.
 
 ### Private collection and processing plane
+
 - Source-specific collectors and schedulers.
 - Durable run ledger and source health.
 - Raw/source-preserving evidence store, normalized record/event/document store, spatial database/object store, and derived intelligence layer.
@@ -204,30 +209,35 @@ Do not split logical services into separate infrastructure merely to match the d
 ## 8. Recommended stabilization sequence
 
 ### S0 — establish operational truth
+
 - Verify the deployed public artifact against the release manifest and compare the live Observatory assets with the source commit.
 - Correct the contradiction between the main repository's old “not live” scope/roadmap wording and the separate static public dashboard.
 - Freeze the static snapshot's license/provenance status; do not expand its distribution.
 - Produce a private operations worksheet for the collector, database, scheduler, backups, logs, firewall, and recovery evidence.
 
 ### S1 — establish canonical application integration
+
 - Decide whether the five-workspace app is the future Observatory UI or remains an analyst-only tool.
 - Define a versioned API contract between the UI and curated data services.
 - Keep project sync API separate from Permit Intelligence read API.
 - Define user, organization, tenant, and project authorization before remote project sync.
 
 ### S2 — make data operations durable
+
 - Establish authority/source registry and adapter-run ledger.
 - Define raw evidence retention and document object storage with hash/provenance.
 - Define PostGIS and object-store architecture only after access, rights, backup and cost reviews.
 - Add queue-based conversion/extraction with strict resource limits.
 
 ### S3 — secure and operationalize
+
 - Threat model each plane and trust boundary.
 - Deploy identity, access, secret management, encryption, backups, alerting, rate limits and audit logs.
 - Test backup restore, tenant isolation, API authorization, and incident recovery.
 - Establish independent release anchoring and clean-host verification.
 
 ### S4 — publish controlled products
+
 - Publish only a minimized, rights-cleared, privacy-reviewed product projection.
 - Verify artifact parity, provenance labels, source date, coverage, freshness and corrections.
 - Maintain rollback and correction history.

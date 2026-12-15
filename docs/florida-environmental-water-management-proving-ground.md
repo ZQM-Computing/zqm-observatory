@@ -77,6 +77,7 @@ Public explainers should make primary records easier to find and understand with
 ## 6. Proving-ground milestones and acceptance criteria
 
 ### P0 — source and authority inventory
+
 - Register the five WMDs, DEP programs, and first delegated/local authorities.
 - Inventory source systems, permit programs, record types, public interfaces, access methods, robots/authentication constraints, source terms, and known historical windows.
 - Establish a source coverage matrix with explicit unknown and blocked states.
@@ -84,6 +85,7 @@ Public explainers should make primary records easier to find and understand with
 **Exit:** every pilot source has an owner, system identity, access assessment, intended collection operations, and documented limitations.
 
 ### P1 — canonical records and provenance
+
 - Implement or verify canonical authority, program, source-system, permit/application, event, document, geometry, and collection-run relationships.
 - Preserve native IDs and original values; keep normalized fields and derived claims separate.
 - Validate record/document provenance and source-specific access decisions.
@@ -91,6 +93,7 @@ Public explainers should make primary records easier to find and understand with
 **Exit:** synthetic and approved pilot fixtures pass schema, provenance, identity, completeness, and fail-closed rights checks.
 
 ### P2 — one live vertical slice
+
 - Start with a bounded SJRWMD ERP/CUP record set and its public index metadata; expand to documents only when the exact path and operation are permitted.
 - Compare record IDs, status, dates, document indexes, and source fields against the official source at a recorded time.
 - Add one dated watershed/flood/wetland/water-quality context package with source metadata and limitations.
@@ -98,6 +101,7 @@ Public explainers should make primary records easier to find and understand with
 **Exit:** reproducible source-to-Observatory parity report, source health/run evidence, explicit coverage denominator, and no unsupported publication claims.
 
 ### P3 — five-district and DEP expansion
+
 - Extend the same adapter and evidence contracts across all five WMDs and selected DEP systems.
 - Treat portal differences and access limitations as first-class source states.
 - Add delegated/local sources after the state/district workflow is repeatable.
@@ -105,6 +109,7 @@ Public explainers should make primary records easier to find and understand with
 **Exit:** per-authority, program, record-type, date-window, and document-level coverage reporting; no district-wide completeness claims without measured denominators.
 
 ### P4 — public-awareness workspace
+
 - Compose map, source records, documents, timelines, environmental context, change history, and evidence-backed briefing in one adaptive workspace.
 - Add public browsing without mandatory identity; require identity only for saved workspaces, alerts, collaboration, and commercial features.
 - Publish only reviewed projections after the release gates pass.
@@ -129,12 +134,12 @@ A successful test suite or one live permit proves only the tested path. It does 
 
 ## 8. Official starting references
 
-- Florida DEP — finding ERP permits and public application/document search: https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/finding-erp-permit-dep-internet
-- Florida DEP — Environmental Resource Permitting program and jurisdictional coordination: https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/environmental-resource-permitting
-- Florida DEP — public records and EDMS / Information Portal: https://floridadep.gov/central/central/content/public-records
-- Florida Geospatial Open Data Portal: https://geodata.floridagio.gov/
-- Florida DEP Watershed Services Program / water-quality GIS and WIN: https://floridadep.gov/dear/watershed-services-program
-- South Florida WMD — permit programs and RegPermitting: https://sfwmd.gov/doing-business-with-us/permits
-- Southwest Florida WMD — ePermitting and ERP/WUP/WCP program information: https://www.swfwmd.state.fl.us/permits
+- Florida DEP — finding ERP permits and public application/document search: <https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/finding-erp-permit-dep-internet>
+- Florida DEP — Environmental Resource Permitting program and jurisdictional coordination: <https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/environmental-resource-permitting>
+- Florida DEP — public records and EDMS / Information Portal: <https://floridadep.gov/central/central/content/public-records>
+- Florida Geospatial Open Data Portal: <https://geodata.floridagio.gov/>
+- Florida DEP Watershed Services Program / water-quality GIS and WIN: <https://floridadep.gov/dear/watershed-services-program>
+- South Florida WMD — permit programs and RegPermitting: <https://sfwmd.gov/doing-business-with-us/permits>
+- Southwest Florida WMD — ePermitting and ERP/WUP/WCP program information: <https://www.swfwmd.state.fl.us/permits>
 
 These references are starting points, not proof that a given endpoint permits automated collection or redistribution. Re-verify source behavior and terms before enabling each adapter or publication operation.

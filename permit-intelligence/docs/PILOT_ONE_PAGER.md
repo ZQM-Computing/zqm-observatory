@@ -71,7 +71,7 @@ These are starting hypotheses for validation conversations, **not**
 validated prices, quotes, or offers:
 
 | Segment | Hypothesis (per month) | Rationale to test |
-|---|---|---|
+| --- | --- | --- |
 | Small environmental firms | $149–299 | A few tracked permits; replaces manual portal checks |
 | Civil / mid-size firms | $399–799 | More permits, more RAI volume, report export for clients |
 | Large firms | $1,500+ | Portfolio-wide tracking, API/integration, support |

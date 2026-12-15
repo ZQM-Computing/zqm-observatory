@@ -32,18 +32,18 @@ for redistribution is asserted.
   view permit file documents," with registered users able to
   subscribe to notifications. (District page text as retained by a
   secondary mirror, published 2026-09-07, accessed 2026-12-13:
-  https://digest.law/real-estate-law/land-use-and-zoning-law/water-rights/riparian-rights/critiques-and-systemic-deficiencies/sources/permits/
+  <https://digest.law/real-estate-law/land-use-and-zoning-law/water-rights/riparian-rights/critiques-and-systemic-deficiencies/sources/permits/>
   — mirror is secondary; the same "anyone … research … view permit
   file documents" claim is consistent with district notices below.)
 - **[verified]** Current district notices direct the public to
   obtain applications and "future additional application documents"
   by "clicking on Application/Permit Search on the RegPermitting
-  page" at www.sfwmd.gov, or by written/electronic request to the
-  Regulation Division (regpermitting@sfwmd.gov; Regulatory Records
-  Management Section, 561-682-6911, permits@sfwmd.gov in agency-action
+  page" at <www.sfwmd.gov>, or by written/electronic request to the
+  Regulation Division (<regpermitting@sfwmd.gov>; Regulatory Records
+  Management Section, 561-682-6911, <permits@sfwmd.gov> in agency-action
   notices). Sources (accessed 2026-12-13):
-  https://floridapublicnotices.com/notices/11513805 and
-  https://floridapublicnotices.com/notices/11752409 (notice
+  <https://floridapublicnotices.com/notices/11513805> and
+  <https://floridapublicnotices.com/notices/11752409> (notice
   republications; district notice text quoted, republishers
   secondary).
 - **[verified]** The district's own search instructions describe a
@@ -55,15 +55,15 @@ for redistribution is asserted.
   listing the record's files sorted by create date. Source:
   "RegPermitting Basic Search" instructions PDF, fetched live
   2026-12-14 from
-  https://www.sfwmd.gov/sites/default/files/documents/Basic%20Search_Final.pdf
-  (linked from https://www.sfwmd.gov/documents-by-tag/permitting%20regulation?sort_by=created&sort_order=ASC&op=Apply&page=1,
+  <https://www.sfwmd.gov/sites/default/files/documents/Basic%20Search_Final.pdf>
+  (linked from <https://www.sfwmd.gov/documents-by-tag/permitting%20regulation?sort_by=created&sort_order=ASC&op=Apply&page=1>,
   fetched same session). Companion instruction PDFs for advanced
   application/permit search, enforcement records, and other records
   (notices of receipt, intended agency action, well completion
   reports) are listed on the same page **[verified listing;
   contents not fetched]**.
 - **[verified — the block]** A plain polite fetch of
-  https://www.sfwmd.gov/regpermitting (identifying user-agent
+  <https://www.sfwmd.gov/regpermitting> (identifying user-agent
   `ZQM-Permit-Intelligence/0.1`, 2026-12-14T04:43:07Z) redirected
   to `https://apps.sfwmd.gov/prweb/PRAuth/app/default/…` (Pega
   platform) and returned a **login page**: `<title>Login Page</title>`,
@@ -84,18 +84,18 @@ for redistribution is asserted.
   system for submittals; a 2024 district email signature states
   "ePermitting remains available for Records Search and Electronic
   Noticing only" (accessed 2026-12-13 via
-  https://prodenv.dep.state.fl.us/DepStaging/api/dms/23.1513741.1).
+  <https://prodenv.dep.state.fl.us/DepStaging/api/dms/23.1513741.1>).
   Older district material said ePermitting search needed no account
-  (https://sfwmd.gov/sites/default/files/documents/spl_epermitting.pdf,
+  (<https://sfwmd.gov/sites/default/files/documents/spl_epermitting.pdf>,
   accessed 2026-12-13; undated brochure). Neither statement was
   live-verified against a working search surface this session.
 
 **Permitted paths to documents/RAI, if ever needed:** (a) agency
 permission — ask the Regulation Division / RegPermitting hotline
-(561-682-2281, regpermitting@sfwmd.gov, per the Permits page) for a
+(561-682-2281, <regpermitting@sfwmd.gov>, per the Permits page) for a
 sanctioned automated-access or bulk-data route; (b) public-records
 delivery — written/electronic request to the Regulation Division
-as the notices themselves describe (permits@sfwmd.gov /
+as the notices themselves describe (<permits@sfwmd.gov> /
 561-682-6911); (c) customer-supplied files. Until one of those
 exists, SFWMD RAI intelligence is **not** available to this
 product, and no completeness claim about SFWMD document files may
@@ -157,7 +157,7 @@ be made.
 - **[unverified — not probed]** Sibling public services exist for
   other programs (search-indexed 2026-12-13, not fetched):
   Consumptive Use Permit
-  (https://geoweb.sfwmd.gov/agsext1/rest/services/Regulation_ApplicationPermits/Consumptive_Use_Permit/MapServer),
+  (<https://geoweb.sfwmd.gov/agsext1/rest/services/Regulation_ApplicationPermits/Consumptive_Use_Permit/MapServer>),
   Works of the District, well construction, and a "Florida's Water
   Permitting Portal" link on the district Permits page. Their
   fields/status vocabularies are a separate verification pass;
@@ -170,7 +170,7 @@ be made.
   close to but not identical with the received date), 240102-41833,
   and older short serials such as 181228-2 / 180713-10 (2019
   district letter, accessed 2026-12-13:
-  https://wildbluecdd.net/_assets/documents/news/retaining-wall-damage/23675-2019-01-17-environmental-resource-permit-minor-modification-retaining-walls.pdf).
+  <https://wildbluecdd.net/_assets/documents/news/retaining-wall-damage/23675-2019-01-17-environmental-resource-permit-minor-modification-retaining-walls.pdf>).
   **[inferred]** The prefix is the application creation date; do
   not use it as the received date — the layer states that.
 - **[verified]** Permit numbers are `<2-digit prefix>-<serial>-P`:
@@ -196,7 +196,7 @@ be made.
 ## What is public without login — summary
 
 | Metadata | RegPermitting (district-stated) | GIS layer 16 (live-verified) |
-|---|---|---|
+| --- | --- | --- |
 | Project title | yes [district-stated] | yes, `PROJECT_NAME` |
 | Applicant | yes [district-stated] | yes, `ApplicantName` |
 | Application/permit status | yes [district-stated] | yes, `AppStatus`/`PermitStatus` |
@@ -300,7 +300,7 @@ response, twice (2026-12-14T04:43:19Z and 04:43:46Z).
 `https://my.sfwmd.gov/robots.txt` → connection dropped, once
 (04:43:02Z). Politeness rules for those hosts cannot be verified,
 so nothing further was fetched from them — the one apps.sfwmd.gov
-response in hand arrived via the www.sfwmd.gov/regpermitting
+response in hand arrived via the <www.sfwmd.gov/regpermitting>
 redirect, which the fetch followed automatically.
 
 ## Requests made (count)
@@ -311,14 +311,14 @@ redirect, which the fetch followed automatically.
 zqmcomputing@gmail.com)`, spaced ≥3 s:
 
 | # | Fetch | Outcome |
-|---|---|---|
-| 1 | www.sfwmd.gov/robots.txt | 200 |
+| --- | --- | --- |
+| 1 | <www.sfwmd.gov/robots.txt> | 200 |
 | 2 | geoweb.sfwmd.gov/robots.txt | 404 (no restrictions) |
 | 3 | my.sfwmd.gov/robots.txt | connection dropped |
-| 4 | www.sfwmd.gov/regpermitting | redirect to apps.sfwmd.gov Pega login page |
+| 4 | <www.sfwmd.gov/regpermitting> | redirect to apps.sfwmd.gov Pega login page |
 | 5 | apps.sfwmd.gov/robots.txt | connection dropped |
-| 6 | www.sfwmd.gov/documents-by-tag/… | 200 (instruction-PDF links) |
-| 7 | www.sfwmd.gov …/Basic Search_Final.pdf | 200 |
+| 6 | <www.sfwmd.gov/documents-by-tag/…> | 200 (instruction-PDF links) |
+| 7 | <www.sfwmd.gov> …/Basic Search_Final.pdf | 200 |
 | 8 | apps.sfwmd.gov/robots.txt (retry) | connection dropped |
 | 9 | geoweb …/FeatureServer?f=json | 200 (service metadata, layers 0–16) |
 | 10 | geoweb …/FeatureServer/16?f=json | 200 (field list) |
@@ -365,7 +365,7 @@ identifier validation, empty-is-failure, schema ingest).
 ## Live verification receipts
 
 1. **49-116453-P / 260326-62786** — public notice (accessed
-   2026-12-13, https://floridapublicnotices.com/notices/11752409):
+   2026-12-13, <https://floridapublicnotices.com/notices/11752409>):
    issued 2026-12-04, Osceola County Board of County
    Commissioners, 43.32 acres transportation, "Cross Prairie
    Parkway Extension from the C-31 Canal to Nolte," Osceola County.
@@ -379,7 +379,7 @@ identifier validation, empty-is-failure, schema ingest).
    `SFWMD-49-116453-P-260326-62786`, monitor run `sfwmd:live` /
    `ok` / docs_seen 1.
 2. **48-110135-P / 240102-41833** — public notice (accessed
-   2026-12-13, https://legals.businessobserverfl.com/news/2024/jun/06/24-01844w/):
+   2026-12-13, <https://legals.businessobserverfl.com/news/2024/jun/06/24-01844w/>):
    issued 2024-05-07, Hamlin Retail Partners North, LLC, 2.50
    acres commercial, "Hamlin NWC Lot 1 Outback," Winter Garden.
    GIS record: applicant identical, `ProjectAcres` 2.5, `LandUse`

@@ -1,3 +1,5 @@
+# Method note — permit and RAI intelligence
+
 <!-- DRAFT for the ZQM Observatory docs (methods) — NOT PUBLISHED.
      Approval-ready draft, 2026-12-13. Pending Alex's approval; do not
      publish, post, or copy into a public repo without it. -->

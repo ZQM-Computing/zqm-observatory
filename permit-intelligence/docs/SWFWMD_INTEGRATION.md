@@ -36,7 +36,7 @@ Direct polite requests with identifying UA
 spaced ≥2.5 s: **5 total, 4 SWFWMD-directed.**
 
 | # | Request | Outcome |
-|---|---|---|
+| --- | --- | --- |
 | 1 | `GET https://www.swfwmd.state.fl.us/robots.txt` | `URLError: <urlopen error Tunnel connection failed: 403 Forbidden>` — egress proxy refused CONNECT; request never reached the district |
 | 2 | `GET https://www25.swfwmd.state.fl.us/robots.txt` | same tunnel refusal |
 | 3 | `GET https://www.watermatters.org/robots.txt` | **HTTP 403** (tunnel established, so origin/WAF response [inferred]); stop, not retried |
@@ -68,20 +68,20 @@ are in the table above. Posture per host:
 
 - **[verified]** Current public notices direct the public to inspect
   applications "through the 'Application & Permit Search Tools'
-  function on the District's website at www.watermatters.org/permits/"
+  function on the District's website at <www.watermatters.org/permits/>"
   with a 14-day comment window. Examples: Application No. 941389
   ("7 Brew Largo", received September 28, 2026; notice November 13,
-  2026) — https://legals.businessobserverfl.com/news/2026/nov/13/26-05259n/;
+  2026) — <https://legals.businessobserverfl.com/news/2026/nov/13/26-05259n/>;
   Application Number 1002324 (Cecil Webb Shooting Complex, received
   October 28, 2026; notice December 11, 2026) —
-  https://legals.businessobserverfl.com/news/2026/dec/11/26-01542t/
+  <https://legals.businessobserverfl.com/news/2026/dec/11/26-01542t/>
   (notice republications; district notice text quoted, treat
   republishers as secondary).
 - **[verified, legacy]** The district has stated that through
   ePermitting "application and permit searches can be completed
   without registering for an account by using the permit or
   application number, project name, county or date range" —
-  https://www.swfwmd.state.fl.us/blog/watermatters-magazine/50/epermitting-provides-fast-access-online-permitting
+  <https://www.swfwmd.state.fl.us/blog/watermatters-magazine/50/epermitting-provides-fast-access-online-permitting>
   (pre-Appian description; whether the no-registration search survived
   the Appian transition is **[unverified]**).
 - **[verified]** Automated access from here is blocked (403 above).
@@ -100,7 +100,7 @@ are in the table above. Posture per host:
   Construction Permitting and Water Use Permitting will continue to
   use the legacy system, Water Management Information System (WMIS),
   at this time." —
-  https://www.swfwmd.state.fl.us/business/epermitting/environmental-resource-permit
+  <https://www.swfwmd.state.fl.us/business/epermitting/environmental-resource-permit>
 - **[verified]** Same page: "Some paper forms are still required
   until the ePermitting transition is complete"; ERP eCompliance is
   login-based ("Simply log into your account…").
@@ -176,7 +176,7 @@ are in the table above. Posture per host:
 ### What metadata is public without login (summary)
 
 | Metadata | Search Tools | WMIS pages | Regulatory_HU layer |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Application ID | yes [verified, legacy] | yes [verified] | yes [verified] |
 | Permit number / revision | yes [verified, legacy] | yes [verified] | yes [verified] |
 | Applicant / permittee | [unverified] | yes [verified] | `PERMITTEE_NAME` [verified] |

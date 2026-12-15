@@ -57,7 +57,7 @@ PYTHONPATH=src python3 -m permit_intel.cli serve
 #    …or run the dashboard module directly:
 PYTHONPATH=src python3 -m permit_intel.dashboard \
     --db data/permit_intel.db --host 127.0.0.1 --port 8765
-```
+```text
 
 Then open <http://127.0.0.1:8765/>.
 
@@ -66,9 +66,9 @@ Other CLI verbs: `ingest`, `monitor`, `report` (see
 
 Run the tests:
 
-```bash
+```bashbash
 PYTHONPATH=src python3 -m unittest discover -s tests -v
-```
+```text
 
 If the database is missing or empty, the dashboard does not crash — it
 shows a "run seed" message and reports monitoring status as **unknown**
@@ -128,7 +128,7 @@ Python 3.12 standard library only; SQLite locally, schema designed to
 migrate to PostGIS (see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)).
 
 | Layer | Module(s) | Responsibility |
-|---|---|---|
+| --- | --- | --- |
 | Core store | `db.py`, `ingest.py`, `changes.py` | Schema, upserts, SHA-256 document fingerprinting, change detection, status history |
 | Collection | `collector.py` | Polite agency fetching: robots check, rate limit, identifying user-agent, provenance on every record, failures recorded as monitor runs |
 | RAI engine | `classify.py`, `rai.py` | Document classification (fee-receipt-conservative), RAI item extraction, response reconciliation |
@@ -148,7 +148,7 @@ pending owner decision — see `docs/OBSERVATORY.md`.
 ## Acceptance-criteria mapping
 
 | # | Criterion (build contract) | Where it lives | How to verify |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 1 | Persistent permit records with status history | `permits`, `status_events`, `change_events`; dashboard timeline | Seed, open a permit, read the timeline |
 | 2 | Document classification; fee receipts never substantive | `classify.py` (conservative fee detection), dashboard fee badge | `tests/test_rai.py` fee-receipt tests; fee row on permit page |
 | 3 | RAI items extracted and reconciled with verdicts | `rai.py` extract + reconcile; `fee_only` verdict | Permit page RAI table; `tests/test_rai.py` |
@@ -186,7 +186,7 @@ pending owner decision — see `docs/OBSERVATORY.md`.
 
 ## Repository layout
 
-```
+```text
 CONTRACT.md                  build contract (schema, module APIs, ownership)
 src/permit_intel/            package (run with PYTHONPATH=src)
 data/fixtures/               demo fixture excerpts + manifest.json
@@ -195,17 +195,17 @@ data/permit_intel.db         local SQLite DB (created by init/seed)
 docs/ARCHITECTURE.md         system design, PostGIS notes, known gaps
 docs/PILOT_ONE_PAGER.md      pilot offer draft (NOT sent)
 tests/                       unittest suite
-```
+```text
 
 ## Phase 2 — Observatory publishing loop (2026-12-13/14)
 
 One command runs the watchlist monitor and regenerates dated
 Observatory snapshots with a change feed:
 
-```
+```bash
 PYTHONPATH=src python3 -m permit_intel.cli publish --live   # live WMD metadata (all watchlist districts)
 PYTHONPATH=src python3 -m permit_intel.cli publish          # offline regeneration (stated on products)
-```
+```text
 
 Watchlist: `config/watchlist.json` (sequences named explicitly;
 sequence enumeration is unverified). Snapshots land in
@@ -244,7 +244,7 @@ Observatory products work across districts with no code forks.
 Per-district status, evidence-dated 2026-12-13:
 
 | District | Status | Surface | Documents/RAI |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | SJRWMD | integrated-verified | prmtDocs metadata index | metadata only (downloads robots-disallowed) |
 | SRWMD | integrated-verified | `/restapi-sr/` prmtDocs index (shared platform) | metadata only |
 | NWFWMD | integrated-verified | `/restapi-nw/` prmtDocs + projectDtls | metadata only |

@@ -61,7 +61,7 @@ WS1 core: src/permit_intel/db.py
   connect(path=None)->sqlite3.Connection (row_factory set, FK on)
   init_db(conn)  -- create tables if not exists
   upsert_permit(conn, **fields)->id  (records status_event on change)
-  add_document(conn, **fields)->id  (sha256 fingerprint; if same
+  add_document(conn,**fields)->id  (sha256 fingerprint; if same
     permit+title with different sha -> change_event revised_document;
     if new -> change_event new_document)
   record_monitor_run(conn, **fields)->id
@@ -134,12 +134,12 @@ WS4 dashboard + docs:
   src/permit_intel/dashboard.py
     make_server(conn_path, host, port)->http.server.ThreadingHTTPServer
     Routes: / (search + permit list + monitor health banner showing
-      failed runs visibly), /permit/<id> (status timeline, documents
+      failed runs visibly), /permit/{id} (status timeline, documents
       w/ classifications, RAI items + reconciliation verdicts,
       graph table w/ uncertain flags, geo overlay summary + inline
       SVG map from geometry_json, evidence claims),
-      /api/permits?q=, /api/permit/<id>, /api/monitor,
-      /permit/<id>/report?fmt=md|html|json (download)
+      /api/permits?q=, /api/permit/{id}, /api/monitor,
+      /permit/{id}/report?fmt=md|html|json (download)
     Stdlib only, inline CSS/JS, no external CDN (no map tiles).
     Must handle empty DB gracefully.
   README.md (run instructions, architecture summary, demo walkthrough,
@@ -155,6 +155,7 @@ extraction+reconcile+graph+geo on seed, serve dashboard, curl
 routes, verify acceptance criteria 1-7, write final report.
 
 ## Phase 2 (2026-12-13, Alex: continue into the Observatory)
+
 File ownership: WS-A publish.py+tests/test_publish.py; WS-B
 rai_analytics.py+tests/test_rai_analytics.py+docs/RAI_TAXONOMY.md;
 WS-C permit_analytics.py+config/watchlist.json+

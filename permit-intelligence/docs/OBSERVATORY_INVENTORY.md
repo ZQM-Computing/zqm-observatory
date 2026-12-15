@@ -52,7 +52,7 @@ written, unpublished · **partial/blocked** = honest limit stated ·
 **proposal/design** = not implemented or not enabled.
 
 | Feature | Status | Where live | Evidence |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Public Observatory page | live-public (descriptive, no map yet) | zqmlabs.com/observatory/ | 200 / 19,447 B at 13:00 UTC 2026-12-14; dated district table, demo + licensing-undecided text; publish STATUS doc (above) |
 | Map dashboard (MapLibre + GeoJSON) | pending — sibling publish in flight | staged locally only | app.js + 4 data files 404 at 13:00/13:01 UTC; staged in `hidden_files/observatory-map/work/site/`; audit `observatory-map/site-audit.md` (~07:00 ET) |
 | SJRWMD collector | integrated-verified, metadata-only | local + daily monitor; described publicly | `src/permit_intel/collector.py`; live-verified 2026-12-13, seq 92/97/104 = 80/23/97 rows exact vs corpus; `/apps` downloads robots-disallowed, never fetched; `data/fixtures_live/prmtdocs_15570_*.json`; `tests/test_live_parser.py` |

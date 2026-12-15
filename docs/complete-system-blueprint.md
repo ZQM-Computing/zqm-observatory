@@ -23,7 +23,7 @@ The target is comprehensive discovery and sustained tracking within explicitly m
 
 ### Product promise
 
-**One place to understand the public record of a place or project, with the original source, retrieval time, evidence, spatial context, change history, and uncertainty always visible.**
+One place to understand the public record of a place or project, with the original source, retrieval time, evidence, spatial context, change history, and uncertainty always visible.
 
 ### Primary user groups
 
@@ -39,7 +39,7 @@ Different users require different permissions and views over a shared evidence m
 
 The system should be organized around linked, versioned evidence rather than a collection of disconnected dashboards.
 
-```
+```text
                  AUTHORITATIVE PUBLIC SOURCES
  Local | Regional | State | Tribal | Federal
  Portals | APIs | GIS | Dockets | Notices | Bulk files
@@ -76,7 +76,7 @@ The system should be organized around linked, versioned evidence rather than a c
           v              v                v
       Public app    Professional work   Analyst tools
       and briefs    queues / monitoring  data prep / API
-```
+```text
 
 The graph is not a simple jurisdiction tree. A property may lie inside a city, county, water district, watershed, flood zone, tribal interest area, and multiple state/federal program footprints. Agencies may share portals, vendors, or data models. A single project may have multiple application IDs, permits, revisions, and related authorizations. Model these relationships explicitly rather than assuming one authority or one permit number per project.
 
@@ -107,20 +107,23 @@ The current `main` branch contains a connected five-workspace browser applicatio
 
 ### 3.1 MapExplain — question and explanation workspace
 
-**Implemented now**
+### Implemented now — 3.1
+
 - Deterministic, project-aware question parsing over named project layers.
 - Supported operations include showing a layer, within/beyond distance, nearest/farthest ranking, and counting points in polygon zones.
 - Results are presented as map, records, calculation steps, source/method lineage, and exportable outputs.
 - Saving an answer creates a derived project layer.
 - Strict grammar rejects unsupported or compound questions rather than inventing intent.
 
-**Current limits**
+### Current limits — 3.1
+
 - This is not a general conversational AI system and does not call an LLM.
 - Distances are straight-line haversine distances, not road, walking, hydrologic, or travel-time routes.
 - Counts are point-in-polygon; MultiPolygon and some boundary semantics remain bounded.
 - No live source catalog, arbitrary joins, arbitrary SQL, or public sharing.
 
-**Complete-system direction**
+### Complete-system direction — 3.1
+
 - A natural-language interface over the unified record and spatial graph: “What permits have been applied for within two miles of this parcel since last year?”, “Which projects have new agency requests?”, “Show all authorizations affecting this watershed.”
 - Every answer should expose query interpretation, selected sources, filters, date range, spatial predicate, CRS, joins, calculations, and excluded/inaccessible sources.
 - Support structured follow-up, saved queries, comparison, alerts, and reproducible query plans.
@@ -128,20 +131,23 @@ The current `main` branch contains a connected five-workspace browser applicatio
 
 ### 3.2 Data Prep — ingestion and interoperability
 
-**Implemented now**
+### Implemented now — 3.2
+
 - Browser import for bounded CSV, GeoJSON, basic KML, and GPX.
 - Schema/geometry preview, explicit normalization, ring closure, rejected-record handling, and browser EPSG:4326/3857 conversion.
 - Private service conversion for Shapefile ZIP, GeoPackage, KML/KMZ, GPX, CRS conversion, and GEOS-based repair.
 - Explicit source CRS, repair, and drop-invalid choices; diagnostics and conversion limits.
 - GeoJSON/CSV and private GeoPackage exports.
 
-**Current limits**
+### Current limits — 3.2
+
 - Small file and feature budgets; no raster pipeline or broad ETL.
 - Format conversion can flatten schemas, generate IDs, or omit styling.
 - Unknown CRS is not guessed; conversion success does not prove source rights or factual validity.
 - This is a user-driven preparation workspace, not the automated government-source ingestion engine.
 
-**Complete-system direction**
+### Complete-system direction — 3.2
+
 - Add a source connector catalog, repeatable import recipes, schema mapping, field-level lineage, validation profiles, and reusable transformation pipelines.
 - Support larger vector/raster/point-cloud/imagery workflows through queued server-side jobs, with explicit resource limits and audit logs.
 - Add source version comparison, geometry/attribute QA, topology checks, coordinate transformation provenance, and reversible transformation history.
@@ -149,34 +155,40 @@ The current `main` branch contains a connected five-workspace browser applicatio
 
 ### 3.3 Field Collection — field observations and review
 
-**Implemented now**
+### Implemented now — 3.3
+
 - Configurable reference fields and required flags.
 - Conditional urgent follow-up rule.
 - Manual/GPS point capture, device-reported accuracy, resized/re-encoded photos, IndexedDB persistence, and local review queue.
 - Explicit review and manual sync behavior.
 
-**Current limits**
+### Current limits — 3.3
+
 - It is not a survey-grade field application, not a background sync service, and not a general-purpose mobile GIS.
 - Device GPS accuracy is metadata, not a guarantee of positional accuracy.
 - Project storage and sync are bounded; no live multiplayer editing.
 
-**Complete-system direction**
+### Complete-system direction — 3.3
+
 - Add configurable field forms, attachments, observation types, offline basemaps where licensing permits, GPS track only when explicitly authorized, team assignments, and conflict-aware sync.
 - For permits, use field observations as separately sourced evidence: site visit date, observer, method, location accuracy, photos, and review state. Never silently merge an observation into an agency record.
 - Support inspection checklists and condition observations without implying they are official agency inspections.
 
 ### 3.4 Coverage Analysis — demand, supply, and gap analysis
 
-**Implemented now**
+### Implemented now — 3.4
+
 - Point-based demand/supply analysis, radii, demand weights, configurable scoring weights, ranked results, saved supply scenarios, and transparent formula.
 - Results preserve full records and input-layer lineage.
 
-**Current limits**
+### Current limits — 3.4
+
 - Bounded spatial model, not a general optimization engine.
 - Overlapping zones may count a point more than once; network accessibility and service areas are not inferred.
 - Example use is service coverage, not regulatory coverage.
 
-**Complete-system direction**
+### Complete-system direction — 3.4
+
 - Generalize to permit-source coverage: authority/program coverage, date-range coverage, document completeness, retrieval freshness, geometry availability, and source access state.
 - Add service-area/network analysis only with real network data and a named routing method.
 - Add coverage-gap dashboards to identify unmonitored authorities, missing permit classes, stale source feeds, missing documents, and incomplete historic windows.
@@ -184,33 +196,39 @@ The current `main` branch contains a connected five-workspace browser applicatio
 
 ### 3.5 Map Workspace — editing, review, and collaboration
 
-**Implemented now**
+### Implemented now — 3.5
+
 - Layer visibility/color, attribute text filters, point/line/polygon drawing, attribute edits, review notes, deletion with local restoration, CSV/GeoJSON exports.
 - Feature-specific drafts and shared project map.
 - Local history, recovery copies, portable project bundles, and optional private shared-project sync with revision-aware conflict review.
 
-**Current limits**
+### Current limits — 3.5
+
 - Local project model and 2,000-feature / 30-layer / 8 MB project budgets.
 - No full cartographic authoring, enterprise role model, or real-time collaboration.
 - User-drawn geometry is not authoritative source geometry.
 
-**Complete-system direction**
+### Complete-system direction — 3.5
+
 - Make this the common map canvas for permits, applications, parcels, agency jurisdictions, documents with mapped footprints, environmental layers, infrastructure, and field observations.
 - Add saved map views, temporal comparison, source/authority overlays, selection cross-highlighting, layer groups, map annotations, print layouts, and reproducible map exports.
 - Distinguish source geometry, derived geometry, user markup, and illustrative geometry with unmistakable styling and metadata.
 
 ### 3.6 Shared project model and private service
 
-**Implemented now**
+### Implemented now — 3.6 Shared project model and private service
+
 - Shared layer/project model, source descriptors, operation history, IndexedDB persistence, recovery copies, project validation, export/import, and manual push/pull.
 - Optional private Python service provides bearer-token-authenticated project storage and vector prep/export; Origin checks, bounded payloads, compare-and-swap revisions, idempotent operations, and conflict handling are implemented and tested.
 - Tokens are memory-only in the browser; service binds to loopback by default.
 
-**Current limits**
+### Current limits — 3.6 Shared project model and private service
+
 - The service is not a national data API, not a multi-tenant SaaS identity system, and not a public-facing source gateway.
 - The current project sync contract is not a replacement for immutable source-record storage or a relational permit/evidence graph.
 
-**Complete-system direction**
+### Complete-system direction — 3.6 Shared project model and private service
+
 - Keep the workspace project model for user-owned analysis and draft work.
 - Introduce a separate authoritative Observatory data API backed by a production-grade evidence store.
 - Connect projects to public Observatory records through references, not copied and mutable duplicates.
@@ -222,7 +240,8 @@ The following describes the implementation found on `developing/permit-intellige
 
 ### 4.1 Source collection and district adapters
 
-**Implemented**
+### Implemented — 4.1 Source collection and district adapters
+
 - Shared SJRWMD collector with robots checks, identifying user agent, per-host pacing/crawl-delay, bounded retry behavior, provenance timestamps, fixture replay, and monitor-run failure accounting.
 - District adapter interface in `districts.py` and collectors for the five Florida water management districts.
 - SJRWMD, SRWMD, and NWFWMD public document-index metadata collection through distinct district namespaces on the shared platform.
@@ -231,7 +250,8 @@ The following describes the implementation found on `developing/permit-intellige
 - SWFWMD collector code is fail-closed / built dark pending source access and robots verification.
 - Namespaced district permit identifiers and watchlist-based targeted monitoring.
 
-**Actual limits**
+### Actual limits — 4.1 Source collection and district adapters
+
 - SJRWMD live metadata was verified against three explicitly named sequences (80, 23, and 97 document-index rows on 2026-12-13). That is not district-wide coverage.
 - SRWMD and NWFWMD adapter behavior was live-verified for selected records, but the dated inventory reported zero corresponding permits loaded into the primary dashboard database.
 - SFWMD document/RAI surfaces were login/bot-walled to the automated path; public ArcGIS metadata is not a substitute for document-level permit files.
@@ -240,7 +260,8 @@ The following describes the implementation found on `developing/permit-intellige
 - Live title-only rows are often `unknown` classification. Full-text RAI extraction cannot be claimed from metadata-only records.
 - The current watchlist is not a jurisdiction inventory, and permit sequences are not safely enumerable merely because a portal exposes a search interface.
 
-**Complete-system direction**
+### Complete-system direction — 4.1 Source collection and district adapters
+
 - A national source registry and authority/program catalog, not one collector per state hardcoded into a monolith.
 - Adapter plugins implement a stable contract: discovery, targeted query, pagination, native-ID mapping, record retrieval, document enumeration, permitted document retrieval, incremental sync, source health, rights evidence, and parity report.
 - Support APIs, GIS feature services, bulk datasets, public portals, notices, public dockets, and manually reviewed sources as distinct collection methods.
@@ -250,18 +271,21 @@ The following describes the implementation found on `developing/permit-intellige
 
 ### 4.2 Full permit-history inventory and document-index history
 
-**Implemented code**
+### Implemented code — 4.2 Full permit-history inventory and document-index history
+
 - `history.py` introduces a separate SQLite history store, ArcGIS layer metadata/count/page client, paginated feature retrieval, page checkpoints, source/record deduplication, attribute hashes, geometry storage, backfill run accounting, coverage reports, and a document-index queue.
 - Geometry is preserved at full detail as returned by the source; display simplification is a separate rendering concern.
 - A separate inventory store prevents broad backfill from contaminating the smaller demo/monitor dashboard database.
 
-**Current limits / verification required**
+### Current limits / verification required — 4.2 Full permit-history inventory and document-index history
+
 - The module documentation refers to `docs/FULL_HISTORY.md`, which was not present in the inspected branch tree. That missing reference must be resolved.
 - The source registry is populated through explicit registrations; code presence alone does not establish that the intended source catalog is loaded, all five districts were successfully backfilled, or historical records are complete.
 - An ArcGIS current-inventory layer is not a historical status-event feed and not a document index. Backfill provides the source's currently exposed feature set, not necessarily the complete history of every permit ever issued.
 - The history store and document queue require their own operational status, run receipts, retention policy, and reconciliation against the source totals.
 
-**Complete-system direction**
+### Complete-system direction — 4.2 Full permit-history inventory and document-index history
+
 - Treat inventory snapshots, source event feeds, permit-file document indexes, and agency notices as separate evidence streams.
 - Keep each backfill resumable, bounded, and independently auditable; record source totals and query scope, offsets, returned counts, rejects, and source changes.
 - Add historical status reconstruction only when source evidence supports it. Do not synthesize past statuses from a current-state GIS layer.
@@ -269,18 +293,21 @@ The following describes the implementation found on `developing/permit-intellige
 
 ### 4.3 Document classification and document intelligence
 
-**Implemented**
+### Implemented — 4.3 Document classification and document intelligence
+
 - Heuristic classifier for RAI letters, substantive responses, partial responses, fee receipts, extension requests, administrative items, permit issuance, technical staff reports, plans, other, and unknown.
 - Classifier returns confidence and human-readable reasons.
 - Defensive fee gate: a fee receipt cannot be treated as a substantive response; body text is checked again during reconciliation.
 - Document fingerprints detect new and revised entries.
 
-**Current limits**
+### Current limits — 4.3 Document classification and document intelligence
+
 - Classification is transparent keyword/structure logic, not a trained model; confidence is a judgment band, not a calibrated probability.
 - Live metadata-only records may be classified from titles/comments only, and most such rows remain unknown.
 - The current model does not yet provide a complete regulatory document ontology or robust cross-agency document-type mapping.
 
-**Complete-system direction**
+### Complete-system direction — 4.3 Document classification and document intelligence
+
 - Expand to a versioned document ontology: application, completeness letter, public notice, RAI/request, response package, fee receipt, technical staff report, agency technical memo, permit/authorization, conditions, plans, exhibits, inspection, compliance, enforcement, modification, renewal, transfer, closure, and supporting correspondence.
 - Store classification model/rule version, exact input fields, reasons, confidence band, review state, and correction history.
 - Support human triage queues and active-learning feedback; keep original agency labels beside Observatory categories.
@@ -288,7 +315,8 @@ The following describes the implementation found on `developing/permit-intellige
 
 ### 4.4 RAI extraction, reconciliation, aging, and deadlines
 
-**Implemented**
+### Implemented — 4.4 RAI extraction, reconciliation, aging, and deadlines
+
 - RAI item extraction from numbered, bulleted, or explicit request sentences.
 - Discipline classification for stormwater, wetlands/environmental, water quality/nutrients, geotechnical/karst, species/wildlife, floodplain, operations/maintenance, legal/administrative, and general.
 - Deliverable phrase extraction and date/deadline parsing.
@@ -296,14 +324,16 @@ The following describes the implementation found on `developing/permit-intellige
 - Item status does not become resolved until agency/human acceptance; fee receipts never close items.
 - Analytics for aging, deadline reports, overdue items, extraction-quality reporting, and RAI timeline rendering.
 
-**Current limits**
+### Current limits — 4.4 RAI extraction, reconciliation, aging, and deadlines
+
 - RAI extraction and matching are heuristic, not LLM or human review.
 - One discipline is stored; multi-discipline evidence is discarded.
 - Generic keywords, negation, restarted numbering, cross-references, and deliverable regex defects can misclassify or create stray items.
 - Deadlines may be absent or unanchored; aging may use retrieval date if no source date is available and must state that basis.
 - The dated inventory showed 20 RAI items, all demo; 0 deadlines populated and no verified live RAI extraction. Do not describe this as demonstrated live RAI monitoring.
 
-**Complete-system direction**
+### Complete-system direction — 4.4 RAI extraction, reconciliation, aging, and deadlines
+
 - Create a jurisdiction-neutral regulatory-request model, with RAI as one subtype; also track notices of deficiency, completeness requests, technical comments, public comments, information requests, and response deadlines.
 - Preserve each source request as an immutable document/event; extract atomic obligations with exact passage/page/section anchors, responsible discipline, requested deliverable, deadline, and source wording.
 - Reconcile responses at obligation level, not just document-to-document; support multiple response documents, partial packages, superseded versions, agency acceptance/rejection, and reopened issues.
@@ -313,18 +343,21 @@ The following describes the implementation found on `developing/permit-intellige
 
 ### 4.5 Party, consultant, and project graph
 
-**Implemented**
+### Implemented — 4.5 Party, consultant, and project graph
+
 - Entity normalization and typed entities (firms, people, agencies, landowners, contractors).
 - Relationship roles include applicant, fee payer, engineer, environmental consultant, agent, landowner, contractor, agency, and unknown.
 - Text extraction proposes relationships; confidence below 0.7 is automatically uncertain.
 - Sequence analytics can enrich graph from local fixture text.
 
-**Current limits**
+### Current limits — 4.5 Party, consultant, and project graph
+
 - Name normalization is simple; it does not resolve legal entities, subsidiaries, aliases, people, or conflicting records robustly.
 - Relationship extraction is text-pattern based; weak edges are uncertain and should not be treated as fact.
 - The Observatory public digest was designed to aggregate rather than publish individual-level profiles.
 
-**Complete-system direction**
+### Complete-system direction — 4.5 Party, consultant, and project graph
+
 - Resolve organizations and agencies with source-backed identifiers, legal names, aliases, addresses, registration IDs, and time-bounded affiliations.
 - Model role as a relationship with valid time, source evidence, confidence, and review state.
 - Link project participants across permits and jurisdictions without conflating similarly named parties.
@@ -332,17 +365,20 @@ The following describes the implementation found on `developing/permit-intellige
 
 ### 4.6 Evidence claims and human verification
 
-**Implemented**
+### Implemented — 4.6 Evidence claims and human verification
+
 - Claims tied to permit and source document, with retrieval date, confidence, and lifecycle states: extracted, verified, corrected, retired.
 - Corrections and retirements remain visible; claims are not silently deleted.
 - Reports expose provenance and confidence.
 
-**Current limits**
+### Current limits — 4.6 Evidence claims and human verification
+
 - Dated inventory showed 10 claims, all extracted; no verified/corrected/retired claims at that snapshot.
 - Existing claim schema does not yet fully implement field-level citations and immutable source-version links.
 - A confidence score is not evidence and is not a probability unless calibrated.
 
-**Complete-system direction**
+### Complete-system direction — 4.6 Evidence claims and human verification
+
 - Every material claim cites exact record ID, source field, document ID, page/section/text span, source version, retrieval time, and method/model version.
 - Add review assignments, reviewer identity, decision rationale, corrections, supersession, and appeal/reopen flow.
 - Preserve both the source's exact statement and the Observatory's interpretation.
@@ -350,21 +386,24 @@ The following describes the implementation found on `developing/permit-intellige
 
 ### 4.7 Geospatial enrichment and site-map export
 
-**Implemented**
+### Implemented — 4.7 Geospatial enrichment and site-map export
+
 - Demo overlay generation for parcels, wetlands, flood zones, watersheds, and land use.
 - Real-source interface placeholders for FEMA NFHL, USFWS NWI, county parcels, USGS watershed boundaries, and PostGIS overlays.
 - Permit GeoJSON layer, district/permit geometry export, permit centroid points, and coverage summary.
 - Site-map fetcher and ArcGIS source readers with robots/pacing controls and full-detail geometry policy.
 - District boundaries and selected permit geometry were wired to public GIS sources in the dated implementation.
 
-**Current limits**
+### Current limits — 4.7 Geospatial enrichment and site-map export
+
 - Demo polygons are illustrative, not real parcel/wetland/flood data.
 - Coordinates are not invented or silently geocoded.
 - Permit geometry is source-specific and incomplete; a GIS boundary is not necessarily a surveyed project footprint or parcel boundary.
 - The dated inventory and site-map docs identify geometry gaps for SRWMD, NWFWMD, and SWFWMD permits.
 - Full-detail storage can be large; the map renderer must manage display performance without degrading the stored source geometry.
 
-**Complete-system direction**
+### Complete-system direction — 4.7 Geospatial enrichment and site-map export
+
 - Spatially link permits to parcels, project boundaries, jurisdiction boundaries, wetlands, flood zones, watersheds, land use, protected resources, transportation, utilities, infrastructure, and imagery.
 - Every overlay has source/date/scale/accuracy/CRS/rights and fit-for-purpose semantics.
 - Add spatial predicates and intersection measurements with documented geodesic/planar method, units, and uncertainty.
@@ -373,19 +412,22 @@ The following describes the implementation found on `developing/permit-intellige
 
 ### 4.8 Sequence timelines, status signals, and change detection
 
-**Implemented**
+### Implemented — 4.8 Sequence timelines, status signals, and change detection
+
 - Sequence-level timelines across permit sequences.
 - Status signals are labeled stated or inferred with evidence IDs and rationale.
 - Document change detection by fingerprint; status and condition change event types are modeled.
 - Change feed compares snapshots and distinguishes baseline from subsequent change.
 
-**Current limits**
+### Current limits — 4.8 Sequence timelines, status signals, and change detection
+
 - The primary document change comparison uses title/fingerprint logic; title changes, duplicate titles, and source-specific IDs need stronger stable-key semantics.
 - Historical backfill of current GIS inventories does not itself reconstruct historical event sequences.
 - Snapshot diffs only compare observed snapshots; missed collection windows remain gaps.
 - Inferred signals are not agency status.
 
-**Complete-system direction**
+### Complete-system direction — 4.8 Sequence timelines, status signals, and change detection
+
 - Add event sourcing from source-native event IDs and dated observations.
 - Maintain both source-effective time and Observatory-observed time.
 - Detect new, revised, withdrawn, corrected, superseded, and removed-from-index documents without interpreting disappearance as deletion unless source semantics support it.
@@ -394,15 +436,18 @@ The following describes the implementation found on `developing/permit-intellige
 
 ### 4.9 Opportunity radar and procurement signals
 
-**Implemented**
+### Implemented — 4.9 Opportunity radar and procurement signals
+
 - Demo opportunity records and keyword/timing score with written rationale.
 - Stub interface for procurement opportunity retrieval.
 
-**Current limits**
+### Current limits — 4.9 Opportunity radar and procurement signals
+
 - No live procurement connector; sample rows are demo.
 - Score is not validated probability, bid fit, or business recommendation.
 
-**Complete-system direction**
+### Complete-system direction — 4.9 Opportunity radar and procurement signals
+
 - Track public procurement solicitations, consultant selections, notices of intent, public meeting agendas, public project plans, and source-published contracting signals.
 - Link opportunities to geography, permit programs, projects, agencies, deadlines, and explicit source evidence.
 - Separate procurement records from permits; relate them only when the evidence supports a link.
@@ -410,19 +455,22 @@ The following describes the implementation found on `developing/permit-intellige
 
 ### 4.10 Observatory products, snapshots, STAC, and digest
 
-**Implemented**
+### Implemented — 4.10 Observatory products, snapshots, STAC, and digest
+
 - GeoJSON layer exports, STAC-ready Catalog/Items, dated intelligence digest, machine-readable and Markdown change feeds, snapshot manifests, and repeatable local publishing.
 - Snapshot history is versioned; same-day republishing creates a new revision rather than overwriting.
 - Collection failures are included in product provenance and do not become “no change.”
 - Open aggregate layer is separated in design from commercial monitoring/reconciliation workflows.
 
-**Current limits**
+### Current limits — 4.10 Observatory products, snapshots, STAC, and digest
+
 - “Publish” in this implementation means writing local files; it does not deploy or publish to the web.
 - License status was UNDECIDED in the dated product snapshot.
 - STAC-ready does not mean a live STAC API/catalog service.
 - Snapshot outputs and bulk datasets were not approved for public redistribution.
 
-**Complete-system direction**
+### Complete-system direction — 4.10 Observatory products, snapshots, STAC, and digest
+
 - Build a product registry and versioned data contracts for each public output.
 - Publish only reviewed, rights-cleared projections through the approved production publisher.
 - Provide OGC API Features/tiles and STAC only after actual services, authentication, caching, versioning, and operational monitoring exist.
@@ -431,20 +479,23 @@ The following describes the implementation found on `developing/permit-intellige
 
 ### 4.11 Dashboard, API, reports, CLI, and operations
 
-**Implemented**
+### Implemented — 4.11 Dashboard, API, reports, CLI, and operations
+
 - Standard-library local/tailnet dashboard with permit search/list, permit detail, monitor health, document classification, RAI reconciliation, graph, geo overlay, and claims.
 - JSON endpoints for permit search/detail and monitor status.
 - Markdown/HTML/JSON evidence report export.
 - CLI verbs for init, seed, ingest, monitor, serve, report, analyze, publish, export, and history backfill/status/document-index queue operations.
 - Watchlist-driven monitoring and scheduling/CIO registration proposals.
 
-**Current limits**
+### Current limits — 4.11 Dashboard, API, reports, CLI, and operations
+
 - The local dashboard was designed as a single-user internal tool; the inventory explicitly says no app-level auth. It must not be exposed as a public or multi-tenant service in this form.
 - The daily monitor schedule and CIO registration proposals are separate operational decisions; documentation alone does not prove a scheduled run.
 - The dated inventory recorded a monitor definition but did not have a confirmed scheduled-run receipt at the time of that audit.
 - A command or test does not prove a live service, successful scheduled execution, or public deployment.
 
-**Complete-system direction**
+### Complete-system direction — 4.11 Dashboard, API, reports, CLI, and operations
+
 - Move the dashboard into the main Observatory app as a first-class Permit Intelligence section.
 - Replace direct SQLite/dashboard coupling with a versioned authenticated API.
 - Add user/tenant access control, saved searches, subscriptions, alert rules, review queues, export jobs, audit logs, and operational health.
@@ -472,7 +523,8 @@ The five existing workspaces should remain available as general-purpose spatial 
 
 ### Key user journeys
 
-**A. Search an address or parcel**
+### A. Search an address or parcel — Key user journeys
+
 - Resolve the location to authoritative parcel(s) only where a permitted parcel source exists.
 - Identify intersecting jurisdiction boundaries and relevant authority/program footprints.
 - Search linked permit sources within the parcel and configurable buffers.
@@ -480,32 +532,37 @@ The five existing workspaces should remain available as general-purpose spatial 
 - Distinguish a permit boundary, parcel boundary, applicant-provided location map, and approximate geocoded location.
 - Present source record IDs, status, last checked, documents, events, and spatial relationship method.
 
-**B. Follow a permit**
+### B. Follow a permit — Key user journeys
+
 - Subscribe to a source-native permit/application identity or linked project.
 - Monitor source record and document index.
 - Detect status/document/condition changes.
 - Show the exact source evidence and before/after values.
 - Notify only on configured, meaningful changes; include collection health so silence is never interpreted as no activity.
 
-**C. Understand an RAI or technical request**
+### C. Understand an RAI or technical request — Key user journeys
+
 - Open the original request document and source passage.
 - View extracted obligations with discipline, deliverable, date basis, deadline, and confidence.
 - Match response documents to individual obligations.
 - Show fee receipts, partial responses, unsupported matches, and missing evidence distinctly.
 - Record human review and agency acceptance without overwriting the source record.
 
-**D. Understand a place**
+### D. Understand a place — Key user journeys
+
 - Select a parcel, watershed, project area, or map location.
 - See nearby and intersecting permits, related agencies, regulatory programs, public notices, and changes over time.
 - Overlay flood, wetland, land-use, conservation, transportation, infrastructure, and other relevant layers with date and accuracy context.
 - State clearly when data is missing, stale, blocked, or not authoritative for the question.
 
-**E. Research an authority**
+### E. Research an authority — Key user journeys
+
 - Inspect its jurisdiction, programs, permit taxonomy, source portals, data endpoints, public notice channels, and coverage history.
 - See exactly what Observatory has collected, what it has not, and why.
 - Review adapter version, recent run results, schema drift, terms/robots evidence, and source contacts for lawful access questions.
 
-**F. Produce an auditable report**
+### F. Produce an auditable report — Key user journeys
+
 - Define scope, time range, authorities, query, and spatial method.
 - Include source records and source excerpts, retrieval dates, missing-source disclosure, and derived claim labels.
 - Export reproducible tables/maps with limitations and correction references.
@@ -754,7 +811,8 @@ The system-level scope is broader than permitting. The repository's mission defi
 
 ### 14.1 GEOINT — place, environment, infrastructure, and observation
 
-**Existing scope and source categories**
+### Existing scope and source categories — 14.1
+
 - Topography, surface water, land cover, Earth-observation imagery, coastal and weather observations.
 - Administrative boundaries and aggregate demographic context.
 - Community-mapped roads, paths, parks, facilities, and points of interest.
@@ -762,18 +820,21 @@ The system-level scope is broader than permitting. The repository's mission defi
 - District/permit boundaries and permit project geometries in the Observatory snapshot.
 - Existing browser map basemaps: OpenStreetMap raster tiles and USGS/USDA National Map orthoimagery; MapLibre provides the static snapshot map.
 
-**Existing engineering capabilities**
+### Existing engineering capabilities — 14.1
+
 - Vector import, normalization, validation, repair, reprojection, and GeoPackage export in the five-workspace app and private service.
 - Map styling, filtering, drawing, editing, point/line/polygon features, source lineage, project export, and local recovery.
 - Synthetic CI handoffs for read-only QGIS dataset QA, GeoParquet metadata/geometry checks with DuckDB Spatial aggregates, and GeoJSON-to-disposable-PostGIS validation.
 - Existing source research and item-level rights/semantics audit for Volusia parks, trails, transit, and related layers.
 
-**Not yet a general live GEOINT platform**
+### Not yet a general live GEOINT platform — 14.1
+
 - No evidence in this repository establishes a production PostGIS system of record, GeoServer deployment, OGC API, tile service, imagery catalog service, or national raster/COG processing service.
 - QGIS, GDAL, GeoPandas, GeoParquet, DuckDB, and PostGIS are not one deployed ETL runtime. Some are pinned synthetic CI handoffs; others are candidate integration patterns.
 - The Volusia trail and public recreation work is still source/rights/semantic/field-verification research. A layer's presence does not establish access, opening hours, safety, accessibility, current service, or route continuity.
 
-**Complete-system functions**
+### Complete-system functions — 14.1
+
 - Place dossiers: select an address, parcel, project, watershed, facility, or map area and see its authoritative geographies, source layers, public records, temporal observations, and data gaps.
 - Environmental context: elevation, hydrology, flood, wetlands, land cover, coastal change, conservation, and infrastructure overlays with scale, vintage, CRS, resolution, and uncertainty visible.
 - Network context: routing and service-area analysis only when a valid network dataset and permitted routing semantics exist; straight-line distance must never be presented as a traversable route.
@@ -782,18 +843,21 @@ The system-level scope is broader than permitting. The repository's mission defi
 
 ### 14.2 OSINT — public records and institutional/entity context
 
-**Existing scope**
+### Existing scope — 14.2
+
 - Public records, official registrations/filings, agency records, organizations, domains, and source-verifiable institutional facts.
 - Permit Intelligence already implements a constrained entity/party graph for applicant, engineer, environmental consultant, agent, landowner, contractor, and agency roles.
 
-**Complete-system functions**
+### Complete-system functions — 14.2
+
 - Institutional dossiers built from public source records: agency, company, project, facility, public procurement, regulatory authorization, and published organizational relationships.
 - Entity resolution using official identifiers and source-backed aliases; preserve ambiguity between similarly named organizations.
 - Evidence graph with claim-level source links, retrieval date, source version, exact field/document passage, method, and confidence semantics.
 - Cross-domain search: find which public records, permits, notices, procurement events, and spatial features refer to the same project or authority.
 - Corrections, conflicting-source display, historical validity, and confidence review.
 
-**Hard boundaries**
+### Hard boundaries — 14.2
+
 - Public-source OSINT does not mean unrestricted profiling. The current scope explicitly excludes private/credentialed/paywalled sources, private enrichment, individual tracking, and personal/child-identifying outputs.
 - Entity relationship extraction must remain evidence-backed and purpose-limited. Low-confidence name matches are candidate links, not established relationships.
 - Publicly displayed contact details remain subject to the source's publication context, exemptions, privacy review, and applicable rights; do not add private enrichment.
@@ -802,18 +866,21 @@ The system-level scope is broader than permitting. The repository's mission defi
 
 The Observatory scope defines SIGINT as systematic observation of publicly visible institutional and place-based change—not interception of private communications. Candidate signal types include public procurement feeds, hiring posts, press releases, public posts, public page changes, notices, and public-record updates.
 
-**Existing implementation**
+### Existing implementation — 14.3
+
 - Permit document fingerprinting and source-index change events.
 - Snapshot-to-snapshot change feeds and dated digest generation.
 - Demo-only opportunity radar with keyword/timing scoring and rationale.
 - Source collection health and failure accounting in Permit Intelligence.
 
-**Not implemented as a general signal platform**
+### Not implemented as a general signal platform — 14.3
+
 - The opportunity radar has no live procurement connector in the audited Permit Intelligence branch.
 - No general public-web change-monitoring fleet, signal ontology, source-wide subscription engine, or validated institutional signal scoring service was established by the inspected code.
 - No private-account, credentialed, or behind-login monitoring is permitted.
 
-**Complete-system functions**
+### Complete-system functions — 14.3
+
 - Source subscriptions for public procurement, notices, agency agendas, official releases, hiring pages, and public project updates.
 - Signal normalization into event types with publisher, source URL, observed time, source effective time, affected institution/project/place, and supporting evidence.
 - Temporal correlation across permits, procurement, public notices, planning documents, and spatial change—showing candidate relationships and confidence, not asserting causation.
@@ -848,7 +915,8 @@ The main repository already specifies a product lifecycle that should be treated
 
 The current product validator checks bundle structure, paths, JSON integrity, dates, source references, symlinks, declared assets, and review flags. The source-rights validator checks that declared permissions have evidence and explicit per-use decisions. Neither proves legal interpretation, factual accuracy, privacy safety, or scientific validity; those remain human gates.
 
-**Product status model recommended across Observatory**
+### Product status model recommended across Observatory — 14.5 Product lifecycle and governance services
+
 - `research_candidate`: source/question identified; no ingestion or use approval implied.
 - `access_review_required`: exact endpoint and access terms need review.
 - `rights_review_required`: intended operations are not yet evidenced.
@@ -875,7 +943,8 @@ The repository contains a substantial release-integrity subsystem beyond ordinar
 
 These are implemented as repository tools and regression tests. They are not equivalent to a deployed independent trust service. The release-history contract explicitly states that an independently administered anchor/checkpoint service, separate trust domain, external state/delivery, and clean-host recovery are not established merely by local signing/verifier scripts. A locally signed checkpoint stored beside a writable history is not an independent anchor.
 
-**Complete-system function**
+### Complete-system function — 14.6 Release integrity, signed attestations, and history checkpoints
+
 Every public product and production release should have a verifiable chain:
 `source manifest → collection/build run → transformations → QA/privacy/rights reviews → exact artifact hashes → reviewer approvals → signed release attestation → independently anchored history checkpoint → publication receipt → correction/rollback record`.
 
@@ -911,7 +980,8 @@ This is a real static presentation artifact in the website source, distinct from
 - Permit/district popups with source, geometry, and provenance notes.
 - Table fallback when the map library is unavailable.
 
-**Limits and release controls**
+### Limits and release controls — 14.8 Public dashboard and publication surface
+
 - It is a dated static snapshot, not a live feed or query API.
 - It contains only three permit features in the cited snapshot, all SJRWMD; the district layer covers the five Florida water management districts.
 - The snapshot explicitly includes mixed demo/live provenance for one record and demo RAI metrics; the UI must preserve those labels.
@@ -919,7 +989,8 @@ This is a real static presentation artifact in the website source, distinct from
 - External basemap requests are runtime dependencies; attribution and availability must be tested.
 - The page's presence in the website source does not by itself prove the currently deployed artifact matches the repository head. Production artifact parity must be checked through the approved publisher and release evidence.
 
-**Complete-system direction**
+### Complete-system direction — 14.8 Public dashboard and publication surface
+
 The public surface should be a read-only, minimized projection of reviewed product versions. It should expose source/date/coverage/freshness/limitations and correction history; never query private collector databases or expose internal dashboard endpoints. A future dynamic search API requires a separate security and authorization design, not a direct route to the Node 3 or private service.
 
 ### 14.9 Existing service and deployment boundaries

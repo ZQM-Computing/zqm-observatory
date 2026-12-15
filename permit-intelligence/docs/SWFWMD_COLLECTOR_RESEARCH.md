@@ -21,11 +21,11 @@ License note: any future SWFWMD-derived dataset inherits the same
    Permitting (ERP) to a new ePermitting system, Appian. All new ERP
    applications, permit modifications, and pre-application scheduling
    requests must be submitted through the new system."
-   Source: https://www.swfwmd.state.fl.us/business/epermitting/environmental-resource-permit
+   Source: <https://www.swfwmd.state.fl.us/business/epermitting/environmental-resource-permit>
    (accessed 2026-12-13). A third-party regulatory summary repeats
    the same date and scope and notes the change is administrative —
    ERP rules and review criteria unchanged:
-   https://www.reviveecosystems.com/news/regulatory-update-swfwmd-launches-new-appian-epermitting-system-on-july-7
+   <https://www.reviveecosystems.com/news/regulatory-update-swfwmd-launches-new-appian-epermitting-system-on-july-7>
    (accessed 2026-12-13; secondary source, district page is primary).
 2. **[verified] WMIS remains for Water Use and Well Construction.**
    Same district page: "Well Construction Permitting and Water Use
@@ -46,17 +46,17 @@ License note: any future SWFWMD-derived dataset inherits the same
    public notices (including a December 11, 2026 notice) direct the
    public to inspect applications at the Tampa office or "through
    the Application & Permit Search Tools function on the District's
-   website at www.watermatters.org/permits/," with a 14-day comment
+   website at <www.watermatters.org/permits/>," with a 14-day comment
    window. Application numbers in current notices are plain integers
    (e.g. 1002861, received December 2, 2026; 932611 in a January 2026
    notice) — no permit/sequence pair of the SJRWMD kind.
-   Sources: https://www.noticeregistry.com/florida/notice/public-hearing-north-port-11752705
-   and https://floridapublicnotices.com/notices/11486986
+   Sources: <https://www.noticeregistry.com/florida/notice/public-hearing-north-port-11752705>
+   and <https://floridapublicnotices.com/notices/11486986>
    (both accessed 2026-12-13; notice republications — the district
    notice text is quoted, but treat the republishers as secondary).
    The same search-tools route is named in the district's permit
    application rule, Rule 40D-1.603, F.A.C.:
-   https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-40D-1-603
+   <https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-40D-1-603>
    (accessed 2026-12-13).
 5. **[verified] Public GIS layers exist, including an Appian-era ERP
    layer.** District ArcGIS REST services indexed publicly include
@@ -70,8 +70,8 @@ License note: any future SWFWMD-derived dataset inherits the same
    Download application). These are service *descriptions* read from
    search-indexed public pages; no layer was queried and no data was
    downloaded in this research.
-   Sources: https://www25.swfwmd.state.fl.us/arcgiswmis/rest/services/Appian/ERP_Review_Layers/MapServer/layers
-   and https://www25.swfwmd.state.fl.us/arcgis12/rest/services/OpenData/Regulatory_HU/FeatureServer/layers
+   Sources: <https://www25.swfwmd.state.fl.us/arcgiswmis/rest/services/Appian/ERP_Review_Layers/MapServer/layers>
+   and <https://www25.swfwmd.state.fl.us/arcgis12/rest/services/OpenData/Regulatory_HU/FeatureServer/layers>
    (accessed 2026-12-13).
 6. **[unverified] robots.txt posture.** Fetching the district's
    public robots.txt was attempted through the available fetch tool
@@ -102,7 +102,7 @@ License note: any future SWFWMD-derived dataset inherits the same
   confirmed from public records.
   Legacy search fields source (2016 guide, pre-Appian — field list
   may not survive the transition):
-  https://www.swfwmd.state.fl.us/sites/default/files/medias/documents/ERP_eCompliance%20Users%20Guide.pdf
+  <https://www.swfwmd.state.fl.us/sites/default/files/medias/documents/ERP_eCompliance%20Users%20Guide.pdf>
   (accessed 2026-12-13).
 - **[inferred]** Modifications: SJRWMD expresses them as new
   sequences of one permit; SWFWMD's Appian flow treats "permit
@@ -136,7 +136,7 @@ surface; if it doesn't, the build stops at the spike.
 ### Data-model differences vs SJRWMD prmtDocs (expected)
 
 | Aspect | SJRWMD (verified) | SWFWMD (expected) |
-|---|---|---|
+| --- | --- | --- |
 | Identity | permit_no + sequence; doc rows keyed `regDocId` | application ID + permit number + revision **[inferred]** |
 | Index surface | robots-allowed JSON (`/restapi/…/prmtDocs`) | unknown; Appian UI and/or GIS layers **[unverified]** |
 | Document files | under robots-disallowed `/apps`, never fetched | unknown path/posture **[unverified]** |

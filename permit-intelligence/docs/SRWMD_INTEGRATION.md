@@ -29,7 +29,7 @@ published; no account was created; no login wall was approached.
   E-permitting site will require you to create an account" to
   submit. Issued ERPs "may be viewed in the E-permitting system"
   or on the Florida Water Permits website.
-  https://www.mysuwanneeriver.com/91/Environmental-Resource-Permit
+  <https://www.mysuwanneeriver.com/91/Environmental-Resource-Permit>
   (fetched live 2026-12-13, HTTP 200). Outbound links extracted
   from that page: ePermit →
   `https://permitting.sjrwmd.com/srep/#/ep`; legacy E-Permitting →
@@ -40,7 +40,7 @@ published; no account was created; no login wall was approached.
   login ("log-in to E-permitting and create a username and
   password"); issued water-use permits are viewable in
   E-permitting or on the Florida Water Permits website.
-  https://www.mysuwanneeriver.com/89/Water-Use-Permit
+  <https://www.mysuwanneeriver.com/89/Water-Use-Permit>
   (search-indexed copy read 2026-12-13).
 - **[verified]** FDEP ERP forms have long listed SRWMD's online
   submittal address as
@@ -48,7 +48,7 @@ published; no account was created; no login wall was approached.
   (alongside NWFWMD's `nwepermitting` on the same host) — SRWMD
   and NWFWMD e-permitting are hosted on SJRWMD's platform.
   Form 62-330.050(1) copies via
-  https://prodenv.dep.state.fl.us/DepStaging/api/dms/23.1520848.1
+  <https://prodenv.dep.state.fl.us/DepStaging/api/dms/23.1520848.1>
   (read 2026-12-13).
 - **[verified]** The current ePermit app (`/srep/`, Angular SPA,
   title "ePermit") loads a public runtime config at
@@ -72,8 +72,8 @@ published; no account was created; no login wall was approached.
   received in the preceding 30 days, and newspaper notices give
   full application numbers (e.g. ERP-075-255794-1, Levy County,
   received Sep 24, published Oct 9, 2026).
-  https://dgfc4k3gho5kh.cloudfront.net/09/11709009.pdf and
-  https://www.cedarkeybeacon.com/levy-county/four-levy-county-permit-applications-now-under-district-review/
+  <https://dgfc4k3gho5kh.cloudfront.net/09/11709009.pdf> and
+  <https://www.cedarkeybeacon.com/levy-county/four-levy-county-permit-applications-now-under-district-review/>
   (both read 2026-12-13; secondary republications of district
   notices). The notice page's own URL was not fetched
   **[unverified]**.
@@ -81,7 +81,7 @@ published; no account was created; no login wall was approached.
   ArcGIS REST services at `gis.srwmd.state.fl.us` (e.g.
   `LMGIS/LM_Rivers_Buffer_200ft`, `RMGIS/RM_NFSEG_Fl_Wells` —
   service descriptions read via search index 2026-12-13:
-  http://gis.srwmd.state.fl.us/arcgis/rest/services/LMGIS/LM_Rivers_Buffer_200ft/MapServer).
+  <http://gis.srwmd.state.fl.us/arcgis/rest/services/LMGIS/LM_Rivers_Buffer_200ft/MapServer>).
   No permit-specific GIS layer was confirmed, and robots.txt for
   that host could not be fetched from this VM (egress proxy tunnel
   403 on both attempts — an infrastructure block, not a district
@@ -90,7 +90,7 @@ published; no account was created; no login wall was approached.
 ## Endpoints
 
 | Surface | URL | Posture |
-|---|---|---|
+| --- | --- | --- |
 | District ERP page | `https://www.mysuwanneeriver.com/91/Environmental-Resource-Permit` | public; robots-allowed; Crawl-delay 10 |
 | ePermit app | `https://permitting.sjrwmd.com/srep/#/ep` | public shell; account required to apply/submit |
 | App runtime config | `https://permitting.sjrwmd.com/srep/assets/config.json` | public; names `restapi-sr/` API base |
@@ -119,12 +119,12 @@ application or the row is rejected and counted.
 identical to the recorded SJRWMD fixture
 `data/fixtures_live/robots_permits.txt`):
 
-```
+```text
 User-agent: *
 Disallow: /apps
 Disallow: /nwapps
 Disallow: /srapps
-```
+```text
 
 So `/restapi-sr/`, `/srep/` are allowed; document downloads under
 `/srapps` are disallowed and were not fetched.
@@ -195,10 +195,10 @@ known). **Total direct requests: 19**, including failures/retries:
 10. `/srep/` — 200 (app shell)
 11. `/srep/main.f40bc0d0e3527a0d.js` — 200 (endpoint construction + config-loader read)
 12–13. `/srep/assets/config.json` — connection dropped ×2 (bounded retries)
-14. `/srep/assets/config.json` — 200 (`API_URL = .../restapi-sr/`)
-15. `/restapi-sr/.../prmtDocs/0/247081/1/0/0` — 200, **76 rows**, all `fullAppNo = ERP-007-247081-1`
-16. `/restapi-sr/.../prmtDocs/0/255794/1/0/0` — 200, **11 rows**, all `fullAppNo = ERP-075-255794-1`
-17. `gis.srwmd.state.fl.us/robots.txt` retry — egress tunnel 403 again; stopped
+12. `/srep/assets/config.json` — 200 (`API_URL = .../restapi-sr/`)
+13. `/restapi-sr/.../prmtDocs/0/247081/1/0/0` — 200, **76 rows**, all `fullAppNo = ERP-007-247081-1`
+14. `/restapi-sr/.../prmtDocs/0/255794/1/0/0` — 200, **11 rows**, all `fullAppNo = ERP-075-255794-1`
+15. `gis.srwmd.state.fl.us/robots.txt` retry — egress tunnel 403 again; stopped
 18–19. Collector verification run (scratch DB): robots 200 +
     `/restapi-sr/.../prmtDocs/0/255794/1/0/0` 200 via
     `SRWMDCollector.fetch_permit_index("ERP-075-255794-1")` →
@@ -213,7 +213,7 @@ Reconciliation against public sources:
   fee receipts from 2023-10-16; RAI-response extension granted
   regDocId 406950 dated **2024-01-16**, matching the district's
   public RAI-extension letter of Jan 16, 2024 for this permit
-  (https://prodenv.dep.state.fl.us/DepStaging/api/dms/45.107175.1,
+  (<https://prodenv.dep.state.fl.us/DepStaging/api/dms/45.107175.1>,
   read 2026-12-13). Title-only classification: RAI →
   `rai_letter`, fee receipt → `fee_receipt` (fee gate holds),
   extension → `extension_request`.

@@ -49,7 +49,7 @@ Two strata exist today, and they must not be conflated:
 ## Sources, retrieval method, robots posture
 
 | Source | URL / endpoint | Retrieval method | Robots posture |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | SJRWMD e-Permitting document index (`prmtDocs`) | `https://permitting.sjrwmd.com/restapi/api/custom/search/prmtDocs/0/{permit_no}/{sequence}/0/0` | Polite HTTPS GET per explicitly named permit sequence; identifying user-agent; ≥2 s per-host pacing (crawl-delay honored when larger); bounded retries on transient drops, never on HTTP errors | robots.txt (fetched 2026-12-13) allows `/restapi/`; disallows `/apps`, `/nwapps`, `/srapps`. **Document files live under `/apps` and are never fetched.** |
 | Demo fixture excerpts | Local `data/fixtures/` (bounded excerpts + `manifest.json`) | Offline ingest of text already lawfully in hand from the public record | n/a (no fetching) |
 | Recorded live responses | Local `data/fixtures_live/` (prmtDocs JSON + robots.txt copy, recorded 2026-12-13) | Replay of the verified live responses for offline tests | n/a (no fetching) |
@@ -93,7 +93,7 @@ Canonical definitions: `CONTRACT.md`; store: SQLite locally
 (PostGIS-ready design in `docs/ARCHITECTURE.md`).
 
 | Table | Contents |
-|---|---|
+| --- | --- |
 | `permits` | Persistent permit identity (`SJRWMD-15570-92` style), agency, permit_no, sequence, title, applicant, status, county, lat/lon, source_url, first/last seen, `is_demo` |
 | `status_events` | Status history (old → new, observed_at, source document, note) |
 | `documents` | Every document/index row seen: title, doc_type, source_url, sha256 fingerprint, retrieved/published dates, text (demo stratum), classification + confidence, `is_demo` |

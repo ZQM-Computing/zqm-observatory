@@ -3,12 +3,14 @@
 Regulatory-records line. Public sources only; every figure below traces to a source document with retrieval date and method in the underlying database. Demo seed records are labeled demo and must not be cited as live monitoring.
 
 ## Coverage
+
 - Permits tracked: 6 (0 demo-only, 5 live-only, 1 mixed demo+live, 0 with no documents; labels derived from document provenance counts, not the permit row flag alone)
 - Permits without coordinates: 6 of 6 (no verified public coordinate source ingested yet; coordinates are not invented)
 - By status: Pending: 1, Resolved-Completed / Approved: 1, issued - petition not final: 1, permitted - no TSR posted in Dec 2026 public portal corpus: 2, unknown: 1
 - By county: Alachua: 1, unknown: 5
 
 ## Open RAI load (aggregate, by discipline)
+
 - legal/administrative / unresolved_gap: 1
 - operations & maintenance / unresolved_gap: 8
 - species/wildlife / unresolved_gap: 1
@@ -17,6 +19,7 @@ Regulatory-records line. Public sources only; every figure below traces to a sou
 - wetlands/environmental / unresolved_gap: 5
 
 ## Recent record changes
+
 - 2026-12-14T04:59:41+00:00 SFWMD-49-116453-P-260326-62786 new_document: New document observed: [260326-62786] Application record metadata snapshot (SFWMD GIS layer 16; not a permit document)
 - 2026-12-14T04:59:37+00:00 NWFWMD-333789-1 new_document: New document observed: [1588077] Application
 - 2026-12-14T04:59:37+00:00 NWFWMD-333789-1 new_document: New document observed: [1588069] Map
@@ -39,6 +42,7 @@ Regulatory-records line. Public sources only; every figure below traces to a sou
 - 2026-12-14T04:59:35+00:00 SRWMD-ERP-075-255794-1 new_document: New document observed: [527883] Operational and Maintenance Documents:2
 
 ## Collection health
+
 - 2026-12-14T04:59:39+00:00 sfwmd:live: ok (seen 1, new 0)
 - 2026-12-14T04:59:35+00:00 nwfwmd:live: ok (seen 11, new 0)
 - 2026-12-14T04:59:33+00:00 srwmd:live: ok (seen 11, new 0)

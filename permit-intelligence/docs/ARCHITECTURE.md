@@ -11,7 +11,7 @@ that verification is a known gap (see the end).
 
 ## System diagram
 
-```
+```text
                         ┌─────────────────────────────────────────────┐
                         │              COLLECTION                     │
   Agency public   ────► │  collector.py  (robots check, rate limit,   │
@@ -47,7 +47,7 @@ that verification is a known gap (see the end).
                         │  cli.py       init/seed/ingest/monitor/     │
                         │               serve/report                  │
                         └─────────────────────────────────────────────┘
-```
+```text
 
 Module ownership follows `CONTRACT.md`: WS1 core/collector/CLI, WS2 RAI
 engine, WS3 graph/evidence/reports/geo/opportunities, WS4 dashboard/docs.
@@ -62,7 +62,7 @@ Canonical definitions live in `CONTRACT.md`; `db.init_db` creates them.
 Summary:
 
 | Table | Purpose | Key fields / notes |
-|---|---|---|
+| --- | --- | --- |
 | `permits` | Persistent permit identity | `id` TEXT PK (e.g. `SJRWMD-15570-92`), agency, permit_no, sequence, title, applicant, status, county, lat/lon, `source_url`, first/last seen, `is_demo` |
 | `status_events` | Status history | old → new status, `observed_at`, source document, note |
 | `documents` | Every document seen | title, doc_type, source_url, local_path, `sha256`, retrieved/published dates, extracted `text`, `classification` + confidence, `is_demo` |

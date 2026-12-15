@@ -1,3 +1,5 @@
+# Data sources — environmental resource permits
+
 <!-- DRAFT for the ZQM Observatory docs (data-sources) — NOT PUBLISHED.
      Approval-ready draft, 2026-12-13. Pending Alex's approval; do not
      publish, post, or copy into a public repo without it. -->

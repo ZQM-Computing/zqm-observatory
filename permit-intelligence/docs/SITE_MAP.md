@@ -31,7 +31,7 @@ Owner directive 2026-12-14. All polygon geometry is exported
 Measured 2026-12-14 (fetch 13:43 UTC; gzip = level 9):
 
 | File | Vertices | Raw | Gzip |
-|---|---:|---:|---:|
+| --- | ---: | ---: | ---: |
 | `districts.geojson` | 23,029 (NWFWMD 4,061; SFWMD 7,309; SJRWMD 6,250; SRWMD 1,328; SWFWMD 4,081) | 914,587 B | 374,144 B |
 | `permits.geojson` | 42 (SJRWMD 15570 seq 92/97/104: 9/9/24) | 8,043 B | 2,234 B |
 | `permit-points.geojson` | 3 derived centroids | 3,840 B | 1,048 B |
@@ -68,7 +68,7 @@ PYTHONPATH=src python3 -m unittest discover -s tests
 ## Outputs
 
 | File | Contents |
-|---|---|
+| --- | --- |
 | `districts.geojson` | Five Florida WMD boundaries (MultiPolygon), full-detail geometry as published (no simplification/generalization/rounding), compact JSON. Properties carry integration status, permits-in-database, source, retrieval timestamp, and `geometry_method` per district. |
 | `permits.geojson` | Every permit in the database. Geometry = full-detail district-published project-boundary polygon as published where a verified public GIS source has been ingested; otherwise `geometry: null` with the reason. Centroid lon/lat (unrounded) + method, coordinate source + retrieval date, `geometry_method`, demo/live provenance, document and open-RAI counts are properties. |
 | `permit-points.geojson` | Derived marker points: planar area centroids of the full-detail verified boundary polygons, at full computed precision (not rounded). Permits without verified geometry have no point. |

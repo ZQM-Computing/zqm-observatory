@@ -41,7 +41,7 @@ Consequences to keep in mind:
 ### The keyword mapping, verbatim in substance
 
 | Discipline | Keywords scored |
-|---|---|
+| --- | --- |
 | `stormwater` | stormwater, basin, discharge, peak rate, peak discharge, attenuation, icpr, stage-storage, stage storage, culvert, runoff, impervious, drainage, outfall, hydrograph, detention, retention pond, treatment volume, pond, pre-development, post-development, predevelopment, postdevelopment, tailwater, weir, orifice |
 | `wetlands/environmental` | wetland, umam, mitigation, delineation, buffer, surface water, dredge, fill, environmental resource, secondary impact, cumulative impact, wetland impact, conservation easement, preservation area |
 | `water quality/nutrients` | nutrient, nitrogen, phosphorus, water quality, tmdl, bmap, loading, impaired, pollutant, treatment train, denitrification, septic, ostds |
@@ -139,7 +139,7 @@ A deadline is extracted only when the text actually cues one:
 ## 5. Item status semantics (`rai_items.status`)
 
 | Status | Meaning | Set by |
-|---|---|---|
+| --- | --- | --- |
 | `open` | Extracted; no response-phase documents seen yet for the permit, or reconciliation has not run. | extraction |
 | `partially_responded` | Best response document matched at moderate overlap (score 0.30–<0.55) or is itself a partial response. Heuristic judgement, not agency acceptance. | `reconcile` |
 | `responded` | Best response document matched at score ≥ 0.55 and is not a partial response. Means "a substantive-looking response addresses this item's keywords" — **not** that the agency accepted it. | `reconcile` |
@@ -156,7 +156,7 @@ response document exists at all).
 ## 6. Reconciliation verdict semantics (`reconciliations.verdict`)
 
 | Verdict | Meaning |
-|---|---|
+| --- | --- |
 | `addresses` | Substantive response document, match score ≥ 0.55. Item → `responded` (never `resolved`). |
 | `partially_addresses` | Match score 0.30–<0.55, or the document is a partial response. Item → `partially_responded`. |
 | `does_not_address` | Response documents exist but the best overlap is below 0.30. Item stays/goes `unresolved_gap`. |
