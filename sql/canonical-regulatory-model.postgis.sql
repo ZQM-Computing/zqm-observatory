@@ -62,8 +62,8 @@ CREATE TABLE IF NOT EXISTS observatory.regulatory_cases (
     rights_register_source_id text NOT NULL,
     privacy_classification text NOT NULL DEFAULT 'unknown'
         CHECK (privacy_classification IN ('public','mixed','confidential','restricted','unknown')),
-    raw_attributes jsonb NOT NULL DEFAULT '{}'::jsonb CHECK (jsonb_typeof(raw_attributes) = 'object'),
-    normalized_attributes jsonb NOT NULL DEFAULT '{}'::jsonb CHECK (jsonb_typeof(normalized_attributes) = 'object'),
+    attributes_raw jsonb NOT NULL DEFAULT '{}'::jsonb CHECK (jsonb_typeof(raw_attributes) = 'object'),
+    attributes_normalized jsonb NOT NULL DEFAULT '{}'::jsonb CHECK (jsonb_typeof(normalized_attributes) = 'object'),
     UNIQUE (authority_id, native_case_id)
 );
 
@@ -96,8 +96,8 @@ CREATE TABLE IF NOT EXISTS observatory.regulatory_records (
         CHECK (sensitive_location_review_status IN ('not_reviewed','passed','quarantined','failed','not_applicable')),
     mosaic_risk_review_status text NOT NULL DEFAULT 'not_reviewed'
         CHECK (mosaic_risk_review_status IN ('not_reviewed','passed','quarantined','failed','not_applicable')),
-    raw_attributes jsonb NOT NULL DEFAULT '{}'::jsonb CHECK (jsonb_typeof(raw_attributes) = 'object'),
-    normalized_attributes jsonb NOT NULL DEFAULT '{}'::jsonb CHECK (jsonb_typeof(normalized_attributes) = 'object'),
+    attributes_raw jsonb NOT NULL DEFAULT '{}'::jsonb CHECK (jsonb_typeof(raw_attributes) = 'object'),
+    attributes_normalized jsonb NOT NULL DEFAULT '{}'::jsonb CHECK (jsonb_typeof(normalized_attributes) = 'object'),
     UNIQUE (source_id, native_record_id, record_type)
 );
 
@@ -145,7 +145,7 @@ CREATE TABLE IF NOT EXISTS observatory.record_relationships (
     assertion_method text NOT NULL CHECK (assertion_method IN ('explicit_native_reference','official_cross_reference','verified_manual','probabilistic_linkage','spatial_intersection_only','name_similarity','unknown')),
     confidence_score numeric(4,3) CHECK (confidence_score IS NULL OR confidence_score BETWEEN 0 AND 1),
     review_status text NOT NULL DEFAULT 'pending_review' CHECK (review_status IN ('verified','pending_review','rejected')),
-    evidence jsonb NOT NULL DEFAULT '[]'::jsonb CHECK (jsonb_typeof(evidence) = 'array'),
+    review_evidence jsonb NOT NULL DEFAULT '[]'::jsonb CHECK (jsonb_typeof(review_evidence) = 'array'),
     created_at timestamptz NOT NULL DEFAULT now(),
     CHECK (from_record_uid <> to_record_uid),
     CHECK (assertion_method <> 'spatial_intersection_only' OR review_status <> 'verified')
