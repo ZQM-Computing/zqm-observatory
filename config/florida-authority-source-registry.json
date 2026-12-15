@@ -273,7 +273,16 @@
         "DEP states portal records date back to 2007.",
         "DEP states the portal does not include activities exempt from permitting requirements.",
         "Program and authority attribution must be preserved; the portal spans DEP and WMD-issued permits."
-      ]
+      ],
+      "rights_state": "unknown",
+      "operation_rights": {
+        "automated_capture": "unknown",
+        "transformation": "unknown",
+        "public_display": "unknown",
+        "raw_redistribution": "unknown",
+        "derived_redistribution": "unknown"
+      },
+      "evidence_date": "2026-12-15"
     },
     {
       "id": "fdep-edms-nexus",
@@ -298,7 +307,16 @@
       "limitations": [
         "Search is organized by DEP program/facility; document-level completeness and automated access are unverified.",
         "Some records may require a public-records request."
-      ]
+      ],
+      "rights_state": "unknown",
+      "operation_rights": {
+        "automated_capture": "unknown",
+        "transformation": "unknown",
+        "public_display": "unknown",
+        "raw_redistribution": "unknown",
+        "derived_redistribution": "unknown"
+      },
+      "evidence_date": "2026-12-15"
     },
     {
       "id": "fdep-map-direct",
@@ -320,7 +338,16 @@
       ],
       "limitations": [
         "DEP describes map-based application/project and compliance information; no API, complete history, or parity has been verified."
-      ]
+      ],
+      "rights_state": "unknown",
+      "operation_rights": {
+        "automated_capture": "unknown",
+        "transformation": "unknown",
+        "public_display": "unknown",
+        "raw_redistribution": "unknown",
+        "derived_redistribution": "unknown"
+      },
+      "evidence_date": "2026-12-15"
     },
     {
       "id": "fdep-business-portal-pass",
@@ -344,7 +371,16 @@
       "limitations": [
         "PASS is a notification subscription, not a complete historical permit mirror.",
         "Business Portal submission and follow-up functionality must not be confused with public read access."
-      ]
+      ],
+      "rights_state": "unknown",
+      "operation_rights": {
+        "automated_capture": "unknown",
+        "transformation": "unknown",
+        "public_display": "unknown",
+        "raw_redistribution": "unknown",
+        "derived_redistribution": "unknown"
+      },
+      "evidence_date": "2026-12-15"
     },
     {
       "id": "sjrwmd-prmtdocs",
@@ -367,7 +403,16 @@
         "Evidence dated 2026-12-13; metadata index only.",
         "Document downloads under /apps are robots-disallowed; do not fetch or circumvent.",
         "Sequence enumeration is unverified; only explicitly sourced sequence identifiers may be queried."
-      ]
+      ],
+      "rights_state": "unknown",
+      "operation_rights": {
+        "automated_capture": "unknown",
+        "transformation": "unknown",
+        "public_display": "unknown",
+        "raw_redistribution": "unknown",
+        "derived_redistribution": "unknown"
+      },
+      "evidence_date": "2026-12-13"
     },
     {
       "id": "srwmd-prmtdocs",
@@ -389,7 +434,16 @@
       "limitations": [
         "Evidence dated 2026-12-13; metadata index verified against named permit(s), not district-wide completeness.",
         "Only explicitly identified permit/sequence references may be queried."
-      ]
+      ],
+      "rights_state": "unknown",
+      "operation_rights": {
+        "automated_capture": "unknown",
+        "transformation": "unknown",
+        "public_display": "unknown",
+        "raw_redistribution": "unknown",
+        "derived_redistribution": "unknown"
+      },
+      "evidence_date": "2026-12-13"
     },
     {
       "id": "nwfwmd-prmtdocs",
@@ -411,7 +465,16 @@
       "limitations": [
         "Evidence dated 2026-12-13; metadata index and project details verified for named permits only.",
         "No district-wide denominator or full-document mirror established."
-      ]
+      ],
+      "rights_state": "unknown",
+      "operation_rights": {
+        "automated_capture": "unknown",
+        "transformation": "unknown",
+        "public_display": "unknown",
+        "raw_redistribution": "unknown",
+        "derived_redistribution": "unknown"
+      },
+      "evidence_date": "2026-12-13"
     },
     {
       "id": "sfwmd-arcgis-erp",
@@ -434,7 +497,16 @@
       "limitations": [
         "Evidence dated 2026-12-13; public ERP metadata only.",
         "RegPermitting document/RAI surface is login-walled and not collected."
-      ]
+      ],
+      "rights_state": "unknown",
+      "operation_rights": {
+        "automated_capture": "unknown",
+        "transformation": "unknown",
+        "public_display": "unknown",
+        "raw_redistribution": "unknown",
+        "derived_redistribution": "unknown"
+      },
+      "evidence_date": "2026-12-13"
     },
     {
       "id": "swfwmd-appian-erp",
@@ -458,7 +530,16 @@
         "SWFWMD states ERP transitioned to Appian on 2026-07-07.",
         "Official portal discovery does not establish collector egress, robots permission, API availability, or document access.",
         "Existing collector remains fail-closed pending dedicated access verification."
-      ]
+      ],
+      "rights_state": "unknown",
+      "operation_rights": {
+        "automated_capture": "unknown",
+        "transformation": "unknown",
+        "public_display": "unknown",
+        "raw_redistribution": "unknown",
+        "derived_redistribution": "unknown"
+      },
+      "evidence_date": "2026-12-15"
     },
     {
       "id": "swfwmd-wmis-wup-wcp",
@@ -482,7 +563,16 @@
       "limitations": [
         "SWFWMD states WUP and WCP continue to use legacy WMIS after ERP moved to Appian.",
         "Search UI visibility is not proof of automated access or document redistribution rights."
-      ]
+      ],
+      "rights_state": "unknown",
+      "operation_rights": {
+        "automated_capture": "unknown",
+        "transformation": "unknown",
+        "public_display": "unknown",
+        "raw_redistribution": "unknown",
+        "derived_redistribution": "unknown"
+      },
+      "evidence_date": "2026-12-15"
     },
     {
       "id": "broward-erp-records",
@@ -503,7 +593,16 @@
       ],
       "limitations": [
         "Delegation exists, but exact records portal, program scope, coverage, and collection terms have not been verified."
-      ]
+      ],
+      "rights_state": "unknown",
+      "operation_rights": {
+        "automated_capture": "unknown",
+        "transformation": "unknown",
+        "public_display": "unknown",
+        "raw_redistribution": "unknown",
+        "derived_redistribution": "unknown"
+      },
+      "evidence_date": "2026-12-15"
     },
     {
       "id": "hillsborough-erp-records",
@@ -524,7 +623,16 @@
       ],
       "limitations": [
         "Delegation exists, but exact records portal, program scope, coverage, and collection terms have not been verified."
-      ]
+      ],
+      "rights_state": "unknown",
+      "operation_rights": {
+        "automated_capture": "unknown",
+        "transformation": "unknown",
+        "public_display": "unknown",
+        "raw_redistribution": "unknown",
+        "derived_redistribution": "unknown"
+      },
+      "evidence_date": "2026-12-15"
     },
     {
       "id": "miami-dade-ssl-records",
@@ -545,7 +653,16 @@
       ],
       "limitations": [
         "Delegation is narrow and is not general ERP authority; exact records portal, scope, and terms have not been verified."
-      ]
+      ],
+      "rights_state": "unknown",
+      "operation_rights": {
+        "automated_capture": "unknown",
+        "transformation": "unknown",
+        "public_display": "unknown",
+        "raw_redistribution": "unknown",
+        "derived_redistribution": "unknown"
+      },
+      "evidence_date": "2026-12-15"
     },
     {
       "id": "usace-saj-regulatory",
@@ -566,7 +683,16 @@
       ],
       "limitations": [
         "Florida jurisdiction confirmed; record-search interface, notices, permit data, historic coverage, and source terms remain unassessed."
-      ]
+      ],
+      "rights_state": "unknown",
+      "operation_rights": {
+        "automated_capture": "unknown",
+        "transformation": "unknown",
+        "public_display": "unknown",
+        "raw_redistribution": "unknown",
+        "derived_redistribution": "unknown"
+      },
+      "evidence_date": "2026-12-15"
     }
   ],
   "context_sources": [
