@@ -68,7 +68,7 @@ class ArcgisRecordCollectorTests(unittest.TestCase):
                 {"name": "APP_PER_NO", "type": "esriFieldTypeString"},
                 {"name": "OBJECTID", "type": "esriFieldTypeOID"},
             ],
-            "maxRecordCount": 4000,
+            "maxRecordCount": 4000, "capabilities": "Map,Query,Data",
             "advancedQueryCapabilities": {"supportsPagination": True},
         }
         facts = metadata_facts(payload, 19)
@@ -85,6 +85,8 @@ class ArcgisRecordCollectorTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         with self.assertRaisesRegex(ValueError, "outside the Git repository"):
             validate_private_root(root / "private")
+        with self.assertRaisesRegex(ValueError, "filesystem root"):
+            validate_private_root(Path("/"))
 
     def test_only_four_fixed_official_endpoints_are_allowed(self):
         for url in ALLOWED_ENDPOINTS:
