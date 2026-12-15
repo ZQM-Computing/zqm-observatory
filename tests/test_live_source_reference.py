@@ -1,7 +1,7 @@
 import json
 import unittest
 from pathlib import Path
-from scripts.live_source_reference import build_report, parse_count, summarize_metadata, validate_source
+from scripts.live_source_reference import build_report, capture_source, parse_count, summarize_metadata, validate_source
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -45,6 +45,28 @@ class LiveSourceReferenceTests(unittest.TestCase):
             parse_count({"features":[{"attributes":{"APP_NO":"not allowed"}}]})
         with self.assertRaises(ValueError):
             parse_count({"count":True})
+
+
+    def test_arcgis_text_plain_json_and_count_failure_are_reported_separately(self):
+        config = json.loads((ROOT / "config/live-florida-source-reference.json").read_text(encoding="utf-8"))
+        source = config["sources"][0]
+        payload = json.dumps({"id":19,"name":"PA","fields":[]}).encode("utf-8")
+        class Response:
+            status = 200
+            headers = {"Content-Type":"text/plain"}
+            def __enter__(self): return self
+            def __exit__(self, *args): return False
+            def read(self, size): return payload
+        class Opener:
+            calls = 0
+            def open(self, *args, **kwargs):
+                self.calls += 1
+                if self.calls == 1: return Response()
+                raise OSError("count endpoint unavailable")
+        result = capture_source(source, include_counts=True, opener=Opener())
+        self.assertEqual(result["status"], "OK")
+        self.assertEqual(result["count_status"], "ERROR")
+        self.assertNotIn("record_count_reference", result)
 
     def test_empty_report_never_claims_collection_or_publication(self):
         class NoNetwork:
