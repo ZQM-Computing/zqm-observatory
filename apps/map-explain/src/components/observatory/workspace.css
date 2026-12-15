@@ -86,7 +86,7 @@
 }
 .obs-nav {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   background: #f8f8f0;
   border-bottom: 1px solid #cfd7c8;
   padding: 0 22px;
@@ -212,6 +212,11 @@
   font-size: 10px;
   line-height: 1.65;
   color: #75806d;
+}
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 12px;
 }
 .control {
   display: flex;
