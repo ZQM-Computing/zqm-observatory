@@ -49,7 +49,8 @@ def _unique_string_ids(items: list[Any], kind: str, errors: list[str]) -> set[st
             continue
         valid_ids.append(identifier)
     if len(valid_ids) != len(set(valid_ids)):
-        errors.append(f"{kind} ids must be unique")
+        duplicate_label = "source-system" if kind == "source" else kind
+        errors.append(f"{duplicate_label} ids must be unique")
     return set(valid_ids)
 
 
