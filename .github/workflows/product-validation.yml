@@ -38,6 +38,7 @@ on:
       - "scripts/audit_source_metadata.py"
       - "tests/**"
       - "permit-intelligence/**"
+      - "permit-intelligence/**"
       - ".github/workflows/product-validation.yml"
   push:
     branches: [main]
