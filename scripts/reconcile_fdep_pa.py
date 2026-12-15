@@ -140,7 +140,7 @@ def _parse_date(value: Any) -> datetime | None:
     if not _nonblank(value):
         return None
     try:
-        if isinstance(value, (int, float)) or re.fullmatch(r"-?\\d+(\\.\\d+)?", str(value).strip()):
+        if isinstance(value, (int, float)) or re.fullmatch(r"-?\d+(\.\d+)?", str(value).strip()):
             number = float(value)
             seconds = number / 1000 if abs(number) >= 100_000_000_000 else number
             return datetime.fromtimestamp(seconds, tz=timezone.utc)
@@ -266,7 +266,7 @@ def main() -> int:
     except (OSError, json.JSONDecodeError, csv.Error, ValueError, TypeError) as exc:
         parser.error(str(exc))
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
+    args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps({
         "valid": True,
         "output": str(args.output),
