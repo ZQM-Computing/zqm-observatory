@@ -29,7 +29,7 @@ Florida DEP states that ERP responsibilities are divided among DEP district offi
 | Broward County | Limited delegated ERP | Delegation is listed by DEP; exact source system, delegated activities and coverage remain to be inventoried. |
 | Hillsborough County | Limited delegated ERP | Delegation is listed by DEP; exact source system, delegated activities and coverage remain to be inventoried. |
 | Miami-Dade County | Narrow sovereign submerged-lands consent delegation | Not general ERP delegation; exact source system and scope require verification. |
-| Florida DOH county health departments | OSTDS permitting and inspections outside counties transferred to DEP | County health department records systems vary; county-level source inventory and historical coverage remain incomplete. |
+| Florida DOH county health departments | OSTDS permitting and inspections outside counties transferred to DEP (Marion routed to DEP) | County health department records systems vary; county-level source inventory and historical coverage remain incomplete. |
 | Florida county and municipal authorities | Local stormwater, drainage, floodplain development, and environmental approvals | Explicit inventory placeholder only; each county/municipality and program still needs enumeration. |
 | USACE Jacksonville District | Applicable federal Section 404 / Section 10 regulatory authorizations | Florida jurisdiction is confirmed; permit-search and document systems remain unassessed. |
 
@@ -38,7 +38,7 @@ DEP's delegation register lists Broward ERP (effective 2001-07-19), Miami-Dade s
 ### Additional environmental permit programs
 
 - **NPDES stormwater:** DEP identifies separate permit lists for construction, industrial, Phase I MS4, and Phase II MS4 facilities. MS4 operators include public entities such as counties and municipalities, but the NPDES coverage is issued through DEP's program; do not misclassify permittees as issuing authorities. The lists and their update cadence still require record-level verification. See [Find a Permit](https://floridadep.gov/water/stormwater/content/find-permit) and [MS4 program](https://floridadep.gov/water/stormwater/content/municipal-separate-storm-sewer-systems-ms4).
-- **Onsite sewage treatment and disposal (OSTDS):** DEP and DOH describe a phased transfer of permitting and inspection operations. DOH's current summary says DEP manages OSTDS permitting in 16 Panhandle counties and county health departments handle the rest. DEP's transition reporting separately records Marion County coming online in July 2025. This discrepancy must be resolved against the current county-level transfer roster before assigning authority or coverage. See [DOH OSTDS program](https://www.floridahealth.gov/licensing-regulations/regulated-facilities/onsite-sewage-septic/), [DEP program transfer](https://floridadep.gov/water/onsite-sewage/content/program-transfer), and [DEP transition report](https://floridadep.gov/water/onsite-sewage/content/program-update-phase-i-transition).
+- **Onsite sewage treatment and disposal (OSTDS):** DEP and DOH describe a phased transfer of permitting and inspection operations. DOH's current summary says DEP manages OSTDS permitting in 16 Panhandle counties and county health departments handle the rest. DEP's transition reporting separately records Marion County coming online in July 2025. This discrepancy must be resolved against the current county-level transfer roster before assigning authority or coverage. See [DOH OSTDS program](https://www.floridahealth.gov/licensing-regulations/regulated-facilities/onsite-sewage-septic/), [DEP current permitting FAQ](https://floridadep.gov/water/onsite-sewage/content/onsite-sewage-faq-permitting), [DEP program transfer](https://floridadep.gov/water/onsite-sewage/content/program-transfer), [DEP transition report](https://floridadep.gov/water/onsite-sewage/content/program-update-phase-i-transition), and [Marion County DOH septic page](https://marion.floridahealth.gov/programs-and-services/environmental-public-health/septic-systems/).
 - **Volusia proving-ground candidate:** Florida DOH in Volusia County lists OSTDS permitting/inspection services and online permitting/processing, but the existence of a public searchable historical record/document index has not been verified. Treat it as a source-discovery target, not an integrated source. See [Volusia OSTDS information](https://volusia.floridahealth.gov/programs-services/environmental-public-health/ostds-septic-and-sewer-systems/).
 
 ## DEP public source surfaces
@@ -59,6 +59,54 @@ Sources: [DEP current permitting FAQ](https://floridadep.gov/water/onsite-sewage
 
 - [SJRWMD public Permit Search](https://secure.sjrwmd.com/agws10/sjrprmt/default.aspx?grs=2-1): public search options include ERP, Consumptive Use, and Water Well Construction, with a `DOWNLOAD ALL` control. The portal disclaims suitability for other purposes and directs users to the Bureau of Regulatory Support for further documentation; obtain agency clarification before relying on exports or republishing derived data.
 - [SJRWMD ERP public ArcGIS FeatureServer](https://services.arcgis.com/s8wtJX9suxFen6TA/ArcGIS/rest/services/Environmental_Resource_Permit_ERP/FeatureServer): a separate spatial source for ERP applications. Its metadata says applicant-supplied maps can vary in quality and that the FDEP 10/2 subset is refreshed nightly but only includes permits also processed through SJRWMD E-Reg. It is not a complete ERP denominator; record parity and rights remain unverified.
+
+## SJRWMD ERP parity study — source schema and reconciliation design
+
+### What the official interfaces expose
+
+The SJRWMD public Permit Search presents ERP, Consumptive Use Permit, and Water Well Construction search categories, issue-date/status filters, and a "DOWNLOAD ALL" control. Its disclaimer says the District prepares and uses the information for its own purposes and that it may not be suitable for other purposes; further documentation is available from the Bureau of Regulatory Support. Treat the export as an agency-defined dataset requiring clarification, not as a blanket grant for reuse.
+
+The SJRWMD ERP ArcGIS FeatureServer is a separate spatial/application representation. Its layer schema exposes, among other fields:
+
+| Field | Intended comparison role | Current caution |
+| --- | --- | --- |
+| `CUR_PRMT_ID` | Candidate internal permit identity | Confirm semantics and stability with SJRWMD before relying on it. |
+| `OFFCL_PRMT_ID` + `SEQ_NO` | Candidate official permit/sequence identity | Do not assume official permit number alone is unique. |
+| `SITE_ID`, `SITE_NM` | Site-level grouping | Site and permit are different entities. |
+| `FDEP_ID`, `DTL_APP_NO` | Cross-agency/application matching | Nulls, formatting, and uniqueness require measurement. |
+| `PRMT_STAGE`, `PRMT_STTS`, `DISC_PRMT_STTS`, `PRMT_APP_PROC_STTS_CD` | Lifecycle/status reconciliation | Preserve each source field; do not collapse to one status without a documented mapping. |
+| `RECV_DT`, `PRMT_DECISION_DT`, `PRMT_EXPIR_DT`, `EDIT_DATE` | Application, decision, expiration, source-edit chronology | Distinguish event date from source edit date. |
+| `CMPLNC_STTS`, `RECEIVINGWB`, `IMPAIREDWB`, `PROJ_ACRES` | Compliance and environmental context | These are reported source attributes, not independent findings or causation. |
+| geometry | Spatial comparison and environmental overlay | Applicant-supplied project maps can vary in quality; not a surveyed parcel/legal boundary. |
+
+The service metadata reports no attachments. A separate CUP station lookup describes `CUR_PRMT_ID` as an internal foreign-key identity and `OFFCL_PRMT_ID` as non-unique without `SEQ_NO`; that semantics is documented for the CUP station context and must not be silently generalized to ERP without confirmation.
+
+### Reconciliation keys and rules
+
+1. Preserve the native authority, source-system ID, layer/table ID, native object ID, native permit/application IDs, sequence number, site ID, and raw source values.
+2. Candidate exact matches: agency + confirmed stable internal permit ID; otherwise agency + official permit ID + sequence number; then cross-agency FDEP ID or detailed application number only where both sides confirm semantics.
+3. Candidate fuzzy matches (project/site name, applicant/owner, county, dates, acreage, geometry) are review aids only. They must never silently merge records.
+4. Treat a permit, application, project/site, location, document, compliance inspection, enforcement action, and amendment as separate entities connected by explicit relationships.
+5. Preserve status fields independently and map them to a derived lifecycle vocabulary only with a versioned mapping table and source-specific tests.
+6. Geometry comparison must record CRS, source scale/precision, geometry type, area/overlap, and positional uncertainty. Never interpret overlap alone as identity.
+7. Preserve raw source snapshots and retrieval timestamps. Changes in source attributes become dated observations/events, not destructive overwrites.
+
+### Sample and parity protocol (not yet executed)
+
+- Obtain written source-use clarification from SJRWMD for the Permit Search export and ask for the data dictionary, intended fields, update cadence, historical coverage, stable identifiers, and whether a public records request is the correct path for complete files.
+- Define a reproducible sample by permit category, lifecycle status, year/issue-date band, county, and record/document availability. Include ERP applications with and without FDEP cross-reference, amendments/sequences, closed/expired permits, and records with compliance/waterbody attributes.
+- Record the source-side query/filter, query date/time, pagination/row counts, extraction method, errors, and every omitted/blocked field.
+- Compare native search results, ERP FeatureServer rows, existing prmtDocs metadata, and linked public DEP records only where identifiers establish a defensible relationship.
+- Report exact-match rate, candidate-match rate, unmatched rows on each side, duplicate-key rate, null rate by field, status disagreement, date disagreement, geometry disagreement, document-link availability, and retrieval success. Denominators must be per source, query, program, and date window.
+- Do not claim 1:1 parity from a convenience sample. Publish the sample design, limitations, and confidence statement alongside results.
+
+### DEP lifecycle surfaces are separate
+
+The DEP ERP ArcGIS service publishes both `Pending` (layer 1) and `Currently Permitted` (layer 2). They should be registered and measured separately. The parent service description excludes DE, EE, ME, and FD-07 from the public layers. DEP's public guidance separately describes applications under review, public file links, Water Permitting Portal searches, EDMS/Nexus documents, and PASS notifications. These are distinct discovery/document/notification surfaces, not evidence that one layer is a complete lifecycle mirror.
+
+### Environmental intelligence boundaries
+
+Use permit attributes such as receiving/impaired waterbody, acreage, and geometry as source-reported facts. Join them to independently sourced wetlands, hydrography, flood, elevation, water-quality and land-cover datasets only through versioned spatial/temporal joins that retain source vintage, CRS, scale, overlap metric, and uncertainty. A spatial intersection indicates proximity/overlap under the chosen geometry and dataset; it does not prove a permit caused flooding, wetland loss, pollution, or ecological degradation.
 
 ## Environmental context catalogs
 
