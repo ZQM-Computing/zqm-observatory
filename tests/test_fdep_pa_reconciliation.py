@@ -12,8 +12,10 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from reconcile_fdep_pa import (  # noqa: E402
     ERP_SOURCE,
     STATEWIDE_SOURCE,
+    load_config,
     load_records,
     reconcile,
+    validate_config_object,
 )
 
 
@@ -22,6 +24,18 @@ class FdepPaReconciliationTests(unittest.TestCase):
     def setUpClass(cls):
         cls.left = load_records(ROOT / "tests/fixtures/fdep-pa-statewide-synthetic.json")
         cls.right = load_records(ROOT / "tests/fixtures/fdep-pa-erp-synthetic.json")
+
+    def test_versioned_config_drives_candidate_rules_and_field_profiles(self):
+        config = load_config(ROOT / "config/fdep-pa-reconciliation.json")
+        report = reconcile(self.left, self.right, config)
+        self.assertEqual(report["config_id"], "fdep-pa-candidate-reconciliation")
+        self.assertEqual(set(report["candidate_reconciliation"]), {rule["id"] for rule in config["candidate_rules"]})
+        self.assertIn("PK_PROJECT", report["sources"][STATEWIDE_SOURCE]["field_profile"])
+        self.assertNotIn("PP_PROJECT_ID", report["candidate_reconciliation"])
+
+    def test_invalid_config_fails_closed(self):
+        with self.assertRaisesRegex(ValueError, "schema_version 1"):
+            validate_config_object({"schema_version": 2})
 
     def test_synthetic_fixtures_are_loaded_as_arcgis_attributes(self):
         self.assertEqual(len(self.left), 4)
