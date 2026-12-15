@@ -25,7 +25,7 @@ Observatory currently consists of distinct artifacts that are not yet integrated
 | `ZQM-Computing/zqm-labs` | Private; default branch `main` | Composite public-site publisher, Hugo assembly tree, Pages workflow, release manifest, Cloudflare router source | Production publisher; not the canonical Observatory application repository |
 | `ZQM-Labs/zqmlabs-site` | Public; default branch `main` | Canonical public content and Observatory static page/data assets | Content source imported by pinned revision |
 | `ZQM-Labs/quest-player` | Public; default branch `main` | Canonical game player imported by pinned revision | Separate Labs product dependency; not an Observatory runtime dependency |
-| `ZQM-Computing/zqm-node-01-indexer` | Private and archived | Local workstation file indexer; no verified Observatory dependency or integration | Adjacent homelab tool; exclude from Observatory runtime architecture unless a future integration is designed and approved |
+| `ZQM-Computing/zqm-node-01-indexer` | Private; GitHub repository metadata currently reports `archived=false`, while its README labels the project archived | Local workstation file indexer; no verified Observatory dependency or integration | Adjacent homelab tool; reconcile repository lifecycle metadata before relying on its archived status; exclude from Observatory runtime architecture unless a future integration is designed and approved |
 
 Project Volusia and unrelated Labs/game backends are intentionally outside this inventory. Repository proximity, organization membership, or the existence of a running service does not make it an Observatory dependency.
 
