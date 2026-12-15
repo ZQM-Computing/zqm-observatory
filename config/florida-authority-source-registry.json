@@ -62,6 +62,13 @@
       "approved",
       "denied",
       "not_applicable"
+    ],
+    "freshness": [
+      "not_measured",
+      "unknown",
+      "current_as_of_source_date",
+      "stale",
+      "not_applicable"
     ]
   },
   "rights_policy": {
@@ -318,7 +325,8 @@
         "raw_redistribution": "unknown",
         "derived_redistribution": "unknown"
       },
-      "evidence_date": "2026-12-15"
+      "evidence_date": "2026-12-15",
+      "freshness": "not_measured"
     },
     {
       "id": "fdep-edms-nexus",
@@ -352,7 +360,8 @@
         "raw_redistribution": "unknown",
         "derived_redistribution": "unknown"
       },
-      "evidence_date": "2026-12-15"
+      "evidence_date": "2026-12-15",
+      "freshness": "not_measured"
     },
     {
       "id": "fdep-map-direct",
@@ -383,7 +392,8 @@
         "raw_redistribution": "unknown",
         "derived_redistribution": "unknown"
       },
-      "evidence_date": "2026-12-15"
+      "evidence_date": "2026-12-15",
+      "freshness": "not_measured"
     },
     {
       "id": "fdep-business-portal-pass",
@@ -416,7 +426,8 @@
         "raw_redistribution": "unknown",
         "derived_redistribution": "unknown"
       },
-      "evidence_date": "2026-12-15"
+      "evidence_date": "2026-12-15",
+      "freshness": "not_measured"
     },
     {
       "id": "sjrwmd-prmtdocs",
@@ -448,7 +459,8 @@
         "raw_redistribution": "unknown",
         "derived_redistribution": "unknown"
       },
-      "evidence_date": "2026-12-13"
+      "evidence_date": "2026-12-13",
+      "freshness": "not_measured"
     },
     {
       "id": "srwmd-prmtdocs",
@@ -479,7 +491,8 @@
         "raw_redistribution": "unknown",
         "derived_redistribution": "unknown"
       },
-      "evidence_date": "2026-12-13"
+      "evidence_date": "2026-12-13",
+      "freshness": "not_measured"
     },
     {
       "id": "nwfwmd-prmtdocs",
@@ -510,7 +523,8 @@
         "raw_redistribution": "unknown",
         "derived_redistribution": "unknown"
       },
-      "evidence_date": "2026-12-13"
+      "evidence_date": "2026-12-13",
+      "freshness": "not_measured"
     },
     {
       "id": "sfwmd-arcgis-erp",
@@ -542,7 +556,8 @@
         "raw_redistribution": "unknown",
         "derived_redistribution": "unknown"
       },
-      "evidence_date": "2026-12-13"
+      "evidence_date": "2026-12-13",
+      "freshness": "not_measured"
     },
     {
       "id": "swfwmd-appian-erp",
@@ -575,7 +590,8 @@
         "raw_redistribution": "unknown",
         "derived_redistribution": "unknown"
       },
-      "evidence_date": "2026-12-15"
+      "evidence_date": "2026-12-15",
+      "freshness": "not_measured"
     },
     {
       "id": "swfwmd-wmis-wup-wcp",
@@ -608,7 +624,8 @@
         "raw_redistribution": "unknown",
         "derived_redistribution": "unknown"
       },
-      "evidence_date": "2026-12-15"
+      "evidence_date": "2026-12-15",
+      "freshness": "not_measured"
     },
     {
       "id": "broward-erp-records",
@@ -638,7 +655,8 @@
         "raw_redistribution": "unknown",
         "derived_redistribution": "unknown"
       },
-      "evidence_date": "2026-12-15"
+      "evidence_date": "2026-12-15",
+      "freshness": "not_measured"
     },
     {
       "id": "hillsborough-erp-records",
@@ -668,7 +686,8 @@
         "raw_redistribution": "unknown",
         "derived_redistribution": "unknown"
       },
-      "evidence_date": "2026-12-15"
+      "evidence_date": "2026-12-15",
+      "freshness": "not_measured"
     },
     {
       "id": "miami-dade-ssl-records",
@@ -698,7 +717,8 @@
         "raw_redistribution": "unknown",
         "derived_redistribution": "unknown"
       },
-      "evidence_date": "2026-12-15"
+      "evidence_date": "2026-12-15",
+      "freshness": "not_measured"
     },
     {
       "id": "usace-saj-regulatory",
@@ -728,7 +748,8 @@
         "raw_redistribution": "unknown",
         "derived_redistribution": "unknown"
       },
-      "evidence_date": "2026-12-15"
+      "evidence_date": "2026-12-15",
+      "freshness": "not_measured"
     },
     {
       "id": "fdep-npdes-stormwater-permits",
@@ -760,7 +781,8 @@
         "raw_redistribution": "unknown",
         "derived_redistribution": "unknown"
       },
-      "evidence_date": "2026-12-15"
+      "evidence_date": "2026-12-15",
+      "freshness": "not_measured"
     },
     {
       "id": "fdep-ostds-phase1",
@@ -793,7 +815,8 @@
         "raw_redistribution": "unknown",
         "derived_redistribution": "unknown"
       },
-      "evidence_date": "2026-12-15"
+      "evidence_date": "2026-12-15",
+      "freshness": "not_measured"
     },
     {
       "id": "fdoH-ostds-county-health-departments",
@@ -826,7 +849,8 @@
         "raw_redistribution": "unknown",
         "derived_redistribution": "unknown"
       },
-      "evidence_date": "2026-12-15"
+      "evidence_date": "2026-12-15",
+      "freshness": "not_measured"
     },
     {
       "id": "volusia-chd-ostds",
@@ -858,7 +882,8 @@
         "raw_redistribution": "unknown",
         "derived_redistribution": "unknown"
       },
-      "evidence_date": "2026-12-15"
+      "evidence_date": "2026-12-15",
+      "freshness": "not_measured"
     },
     {
       "id": "florida-local-stormwater-floodplain-systems",
@@ -893,7 +918,8 @@
         "raw_redistribution": "unknown",
         "derived_redistribution": "unknown"
       },
-      "evidence_date": "2026-12-15"
+      "evidence_date": "2026-12-15",
+      "freshness": "not_measured"
     }
   ],
   "context_sources": [
