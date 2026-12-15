@@ -108,6 +108,22 @@ class FloridaAuthorityRegistryTests(unittest.TestCase):
         self.assertEqual(source["parity"], "not_measured")
         self.assertTrue(all(value == "unknown" for value in source["operation_rights"].values()))
 
+    def test_fdep_open_data_erp_layers_keep_distinct_program_and_lifecycle_scope(self):
+        sources = {item["id"]: item for item in self.registry["source_systems"]}
+        spgp = sources["fdep-open-data-erp-spgp-layer"]
+        issued = sources["fdep-open-data-erp-issued-2007-layer"]
+        pa = sources["fdep-open-data-erp-pa-layer"]
+        self.assertTrue(spgp["url"].endswith("/MapServer/0"))
+        self.assertTrue(issued["url"].endswith("/MapServer/1"))
+        self.assertTrue(pa["url"].endswith("/MapServer/3"))
+        self.assertTrue(any("joint-authority" in item for item in spgp["limitations"]))
+        self.assertTrue(any("DE, EE, ME, and FD-07" in item for item in issued["limitations"]))
+        self.assertTrue(any("APP_NO" in item for item in pa["limitations"]))
+        for source in (spgp, issued, pa):
+            self.assertEqual(source["coverage"], "unknown")
+            self.assertEqual(source["parity"], "not_measured")
+            self.assertTrue(all(value == "unknown" for value in source["operation_rights"].values()))
+
     def test_duplicate_source_id_is_rejected(self):
         data = copy.deepcopy(self.registry)
         data["source_systems"].append(copy.deepcopy(data["source_systems"][0]))
