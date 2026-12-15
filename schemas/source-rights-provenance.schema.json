@@ -250,11 +250,15 @@
                 "unauthenticated",
                 "registered_key",
                 "authenticated",
-                "unknown"
+                "unknown",
+                null
               ]
             },
             "official_endpoint": {
-              "type": "boolean"
+              "type": [
+                "boolean",
+                "null"
+              ]
             }
           }
         },
