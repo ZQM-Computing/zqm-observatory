@@ -65,6 +65,32 @@ class RecordProvenanceTests(unittest.TestCase):
         data["record"]["rights"]["raw_redistribution"] = {"status": "permitted", "evidence": []}
         self.assertTrue(any("requires evidence" in e for e in validate_manifest(data)))
 
+    def test_complete_publication_requires_all_record_and_document_gates(self):
+        data = copy.deepcopy(self.example)
+        evidence = [{"reference": "review-ticket", "reviewed_at": "2026-12-15", "scope": "exact item and operation"}]
+        permitted = {
+            key: {"status": "permitted", "evidence": evidence}
+            for key in ("automated_capture", "transformation", "public_display", "raw_redistribution", "derived_redistribution")
+        }
+        data["record"]["completeness"] = "complete"
+        data["record"]["retrieval"]["status"] = "success"
+        data["record"]["rights"] = copy.deepcopy(permitted)
+        data["record"]["exemption_review"] = {
+            "status": "cleared", "reviewed_at": "2026-12-15", "evidence": ["review-ticket"]
+        }
+        data["record"]["publication"]["eligibility"] = "eligible"
+        doc = data["record"]["documents"][0]
+        doc["retrieval_status"] = "retrieved"
+        doc["retrieved_at"] = "2026-12-15T12:00:00Z"
+        doc["bytes_stored"] = True
+        doc["sha256"] = "a" * 64
+        doc["rights"] = copy.deepcopy(permitted)
+        doc["exemption_review"] = {
+            "status": "cleared", "reviewed_at": "2026-12-15", "evidence": ["document-review-ticket"]
+        }
+        doc["publication"]["eligibility"] = "eligible"
+        self.assertEqual(validate_manifest(data), [])
+
     def test_document_rights_approval_requires_its_own_evidence(self):
         data = copy.deepcopy(self.example)
         data["record"]["documents"][0]["rights"]["public_display"] = {
