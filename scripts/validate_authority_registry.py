@@ -26,7 +26,7 @@ ROLES = {
     "data_provider", "standards_setter", "response_authority",
 }
 RELATIONSHIP_TYPES = {"operating_agreement", "delegation", "shared_program_administration", "oversight", "consultation"}
-DELEGATION_STATES = {
+RELATIONSHIP_STATES = {
     "active_operating_agreement", "adopted_delegation", "county_specific_transition",
     "expired", "unknown", "under_review",
 }
@@ -117,22 +117,22 @@ def validate_document(document: object) -> list[str]:
     if not {"volusia-county", "new-smyrna-beach"}.issubset(ids):
         errors.append("Volusia and New Smyrna Beach proving-ground authorities must remain registered")
 
-    delegation_ids: set[str] = set()
+    relationship_ids: set[str] = set()
     for i, delegation in enumerate(relationships):
         label = f"authority_relationships[{i}]"
         if not isinstance(delegation, dict):
             errors.append(f"{label} must be an object")
             continue
         did = delegation.get("id")
-        if not isinstance(did, str) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", did) or did in delegation_ids:
+        if not isinstance(did, str) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", did) or did in relationship_ids:
             errors.append(f"{label}.id must be unique lowercase kebab-case")
         else:
-            delegation_ids.add(did)
+            relationship_ids.add(did)
         if delegation.get("from_authority") not in ids or delegation.get("to_authority") not in ids:
             errors.append(f"{label} must reference registered authorities")
         if delegation.get("relationship_type") not in RELATIONSHIP_TYPES:
             errors.append(f"{label}.relationship_type is invalid")
-        if delegation.get("status") not in DELEGATION_STATES:
+        if delegation.get("status") not in RELATIONSHIP_STATES:
             errors.append(f"{label}.status is invalid")
         for field in ("program", "scope"):
             if not isinstance(delegation.get(field), str) or not delegation[field].strip():
