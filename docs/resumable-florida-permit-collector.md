@@ -33,7 +33,7 @@ The method follows Esri's documented object-ID query workflow and record-set lim
 
 ## Private storage and evidence
 
-Use a private directory outside the Git checkout. The tool requires the operator to verify encryption at rest and attempts owner-only directory and file permissions (0700/0600 on POSIX). File permissions are not encryption and do not replace host/storage security controls. Raw pages, object IDs, and manifests may contain personal or sensitive location information and must never be committed to Git, attached to public issues, or uploaded to public CI artifacts.
+Use a dedicated private directory outside the Git checkout. The tool requires the operator to verify encryption at rest, rejects the filesystem root, and requires an existing capture root to have no group/other permissions. It creates source/run directories and files with owner-only permissions (0700/0600 on POSIX). File permissions are not encryption and do not replace host/storage security controls. Raw pages, object IDs, and manifests may contain personal or sensitive location information and must never be committed to Git, attached to public issues, or uploaded to public CI artifacts.
 
 Each run contains:
 - source-metadata.json: metadata used to validate the capture.
@@ -68,3 +68,7 @@ The above commands currently exit with code 3 and make no network requests becau
 - Statewide completeness claims.
 
 This is a private raw-acquisition component only. Separate authorization and later review are required for transformation, indexing, public display, and redistribution.
+
+## Live schema notes (2026-12-15)
+
+Current public layer metadata confirms that the three DEP MapServer layers expose OBJECTID as an esriFieldTypeOID field but do not expose an explicit objectIdField property in the layer response. The collector therefore derives the object ID only when exactly one OID field is present. The SJRWMD FeatureServer layer explicitly declares OBJECTID. DEP layers advertise pagination and Query capability; the MapDirect and ERP PA layers advertise 4,000 and 1,000 maximum records per response respectively. These are live schema facts, not permit-record counts. The DEP MapServer layers do not expose a reliable data edit timestamp in the inspected layer metadata; the collector will not mark a capture complete without a usable source edit marker. See the official [MapDirect layer](https://ca.dep.state.fl.us/arcgis/rest/services/Map_Direct/Program_Support/MapServer/19?f=pjson), [ERP PA layer](https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/3?f=pjson), [issued ERP layer](https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/1?f=pjson), and [SJRWMD ERP layer](https://services.arcgis.com/s8wtJX9suxFen6TA/ArcGIS/rest/services/Environmental_Resource_Permit_ERP/FeatureServer/0?f=pjson) metadata. Pagination follows the [Esri ArcGIS REST query documentation](https://developers.arcgis.com/rest/services-reference/enterprise/query-feature-service-layer/).
