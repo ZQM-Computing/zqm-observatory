@@ -124,6 +124,16 @@ class FloridaAuthorityRegistryTests(unittest.TestCase):
             self.assertEqual(source["parity"], "not_measured")
             self.assertTrue(all(value == "unknown" for value in source["operation_rights"].values()))
 
+    def test_environmental_context_datasets_preserve_regulatory_and_vintage_caveats(self):
+        contexts = {item["id"]: item for item in self.registry["context_sources"]}
+        nwi = contexts["usfws-national-wetlands-inventory"]
+        impaired = contexts["fdep-impaired-waters-tmdl"]
+        hydro = contexts["usgs-3d-hydrography-program"]
+        self.assertTrue(any("must not be interpreted as presence, absence, or extent" in item for item in [nwi["notes"]]))
+        self.assertTrue(any("not a list of all waters failing standards" in item for item in [impaired["notes"]]))
+        self.assertTrue(any("NHD was retired" in item for item in [hydro["notes"]]))
+        self.assertTrue(all(item["rights"] == "unknown" for item in contexts.values()))
+
     def test_duplicate_source_id_is_rejected(self):
         data = copy.deepcopy(self.registry)
         data["source_systems"].append(copy.deepcopy(data["source_systems"][0]))
