@@ -141,8 +141,8 @@ def validate_private_root(path):
 class RequestPacer:
     """Enforce a minimum delay between requests to a single source."""
     def __init__(self, interval_seconds=0.5, clock=time.monotonic, sleep=time.sleep):
-        if not isinstance(interval_seconds, (int, float)) or interval_seconds < 0:
-            raise ValueError("request interval must be non-negative")
+        if not isinstance(interval_seconds, (int, float)) or interval_seconds < 0.5:
+            raise ValueError("request interval cannot be lower than the 500 ms safety floor")
         self.interval_seconds = float(interval_seconds)
         self.clock = clock
         self.sleep = sleep
