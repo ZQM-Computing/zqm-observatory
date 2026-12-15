@@ -207,7 +207,7 @@ def main() -> int:
         print(f"ERROR: cannot build live source reference: {exc}", file=sys.stderr)
         return 2
     print(f"Live source reference: {report['counts']['ok']} OK, {report['counts']['errors']} errors, {report['counts']['with_live_count']} aggregate counts; no feature records requested.", file=sys.stderr)
-    return 1 if args.strict and report["counts"]["errors"] else 0
+    return 1 if args.strict and (report["counts"]["errors"] or report["counts"]["count_errors"]) else 0
 
 if __name__ == "__main__":
     raise SystemExit(main())
