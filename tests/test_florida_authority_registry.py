@@ -51,6 +51,21 @@ class FloridaAuthorityRegistryTests(unittest.TestCase):
         self.assertEqual(summary["source_system_count"], len(data["source_systems"]))
         self.assertEqual(sum(summary["integration_states"].values()), len(self.registry["source_systems"]))
 
+    def test_malformed_source_object_with_missing_states_is_summarized_safely(self):
+        data = copy.deepcopy(self.registry)
+        data["source_systems"].append({"id": "incomplete-source"})
+        summary = coverage_summary(data)
+        self.assertEqual(summary["source_system_count"], len(data["source_systems"]))
+        self.assertEqual(summary["integration_states"]["<missing>"], 1)
+
+    def test_fdep_arcgis_source_records_scope_exclusions_and_unknown_rights(self):
+        source = next(item for item in self.registry["source_systems"] if item["id"] == "fdep-erp-arcgis-feature-layer")
+        self.assertEqual(source["integration"], "not_started")
+        self.assertEqual(source["coverage"], "unknown")
+        self.assertEqual(source["freshness"], "not_measured")
+        self.assertTrue(any("DE, EE, ME, and FD-07" in item for item in source["limitations"]))
+        self.assertTrue(all(value == "unknown" for value in source["operation_rights"].values()))
+
     def test_duplicate_source_id_is_rejected(self):
         data = copy.deepcopy(self.registry)
         data["source_systems"].append(copy.deepcopy(data["source_systems"][0]))
