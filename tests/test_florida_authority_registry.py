@@ -83,7 +83,7 @@ class FloridaAuthorityRegistryTests(unittest.TestCase):
         self.assertIn("Marion", authorities["fdep"]["notes"])
         self.assertIn("17", sources["fdep-ostds-phase1"]["limitations"][0])
         self.assertIn("Marion", sources["fdoH-ostds-county-health-departments"]["limitations"][1])
-        self.assertIn("Marion", sources["fdep-ostds-phase1"]["evidence_urls"][-1])
+        self.assertIn("marion.floridahealth.gov", sources["fdep-ostds-phase1"]["evidence_urls"][-1])
 
     def test_duplicate_source_id_is_rejected(self):
         data = copy.deepcopy(self.registry)
