@@ -21,7 +21,13 @@ four direct GIS dependencies; `requirements.lock.txt` pins the tested complete
 resolution. Dependency upgrades require fresh conversion and regression checks.
 
 Set `OBSERVATORY_TOKEN` to a randomly generated secret of at least 32 characters
-through your local process/secret manager, then start:
+through your local process/secret manager, then start. The Permit Intelligence
+read API is disabled by default. To enable its private, read-only endpoints for
+local authenticated review, explicitly set `OBSERVATORY_PERMIT_INTELLIGENCE_ENABLED=1`
+and `PERMIT_INTEL_DB` to the existing Permit Intelligence SQLite database path.
+Do not enable this on a public-facing instance: the service currently uses one
+shared bearer token and does not provide per-user or per-record authorization.
+
 
 ```sh
 .venv/bin/python server.py
@@ -44,6 +50,8 @@ are rejected. Authentication is checked before body processing.
 | Endpoint | Contract |
 | --- | --- |
 | `GET /api/health` | Authenticated readiness response; no records |
+| `GET /api/permit-intelligence/summary` | Optional authenticated aggregate view; requires explicit enable flag and a read-only Permit Intelligence database |
+| `GET /api/permit-intelligence/permits` | Optional bounded search/list projection; excludes applicant names, document text, local paths, and coordinates pending location review |
 | `GET /api/projects/{id}` | Current validated project and server revision |
 | `PUT /api/projects/{id}` | `document`, integer `expected_revision`, unique `operation_id`; 409 returns current document on revision mismatch |
 | `DELETE /api/projects/{id}` | Deletes current document, retained versions, and operation receipts |
@@ -103,6 +111,12 @@ file while WAL writes are active. A rollback consists of stopping the service,
 restoring a consistent database backup, and rebuilding the prior frontend commit.
 The only schema is version 1; no migration of an existing production service is
 performed. Keep rollback/export evidence before deleting or replacing records.
+
+The Permit Intelligence adapter opens its SQLite database in read-only mode,
+never initializes or mutates it, and returns only an explicit metadata allowlist.
+Records are marked `demo` or `unreviewed_source_record`; coordinates are withheld
+until location review. Both endpoints always report publication as blocked. This
+is a private integration seam, not a public records API or a source-rights approval.
 
 All documents and exports remain drafts with publication blocked. The service
 cannot grant source rights or approve an Observatory data product.
