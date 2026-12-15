@@ -189,6 +189,27 @@
             },
             "boundary_source_required": {
               "type": "boolean"
+            },
+            "county_coverage": {
+              "type": "object",
+              "required": [
+                "whole_counties",
+                "partial_counties"
+              ],
+              "properties": {
+                "whole_counties": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "partial_counties": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
             }
           }
         },
