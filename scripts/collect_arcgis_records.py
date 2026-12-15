@@ -24,6 +24,8 @@ TIMEOUT_SECONDS = 45
 MAX_RATE_LIMIT_RETRIES = 1
 MAX_RATE_LIMIT_WAIT_SECONDS = 300
 MAX_ADAPTIVE_INTERVAL_SECONDS = 10
+MAX_CONSECUTIVE_SLOW_RESPONSES = 3
+SLOW_RESPONSE_SECONDS = 5.0
 USER_AGENT = "ZQM-Observatory-Authorized-Record-Collector/1.0 (+https://github.com/ZQM-Computing/zqm-observatory)"
 ALLOWED_ENDPOINTS = {
     "https://ca.dep.state.fl.us/arcgis/rest/services/Map_Direct/Program_Support/MapServer/19",
@@ -146,16 +148,21 @@ class RequestPacer:
         self.sleep = sleep
         self.last_request_at = None
         self.slow_responses = 0
+        self.consecutive_slow_responses = 0
 
     def observe(self, elapsed_seconds):
-        if elapsed_seconds >= 2.0:
+        if elapsed_seconds >= SLOW_RESPONSE_SECONDS:
+            self.consecutive_slow_responses += 1
             self.interval_seconds = min(MAX_ADAPTIVE_INTERVAL_SECONDS, max(0.5, self.interval_seconds * 2))
-            self.slow_responses += 1
-        elif elapsed_seconds < 1.0:
-            self.slow_responses += 1
-            if self.slow_responses >= 10:
-                self.interval_seconds = max(0.5, self.interval_seconds * 0.9)
-                self.slow_responses = 0
+            if self.consecutive_slow_responses >= MAX_CONSECUTIVE_SLOW_RESPONSES:
+                raise RuntimeError("source response latency remains elevated; stopping collection to protect service availability")
+        else:
+            self.consecutive_slow_responses = 0
+            if elapsed_seconds < 1.0:
+                self.slow_responses += 1
+                if self.slow_responses >= 10:
+                    self.interval_seconds = max(0.5, self.interval_seconds * 0.9)
+                    self.slow_responses = 0
 
     def wait(self):
         now = self.clock()
