@@ -682,6 +682,9 @@
   }
 }
 @media (max-width: 720px) {
+  .field-grid {
+    grid-template-columns: 1fr;
+  }
   .obs-header {
     height: 77px;
     padding: 0 18px;
