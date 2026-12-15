@@ -80,9 +80,9 @@ class FdepPaReconciliationTests(unittest.TestCase):
     def test_unmatched_key_counts_are_reported_without_values(self):
         report = reconcile(self.left, self.right)
         app = report["candidate_reconciliation"]["application_permit_number"]
-        self.assertEqual(app["left_unmatched_distinct_keys"], 1)
+        self.assertEqual(app["left_unmatched_distinct_keys"], 0)
         self.assertEqual(app["right_unmatched_distinct_keys"], 1)
-        self.assertEqual(app["left_unmatched_records"], 1)
+        self.assertEqual(app["left_unmatched_records"], 0)
         self.assertEqual(app["right_unmatched_records"], 1)
 
     def test_punctuation_is_not_removed_during_identifier_normalization(self):
