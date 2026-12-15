@@ -58,29 +58,38 @@ function safeHref(value: unknown): value is string {
 }
 
 function validateSummary(value: unknown): Summary {
+  if (!record(value)) {
+    throw new Error("Permit Intelligence returned an invalid summary contract.");
+  }
+  const data = value;
+  const numericFields = [
+    "total_records", "demo_only_records", "live_monitored_only_records",
+    "mixed_demo_and_live_records", "provenance_unknown_records",
+    "agency_count", "county_count",
+  ];
   if (
-    !record(value) ||
-    value.publication_authorized !== false ||
-    !["total_records", "demo_only_records", "live_monitored_only_records",
-      "mixed_demo_and_live_records", "provenance_unknown_records",
-      "agency_count", "county_count"].every(
-      (key) => Number.isSafeInteger(value[key]) && Number(value[key]) >= 0,
+    data.publication_authorized !== false ||
+    !numericFields.every((key) =>
+      Number.isSafeInteger(data[key]) && Number(data[key]) >= 0,
     ) ||
-    !(value.latest_observation === null || typeof value.latest_observation === "string")
+    !(data.latest_observation === null || typeof data.latest_observation === "string")
   ) {
     throw new Error("Permit Intelligence returned an invalid summary contract.");
   }
-  return value as Summary;
+  return data as Summary;
 }
 
 function validatePage(value: unknown): PermitPage {
+  if (!record(value)) {
+    throw new Error("Permit Intelligence returned an invalid records response.");
+  }
+  const data = value;
   if (
-    !record(value) ||
-    value.publication_authorized !== false ||
-    !Array.isArray(value.items) ||
-    !Number.isSafeInteger(value.total) ||
-    !Number.isSafeInteger(value.limit) ||
-    !Number.isSafeInteger(value.offset)
+    data.publication_authorized !== false ||
+    !Array.isArray(data.items) ||
+    !Number.isSafeInteger(data.total) ||
+    !Number.isSafeInteger(data.limit) ||
+    !Number.isSafeInteger(data.offset)
   ) {
     throw new Error("Permit Intelligence returned an invalid records response.");
   }
@@ -92,7 +101,7 @@ function validatePage(value: unknown): PermitPage {
     "source_url", "first_seen", "last_seen", "data_status", "has_coordinates",
     "location_review_status", "publication_authorized",
   ]);
-  for (const item of value.items) {
+  for (const item of data.items) {
     if (
       !record(item) ||
       Object.keys(item).some((key) => !fields.has(key)) ||
@@ -111,7 +120,10 @@ function validatePage(value: unknown): PermitPage {
       throw new Error("Permit Intelligence returned a record outside the safe projection.");
     }
   }
-  return value as PermitPage;
+  if (data.items.length > Number(data.limit) || Number(data.offset) < 0) {
+    throw new Error("Permit Intelligence returned invalid pagination metadata.");
+  }
+  return data as PermitPage;
 }
 
 function label(status: PermitItem["data_status"]) {
