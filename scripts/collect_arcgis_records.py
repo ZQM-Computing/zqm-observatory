@@ -260,7 +260,7 @@ def collect(source, private_root, run_id, resume=False, opener=None, max_records
             raise ValueError("object ID response may be truncated by the ArcGIS one-million-ID ceiling; refusing completeness claim")
         if len(object_ids) != len(set(object_ids)):
             raise ValueError("object ID snapshot contains duplicates")
-        object_ids = sorted(object_ids, key=lambda value: (isinstance(value, str), str(value)))
+        object_ids = sorted(object_ids, key=lambda value: (isinstance(value, str), value if isinstance(value, int) else str(value)))
         ids_raw = (json.dumps({"object_ids": object_ids}, separators=(",", ":")) + "\n").encode("utf-8")
         atomic_write(run_dir / "object-ids.json", ids_raw)
         write_json(run_dir / "source-metadata.json", metadata)
@@ -285,31 +285,40 @@ def collect(source, private_root, run_id, resume=False, opener=None, max_records
     for page_number, batch in enumerate(batches, start=1):
         if page_number in completed:
             continue
-        payload, raw = request_json(url + "/query", opener, {
-            "objectIds": ",".join(str(value) for value in batch),
-            "outFields": "*", "returnGeometry": "true", "f": "json",
-        })
-        features = payload.get("features")
-        if not isinstance(features, list) or payload.get("exceededTransferLimit") is True:
-            raise ValueError("page response is missing features or reports exceededTransferLimit")
-        returned_ids = []
-        for feature in features:
-            attrs = feature.get("attributes") if isinstance(feature, dict) else None
-            if not isinstance(attrs, dict) or facts["object_id_field"] not in attrs:
-                raise ValueError("feature lacks registered object ID")
-            returned_ids.append(attrs[facts["object_id_field"]])
-        if len(returned_ids) != len(set(returned_ids)) or set(returned_ids) != set(batch):
-            raise ValueError("returned feature IDs do not exactly match requested IDs")
-        relpath = Path("pages") / ("page-%06d.json" % page_number)
-        atomic_write(run_dir / relpath, raw)
-        manifest.setdefault("pages", []).append({
-            "page_number": page_number, "path": str(relpath),
-            "requested_ids": len(batch), "returned_records": len(features),
-            "sha256": sha256(raw), "captured_at_utc": utc_now(),
-        })
-        manifest["records_captured"] = sum(item["returned_records"] for item in manifest["pages"])
-        manifest["status"] = "running"
-        write_json(run_dir / "manifest.json", manifest)
+        try:
+            payload, raw = request_json(url + "/query", opener, {
+                "objectIds": ",".join(str(value) for value in batch),
+                "outFields": "*", "returnGeometry": "true", "f": "json",
+            })
+            features = payload.get("features")
+            if not isinstance(features, list) or payload.get("exceededTransferLimit") is True:
+                raise ValueError("page response is missing features or reports exceededTransferLimit")
+            returned_ids = []
+            for feature in features:
+                attrs = feature.get("attributes") if isinstance(feature, dict) else None
+                if not isinstance(attrs, dict) or facts["object_id_field"] not in attrs:
+                    raise ValueError("feature lacks registered object ID")
+                returned_ids.append(attrs[facts["object_id_field"]])
+            if len(returned_ids) != len(set(returned_ids)) or set(returned_ids) != set(batch):
+                raise ValueError("returned feature IDs do not exactly match requested IDs")
+            relpath = Path("pages") / ("page-%06d.json" % page_number)
+            atomic_write(run_dir / relpath, raw)
+            manifest.setdefault("pages", []).append({
+                "page_number": page_number, "path": str(relpath),
+                "requested_ids": len(batch), "returned_records": len(features),
+                "sha256": sha256(raw), "captured_at_utc": utc_now(),
+            })
+            manifest["records_captured"] = sum(item["returned_records"] for item in manifest["pages"])
+            manifest["status"] = "running"
+            write_json(run_dir / "manifest.json", manifest)
+        except Exception as exc:
+            manifest.setdefault("errors", []).append({
+                "page_number": page_number, "stage": "page_fetch_or_validation",
+                "error_type": type(exc).__name__, "occurred_at_utc": utc_now(),
+            })
+            manifest["status"] = "interrupted"
+            write_json(run_dir / "manifest.json", manifest)
+            raise
     final_metadata, final_raw = request_json(url + "?f=pjson", opener)
     final_facts = metadata_facts(final_metadata, source["layer_id"])
     start_marker = facts.get("data_last_edit_date_ms") or facts.get("last_edit_date_ms")
