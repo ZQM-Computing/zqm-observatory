@@ -293,7 +293,8 @@ def main() -> int:
     parser.add_argument("--output", required=True, type=Path, help="Output JSON report path")
     args = parser.parse_args()
     try:
-        report = reconcile(load_records(args.statewide_pa), load_records(args.erp_pa), load_config(args.config))
+        config = load_config(args.config)
+        report = reconcile(load_records(args.statewide_pa), load_records(args.erp_pa), config)
     except (OSError, json.JSONDecodeError, csv.Error, ValueError, TypeError) as exc:
         parser.error(str(exc))
     args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -301,8 +302,8 @@ def main() -> int:
     print(json.dumps({
         "valid": True,
         "output": str(args.output),
-        "statewide_pa_records": report["sources"][STATEWIDE_SOURCE]["record_count"],
-        "erp_pa_records": report["sources"][ERP_SOURCE]["record_count"],
+        "statewide_pa_records": report["sources"][config["sources"]["statewide_pa"]["source_id"]]["record_count"],
+        "erp_pa_records": report["sources"][config["sources"]["erp_pa"]["source_id"]]["record_count"],
         "candidate_rules": len(report["candidate_reconciliation"]),
         "records_merged": 0,
         "network_requests_made": 0,
