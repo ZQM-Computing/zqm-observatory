@@ -53,6 +53,29 @@ class LiveSourceReferenceTests(unittest.TestCase):
             parse_count({"count":True})
 
 
+
+    def test_count_request_is_not_sent_without_source_specific_approval(self):
+        config = json.loads((ROOT / "config/live-florida-source-reference.json").read_text(encoding="utf-8"))
+        source = config["sources"][0]
+        payload = json.dumps({"id":19,"name":"PA","fields":[]}).encode("utf-8")
+        class Response:
+            status = 200
+            headers = {"Content-Type":"text/plain"}
+            def __enter__(self): return self
+            def __exit__(self, *args): return False
+            def read(self, size): return payload
+        class Opener:
+            calls = 0
+            def open(self, *args, **kwargs):
+                self.calls += 1
+                if self.calls == 1: return Response()
+                raise AssertionError("count-only request must be blocked")
+        opener = Opener()
+        result = capture_source(source, include_counts=True, opener=opener)
+        self.assertEqual(result["status"], "OK")
+        self.assertEqual(result["count_status"], "BLOCKED_BY_SOURCE_REVIEW")
+        self.assertEqual(opener.calls, 1)
+
     def test_arcgis_text_plain_json_and_count_failure_are_reported_separately(self):
         config = json.loads((ROOT / "config/live-florida-source-reference.json").read_text(encoding="utf-8"))
         source = config["sources"][0]
