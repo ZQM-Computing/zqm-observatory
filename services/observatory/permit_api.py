@@ -96,7 +96,7 @@ class PermitReadStore:
             args.extend([f"%{escaped}%", f"%{escaped}%"])
         where = " WHERE " + " AND ".join(filters) if filters else ""
         try:
-            with self._connect() as conn:
+            with closing(self._connect()) as conn:
                 total = conn.execute("SELECT COUNT(*) FROM permits" + where, args).fetchone()[0]
                 rows = conn.execute(
                     """
