@@ -70,7 +70,8 @@
           "public_display": null,
           "raw_redistribution": null,
           "derived_redistribution": null,
-          "commercial_use": null
+          "commercial_use": null,
+          "spatial_join": null
         },
         "privacy": {
           "classification": "unknown",
@@ -193,7 +194,8 @@
           "public_display": null,
           "raw_redistribution": null,
           "derived_redistribution": null,
-          "commercial_use": null
+          "commercial_use": null,
+          "spatial_join": null
         },
         "privacy": {
           "classification": "unknown",
@@ -316,7 +318,8 @@
           "public_display": null,
           "raw_redistribution": null,
           "derived_redistribution": null,
-          "commercial_use": null
+          "commercial_use": null,
+          "spatial_join": null
         },
         "privacy": {
           "classification": "unknown",
@@ -439,7 +442,8 @@
           "public_display": null,
           "raw_redistribution": null,
           "derived_redistribution": null,
-          "commercial_use": null
+          "commercial_use": null,
+          "spatial_join": null
         },
         "privacy": {
           "classification": "unknown",
@@ -562,7 +566,8 @@
           "public_display": null,
           "raw_redistribution": null,
           "derived_redistribution": null,
-          "commercial_use": null
+          "commercial_use": null,
+          "spatial_join": null
         },
         "privacy": {
           "classification": "unknown",
@@ -684,7 +689,8 @@
           "public_display": null,
           "raw_redistribution": null,
           "derived_redistribution": null,
-          "commercial_use": null
+          "commercial_use": null,
+          "spatial_join": null
         },
         "privacy": {
           "classification": "unknown",
@@ -807,7 +813,8 @@
           "public_display": null,
           "raw_redistribution": null,
           "derived_redistribution": null,
-          "commercial_use": null
+          "commercial_use": null,
+          "spatial_join": null
         },
         "privacy": {
           "classification": "unknown",
@@ -929,7 +936,8 @@
           "public_display": null,
           "raw_redistribution": null,
           "derived_redistribution": null,
-          "commercial_use": null
+          "commercial_use": null,
+          "spatial_join": null
         },
         "privacy": {
           "classification": "unknown",
@@ -1051,7 +1059,8 @@
           "public_display": null,
           "raw_redistribution": null,
           "derived_redistribution": null,
-          "commercial_use": null
+          "commercial_use": null,
+          "spatial_join": null
         },
         "privacy": {
           "classification": "unknown",
@@ -1173,7 +1182,8 @@
           "public_display": null,
           "raw_redistribution": null,
           "derived_redistribution": null,
-          "commercial_use": null
+          "commercial_use": null,
+          "spatial_join": null
         },
         "privacy": {
           "classification": "unknown",
@@ -1295,7 +1305,8 @@
           "public_display": null,
           "raw_redistribution": null,
           "derived_redistribution": null,
-          "commercial_use": null
+          "commercial_use": null,
+          "spatial_join": null
         },
         "privacy": {
           "classification": "unknown",
