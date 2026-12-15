@@ -56,6 +56,15 @@ def esc_attr(value) -> str:
     return html.escape("" if value is None else str(value), quote=True)
 
 
+def _table_columns(conn, table: str) -> set[str]:
+    """Column names for a table; empty on failure (callers treat absence as zero)."""
+    try:
+        rows = conn.execute(f"PRAGMA table_info({table})").fetchall()
+    except sqlite3.Error:
+        return set()
+    return {str(row[1]) for row in rows}
+
+
 def provenance_label(demo_docs, live_docs) -> str:
     """Honest demo/live label from document counts (not the raw flag)."""
     demo_docs = int(demo_docs or 0); live_docs = int(live_docs or 0)
@@ -91,6 +100,17 @@ def fmt_conf(value) -> str:
 
 def _truthy(value) -> bool:
     return value in (1, "1", True, "true", "True")
+
+
+def _reference_label(doc: dict) -> str:
+    mode = doc.get("reference_mode") or "unknown"
+    if mode == "live_direct":
+        source_id = doc.get("source_document_id")
+        return f"live (source record {source_id})" if source_id else \
+               "live (source record not recorded)"
+    if mode == "local_copy":
+        return "local copy (content or local path)"
+    return "reference not classified"
 
 
 CLASSIFICATION_LABELS = {
@@ -228,10 +248,26 @@ def load_permits(conn, tables, query="") -> list:
     live_docs = (
         "(SELECT COUNT(*) FROM documents d WHERE d.permit_id = p.id "
         "AND d.is_demo = 0)" if "documents" in tables else "0")
+    doc_cols = (
+        _table_columns(conn, "documents")
+        if "documents" in tables else set()
+    )
+    def _mode_count(mode: str) -> str:
+        if "documents" not in tables or "reference_mode" not in doc_cols:
+            return "0"
+        return (
+            "(SELECT COUNT(*) FROM documents d WHERE d.permit_id = p.id "
+            f"AND d.reference_mode = '{mode}')"
+        )
+    direct_docs = _mode_count("live_direct")
+    local_docs = _mode_count("local_copy")
+    unknown_docs = _mode_count("unknown")
     sql = (
         f"SELECT p.*, {doc_count} AS document_count, "
         f"{open_rai} AS open_rai_count, {demo_docs} AS documents_demo, "
-        f"{live_docs} AS documents_live FROM permits p"
+        f"{live_docs} AS documents_live, {direct_docs} AS documents_live_direct, "
+        f"{local_docs} AS documents_local_copy, "
+        f"{unknown_docs} AS documents_reference_unknown FROM permits p"
     )
     params = []
     q = (query or "").strip()
@@ -275,10 +311,24 @@ def load_permit_detail(conn, tables, permit_id):
             "SELECT SUM(is_demo = 1), SUM(is_demo = 0) FROM documents "
             "WHERE permit_id = ?", (permit_id,)).fetchone()
         demo_n, live_n = (counts[0] or 0), (counts[1] or 0)
+        mode_counts = (
+            conn.execute(
+                "SELECT reference_mode, COUNT(*) FROM documents "
+                "WHERE permit_id = ? GROUP BY reference_mode",
+                (permit_id,)).fetchall()
+            if "reference_mode" in _table_columns(conn, "documents") else []
+        )
     else:
         demo_n = live_n = 0
+        mode_counts = []
+    direct_n = sum(int(n) for mode, n in mode_counts if mode == "live_direct")
+    local_n = sum(int(n) for mode, n in mode_counts if mode == "local_copy")
+    unknown_n = sum(int(n) for mode, n in mode_counts if mode == "unknown")
     detail["permit"]["documents_demo"] = demo_n
     detail["permit"]["documents_live"] = live_n
+    detail["permit"]["documents_live_direct"] = direct_n
+    detail["permit"]["documents_local_copy"] = local_n
+    detail["permit"]["documents_reference_unknown"] = unknown_n
     detail["permit"]["provenance_label"] = provenance_label(demo_n, live_n)
     if (detail["permit"]["provenance_label"].startswith("provenance unknown")
             and _truthy(detail["permit"].get("is_demo"))):
@@ -676,6 +726,26 @@ def monitor_banner(monitor) -> str:
     )
 
 
+def _mode_breakdown(p) -> str:
+    """Small subtitle showing live-direct/local-copy/unknown document counts."""
+    if not any(
+        p.get(k) not in (None, 0, "0")
+        for k in ("documents_live_direct", "documents_local_copy",
+                  "documents_reference_unknown")
+    ):
+        return ""
+    parts = []
+    for key, label in (
+        ("documents_live_direct", "live"),
+        ("documents_local_copy", "local copy"),
+        ("documents_reference_unknown", "unknown"),
+    ):
+        n = int(p.get(key) or 0)
+        if n:
+            parts.append(f"{n} {label}")
+    return f'<div class="muted tiny">docs: {" / ".join(parts)}</div>'
+
+
 def _permit_row(p) -> str:
     demo = _demo_badge(p)
     return (
@@ -685,7 +755,9 @@ def _permit_row(p) -> str:
         f"<td>{esc(p.get('applicant_name'))}</td>"
         f"<td>{status_badge(p.get('status'))}</td>"
         f"<td>{esc(p.get('county'))}</td>"
-        f"<td>{esc(p.get('document_count'))}</td>"
+        f"<td>{esc(p.get('document_count'))}"
+        + _mode_breakdown(p)
+        + "</td>"
         f"<td>{esc(p.get('open_rai_count'))}</td>"
         f"<td>{esc(p.get('last_seen'))}</td>"
         "</tr>"
@@ -824,11 +896,12 @@ def render_permit(detail) -> str:
                 + f"</div></td><td>{classification_badge(cls)}"
                 f'<div class="muted small">confidence {fmt_conf(d.get("classification_confidence"))}</div></td>'
                 f"<td>{esc(d.get('doc_type'))}</td>"
+                f"<td>{esc(_reference_label(d))}</td>"
                 f"<td>{esc(d.get('published_at') or d.get('retrieved_at'))}</td></tr>"
             )
         parts.append(
             "<table><thead><tr><th>Title</th><th>Classification</th><th>Type</th>"
-            f"<th>Date</th></tr></thead><tbody>{''.join(rows)}</tbody></table>"
+            f"<th>Reference</th><th>Date</th></tr></thead><tbody>{''.join(rows)}</tbody></table>"
             '<p class="muted small">Fee receipts are highlighted and never '
             "counted as substantive RAI responses.</p>"
         )

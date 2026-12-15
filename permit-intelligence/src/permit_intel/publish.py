@@ -76,7 +76,8 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 
 from .db import (DOCUMENT_FIELDS, PERMIT_FIELDS, add_document, init_db,
-                 now_iso, record_monitor_run, upsert_permit)
+                 now_iso, record_monitor_run, upsert_permit,
+                 document_columns)
 from .geo import permit_provenance
 from .observatory import METHOD, export_geojson_layers, intel_digest, stac_catalog
 
@@ -294,10 +295,18 @@ def _inventory(conn) -> dict:
     permits = _rows(conn, "SELECT id, agency, permit_no, sequence, status, "
                           "county, source_url, first_seen, last_seen, is_demo "
                           "FROM permits ORDER BY id")
-    documents = _rows(conn, "SELECT id AS document_id, permit_id, title, "
-                            "sha256, classification, retrieved_at, "
-                            "published_at, source_url, is_demo "
-                            "FROM documents ORDER BY permit_id, id")
+    cols = document_columns(conn)
+    doc_wanted = ["id", "permit_id", "title", "sha256", "classification",
+                  "retrieved_at", "published_at", "source_url",
+                  "source_document_id", "local_path", "reference_mode",
+                  "is_demo"]
+    doc_select = ["id AS document_id"] + [
+        c for c in doc_wanted if c in cols]
+    documents = _rows(
+        conn,
+        "SELECT " + ", ".join(doc_select) +
+        " FROM documents ORDER BY permit_id, id"
+    )
     rai_items = _rows(conn, "SELECT id, permit_id, document_id, item_no, "
                             "status, discipline FROM rai_items "
                             "ORDER BY permit_id, id")
@@ -341,6 +350,15 @@ def _inventory(conn) -> dict:
         "documents": len(documents),
         "documents_demo": sum(1 for d in documents if d["is_demo"]),
         "documents_live": sum(1 for d in documents if not d["is_demo"]),
+        "documents_live_direct": sum(
+            1 for d in documents
+            if d.get("reference_mode") == "live_direct"),
+        "documents_local_copy": sum(
+            1 for d in documents
+            if d.get("reference_mode") == "local_copy"),
+        "documents_reference_unknown": sum(
+            1 for d in documents
+            if d.get("reference_mode") == "unknown"),
         "rai_items": len(rai_items),
         "rai_items_demo": sum(
             prov.get("demo_rai_item_count", 0)

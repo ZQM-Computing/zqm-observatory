@@ -145,6 +145,23 @@ Zelenski individually under the ZQM portfolio pen name, not an
 entity). Data licensing and the open/commercial boundary are a
 pending owner decision — see `docs/OBSERVATORY.md`.
 
+## Reference modes (live direct vs local copy)
+
+Each document row carries an explicit `reference_mode`:
+
+- `live_direct` — a live reference to the source, with no specific local
+  copy. Requires `source_url` or `source_document_id`; the record holds
+  metadata and a metadata fingerprint, not a saved body.
+- `local_copy` — a specific local copy exists (`text` or `local_path`),
+  even if a source URL is also recorded.
+- `unknown` — no source locator and no local content; never treated as
+  live, and counted separately.
+
+`add_document` infers the mode and rejects inconsistent claims.
+`reference_health()` flags rows whose mode the stored evidence cannot
+support. Reports, dashboard, and the publish inventory expose the
+counts. Migration backfills existing rows from the same rules.
+
 ## Acceptance-criteria mapping
 
 | # | Criterion (build contract) | Where it lives | How to verify |

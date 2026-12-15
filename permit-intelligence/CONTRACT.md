@@ -23,11 +23,45 @@ rate-limited, provenance (source + retrieved_at) on every record.
 - status_events(id PK, permit_id FK, old_status, new_status,
   observed_at, source_document_id, note)
 - documents(id PK, permit_id FK, title, doc_type, source_url,
-  local_path, sha256, retrieved_at, published_at, text TEXT,
+  source_document_id, local_path, reference_mode TEXT NOT NULL DEFAULT 'unknown',
+  sha256, retrieved_at, published_at, text TEXT,
   classification TEXT, classification_confidence REAL, is_demo INT)
   -- classification in: rai_letter, substantive_response,
   -- partial_response, fee_receipt, extension_request,
   -- administrative, permit_issued, tsr, plans, other, unknown
+  -- reference_mode in: live_direct | local_copy | unknown
+
+## Reference modes (live direct vs local copy)
+
+`reference_mode` is a truth claim about how a document record references
+its source, not a storage hint:
+
+- `live_direct`: a live reference to the source. It requires a
+  `source_url` or `source_document_id` and **no** stored `text` or
+  `local_path`. The record carries metadata (title, type, dates, source)
+  and a fingerprint of that canonical metadata; the full body is not
+  assumed available locally.
+- `local_copy`: a specific local copy exists. It requires `text` or
+  `local_path`, even when a source URL is also recorded. A fetched-and-
+  saved document is a local copy, not a live reference.
+- `unknown`: neither a source locator nor local content is recorded.
+  It is never silently treated as live and is counted separately.
+
+`add_document` infers the mode from those rules and rejects an explicit
+mode that the evidence cannot support (live without a locator, or local
+copy without content/path). `_migrate_documents` adds the columns to
+pre-existing databases and backfills each row from the same rules.
+`reference_health()` reports per-mode counts and anomalies; a
+`live_direct` row without a locator or a `local_copy` row without
+content/path is an anomaly, not a silent pass.
+
+Provenance reports and the dashboard expose the split as
+`live_direct` / `local_copy` / `unknown` document counts. Metadata-only
+live rows are fingerprinted from their canonical metadata so distinct
+source records cannot share the empty-content hash. Absence of a local
+copy is not a claim that the document does not exist; it means the
+Observatory holds a live reference, not a saved copy.
+
 - change_events(id PK, permit_id FK, document_id FK, kind
   -- new_document|revised_document|status_change|condition_change,
   detail, detected_at, old_sha256, new_sha256)

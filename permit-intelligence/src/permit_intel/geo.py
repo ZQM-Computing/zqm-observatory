@@ -51,6 +51,8 @@ from __future__ import annotations
 import json
 import sqlite3
 
+from .db import document_columns
+
 __all__ = [
     "GEO_LAYERS",
     "DEMO_SOURCE",
@@ -363,6 +365,9 @@ def permit_provenance(conn: sqlite3.Connection) -> dict[str, dict]:
             "document_count": 0,
             "demo_document_count": 0,
             "live_document_count": 0,
+            "live_direct_document_count": 0,
+            "local_copy_document_count": 0,
+            "unknown_reference_document_count": 0,
             "rai_item_count": 0,
             "open_rai_items": 0,
             "demo_rai_item_count": 0,
@@ -370,14 +375,34 @@ def permit_provenance(conn: sqlite3.Connection) -> dict[str, dict]:
             "unknown_provenance_rai_item_count": 0,
         })
 
-    for permit_id, total, demo in conn.execute(
+    cols = document_columns(conn)
+    if "reference_mode" in cols:
+        doc_query = (
             "SELECT permit_id, COUNT(*), "
-            "COALESCE(SUM(CASE WHEN is_demo THEN 1 ELSE 0 END), 0) "
-            "FROM documents GROUP BY permit_id"):
+            "COALESCE(SUM(CASE WHEN is_demo THEN 1 ELSE 0 END), 0), "
+            "COALESCE(SUM(CASE WHEN reference_mode = 'live_direct' "
+            "THEN 1 ELSE 0 END), 0), "
+            "COALESCE(SUM(CASE WHEN reference_mode = 'local_copy' "
+            "THEN 1 ELSE 0 END), 0), "
+            "COALESCE(SUM(CASE WHEN reference_mode = 'unknown' "
+            "THEN 1 ELSE 0 END), 0) "
+            "FROM documents GROUP BY permit_id"
+        )
+    else:
+        doc_query = (
+            "SELECT permit_id, COUNT(*), "
+            "COALESCE(SUM(CASE WHEN is_demo THEN 1 ELSE 0 END), 0), "
+            "0, 0, 0 FROM documents GROUP BY permit_id"
+        )
+    for permit_id, total, demo, live_direct, local_copy, unknown_ref in \
+            conn.execute(doc_query):
         e = entry(permit_id)
         e["document_count"] = int(total)
         e["demo_document_count"] = int(demo)
         e["live_document_count"] = int(total) - int(demo)
+        e["live_direct_document_count"] = int(live_direct)
+        e["local_copy_document_count"] = int(local_copy)
+        e["unknown_reference_document_count"] = int(unknown_ref)
 
     placeholders = ",".join("?" * len(OPEN_RAI_STATUSES))
     for row in conn.execute(
@@ -420,7 +445,11 @@ def permit_provenance(conn: sqlite3.Connection) -> dict[str, dict]:
 def _empty_provenance() -> dict:
     return {
         "document_count": 0, "demo_document_count": 0,
-        "live_document_count": 0, "rai_item_count": 0,
+        "live_document_count": 0,
+        "live_direct_document_count": 0,
+        "local_copy_document_count": 0,
+        "unknown_reference_document_count": 0,
+        "rai_item_count": 0,
         "open_rai_items": 0, "demo_rai_item_count": 0,
         "live_rai_item_count": 0,
         "unknown_provenance_rai_item_count": 0,
@@ -496,6 +525,12 @@ def permits_geojson_layer(conn: sqlite3.Connection) -> dict:
                 "document_count": prov["document_count"],
                 "demo_document_count": prov["demo_document_count"],
                 "live_document_count": prov["live_document_count"],
+                "live_direct_document_count":
+                    prov["live_direct_document_count"],
+                "local_copy_document_count":
+                    prov["local_copy_document_count"],
+                "unknown_reference_document_count":
+                    prov["unknown_reference_document_count"],
                 "rai_item_count": prov["rai_item_count"],
                 "open_rai_items": prov["open_rai_items"],
                 "demo_rai_item_count": prov["demo_rai_item_count"],

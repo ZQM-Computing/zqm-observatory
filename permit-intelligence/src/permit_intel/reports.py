@@ -30,6 +30,7 @@ from . import evidence as evidence_module
 from . import geo as geo_module
 from . import graph as graph_module
 from .db import provenance as _provenance
+from .db import document_columns
 
 __all__ = ["export_report", "report_data", "REPORT_FORMATS"]
 
@@ -62,6 +63,18 @@ def _fmt_confidence(value) -> str:
         return str(value)
 
 
+def _reference_label(doc: dict) -> str:
+    mode = doc.get("reference_mode") or "unknown"
+    source_id = doc.get("source_document_id")
+    if mode == "live_direct":
+        if source_id:
+            return f"live (source record {source_id})"
+        return "live (source record not recorded)"
+    if mode == "local_copy":
+        return "local copy (content or local path)"
+    return "reference not classified"
+
+
 def report_data(conn: sqlite3.Connection, permit_id: str) -> dict:
     """Assemble the structured, JSON-ready evidence dict for a permit."""
     permit_rows = _rows(conn, "SELECT * FROM permits WHERE id = ?", (permit_id,))
@@ -80,11 +93,17 @@ def report_data(conn: sqlite3.Connection, permit_id: str) -> dict:
         "ORDER BY observed_at, id",
         (permit_id,),
     )
+    cols = document_columns(conn)
+    wanted = ["id", "permit_id", "title", "doc_type", "source_url",
+              "source_document_id", "local_path", "reference_mode", "sha256",
+              "retrieved_at", "published_at", "classification",
+              "classification_confidence", "is_demo"]
+    select_cols = [c for c in wanted if c in cols]
+    if "text" in cols:
+        select_cols.append("length(COALESCE(text, '')) AS text_chars")
     documents = _rows(
         conn,
-        "SELECT id, permit_id, title, doc_type, source_url, sha256, "
-        "retrieved_at, published_at, classification, "
-        "classification_confidence, is_demo FROM documents "
+        "SELECT " + ", ".join(select_cols) + " FROM documents "
         "WHERE permit_id = ? ORDER BY id",
         (permit_id,),
     )
@@ -222,9 +241,9 @@ def _render_md(data: dict) -> str:
     if data["documents"]:
         lines.append(
             "| ID | Title | Type | Classification | Confidence | "
-            "Published | Retrieved | Source |"
+            "Published | Retrieved | Reference | Source |"
         )
-        lines.append("|---|---|---|---|---|---|---|---|")
+        lines.append("|---|---|---|---|---|---|---|---|---|")
         for doc in data["documents"]:
             lines.append(
                 f"| {doc['id']} | {_md(doc.get('title'))} "
@@ -233,6 +252,7 @@ def _render_md(data: dict) -> str:
                 f"| {_fmt_confidence(doc.get('classification_confidence'))} "
                 f"| {_md(doc.get('published_at'))} "
                 f"| {_md(doc.get('retrieved_at'))} "
+                f"| {_reference_label(doc)} "
                 f"| {_md(doc.get('source_url'))} |"
             )
     else:
@@ -463,7 +483,7 @@ def _render_html(data: dict) -> str:
         out.append(
             "<table><tr><th>ID</th><th>Title</th><th>Type</th>"
             "<th>Classification</th><th>Confidence</th><th>Published</th>"
-            "<th>Retrieved</th><th>Source</th></tr>"
+            "<th>Retrieved</th><th>Reference</th><th>Source</th></tr>"
         )
         for doc in data["documents"]:
             out.append(
@@ -473,6 +493,7 @@ def _render_html(data: dict) -> str:
                 f"<td>{_h(_fmt_confidence(doc.get('classification_confidence')))}</td>"
                 f"<td>{_h(doc.get('published_at'))}</td>"
                 f"<td>{_h(doc.get('retrieved_at'))}</td>"
+                f"<td>{_h(_reference_label(doc))}</td>"
                 f"<td>{_h(doc.get('source_url'))}</td></tr>"
             )
         out.append("</table>")

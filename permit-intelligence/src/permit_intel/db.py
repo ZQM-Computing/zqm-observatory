@@ -13,6 +13,7 @@ ZQM is a portfolio pen name for Alex Zelenski, not an LLC or entity.
 from __future__ import annotations
 
 import hashlib
+import json
 import os
 import sqlite3
 from datetime import datetime, timezone
@@ -52,7 +53,9 @@ CREATE TABLE IF NOT EXISTS documents (
     title TEXT,
     doc_type TEXT,
     source_url TEXT,
+    source_document_id TEXT,
     local_path TEXT,
+    reference_mode TEXT NOT NULL DEFAULT 'unknown',
     sha256 TEXT,
     retrieved_at TEXT,
     published_at TEXT,
@@ -169,8 +172,9 @@ PERMIT_FIELDS = (
     "last_seen", "is_demo",
 )
 DOCUMENT_FIELDS = (
-    "permit_id", "title", "doc_type", "source_url", "local_path",
-    "sha256", "retrieved_at", "published_at", "text", "classification",
+    "permit_id", "title", "doc_type", "source_url", "source_document_id",
+    "local_path", "reference_mode", "sha256", "retrieved_at",
+    "published_at", "text", "classification",
     "classification_confidence", "is_demo",
 )
 CLASSIFICATIONS = {
@@ -178,6 +182,16 @@ CLASSIFICATIONS = {
     "fee_receipt", "extension_request", "administrative",
     "permit_issued", "tsr", "plans", "other", "unknown",
 }
+REFERENCE_MODES = ("live_direct", "local_copy", "unknown")
+
+
+def document_columns(conn: sqlite3.Connection) -> set[str]:
+    """Column names on ``documents``; empty if the table is unavailable."""
+    try:
+        rows = conn.execute("PRAGMA table_info(documents)").fetchall()
+    except sqlite3.Error:
+        return set()
+    return {str(row[1]) for row in rows}
 
 
 def now_iso() -> str:
@@ -215,6 +229,70 @@ def connect(path: str | Path | None = None) -> sqlite3.Connection:
     return conn
 
 
+def _infer_reference_mode(fields: dict) -> str:
+    """Classify a document as a live direct reference or a local copy.
+
+    A local copy wins when either a text body or a local path is present.
+    A live direct reference has a source URL or a source document id and
+    neither a text body nor a local path.  Anything else is unknown and
+    is never guessed as live.
+    """
+    if fields.get("local_path") or fields.get("text"):
+        return "local_copy"
+    if fields.get("source_url") or fields.get("source_document_id"):
+        return "live_direct"
+    return "unknown"
+
+
+_LIVE_REFERENCE_FIELDS = (
+    "title", "doc_type", "source_url", "source_document_id", "published_at",
+)
+
+
+def _live_metadata_fingerprint(fields: dict) -> str:
+    """Stable fingerprint for metadata-only live references.
+
+    Content fingerprints are the empty string when there is no text or
+    local path; that would make distinct source records collide.  For a
+    live reference with no content, fingerprint the canonical metadata
+    instead.
+    """
+    payload = {key: fields.get(key) for key in _LIVE_REFERENCE_FIELDS}
+    return fingerprint(json.dumps(payload, sort_keys=True, default=str))
+
+
+def _migrate_documents(conn: sqlite3.Connection) -> None:
+    """Add source_document_id/reference_mode and backfill reference modes."""
+    def ensure(column: str, decl: str) -> None:
+        cols = {r[1]: r for r in conn.execute("PRAGMA table_info(documents)")}
+        if column not in cols:
+            conn.execute(f"ALTER TABLE documents ADD COLUMN {column} {decl}")
+
+    ensure("source_document_id", "TEXT")
+    ensure("reference_mode",
+           "TEXT NOT NULL DEFAULT 'unknown'")
+    ensure("local_path", "TEXT")
+    ensure("source_url", "TEXT")
+    ensure("doc_type", "TEXT")
+    ensure("text", "TEXT")
+    ensure("sha256", "TEXT")
+    ensure("retrieved_at", "TEXT")
+    ensure("published_at", "TEXT")
+    ensure("classification", "TEXT DEFAULT 'unknown'")
+    ensure("classification_confidence", "REAL")
+    ensure("is_demo", "INTEGER NOT NULL DEFAULT 0")
+    conn.execute(
+        "UPDATE documents SET reference_mode = CASE "
+        "WHEN (local_path IS NOT NULL AND local_path != '') "
+        "   OR (text IS NOT NULL AND text != '') "
+        "   THEN 'local_copy' "
+        "WHEN (source_url IS NOT NULL AND source_url != '') "
+        "   OR (source_document_id IS NOT NULL AND source_document_id != '') "
+        "   THEN 'live_direct' "
+        "ELSE 'unknown' END "
+        "WHERE reference_mode = 'unknown'")
+
+
 def _migrate(conn: sqlite3.Connection) -> None:
     """Idempotent migrations for databases created before audit fixes.
 
@@ -222,7 +300,10 @@ def _migrate(conn: sqlite3.Connection) -> None:
     - rai_items.document_id NOT NULL: table rebuilt when the column is
       still nullable and no orphan rows exist (orphans, if any, are left
       untouched and visible rather than silently deleted).
+    - documents.source_document_id / reference_mode: added and backfilled
+      from local_path/text versus source_url/source_document_id.
     """
+    _migrate_documents(conn)
     cols = {r[1]: r for r in conn.execute("PRAGMA table_info(rai_items)")}
     if not cols:
         return
@@ -293,6 +374,13 @@ def provenance(conn: sqlite3.Connection, permit_id: str) -> dict:
                       "WHERE permit_id = ? AND is_demo = 1")
     docs_live = count("SELECT COUNT(*) FROM documents "
                       "WHERE permit_id = ? AND is_demo = 0")
+    docs_live_direct = count("SELECT COUNT(*) FROM documents "
+                             "WHERE permit_id = ? AND reference_mode = 'live_direct'")
+    docs_local_copy = count("SELECT COUNT(*) FROM documents "
+                            "WHERE permit_id = ? AND reference_mode = 'local_copy'")
+    docs_reference_unknown = count("SELECT COUNT(*) FROM documents "
+                                  "WHERE permit_id = ? "
+                                  "AND reference_mode = 'unknown'")
     rai_demo = count(
         "SELECT COUNT(*) FROM rai_items r JOIN documents d "
         "ON d.id = r.document_id WHERE r.permit_id = ? AND d.is_demo = 1")
@@ -323,8 +411,15 @@ def provenance(conn: sqlite3.Connection, permit_id: str) -> dict:
     return {
         "label": label,
         "text": text,
+        "document_count": docs_demo + docs_live,
         "documents_demo": docs_demo,
         "documents_live": docs_live,
+        "live_direct_document_count": docs_live_direct,
+        "local_copy_document_count": docs_local_copy,
+        "unknown_reference_document_count": docs_reference_unknown,
+        "documents_live_direct": docs_live_direct,
+        "documents_local_copy": docs_local_copy,
+        "documents_reference_unknown": docs_reference_unknown,
         "rai_items_demo": rai_demo,
         "rai_items_live": rai_live,
         "contains_demo": docs_demo > 0,
@@ -424,6 +519,26 @@ def _classify(title: str, text: str) -> tuple[str, float]:
     return classification, confidence
 
 
+def _validate_reference_fields(fields: dict) -> None:
+    """Reject a mode claim that its stored evidence cannot support.
+
+    Mode is a truth claim about how a record is referenced, not a storage
+    hint.  A live reference needs a source URL or source document id; a
+    local copy needs text or a local path.  ``unknown`` is allowed.
+    """
+    mode = fields.get("reference_mode", "unknown")
+    has_source = bool(fields.get("source_url")
+                      or fields.get("source_document_id"))
+    has_local = bool(fields.get("local_path") or fields.get("text"))
+    if mode == "live_direct" and not has_source:
+        raise ValueError(
+            "reference_mode 'live_direct' requires source_url or "
+            "source_document_id")
+    if mode == "local_copy" and not has_local:
+        raise ValueError(
+            "reference_mode 'local_copy' requires text or local_path")
+
+
 def add_document(conn: sqlite3.Connection, **fields) -> int:
     """Add a document to a permit, returning the document id.
 
@@ -453,7 +568,18 @@ def add_document(conn: sqlite3.Connection, **fields) -> int:
         if p.is_file():
             text = p.read_text(encoding="utf-8", errors="ignore")
             fields["text"] = text
-    sha = fields.get("sha256") or fingerprint(text or "")
+    if "reference_mode" not in fields:
+        fields["reference_mode"] = _infer_reference_mode(fields)
+    elif fields["reference_mode"] not in REFERENCE_MODES:
+        raise ValueError(
+            f"reference_mode must be one of {sorted(REFERENCE_MODES)}")
+    _validate_reference_fields(fields)
+    if text is None and not fields.get("local_path"):
+        # Metadata-only live reference: fingerprint its canonical metadata
+        # so distinct source documents cannot share the empty-content hash.
+        sha = fields.get("sha256") or _live_metadata_fingerprint(fields)
+    else:
+        sha = fields.get("sha256") or fingerprint(text or "")
     fields["sha256"] = sha
     fields.setdefault("retrieved_at", now_iso())
     fields.setdefault("is_demo", 0)
@@ -549,14 +675,61 @@ def permit_history(conn: sqlite3.Connection, permit_id: str) -> dict:
     status_events = [dict(r) for r in conn.execute(
         "SELECT * FROM status_events WHERE permit_id = ? ORDER BY id",
         (permit_id,))]
+    cols = document_columns(conn)
+    wanted = ["id", "permit_id", "title", "doc_type", "source_url",
+              "source_document_id", "local_path", "reference_mode", "sha256",
+              "retrieved_at", "published_at", "classification",
+              "classification_confidence", "is_demo"]
+    select_cols = [c for c in wanted if c in cols]
+    if "text" in cols:
+        select_cols.append("length(COALESCE(text, '')) AS text_chars")
     documents = [dict(r) for r in conn.execute(
-        "SELECT id, permit_id, title, doc_type, source_url, local_path,"
-        " sha256, retrieved_at, published_at, classification,"
-        " classification_confidence, is_demo,"
-        " length(COALESCE(text, '')) AS text_chars"
-        " FROM documents WHERE permit_id = ? ORDER BY id", (permit_id,))]
+        "SELECT " + ", ".join(select_cols) +
+        " FROM documents WHERE permit_id = ? ORDER BY id",
+        (permit_id,))]
     change_events = [dict(r) for r in conn.execute(
         "SELECT * FROM change_events WHERE permit_id = ? ORDER BY id",
         (permit_id,))]
     return {"permit": dict(row), "status_events": status_events,
             "documents": documents, "change_events": change_events}
+
+
+def reference_health(conn: sqlite3.Connection) -> dict:
+    """Check every document for a coherent live/local reference contract.
+
+    Modes are a truth claim, not a storage hint.  A live direct reference
+    must name a source URL or source document id; a local copy must name
+    a local path or text body; unknown is allowed only as an explicit
+    legacy state and is counted separately, not silently treated as live.
+    """
+    counts = {mode: 0 for mode in REFERENCE_MODES}
+    total = 0
+    for mode, n in conn.execute(
+            "SELECT reference_mode, COUNT(*) FROM documents "
+            "GROUP BY reference_mode"):
+        counts[mode or "unknown"] = int(n)
+        total += int(n)
+    counts["total"] = total
+    anomalies = []
+    for row in conn.execute(
+            "SELECT id, permit_id, title, reference_mode, source_url,"
+            " source_document_id, local_path, text FROM documents "
+            "ORDER BY id"):
+        mode = row["reference_mode"] or "unknown"
+        has_source = bool(row["source_url"] or row["source_document_id"])
+        has_local = bool(row["local_path"] or row["text"])
+        reason = None
+        if mode == "live_direct" and not has_source:
+            reason = "live_direct without source_url or source_document_id"
+        elif mode == "local_copy" and not has_local:
+            reason = "local_copy without local_path or text"
+        if reason:
+            anomalies.append({
+                "document_id": row["id"],
+                "permit_id": row["permit_id"],
+                "title": row["title"],
+                "reference_mode": mode,
+                "reason": reason,
+            })
+    return {"total": total, "counts": counts, "anomalies": anomalies,
+            "ok": not anomalies}
