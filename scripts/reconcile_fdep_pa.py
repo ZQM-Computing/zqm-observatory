@@ -18,58 +18,44 @@ from typing import Any, Iterable
 STATEWIDE_SOURCE = "fdep-mapdirect-pa-statewide-layer"
 ERP_SOURCE = "fdep-open-data-erp-pa-layer"
 
-PROFILE_FIELDS = {
-    STATEWIDE_SOURCE: [
-        "PK_PROJECT", "AK_SITE", "APP_PER_NO", "PROJ_NO", "PROGRAM",
-        "PROGRAM_ABBREV", "AP_RCVD_DT", "ISS_DATE", "EXPIR_DATE",
-        "COMP_DATE", "LASTNAME", "FIRSTNAME", "COMPANY", "JOB_TITLE",
-        "ADDRESS_1", "CITY", "COUNTY",
-    ],
-    ERP_SOURCE: [
-        "APP_NO", "SITE_ID", "PROJ_NO", "PP_PROJECT_ID", "PROGRAM",
-        "PROGRAM_ABBREV", "RCVD_DATE", "ACT_DATE", "EXPIR_DATE",
-        "COMP_DATE", "APP_NAME", "COMPANY", "ADDRESS", "CITY",
-        "COUNTY_ID", "DISTRICT",
-    ],
-}
-DATE_FIELDS = {
-    STATEWIDE_SOURCE: ["AP_RCVD_DT", "ISS_DATE", "EXPIR_DATE", "COMP_DATE"],
-    ERP_SOURCE: ["RCVD_DATE", "ACT_DATE", "EXPIR_DATE", "COMP_DATE"],
-}
-CATEGORY_FIELDS = {
-    STATEWIDE_SOURCE: ["PROGRAM", "PROGRAM_ABBREV", "PER_TYPE", "PER_SUB"],
-    ERP_SOURCE: ["PROGRAM", "PROGRAM_ABBREV", "PER_TYPE", "PER_SUB"],
-}
-CANDIDATE_RULES = [
-    {
-        "id": "application_permit_number",
-        "left_fields": ["APP_PER_NO"],
-        "right_fields": ["APP_NO"],
-        "meaning": "application/permit number",
-        "strength": "candidate",
-    },
-    {
-        "id": "site_identifier",
-        "left_fields": ["AK_SITE"],
-        "right_fields": ["SITE_ID"],
-        "meaning": "site identifier",
-        "strength": "candidate",
-    },
-    {
-        "id": "project_number",
-        "left_fields": ["PROJ_NO"],
-        "right_fields": ["PROJ_NO"],
-        "meaning": "project number",
-        "strength": "candidate",
-    },
-    {
-        "id": "site_plus_project",
-        "left_fields": ["AK_SITE", "PROJ_NO"],
-        "right_fields": ["SITE_ID", "PROJ_NO"],
-        "meaning": "site and project composite",
-        "strength": "candidate",
-    },
-]
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_CONFIG = ROOT / "config" / "fdep-pa-reconciliation.json"
+
+
+def load_config(path: str | Path = DEFAULT_CONFIG) -> dict[str, Any]:
+    with Path(path).open("r", encoding="utf-8") as stream:
+        config = json.load(stream)
+    if not isinstance(config, dict) or config.get("schema_version") != 1:
+        raise ValueError("reconciliation config must be an object with schema_version 1")
+    sources = config.get("sources")
+    if not isinstance(sources, dict):
+        raise ValueError("reconciliation config must define sources")
+    for key in ("statewide_pa", "erp_pa"):
+        source = sources.get(key)
+        if not isinstance(source, dict) or not isinstance(source.get("source_id"), str):
+            raise ValueError(f"reconciliation config is missing sources.{key}.source_id")
+        fields = source.get("fields")
+        if not isinstance(fields, dict) or not fields:
+            raise ValueError(f"reconciliation config is missing sources.{key}.fields")
+        for field_group in ("profile_fields", "date_fields", "category_fields"):
+            values = source.get(field_group)
+            if not isinstance(values, list) or any(not isinstance(item, str) for item in values):
+                raise ValueError(f"sources.{key}.{field_group} must be an array of field names")
+    rules = config.get("candidate_rules")
+    if not isinstance(rules, list) or not rules:
+        raise ValueError("reconciliation config must define candidate_rules")
+    rule_ids: list[str] = []
+    for rule in rules:
+        if not isinstance(rule, dict) or not isinstance(rule.get("id"), str):
+            raise ValueError("each candidate rule must have a string id")
+        rule_ids.append(rule["id"])
+        for side in ("left", "right"):
+            values = rule.get(side)
+            if not isinstance(values, list) or not values or any(not isinstance(item, str) for item in values):
+                raise ValueError(f"candidate rule {rule['id']} must define non-empty {side} fields")
+    if len(rule_ids) != len(set(rule_ids)):
+        raise ValueError("candidate rule ids must be unique")
+    return config
 
 
 def _nonblank(value: Any) -> bool:
@@ -208,29 +194,73 @@ def compare_candidate(
     }
 
 
-def reconcile(statewide: list[dict[str, Any]], erp: list[dict[str, Any]]) -> dict[str, Any]:
+def validate_config_object(config: Any) -> dict[str, Any]:
+    if not isinstance(config, dict) or config.get("schema_version") != 1:
+        raise ValueError("reconciliation config must be an object with schema_version 1")
+    sources = config.get("sources")
+    if not isinstance(sources, dict):
+        raise ValueError("reconciliation config must define sources")
+    for key in ("statewide_pa", "erp_pa"):
+        source = sources.get(key)
+        if not isinstance(source, dict) or not isinstance(source.get("source_id"), str):
+            raise ValueError(f"reconciliation config is missing sources.{key}.source_id")
+        if not isinstance(source.get("fields"), dict) or not source["fields"]:
+            raise ValueError(f"reconciliation config is missing sources.{key}.fields")
+        for group in ("profile_fields", "date_fields", "category_fields"):
+            values = source.get(group)
+            if not isinstance(values, list) or any(not isinstance(item, str) for item in values):
+                raise ValueError(f"sources.{key}.{group} must be an array of field names")
+    rules = config.get("candidate_rules")
+    if not isinstance(rules, list) or not rules:
+        raise ValueError("reconciliation config must define candidate_rules")
+    ids: list[str] = []
+    for rule in rules:
+        if not isinstance(rule, dict) or not isinstance(rule.get("id"), str):
+            raise ValueError("each candidate rule must have a string id")
+        ids.append(rule["id"])
+        for side in ("left", "right"):
+            values = rule.get(side)
+            if not isinstance(values, list) or not values or any(not isinstance(item, str) for item in values):
+                raise ValueError(f"candidate rule {rule['id']} must define non-empty {side} fields")
+    if len(ids) != len(set(ids)):
+        raise ValueError("candidate rule ids must be unique")
+    return config
+
+
+def reconcile(
+    statewide: list[dict[str, Any]],
+    erp: list[dict[str, Any]],
+    config: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     if not isinstance(statewide, list) or not isinstance(erp, list):
         raise TypeError("both inputs must be record lists")
+    config = config if config is not None else load_config()
+    config = validate_config_object(config)
+    left_source = config["sources"]["statewide_pa"]
+    right_source = config["sources"]["erp_pa"]
+    left_id = left_source["source_id"]
+    right_id = right_source["source_id"]
     candidates = {
-        rule["id"]: compare_candidate(statewide, erp, rule["left_fields"], rule["right_fields"])
-        for rule in CANDIDATE_RULES
+        rule["id"]: compare_candidate(statewide, erp, rule["left"], rule["right"])
+        for rule in config["candidate_rules"]
     }
     return {
         "schema_version": 1,
         "tool": "fdep-pa-offline-reconciliation",
+        "config_id": config.get("id"),
         "run_mode": "offline_no_network",
         "sources": {
-            STATEWIDE_SOURCE: {
+            left_id: {
                 "record_count": len(statewide),
-                "field_profile": field_profile(statewide, PROFILE_FIELDS[STATEWIDE_SOURCE]),
-                "date_profile": date_profiles(statewide, DATE_FIELDS[STATEWIDE_SOURCE]),
-                "category_distribution": category_profiles(statewide, CATEGORY_FIELDS[STATEWIDE_SOURCE]),
+                "field_profile": field_profile(statewide, left_source["profile_fields"]),
+                "date_profile": date_profiles(statewide, left_source["date_fields"]),
+                "category_distribution": category_profiles(statewide, left_source["category_fields"]),
             },
-            ERP_SOURCE: {
+            right_id: {
                 "record_count": len(erp),
-                "field_profile": field_profile(erp, PROFILE_FIELDS[ERP_SOURCE]),
-                "date_profile": date_profiles(erp, DATE_FIELDS[ERP_SOURCE]),
-                "category_distribution": category_profiles(erp, CATEGORY_FIELDS[ERP_SOURCE]),
+                "field_profile": field_profile(erp, right_source["profile_fields"]),
+                "date_profile": date_profiles(erp, right_source["date_fields"]),
+                "category_distribution": category_profiles(erp, right_source["category_fields"]),
             },
         },
         "candidate_reconciliation": candidates,
@@ -257,12 +287,13 @@ def reconcile(statewide: list[dict[str, Any]], erp: list[dict[str, Any]]) -> dic
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG, help="Reconciliation field and candidate-rule configuration")
     parser.add_argument("--statewide-pa", required=True, type=Path, help="Local export of DEP MapDirect Program Support layer 19")
     parser.add_argument("--erp-pa", required=True, type=Path, help="Local export of DEP OpenData ERP layer 3")
     parser.add_argument("--output", required=True, type=Path, help="Output JSON report path")
     args = parser.parse_args()
     try:
-        report = reconcile(load_records(args.statewide_pa), load_records(args.erp_pa))
+        report = reconcile(load_records(args.statewide_pa), load_records(args.erp_pa), load_config(args.config))
     except (OSError, json.JSONDecodeError, csv.Error, ValueError, TypeError) as exc:
         parser.error(str(exc))
     args.output.parent.mkdir(parents=True, exist_ok=True)
