@@ -113,8 +113,9 @@ performed. Keep rollback/export evidence before deleting or replacing records.
 
 The Permit Intelligence adapter opens its SQLite database in read-only mode,
 never initializes or mutates it, and returns only an explicit metadata allowlist.
-Records are marked `demo` or `unreviewed_source_record`; coordinates are withheld
-until location review. Both endpoints always report publication as blocked. This
+Records are classified from their associated document-level provenance as `demo`,
+`live_monitored`, `mixed_demo_and_live`, or `provenance_unknown`; the legacy permit-row
+`is_demo` flag is not trusted. Coordinates are withheld until location review. Both endpoints always report publication as blocked. This
 is a private integration seam, not a public records API or a source-rights approval.
 
 All documents and exports remain drafts with publication blocked. The service
