@@ -62,8 +62,15 @@ CREATE TABLE IF NOT EXISTS observatory.regulatory_cases (
     rights_register_source_id text NOT NULL,
     privacy_classification text NOT NULL DEFAULT 'unknown'
         CHECK (privacy_classification IN ('public','mixed','confidential','restricted','unknown')),
-    attributes_raw jsonb NOT NULL DEFAULT '{}'::jsonb CHECK (jsonb_typeof(raw_attributes) = 'object'),
-    attributes_normalized jsonb NOT NULL DEFAULT '{}'::jsonb CHECK (jsonb_typeof(normalized_attributes) = 'object'),
+    redaction_review_status text NOT NULL DEFAULT 'not_reviewed'
+        CHECK (redaction_review_status IN ('not_reviewed','passed','quarantined','failed','not_applicable')),
+    sensitive_location_review_status text NOT NULL DEFAULT 'not_reviewed'
+        CHECK (sensitive_location_review_status IN ('not_reviewed','passed','quarantined','failed','not_applicable')),
+    mosaic_risk_review_status text NOT NULL DEFAULT 'not_reviewed'
+        CHECK (mosaic_risk_review_status IN ('not_reviewed','passed','quarantined','failed','not_applicable')),
+    transformation_lineage jsonb NOT NULL DEFAULT '[]'::jsonb CHECK (jsonb_typeof(transformation_lineage) = 'array'),
+    attributes_raw jsonb NOT NULL DEFAULT '{}'::jsonb CHECK (jsonb_typeof(attributes_raw) = 'object'),
+    attributes_normalized jsonb NOT NULL DEFAULT '{}'::jsonb CHECK (jsonb_typeof(attributes_normalized) = 'object'),
     UNIQUE (authority_id, native_case_id)
 );
 
@@ -115,6 +122,7 @@ CREATE TABLE IF NOT EXISTS observatory.regulatory_events (
     retrieved_at timestamptz NOT NULL,
     content_sha256 char(64) NOT NULL CHECK (content_sha256 ~ '^[a-fA-F0-9]{64}$'),
     rights_register_source_id text NOT NULL,
+    transformation_lineage jsonb NOT NULL DEFAULT '[]'::jsonb CHECK (jsonb_typeof(transformation_lineage) = 'array'),
     details jsonb NOT NULL DEFAULT '{}'::jsonb CHECK (jsonb_typeof(details) = 'object'),
     UNIQUE (record_uid, event_type, occurred_at, sequence_no)
 );
