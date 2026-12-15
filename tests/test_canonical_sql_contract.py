@@ -16,6 +16,13 @@ class CanonicalSqlContractTests(unittest.TestCase):
         self.assertIn("geom_4326 geometry(Geometry, 4326)", SQL)
         self.assertIn("legal_boundary_assertion boolean NOT NULL DEFAULT false CHECK (legal_boundary_assertion = false)", SQL)
 
+    def test_case_privacy_and_lineage_are_persisted(self):
+        self.assertIn("redaction_review_status text NOT NULL DEFAULT 'not_reviewed'", SQL)
+        self.assertIn("sensitive_location_review_status text NOT NULL DEFAULT 'not_reviewed'", SQL)
+        self.assertIn("transformation_lineage jsonb", SQL)
+        self.assertIn("jsonb_typeof(attributes_raw) = 'object'", SQL)
+        self.assertIn("jsonb_typeof(attributes_normalized) = 'object'", SQL)
+
     def test_source_gate_fails_closed(self):
         self.assertIn("approval_status = 'approved'", SQL)
         self.assertIn("COALESCE(", SQL)
