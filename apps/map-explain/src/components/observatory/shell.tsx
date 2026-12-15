@@ -370,7 +370,7 @@ export function Observatory() {
           </button>
         </div>
       </header>
-      <nav className="obs-nav" aria-label="Observatory workspaces">
+      <nav className="obs-nav" aria-label="Observatory capabilities">
         {TABS.map(({ name, icon: Icon, detail }, i) => (
           <button
             key={name}
