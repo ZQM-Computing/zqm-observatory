@@ -1305,6 +1305,77 @@
       "state": "discovered",
       "rights": "unknown",
       "notes": "Official district catalog; regulatory ZIP and other downloads require separate metadata, terms, and provenance review."
+    },
+    {
+      "id": "fema-national-flood-hazard-layer",
+      "name": "FEMA National Flood Hazard Layer (NFHL)",
+      "url": "https://www.fema.gov/flood-maps/national-flood-hazard-layer",
+      "themes": [
+        "effective_flood_hazard",
+        "flood_insurance_rate_maps",
+        "letters_of_map_revision"
+      ],
+      "state": "discovered",
+      "rights": "unknown",
+      "notes": "FEMA's effective flood hazard database includes FIRM data and LOMRs. Verify the specific service vintage/effective date and local study status; it is regulatory flood-hazard mapping, not a complete rainfall, pluvial, storm-surge, or future-climate flood model."
+    },
+    {
+      "id": "usfws-national-wetlands-inventory",
+      "name": "U.S. Fish and Wildlife Service National Wetlands Inventory (NWI)",
+      "url": "https://www.fws.gov/program/national-wetlands-inventory/web-mapping-services",
+      "themes": [
+        "wetlands",
+        "deepwater_habitats",
+        "riparian"
+      ],
+      "state": "discovered",
+      "rights": "unknown",
+      "notes": "NWI web services are updated biannually. FWS explicitly warns that NWI's biological wetland mapping must not be interpreted as presence, absence, or extent of wetlands regulated under federal, state, Tribal, or local law; field delineation and jurisdictional determinations are separate."
+    },
+    {
+      "id": "usgs-3d-hydrography-program",
+      "name": "USGS 3D Hydrography Program (3DHP)",
+      "url": "https://www.usgs.gov/3d-hydrography-program/access-3dhp-data-products",
+      "themes": [
+        "surface_hydrography",
+        "streams",
+        "rivers",
+        "waterbodies",
+        "elevation_derived_hydrography",
+        "watersheds"
+      ],
+      "state": "discovered",
+      "rights": "unknown",
+      "notes": "USGS 3DHP services are the current direction for national hydrography; elevation-derived hydrography service content is updated quarterly. Legacy NHD/WBD products remain available but NHD was retired from active maintenance in October 2023. Preserve product vintage and distinguish legacy from current 3DHP."
+    },
+    {
+      "id": "fdep-impaired-waters-tmdl",
+      "name": "Florida DEP Impaired Waters, Verified Lists, and TMDL layers",
+      "url": "https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/IMPAIRED_WATERS/MapServer/layers",
+      "themes": [
+        "impaired_waters",
+        "water_quality",
+        "tmdl",
+        "monitoring_stations",
+        "restoration_plans"
+      ],
+      "state": "discovered",
+      "rights": "unknown",
+      "notes": "DEP's 2024-2026 Final Verified and Delist Lists were adopted October 2, 2026 and announced October 7, 2026. The Verified List is not a list of all waters failing standards: it captures waterbody-parameter combinations verified impaired and awaiting TMDL; delisting can occur after TMDL adoption or other formal findings. Preserve assessment cycle, list status, parameter, WBID, adoption date, and source vintage."
+    },
+    {
+      "id": "florida-cooperative-land-cover",
+      "name": "Florida Cooperative Land Cover Map (CLC) v4.0",
+      "url": "https://www.fnai.org/services/coop-land-cover",
+      "themes": [
+        "land_cover",
+        "natural_communities",
+        "habitat",
+        "land_change"
+      ],
+      "state": "discovered",
+      "rights": "unknown",
+      "notes": "CLC v4.0 was published June 2025. FWC leads ongoing maintenance; new versions are expected every 6-12 months. It is an ecological land-cover classification, not parcel zoning, existing land use regulation, or a permit boundary."
     }
   ],
   "initial_permit_classes": [
