@@ -31,6 +31,8 @@ class PermitApiHttpTests(unittest.TestCase):
                     last_seen TEXT, is_demo INTEGER NOT NULL DEFAULT 0
                 )
             """)
+            db.execute("CREATE TABLE documents (id INTEGER PRIMARY KEY, permit_id TEXT NOT NULL, is_demo INTEGER NOT NULL)")
+            db.execute("INSERT INTO documents VALUES (1, 'fixture-1', 1)")
             db.execute(
                 "INSERT INTO permits VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 ("fixture-1", "SJRWMD", "15570", "92", "Synthetic fixture",
@@ -68,7 +70,7 @@ class PermitApiHttpTests(unittest.TestCase):
     def test_private_summary_and_permit_projection(self):
         status, summary, headers = self.call("/api/permit-intelligence/summary")
         self.assertEqual(status, 200)
-        self.assertEqual(summary["demo_records"], 1)
+        self.assertEqual(summary["demo_only_records"], 1)
         self.assertFalse(summary["publication_authorized"])
         self.assertEqual(headers["Cache-Control"], "no-store")
 
