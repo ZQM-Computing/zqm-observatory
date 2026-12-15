@@ -184,5 +184,27 @@ class FloridaAuthorityRegistryTests(unittest.TestCase):
         self.assertTrue(any("authority_id does not reference" in error for error in errors))
 
 
+    def test_additional_dep_erp_layers_keep_entity_and_coverage_boundaries(self):
+        sources = {item["id"]: item for item in self.registry["source_systems"]}
+        expected = {
+            "fdep-open-data-erp-compliance-enforcement-layer": "/MapServer/4",
+            "fdep-open-data-erp-conservation-easements-points-layer": "/MapServer/5",
+            "fdep-open-data-erp-site-inspection-status-layer": "/MapServer/6",
+            "fdep-open-data-erp-delegation-areas-layer": "/MapServer/7",
+        }
+        for source_id, suffix in expected.items():
+            source = sources[source_id]
+            self.assertTrue(source["url"].endswith(suffix))
+            self.assertEqual(source["integration"], "not_started")
+            self.assertEqual(source["coverage"], "unknown")
+            self.assertEqual(source["parity"], "not_measured")
+            self.assertEqual(source["freshness"], "not_measured")
+            self.assertTrue(all(value == "unknown" for value in source["operation_rights"].values()))
+        self.assertTrue(any("not the complete COMET system" in item for item in sources["fdep-open-data-erp-compliance-enforcement-layer"]["limitations"]))
+        self.assertTrue(any("Point features are not easement polygons" in item for item in sources["fdep-open-data-erp-conservation-easements-points-layer"]["limitations"]))
+        self.assertTrue(any("not a complete inspection-event history" in item for item in sources["fdep-open-data-erp-site-inspection-status-layer"]["limitations"]))
+        self.assertTrue(any("published in 2016" in item for item in sources["fdep-open-data-erp-delegation-areas-layer"]["limitations"]))
+
+
 if __name__ == "__main__":
     unittest.main()
