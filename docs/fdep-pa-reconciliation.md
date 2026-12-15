@@ -68,7 +68,7 @@ Example manifest shape (replace counts, timestamps, query parameters, and metada
 }
 ```
 
-It makes no network requests. It emits record counts, null rates, distinct counts, duplicate excess, date ranges, non-personal program distributions, and candidate key overlap. It does not emit raw attribute values.
+It makes no network requests. It emits record counts, null rates, distinct counts, duplicate excess, date ranges, aggregate category cardinality statistics without copying raw category values, and candidate key overlap. It does not emit raw attribute values.
 
 When an extraction manifest is supplied, it checks that each source records retrieval time, service-metadata URL and SHA-256 fingerprint, query parameters, returned record count, pagination completion, and extraction errors. Query-parameter values are not copied into the report; only a SHA-256 digest is included. A manifest is marked consistent only when its returned count matches the supplied file, its declared pagination flag is true, and its error list is empty. This is not independent verification that the source server returned every record. Without a manifest, provenance status is explicitly `not_provided`.
 
