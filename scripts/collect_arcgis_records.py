@@ -89,6 +89,8 @@ def validate_authorization(source, now=None):
         return False, "private raw-record storage is not authorized for this source"
     if source.get("personal_data_handling_authorized") is not True:
         return False, "handling of personal and precise-location fields is not authorized for this source"
+    if source.get("storage_encryption_verified") is not True:
+        return False, "private storage encryption has not been verified for this source"
     if not isinstance(source.get("authorization_reference"), str) or not source["authorization_reference"].strip():
         return False, "authorization reference is missing"
     if not isinstance(source.get("approved_by"), str) or not source["approved_by"].strip():
@@ -232,6 +234,10 @@ def collect(source, private_root, run_id, resume=False, opener=None, max_records
         raise ValueError(reason)
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,79}", run_id):
         raise ValueError("run ID must be a simple 1-80 character slug")
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,99}", str(source.get("id", ""))):
+        raise ValueError("source ID must be a safe lowercase slug")
+    if max_records is not None and max_records < 0:
+        raise ValueError("--max-records must be non-negative")
     root = validate_private_root(private_root)
     run_dir = root / source["id"] / run_id
     if run_dir.exists() and not resume:
