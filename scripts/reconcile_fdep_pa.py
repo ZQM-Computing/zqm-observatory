@@ -106,7 +106,7 @@ def load_records(path: str | Path) -> list[dict[str, Any]]:
     elif isinstance(payload, dict) and payload.get("type") == "FeatureCollection" and isinstance(payload.get("features"), list):
         records = payload["features"]
     else:
-        raise ValueError(f"{source}: expected a record array, ArcGIS features, GeoJSON FeatureCollection, or {{"records": [...]}}")
+        raise ValueError(f"{source}: expected a record array, ArcGIS features, GeoJSON FeatureCollection, or an object containing a records array")
     output: list[dict[str, Any]] = []
     for index, item in enumerate(records):
         if not isinstance(item, dict):
