@@ -396,6 +396,42 @@
       "freshness": "not_measured"
     },
     {
+      "id": "fdep-erp-arcgis-feature-layer",
+      "authority_id": "fdep",
+      "programs": [
+        "environmental_resource_permitting",
+        "state_404"
+      ],
+      "name": "FDEP ERP public ArcGIS feature layer — Currently Permitted",
+      "url": "https://ca.dep.state.fl.us/arcgis/rest/services/External_Services/FDEP_ERP/MapServer/2",
+      "discovery": "verified",
+      "access": "observed_public_interface",
+      "integration": "not_started",
+      "coverage": "unknown",
+      "parity": "not_measured",
+      "documents": "metadata_only",
+      "evidence_urls": [
+        "https://ca.dep.state.fl.us/arcgis/rest/services/External_Services/FDEP_ERP/MapServer/2",
+        "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/finding-erp-permit-dep-internet"
+      ],
+      "limitations": [
+        "The public ArcGIS REST layer exposes a query interface and describes permit/application identifiers, project and permittee names, issue/action dates, status, location fields, and document links when available; live record retrieval and field-level parity have not been tested.",
+        "The layer description explicitly excludes DEP PA permit types DE, EE, ME, and FD-07; it is not a complete ERP inventory.",
+        "The layer is maintained for the Florida Water Permitting Portal; DEP updates must be provided to SJRWMD. Preserve the upstream steward and source timestamp in any future integration.",
+        "A public query endpoint does not establish automated capture, transformation, public display, or redistribution rights. All operation rights remain unknown."
+      ],
+      "rights_state": "unknown",
+      "operation_rights": {
+        "automated_capture": "unknown",
+        "transformation": "unknown",
+        "public_display": "unknown",
+        "raw_redistribution": "unknown",
+        "derived_redistribution": "unknown"
+      },
+      "evidence_date": "2026-12-15",
+      "freshness": "not_measured"
+    },
+    {
       "id": "fdep-business-portal-pass",
       "authority_id": "fdep",
       "programs": [
