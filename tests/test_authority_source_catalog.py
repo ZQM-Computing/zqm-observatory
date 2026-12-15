@@ -18,7 +18,7 @@ RIGHTS_SCHEMA = json.loads((ROOT / "schemas" / "source-rights-provenance.schema.
 class AuthoritySourceCatalogTests(unittest.TestCase):
     def test_catalog_resolves_and_remains_discovery_only(self):
         self.assertEqual(validate_documents(CATALOG, AUTHORITIES, RIGHTS), [])
-        self.assertEqual(CATALOG["catalog_status"], "official_portal_discovery_not_endpoint_validation")
+        self.assertEqual(CATALOG["catalog_status"], "endpoint_inventory_in_progress")
         self.assertFalse(CATALOG["policy"]["collection_authorized"])
         self.assertFalse(CATALOG["policy"]["publication_authorized"])
 
