@@ -4,7 +4,7 @@
 
 The collector is implemented for four official Florida agency ArcGIS layers, but every source is disabled by default. A live endpoint or publicly viewable feature service is not, by itself, authorization to bulk query, retain raw records, display them, or redistribute them.
 
-The authorization register in config/arcgis-record-collection.json requires source-specific approval for both individual feature queries and private raw-record storage. It also requires an authorization reference, approver identity, and timezone-aware expiry. The program checks these fields before making any network request or creating a storage directory. No current source passes the gate.
+The authorization register in config/arcgis-record-collection.json requires source-specific approval for individual feature queries, private raw-record storage, and handling of personal/precise-location fields. It also requires verified encryption at rest, an authorization reference, approver identity, and timezone-aware expiry. The program checks these fields before making any network request or creating a storage directory. No current source passes the gate.
 
 ## Registered sources
 
@@ -33,7 +33,7 @@ The method follows Esri's documented object-ID query workflow and record-set lim
 
 ## Private storage and evidence
 
-Use a private directory outside the Git checkout. The tool attempts owner-only directory and file permissions (0700/0600 on POSIX). Raw pages, object IDs, and manifests may contain personal or sensitive location information and must never be committed to Git, attached to public issues, or uploaded to public CI artifacts.
+Use a private directory outside the Git checkout. The tool requires the operator to verify encryption at rest and attempts owner-only directory and file permissions (0700/0600 on POSIX). File permissions are not encryption and do not replace host/storage security controls. Raw pages, object IDs, and manifests may contain personal or sensitive location information and must never be committed to Git, attached to public issues, or uploaded to public CI artifacts.
 
 Each run contains:
 - source-metadata.json: metadata used to validate the capture.
