@@ -22,6 +22,7 @@ STATE_FIELDS = {
     "coverage": "coverage",
     "parity": "parity",
     "documents": "documents",
+    "freshness": "freshness",
 }
 RIGHTS_OPERATIONS = (
     "automated_capture",
