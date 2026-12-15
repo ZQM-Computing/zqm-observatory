@@ -266,6 +266,9 @@ def validate_extract_manifest(
             raise ValueError(f"{source_id}: service_metadata_url must be HTTPS")
         if not isinstance(metadata_retrieved, str) or not metadata_retrieved.strip():
             raise ValueError(f"{source_id}: service_metadata_retrieved_at_utc is required")
+        metadata_hash = item.get("service_metadata_sha256")
+        if not isinstance(metadata_hash, str) or not re.fullmatch(r"[a-f0-9]{64}", metadata_hash):
+            raise ValueError(f"{source_id}: service_metadata_sha256 must be a lowercase SHA-256 hex digest")
         if not isinstance(query_parameters, dict):
             raise ValueError(f"{source_id}: query_parameters must be an object")
         if not isinstance(returned, int) or isinstance(returned, bool) or returned < 0:
