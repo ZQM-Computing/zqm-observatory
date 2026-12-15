@@ -5,7 +5,7 @@
 This is a **seeded, non-exhaustive authority inventory**, not a statewide coverage claim. The initial register contains 21 federal, state, regional, county, and municipal authorities; nine program/authority relationships; and five routing rules. Every authority remains a candidate pending authority-by-authority verification. The register does not authorize collection, retention, transformation, display, or publication.
 
 Files:
-- `config/authority-registry.json`: authority candidates, program roles, evidence URLs, jurisdiction geometry requirements, delegations, and routing rules.
+- `config/authority-registry.json`: authority candidates, program roles, evidence URLs, jurisdiction geometry requirements, typed authority relationships, and routing rules.
 - `schemas/authority-registry.schema.json`: JSON Schema Draft 2020-12 contract.
 - `schemas/regulatory-model.schema.json`: canonical case, record, event, relationship, provenance, privacy, lifecycle, and spatial-feature contracts.
 - `scripts/validate_authority_registry.py`: standard-library fail-closed registry validator.
