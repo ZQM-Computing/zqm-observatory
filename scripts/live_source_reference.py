@@ -49,7 +49,8 @@ def validate_source(source: Any) -> tuple[str | None, str | None]:
         return None, "metadata URL is not in the code-level source allowlist"
     if parsed.path.rstrip("/").rsplit("/", 1)[-1] != str(layer_id):
         return None, "layer_id does not match the final URL path segment"
-    if not ("/arcgis/rest/services/" in parsed.path and parsed.path.endswith(("/MapServer/" + str(layer_id), "/FeatureServer/" + str(layer_id)))):
+    path_lower = parsed.path.lower()
+    if not ("/arcgis/rest/services/" in path_lower and path_lower.endswith(("/mapserver/" + str(layer_id), "/featureserver/" + str(layer_id)))):
         return None, "URL is not an ArcGIS REST layer endpoint"
     return urlunparse((parsed.scheme, parsed.netloc, parsed.path.rstrip("/"), "", "", "")), None
 
