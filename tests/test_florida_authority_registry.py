@@ -32,6 +32,25 @@ class FloridaAuthorityRegistryTests(unittest.TestCase):
             self.assertEqual(source["rights_state"], "unknown")
             self.assertTrue(all(value == "unknown" for value in source["operation_rights"].values()))
 
+    def test_missing_source_id_is_rejected(self):
+        data = copy.deepcopy(self.registry)
+        data["source_systems"][0].pop("id")
+        self.assertTrue(any("source at index 0: id is required" in error for error in validate_registry(data)))
+
+    def test_blank_source_id_is_rejected(self):
+        data = copy.deepcopy(self.registry)
+        data["source_systems"][0]["id"] = "  "
+        self.assertTrue(any("source at index 0: id is required" in error for error in validate_registry(data)))
+
+    def test_malformed_source_entry_returns_validation_errors_not_traceback(self):
+        data = copy.deepcopy(self.registry)
+        data["source_systems"].append("not-an-object")
+        errors = validate_registry(data)
+        summary = coverage_summary(data)
+        self.assertTrue(any("each source_system must be an object" in error for error in errors))
+        self.assertEqual(summary["source_system_count"], len(data["source_systems"]))
+        self.assertEqual(sum(summary["integration_states"].values()), len(self.registry["source_systems"]))
+
     def test_duplicate_source_id_is_rejected(self):
         data = copy.deepcopy(self.registry)
         data["source_systems"].append(copy.deepcopy(data["source_systems"][0]))
