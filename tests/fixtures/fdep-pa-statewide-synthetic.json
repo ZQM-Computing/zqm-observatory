@@ -1,0 +1,74 @@
+{
+  "features": [
+    {
+      "attributes": {
+        "PK_PROJECT": 1001,
+        "AK_SITE": "S-001",
+        "APP_PER_NO": "ERP-100",
+        "PROJ_NO": "001",
+        "PROGRAM": "Environmental Resource Permitting",
+        "PROGRAM_ABBREV": "ERP",
+        "AP_RCVD_DT": 1764547200000,
+        "ISS_DATE": 1764892800000,
+        "EXPIR_DATE": null,
+        "COMP_DATE": null,
+        "LASTNAME": "Synthetic",
+        "FIRSTNAME": "Applicant",
+        "COMPANY": "Example LLC",
+        "JOB_TITLE": "Owner",
+        "ADDRESS_1": "1 Test Road",
+        "CITY": "Testville",
+        "COUNTY": 1
+      }
+    },
+    {
+      "attributes": {
+        "PK_PROJECT": 1002,
+        "AK_SITE": "S-002",
+        "APP_PER_NO": "ERP-200",
+        "PROJ_NO": "002",
+        "PROGRAM": "Beaches and Coastal Systems",
+        "PROGRAM_ABBREV": "BS",
+        "AP_RCVD_DT": 1764633600000,
+        "ISS_DATE": null,
+        "EXPIR_DATE": null,
+        "COMP_DATE": null,
+        "LASTNAME": "Example",
+        "FIRSTNAME": "Person",
+        "COMPANY": "Sample Inc",
+        "JOB_TITLE": "Manager",
+        "ADDRESS_1": "2 Test Road",
+        "CITY": "Sampletown",
+        "COUNTY": 2
+      }
+    },
+    {
+      "attributes": {
+        "PK_PROJECT": 1003,
+        "AK_SITE": "S-003",
+        "APP_PER_NO": "DUP-1",
+        "PROJ_NO": "003",
+        "PROGRAM": "Environmental Resource Permitting",
+        "PROGRAM_ABBREV": "ERP",
+        "AP_RCVD_DT": null,
+        "ISS_DATE": null,
+        "EXPIR_DATE": null,
+        "COMP_DATE": null
+      }
+    },
+    {
+      "attributes": {
+        "PK_PROJECT": 1004,
+        "AK_SITE": "S-004",
+        "APP_PER_NO": "DUP-1",
+        "PROJ_NO": "004",
+        "PROGRAM": "Environmental Resource Permitting",
+        "PROGRAM_ABBREV": "ERP",
+        "AP_RCVD_DT": null,
+        "ISS_DATE": null,
+        "EXPIR_DATE": null,
+        "COMP_DATE": null
+      }
+    }
+  ]
+}
