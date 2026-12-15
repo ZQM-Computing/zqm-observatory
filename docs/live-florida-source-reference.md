@@ -25,7 +25,7 @@ Aggregate count-only requests require both an explicit command-line flag and a s
 python scripts/live_source_reference.py --include-counts --output private/live-source-reference-with-counts.json
 ~~~
 
-The default run requests only layer metadata (f=pjson). Aggregate count-only requests (where=1=1, returnCountOnly=true, f=json) are disabled unless a source-specific approval is recorded in the registry and the operator passes --include-counts. The metadata report flags applicant/permittee/owner/party/user fields and address/coordinate/location fields for privacy and precision review; no field values are requested. It never requests feature records, attachments, document content or individual permit/application records. Responses are bounded to 2 MB, redirects are rejected, URLs are fixed in the checked-in registry, and each response is SHA-256 fingerprinted. No credentials are sent.
+The default run requests only layer metadata (f=pjson). Aggregate count-only requests (where=1=1, returnCountOnly=true, f=json) are disabled unless a source-specific approval is recorded in the registry and the operator passes --include-counts. The metadata report flags applicant/permittee/owner/party/user/contact fields and address/ZIP/coordinate/location fields for privacy and precision review; no field values are requested. It never requests feature records, attachments, document content or individual permit/application records. Responses are bounded to 2 MB, redirects are rejected, URLs are fixed in the checked-in registry, and each response is SHA-256 fingerprinted. No credentials are sent.
 
 ## Interpretation
 
