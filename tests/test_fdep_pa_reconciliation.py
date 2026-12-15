@@ -38,6 +38,12 @@ class FdepPaReconciliationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "schema_version 1"):
             validate_config_object({"schema_version": 2})
 
+    def test_candidate_rule_cannot_reference_unmapped_source_fields(self):
+        config = load_config(ROOT / "config/fdep-pa-reconciliation.json")
+        config["candidate_rules"][0]["left"] = ["UNREGISTERED_ID"]
+        with self.assertRaisesRegex(ValueError, "unmapped statewide PA field"):
+            validate_config_object(config)
+
     def test_synthetic_fixtures_are_loaded_as_arcgis_attributes(self):
         self.assertEqual(len(self.left), 4)
         self.assertEqual(len(self.right), 5)
