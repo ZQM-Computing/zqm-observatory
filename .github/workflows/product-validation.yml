@@ -13,6 +13,9 @@ on:
       - "docs/item-level-source-audit.md"
       - "docs/metadata-only-source-preflight.md"
       - "config/source-rights.json"
+      - "config/permit-intelligence-source-access.json"
+      - "docs/permit-intelligence-source-access-mirror-review-2026-12-15.md"
+      - "scripts/validate_permit_intelligence_source_access.py"
       - "templates/**"
       - "scripts/validate_products.py"
       - "scripts/build_synthetic_product.py"
@@ -89,6 +92,8 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Validate source rights register
         run: python scripts/validate_source_rights.py
+      - name: Validate Permit Intelligence source-access manifest
+        run: python scripts/validate_permit_intelligence_source_access.py
       - name: Verify metadata preflight CLI
         run: python scripts/audit_source_metadata.py --help
       - name: Validate published product bundles
