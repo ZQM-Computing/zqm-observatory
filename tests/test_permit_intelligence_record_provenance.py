@@ -19,7 +19,7 @@ class RecordProvenanceTests(unittest.TestCase):
 
     def test_example_is_structurally_valid_but_not_publishable(self):
         self.assertEqual(validate_manifest(self.example), [])
-        self.assertEqual(self.example["record"]["publication"]["eligibility"], "review_required")
+        self.assertEqual(self.example["record"]["publication"]["eligibility"], "blocked")
 
     def test_requires_stable_agency_record_identifier(self):
         data = copy.deepcopy(self.example)
@@ -76,8 +76,8 @@ class RecordProvenanceTests(unittest.TestCase):
             "text": "Illustrative relationship",
             "provenance_class": "derived",
             "evidence": [
-                {"record_id": "sjrwmd:15570:92", "document_id": None, "provenance_class": "live_agency_record", "field_path": "raw_fields.permit_number"},
-                {"record_id": "sjrwmd:15570:92", "document_id": "sjrwmd:15570:92:application", "provenance_class": "demo_fixture", "field_path": "fixture.application"}
+                {"record_id": "demo:sjrwmd:example:001", "document_id": None, "provenance_class": "live_agency_record", "field_path": "raw_fields.permit_number"},
+                {"record_id": "demo:sjrwmd:example:001", "document_id": "demo:sjrwmd:example:001:document-1", "provenance_class": "demo_fixture", "field_path": "fixture.application"}
             ],
             "mixed_provenance": False,
             "method": "manual illustrative join",
@@ -96,8 +96,8 @@ class RecordProvenanceTests(unittest.TestCase):
             "text": "Illustrative relationship",
             "provenance_class": "derived",
             "evidence": [
-                {"record_id": "sjrwmd:15570:92", "document_id": None, "provenance_class": "live_agency_record", "field_path": "raw_fields.permit_number"},
-                {"record_id": "sjrwmd:15570:92", "document_id": "sjrwmd:15570:92:application", "provenance_class": "demo_fixture", "field_path": "fixture.application"}
+                {"record_id": "demo:sjrwmd:example:001", "document_id": None, "provenance_class": "live_agency_record", "field_path": "raw_fields.permit_number"},
+                {"record_id": "demo:sjrwmd:example:001", "document_id": "demo:sjrwmd:example:001:document-1", "provenance_class": "demo_fixture", "field_path": "fixture.application"}
             ],
             "mixed_provenance": True,
             "method": "manual illustrative join",
@@ -108,13 +108,14 @@ class RecordProvenanceTests(unittest.TestCase):
 
     def test_source_values_are_not_replaced_by_derived_claims(self):
         data = copy.deepcopy(self.example)
+        data["record"]["provenance_class"] = "live_agency_record"
         data["record"]["raw_fields"]["permit_number"] = "15570"
         data["derived_claims"] = [{
             "claim_id": "claim-3",
             "text": "Permit number normalized to 15570",
             "provenance_class": "derived",
             "evidence": [{
-                "record_id": "sjrwmd:15570:92", "document_id": None,
+                "record_id": "demo:sjrwmd:example:001", "document_id": None,
                 "provenance_class": "live_agency_record", "field_path": "raw_fields.permit_number"
             }],
             "mixed_provenance": False,
