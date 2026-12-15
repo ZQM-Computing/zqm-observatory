@@ -7,7 +7,7 @@ The machine-readable source of truth is [`config/florida-authority-source-regist
 
 ```bash
 python scripts/validate_florida_authority_registry.py
-python -m unittest tests/test_florida_authority_registry.py -v
+python -m unittest discover -s tests -p 'test_florida_authority_registry.py' -v
 ```
 
 ## Scope
