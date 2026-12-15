@@ -85,6 +85,22 @@ class FloridaAuthorityRegistryTests(unittest.TestCase):
         self.assertIn("Marion", sources["fdoH-ostds-county-health-departments"]["limitations"][1])
         self.assertIn("marion.floridahealth.gov", sources["fdep-ostds-phase1"]["evidence_urls"][-1])
 
+    def test_fdep_pending_layer_is_distinct_from_currently_permitted(self):
+        sources = {item["id"]: item for item in self.registry["source_systems"]}
+        pending = sources["fdep-erp-arcgis-pending-layer"]
+        current = sources["fdep-erp-arcgis-feature-layer"]
+        self.assertIn("/MapServer/1", pending["url"])
+        self.assertIn("/MapServer/2", current["url"])
+        self.assertEqual(pending["coverage"], "unknown")
+        self.assertEqual(pending["parity"], "not_measured")
+        self.assertTrue(all(value == "unknown" for value in pending["operation_rights"].values()))
+
+    def test_sjrwmd_cup_station_layer_is_not_counted_as_permit_denominator(self):
+        source = next(item for item in self.registry["source_systems"] if item["id"] == "sjrwmd-cup-stations-feature-service")
+        self.assertTrue(any("Do not count station features as permits" in item for item in source["limitations"]))
+        self.assertEqual(source["coverage"], "unknown")
+        self.assertTrue(all(value == "unknown" for value in source["operation_rights"].values()))
+
     def test_duplicate_source_id_is_rejected(self):
         data = copy.deepcopy(self.registry)
         data["source_systems"].append(copy.deepcopy(data["source_systems"][0]))
