@@ -1,0 +1,56 @@
+import json
+import unittest
+from pathlib import Path
+from scripts.live_source_reference import build_report, parse_count, summarize_metadata, validate_source
+
+ROOT = Path(__file__).resolve().parents[1]
+
+class LiveSourceReferenceTests(unittest.TestCase):
+    def test_registry_contains_real_official_arcgis_sources(self):
+        config = json.loads((ROOT / "config/live-florida-source-reference.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(config["sources"]), 4)
+        for source in config["sources"]:
+            url, reason = validate_source(source)
+            self.assertIsNone(reason)
+            self.assertTrue(url.startswith("https://"))
+            self.assertEqual(source["rights_state"], "unknown")
+
+    def test_rejects_bad_urls_and_layer_mismatch(self):
+        for source in [
+            {"metadata_url":"http://example.com/arcgis/rest/services/X/FeatureServer/0","layer_id":0},
+            {"metadata_url":"https://example.com/arcgis/rest/services/X/FeatureServer/1","layer_id":0},
+            {"metadata_url":"https://example.com/arcgis/rest/services/X/FeatureServer/0?token=x","layer_id":0},
+        ]:
+            self.assertIsNotNone(validate_source(source)[1])
+
+    def test_summarizes_metadata_and_arcgis_millisecond_timestamp(self):
+        payload = {"id":19,"name":"PA","description":"Statewide PA layer","type":"Feature Layer",
+            "geometryType":"esriGeometryPoint","extent":{"spatialReference":{"wkid":102967,"latestWkid":6439}},
+            "maxRecordCount":4000,"hasAttachments":False,
+            "advancedQueryCapabilities":{"supportsPagination":True,"supportsStatistics":True},
+            "editingInfo":{"lastEditDate":1796935063520},
+            "fields":[{"name":"APP_PER_NO","type":"esriFieldTypeString","alias":"Application"}]}
+        result = summarize_metadata(payload, 19)
+        self.assertEqual(result["spatial_reference_wkid"], 6439)
+        self.assertEqual(result["max_record_count"], 4000)
+        self.assertEqual(result["field_count"], 1)
+        self.assertIn("2026-12-10", result["last_edit_utc"])
+
+    def test_count_parser_rejects_feature_payloads(self):
+        self.assertEqual(parse_count({"count":123}), 123)
+        with self.assertRaises(ValueError):
+            parse_count({"features":[{"attributes":{"APP_NO":"not allowed"}}]})
+        with self.assertRaises(ValueError):
+            parse_count({"count":True})
+
+    def test_empty_report_never_claims_collection_or_publication(self):
+        class NoNetwork:
+            def open(self, *args, **kwargs):
+                raise AssertionError("network must not be used in this test")
+        report = build_report({"schema_version":1,"sources":[]}, include_counts=False, opener=NoNetwork())
+        self.assertFalse(report["scope"]["feature_records_requested"])
+        self.assertFalse(report["scope"]["record_collection_authorized"])
+        self.assertFalse(report["scope"]["publication_authorized"])
+
+if __name__ == "__main__":
+    unittest.main()
