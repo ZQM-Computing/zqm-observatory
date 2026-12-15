@@ -41,7 +41,7 @@ class SourceRightsValidatorTests(unittest.TestCase):
 
     def test_unreviewed_blocked_source_can_omit_reviewer_and_review_date(self):
         document = copy.deepcopy(REGISTER)
-        source = document["sources"][-1]
+        source = next(s for s in document["sources"] if s["id"] == "votran-official-gtfs")
         source["decision"] = "BLOCKED_PENDING_REVIEW"
         source["reviewer"] = None
         source["reviewed_at"] = None
@@ -80,7 +80,19 @@ class SourceRightsValidatorTests(unittest.TestCase):
 
     def test_current_register_is_valid_and_fail_closed(self):
         self.assertEqual(validate_document(REGISTER), [])
-        self.assertTrue(all(s["decision"] in {"BLOCKED_PENDING_REVIEW", "REJECTED"} for s in REGISTER["sources"]))
+        non_blocked = [s for s in REGISTER["sources"] if s["decision"] not in {"BLOCKED_PENDING_REVIEW", "REJECTED"}]
+        self.assertEqual([s["id"] for s in non_blocked], ["zqm-observatory-snapshot-history"])
+        snapshot = non_blocked[0]
+        self.assertEqual(snapshot["decision"], "APPROVED_WITH_CONDITIONS")
+        self.assertFalse(snapshot["public_consumption"])
+        self.assertFalse(snapshot["redistribution_allowed"])
+        self.assertTrue(snapshot["documentation_use"])
+        self.assertEqual(snapshot["publication_scope"], "platform-development-history-documentation-only")
+        self.assertTrue(snapshot["conditions"])
+        self.assertTrue(snapshot["permitted_uses"]["public_display"])
+        for key in ("automated_capture", "transformation", "spatial_join", "raw_redistribution", "derived_redistribution"):
+            self.assertFalse(snapshot["permitted_uses"][key])
+        self.assertEqual(snapshot["rights_assessment"]["legal_review"]["status"], "approved_with_conditions")
 
     def test_duplicate_ids_are_rejected(self):
         document = copy.deepcopy(REGISTER)

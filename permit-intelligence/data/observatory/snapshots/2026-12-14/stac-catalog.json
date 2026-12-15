@@ -6,6 +6,12 @@
   "description": "Public permit/RAI records structured as verifiable intelligence. Demo seed data is labeled is_demo; verify before claim.",
   "generated_at": "2026-12-14T04:59:41+00:00",
   "license": "UNDECIDED",
+  "license_note": "UNDECIDED - not for public consumption; may be made available for documenting platform development history. Redistribution as open data is not authorized.",
+  "publication_scope": "platform-development-history-documentation-only",
+  "public_consumption": false,
+  "redistribution_allowed": false,
+  "documentation_use": true,
+  "owner_decision": "2026-12-15: snapshots are not for public consumption but may be made available for documenting the history of development of the platform.",
   "items": [
     {
       "type": "Feature",

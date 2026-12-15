@@ -4885,6 +4885,141 @@
           "notes": "Candidate endpoint supplied for discovery; no source rights or collection permission inferred."
         }
       }
+    },
+    {
+      "id": "zqm-observatory-snapshot-history",
+      "title": "ZQM Observatory permit-intelligence snapshot history (2026-12-14 baseline)",
+      "publisher": "ZQM Computing / ZQM Labs",
+      "service_url": "https://github.com/ZQM-Computing/zqm-observatory/blob/main/docs/snapshot-history-publication-2026-12-15.md",
+      "layer_id": null,
+      "source_vintage": "2026-12-14 baseline snapshot; revision 1",
+      "intended_product": "Platform development-history documentation only; not public consumption",
+      "decision": "APPROVED_WITH_CONDITIONS",
+      "terms_url": "https://github.com/ZQM-Computing/zqm-observatory/blob/main/docs/snapshot-history-publication-2026-12-15.md",
+      "terms_evidence": [
+        "Owner decision recorded in docs/snapshot-history-publication-2026-12-15.md (2026-12-15): snapshots are not for public consumption but may be made available for documenting the history of development of the platform.",
+        "Snapshot manifest: permit-intelligence/data/observatory/snapshots/manifest.json (2026-12-14, revision 1)."
+      ],
+      "reviewed_at": "2026-12-15",
+      "reviewer": "ZQM Computing operator (zqmcomputing@gmail.com)",
+      "permitted_uses": {
+        "automated_capture": false,
+        "transformation": false,
+        "spatial_join": false,
+        "public_display": true,
+        "raw_redistribution": false,
+        "derived_redistribution": false
+      },
+      "required_attribution": "ZQM Computing / ZQM Labs; snapshot 2026-12-14; snapshot manifest and publication note.",
+      "unresolved_questions": [],
+      "metadata_review_only": false,
+      "rights_assessment": {
+        "jurisdiction": {
+          "country": "US",
+          "state": "Florida",
+          "locality": null,
+          "level": "state"
+        },
+        "source_system": {
+          "type": "internal_snapshot",
+          "authentication": "not_applicable",
+          "official_endpoint": false
+        },
+        "public_records": {
+          "status": "unknown",
+          "authority": [
+            "Internal development-history record; no external permitting records are represented as current data."
+          ],
+          "exemptions_reviewed": false
+        },
+        "copyright": {
+          "status": "not_copyrightable_facts_only",
+          "rights_holder": null,
+          "upstream_license": null,
+          "third_party_content_possible": false,
+          "commercial_reuse_assessed": false,
+          "notes": "Internal compilation of a historical development record; not a public consumption or redistribution grant."
+        },
+        "operations": {
+          "automated_capture": false,
+          "raw_storage": false,
+          "transformation": false,
+          "fact_extraction": false,
+          "public_display": true,
+          "raw_redistribution": false,
+          "derived_redistribution": false,
+          "commercial_use": false,
+          "spatial_join": false
+        },
+        "privacy": {
+          "classification": "mixed",
+          "protected_person_data": "unknown",
+          "sensitive_locations": "unknown",
+          "mosaic_risk_assessed": false,
+          "controls": []
+        },
+        "attachments": {
+          "availability": "unknown",
+          "classes": [
+            "unknown"
+          ],
+          "download_allowed": false,
+          "ephemeral_extraction_allowed": false,
+          "public_mirroring_allowed": false
+        },
+        "access": {
+          "captcha_present": false,
+          "authentication_required": false,
+          "explicit_block_or_objection": false,
+          "bypass_prohibited": true,
+          "unlinked_id_enumeration_prohibited": true,
+          "request_concurrency": 1,
+          "minimum_interval_seconds": 1,
+          "honor_retry_after": true,
+          "stop_on_sustained_latency": true
+        },
+        "provenance": {
+          "source_record_id_required": true,
+          "source_url_required": true,
+          "retrieved_at_required": true,
+          "content_hash_required": true,
+          "source_vintage_required": true,
+          "transformation_lineage_required": true
+        },
+        "legal_review": {
+          "status": "approved_with_conditions",
+          "scope": [
+            "access",
+            "public_records",
+            "exemptions",
+            "copyright",
+            "license",
+            "commercial_use",
+            "privacy",
+            "sensitive_locations",
+            "attachments",
+            "retention",
+            "redistribution",
+            "terms"
+          ],
+          "reviewer": "ZQM Computing operator (zqmcomputing@gmail.com)",
+          "reviewed_at": "2026-12-15",
+          "next_review_at": null,
+          "notes": "Approved for platform development-history documentation only; no public consumption, raw redistribution, or derived redistribution. Conditions are recorded in the source entry."
+        }
+      },
+      "publication_scope": "platform-development-history-documentation-only",
+      "public_consumption": false,
+      "redistribution_allowed": false,
+      "documentation_use": true,
+      "not_for_public_consumption": true,
+      "owner_decision": "2026-12-15: snapshots are not for public consumption but may be made available for documenting the history of development of the platform.",
+      "conditions": [
+        "Label the snapshot as a 2026-12-14 development-history record.",
+        "Do not present snapshot records as current permitting data or as a live mirror.",
+        "Do not redistribute the snapshot or its components as open data.",
+        "Do not use the snapshot for product claims, marketing, or operational decisions without a separate rights review."
+      ]
     }
   ]
 }
