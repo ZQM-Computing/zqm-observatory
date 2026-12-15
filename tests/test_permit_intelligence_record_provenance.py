@@ -36,6 +36,10 @@ class RecordProvenanceTests(unittest.TestCase):
         data["record"]["exemption_review"] = {
             "status": "cleared", "reviewed_at": "2026-12-15", "evidence": ["review-ticket-1"]
         }
+        data["record"]["rights"]["automated_capture"] = {
+            "status": "permitted",
+            "evidence": [{"reference": "review-ticket-0", "reviewed_at": "2026-12-15", "scope": "metadata"}]
+        }
         data["record"]["rights"]["public_display"] = {
             "status": "permitted",
             "evidence": [{"reference": "review-ticket-2", "reviewed_at": "2026-12-15", "scope": "metadata"}]
@@ -60,6 +64,14 @@ class RecordProvenanceTests(unittest.TestCase):
         data = copy.deepcopy(self.example)
         data["record"]["rights"]["raw_redistribution"] = {"status": "permitted", "evidence": []}
         self.assertTrue(any("requires evidence" in e for e in validate_manifest(data)))
+
+    def test_document_rights_approval_requires_its_own_evidence(self):
+        data = copy.deepcopy(self.example)
+        data["record"]["documents"][0]["rights"]["public_display"] = {
+            "status": "permitted", "evidence": []
+        }
+        errors = validate_manifest(data)
+        self.assertTrue(any("record.documents[0].rights.public_display requires evidence" in e for e in errors))
 
     def test_inaccessible_is_not_publishable(self):
         data = copy.deepcopy(self.example)
