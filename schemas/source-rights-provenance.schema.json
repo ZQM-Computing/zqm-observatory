@@ -498,13 +498,22 @@
           ],
           "properties": {
             "captcha_present": {
-              "type": "boolean"
+              "type": [
+                "boolean",
+                "null"
+              ]
             },
             "authentication_required": {
-              "type": "boolean"
+              "type": [
+                "boolean",
+                "null"
+              ]
             },
             "explicit_block_or_objection": {
-              "type": "boolean"
+              "type": [
+                "boolean",
+                "null"
+              ]
             },
             "bypass_prohibited": {
               "const": true
@@ -524,6 +533,9 @@
             },
             "stop_on_sustained_latency": {
               "const": true
+            },
+            "notes": {
+              "type": "string"
             }
           }
         },
