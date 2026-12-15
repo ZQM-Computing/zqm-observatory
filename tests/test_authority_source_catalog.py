@@ -1,0 +1,69 @@
+import copy
+import json
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from validate_authority_source_catalog import validate_documents
+
+CATALOG = json.loads((ROOT / "config" / "authority-source-catalog.json").read_text(encoding="utf-8"))
+AUTHORITIES = json.loads((ROOT / "config" / "authority-registry.json").read_text(encoding="utf-8"))
+RIGHTS = json.loads((ROOT / "config" / "source-rights.json").read_text(encoding="utf-8"))
+SCHEMA = json.loads((ROOT / "schemas" / "authority-source-catalog.schema.json").read_text(encoding="utf-8"))
+RIGHTS_SCHEMA = json.loads((ROOT / "schemas" / "source-rights-provenance.schema.json").read_text(encoding="utf-8"))
+
+
+class AuthoritySourceCatalogTests(unittest.TestCase):
+    def test_catalog_resolves_and_remains_discovery_only(self):
+        self.assertEqual(validate_documents(CATALOG, AUTHORITIES, RIGHTS), [])
+        self.assertEqual(CATALOG["catalog_status"], "official_portal_discovery_not_endpoint_validation")
+        self.assertFalse(CATALOG["policy"]["collection_authorized"])
+        self.assertFalse(CATALOG["policy"]["publication_authorized"])
+
+    def test_all_source_rights_ids_resolve(self):
+        rights_ids = {s["id"] for s in RIGHTS["sources"]}
+        for source in CATALOG["sources"]:
+            self.assertIn(source["rights_register_source_id"], rights_ids)
+
+    def test_all_authorities_resolve(self):
+        authority_ids = {a["id"] for a in AUTHORITIES["authorities"]}
+        for source in CATALOG["sources"]:
+            self.assertIn(source["authority_id"], authority_ids)
+
+    def test_unauthenticated_and_mixed_access_are_not_assumed(self):
+        nsb = next(s for s in CATALOG["sources"] if s["id"] == "nsb-energov-public-inquiry")
+        self.assertEqual(nsb["access_model"], "public_inquiry_with_authenticated_applications")
+        ipac = next(s for s in CATALOG["sources"] if s["id"] == "usfws-ipac-location-api")
+        self.assertEqual(ipac["access_model"], "public_api_key_policy_unresolved")
+
+    def test_endpoint_not_runtime_tested(self):
+        self.assertFalse(any(s["endpoint_status"] == "endpoint_runtime_tested" for s in CATALOG["sources"]))
+
+    def test_bad_authority_reference_fails(self):
+        catalog = copy.deepcopy(CATALOG)
+        catalog["sources"][0]["authority_id"] = "missing-authority"
+        self.assertTrue(any("registered authority" in e for e in validate_documents(catalog, AUTHORITIES, RIGHTS)))
+
+    def test_missing_rights_entry_fails(self):
+        catalog = copy.deepcopy(CATALOG)
+        catalog["sources"][0]["rights_register_source_id"] = "missing-rights-entry"
+        self.assertTrue(any("source-rights register" in e for e in validate_documents(catalog, AUTHORITIES, RIGHTS)))
+
+    def test_collection_cannot_be_enabled(self):
+        catalog = copy.deepcopy(CATALOG)
+        catalog["sources"][0]["collection_authorized"] = True
+        self.assertTrue(any("must remain false" in e for e in validate_documents(catalog, AUTHORITIES, RIGHTS)))
+
+    def test_access_flags_can_remain_unknown(self):
+        access = RIGHTS_SCHEMA["$defs"]["rightsAssessment"]["properties"]["access"]["properties"]
+        self.assertEqual(access["authentication_required"]["type"], ["boolean", "null"])
+        self.assertEqual(access["captcha_present"]["type"], ["boolean", "null"])
+
+    def test_schema_has_source_rights_link(self):
+        self.assertIn("rights_register_source_id", SCHEMA["properties"]["sources"]["items"]["required"])
+
+
+if __name__ == "__main__":
+    unittest.main()
