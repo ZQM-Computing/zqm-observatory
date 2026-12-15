@@ -9,9 +9,9 @@
     "policy",
     "authority_count",
     "authorities",
-    "delegations",
     "inventory_as_of",
-    "program_routing"
+    "program_routing",
+    "authority_relationships"
   ],
   "properties": {
     "schema_version": {
@@ -66,12 +66,6 @@
         "$ref": "#/$defs/authority"
       }
     },
-    "delegations": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/delegation"
-      }
-    },
     "inventory_as_of": {
       "type": "string",
       "format": "date"
@@ -115,6 +109,12 @@
             }
           }
         }
+      }
+    },
+    "authority_relationships": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/authorityRelationship"
       }
     }
   },
@@ -222,12 +222,13 @@
         }
       }
     },
-    "delegation": {
+    "authorityRelationship": {
       "type": "object",
       "required": [
         "id",
-        "delegator",
-        "delegate",
+        "relationship_type",
+        "from_authority",
+        "to_authority",
         "program",
         "status",
         "effective_date",
@@ -239,10 +240,19 @@
           "type": "string",
           "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
         },
-        "delegator": {
+        "relationship_type": {
+          "enum": [
+            "operating_agreement",
+            "delegation",
+            "shared_program_administration",
+            "oversight",
+            "consultation"
+          ]
+        },
+        "from_authority": {
           "type": "string"
         },
-        "delegate": {
+        "to_authority": {
           "type": "string"
         },
         "program": {
