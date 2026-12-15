@@ -102,12 +102,14 @@ class ArcgisRecordCollectorTests(unittest.TestCase):
         pacer.wait()
         self.assertEqual(sleeps, [0.35])
 
-    def test_request_pacer_adapts_to_slow_source_responses(self):
+    def test_request_pacer_adapts_then_stops_on_sustained_latency(self):
         pacer = RequestPacer(0.5)
-        pacer.observe(2.1)
+        pacer.observe(5.1)
         self.assertEqual(pacer.interval_seconds, 1.0)
-        pacer.observe(2.2)
+        pacer.observe(5.2)
         self.assertEqual(pacer.interval_seconds, 2.0)
+        with self.assertRaisesRegex(RuntimeError, "stopping collection"):
+            pacer.observe(5.3)
 
     def test_retry_after_supports_seconds_and_http_date_without_shortening(self):
         self.assertEqual(retry_after_seconds("12"), 12)
