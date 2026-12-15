@@ -271,7 +271,7 @@ def verify_resume(run_dir, metadata_sha):
     return manifest, ids
 
 
-def collect(source, private_root, run_id, resume=False, opener=None, max_records=None):
+def collect(source, private_root, run_id, resume=False, opener=None, max_records=None, modified_since_epoch_ms=None, overlap_seconds=None):
     authorized, reason = validate_authorization(source)
     if not authorized:
         raise PermissionError(reason)
@@ -284,6 +284,24 @@ def collect(source, private_root, run_id, resume=False, opener=None, max_records
         raise ValueError("source ID must be a safe lowercase slug")
     if max_records is not None and max_records < 0:
         raise ValueError("--max-records must be non-negative")
+    delta_field = source.get("delta_field")
+    if modified_since_epoch_ms is not None:
+        if not isinstance(modified_since_epoch_ms, int) or isinstance(modified_since_epoch_ms, bool) or modified_since_epoch_ms < 0:
+            raise ValueError("--modified-since-epoch-ms must be a non-negative integer")
+        if not isinstance(delta_field, str) or not re.fullmatch(r"[A-Z][A-Z0-9_]{0,63}", delta_field):
+            raise ValueError("this source has no verified delta field")
+        if overlap_seconds is None:
+            overlap_seconds = source.get("delta_overlap_seconds", 86400)
+        if not isinstance(overlap_seconds, int) or isinstance(overlap_seconds, bool) or overlap_seconds < 0 or overlap_seconds > 604800:
+            raise ValueError("delta overlap must be between 0 and 604800 seconds")
+        effective_since_ms = max(0, modified_since_epoch_ms - overlap_seconds * 1000)
+        delta_time = datetime.fromtimestamp(effective_since_ms / 1000, timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
+        where_clause = f"{delta_field} >= TIMESTAMP '{delta_time}'"
+    else:
+        effective_since_ms = None
+        where_clause = "1=1"
+        if overlap_seconds is not None:
+            raise ValueError("--overlap-seconds requires --modified-since-epoch-ms")
     root = validate_private_root(private_root)
     source_dir = root / source["id"]
     source_dir.mkdir(parents=True, exist_ok=True, mode=0o700)
@@ -313,9 +331,11 @@ def collect(source, private_root, run_id, resume=False, opener=None, max_records
         manifest, object_ids = verify_resume(run_dir, metadata_sha)
         if manifest.get("requested_record_cap") != max_records:
             raise ValueError("resume max-records setting differs from the original run")
+        if manifest.get("where_clause") != where_clause or manifest.get("delta_requested_since_epoch_ms") != modified_since_epoch_ms:
+            raise ValueError("resume delta watermark differs from the original run")
     else:
         ids_payload, _ = request_json(url + "/query", opener, {
-            "where": "1=1", "returnIdsOnly": "true", "returnGeometry": "false", "f": "json",
+            "where": where_clause, "returnIdsOnly": "true", "returnGeometry": "false", "f": "json",
         }, pacer=pacer)
         object_ids = ids_payload.get("objectIds")
         if not isinstance(object_ids, list) or any(not isinstance(value, (int, str)) or isinstance(value, bool) or (isinstance(value, str) and not value.strip()) for value in object_ids):
@@ -333,7 +353,13 @@ def collect(source, private_root, run_id, resume=False, opener=None, max_records
             "status": "initializing", "started_at_utc": utc_now(),
             "metadata_url": url, "metadata_sha256": metadata_sha, "metadata_facts": facts,
             "object_ids_sha256": sha256(ids_raw), "object_id_count": len(object_ids),
-            "query_parameters": {"where": "1=1", "returnIdsOnly": True, "feature_out_fields": "*", "returnGeometry": True},
+            "capture_mode": "delta" if modified_since_epoch_ms is not None else "baseline",
+            "delta_field": delta_field if modified_since_epoch_ms is not None else None,
+            "delta_requested_since_epoch_ms": modified_since_epoch_ms,
+            "delta_effective_since_epoch_ms": effective_since_ms,
+            "delta_overlap_seconds": overlap_seconds if modified_since_epoch_ms is not None else None,
+            "where_clause": where_clause,
+            "query_parameters": {"where": where_clause, "returnIdsOnly": True, "feature_out_fields": "*", "returnGeometry": True},
             "pages": [], "errors": [], "records_captured": 0, "pagination_complete": False,
             "requested_record_cap": max_records,
         }
@@ -417,6 +443,8 @@ def main():
     parser.add_argument("--run-id", default=datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ"))
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--max-records", type=int)
+    parser.add_argument("--modified-since-epoch-ms", type=int, help="Capture records whose verified source delta field is at or after this UTC epoch-millisecond watermark")
+    parser.add_argument("--overlap-seconds", type=int, help="Overlap window for incremental capture; defaults to the source registry setting")
     args = parser.parse_args()
     try:
         config = json.loads(args.config.read_text(encoding="utf-8"))
@@ -430,7 +458,7 @@ def main():
         ok, reason = validate_authorization(source)
         if not ok:
             raise PermissionError(reason)
-        manifest = collect(source, args.private_root, args.run_id, args.resume, max_records=args.max_records)
+        manifest = collect(source, args.private_root, args.run_id, args.resume, max_records=args.max_records, modified_since_epoch_ms=args.modified_since_epoch_ms, overlap_seconds=args.overlap_seconds)
     except PermissionError as exc:
         print("BLOCKED: " + str(exc), file=sys.stderr)
         return 3
