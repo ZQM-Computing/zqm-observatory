@@ -101,6 +101,13 @@ class FloridaAuthorityRegistryTests(unittest.TestCase):
         self.assertEqual(source["coverage"], "unknown")
         self.assertTrue(all(value == "unknown" for value in source["operation_rights"].values()))
 
+    def test_srwmd_erp_schema_overlap_is_not_treated_as_shared_identity(self):
+        source = next(item for item in self.registry["source_systems"] if item["id"] == "srwmd-erp-arcgis-feature-service")
+        self.assertTrue(any("Similar field names do not establish shared identifier semantics" in item for item in source["limitations"]))
+        self.assertEqual(source["coverage"], "unknown")
+        self.assertEqual(source["parity"], "not_measured")
+        self.assertTrue(all(value == "unknown" for value in source["operation_rights"].values()))
+
     def test_duplicate_source_id_is_rejected(self):
         data = copy.deepcopy(self.registry)
         data["source_systems"].append(copy.deepcopy(data["source_systems"][0]))
