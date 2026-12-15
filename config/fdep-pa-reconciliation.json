@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "id": "fdep-pa-candidate-reconciliation",
+  "purpose": "Offline, candidate-only comparison of DEP MapDirect statewide PA layer 19 and OpenData ERP-filtered PA layer 3.",
+  "sources": {
+    "statewide_pa": {
+      "source_id": "fdep-mapdirect-pa-statewide-layer",
+      "layer_id": 19,
+      "description": "Statewide coverage of Permit Application Tracking System/PA.",
+      "fields": {
+        "project_id": "PK_PROJECT",
+        "site_id": "AK_SITE",
+        "application_permit_number": "APP_PER_NO",
+        "project_number": "PROJ_NO",
+        "program": "PROGRAM",
+        "program_abbreviation": "PROGRAM_ABBREV",
+        "received_date": "AP_RCVD_DT",
+        "issued_date": "ISS_DATE",
+        "expiration_date": "EXPIR_DATE",
+        "completion_date": "COMP_DATE"
+      }
+    },
+    "erp_pa": {
+      "source_id": "fdep-open-data-erp-pa-layer",
+      "layer_id": 3,
+      "description": "PA records where Program is Environmental Resource Permitting or Beaches and Coastal Systems.",
+      "fields": {
+        "application_permit_number": "APP_NO",
+        "site_id": "SITE_ID",
+        "project_number": "PROJ_NO",
+        "program": "PROGRAM",
+        "program_abbreviation": "PROGRAM_ABBREV",
+        "received_date": "RCVD_DATE",
+        "agency_action_date": "ACT_DATE",
+        "expiration_date": "EXPIR_DATE",
+        "completion_date": "COMP_DATE"
+      }
+    }
+  },
+  "candidate_rules": [
+    {
+      "id": "application_permit_number",
+      "left": [
+        "APP_PER_NO"
+      ],
+      "right": [
+        "APP_NO"
+      ],
+      "status": "candidate_only",
+      "identity_semantics": "unverified"
+    },
+    {
+      "id": "site_identifier",
+      "left": [
+        "AK_SITE"
+      ],
+      "right": [
+        "SITE_ID"
+      ],
+      "status": "candidate_only",
+      "identity_semantics": "unverified"
+    },
+    {
+      "id": "project_number",
+      "left": [
+        "PROJ_NO"
+      ],
+      "right": [
+        "PROJ_NO"
+      ],
+      "status": "candidate_only",
+      "identity_semantics": "unverified"
+    },
+    {
+      "id": "site_plus_project",
+      "left": [
+        "AK_SITE",
+        "PROJ_NO"
+      ],
+      "right": [
+        "SITE_ID",
+        "PROJ_NO"
+      ],
+      "status": "candidate_only",
+      "identity_semantics": "unverified"
+    }
+  ],
+  "rules": [
+    "Only trim and case-fold identifiers; preserve punctuation and leading zeros.",
+    "Never merge records automatically.",
+    "Never use party names, company, job title, address, usernames, or comments as identity keys.",
+    "Report field nulls, duplicate excess, date ranges, and non-personal program/status distributions independently by source.",
+    "Treat every cross-source overlap as a candidate pending authoritative data-dictionary confirmation and record-level review.",
+    "Input exports must be obtained only after source-specific access and rights review.",
+    "The tool is offline and must not make network requests."
+  ]
+}
