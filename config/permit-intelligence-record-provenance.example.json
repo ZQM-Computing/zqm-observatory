@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "record": {
-    "record_id": "sjrwmd:15570:92",
-    "agency_record_id": "15570-92",
+    "record_id": "demo:sjrwmd:example:001",
+    "agency_record_id": "EXAMPLE-NOT-A-REAL-AGENCY-ID",
     "source_id": "sjrwmd-permitting",
     "source_system": "SJRWMD ePermit public index",
     "publisher": "St. Johns River Water Management District",
@@ -10,46 +10,87 @@
     "retrieved_at": "2026-12-15T12:00:00Z",
     "last_successful_check": "2026-12-15T12:00:00Z",
     "source_modified_at": null,
-    "provenance_class": "live_agency_record",
+    "provenance_class": "demo_fixture",
     "raw_fields": {
-      "permit_number": "15570",
-      "sequence": "92",
-      "agency_status": "EXAMPLE_VALUE_PRESERVED_AS_SOURCE_VALUE"
+      "example_field": "DEMONSTRATION VALUE — NOT AN AGENCY RECORD"
     },
-    "record_status": {
-      "field_name": "agency_status",
-      "value": "EXAMPLE_VALUE_PRESERVED_AS_SOURCE_VALUE"
-    },
+    "record_status": null,
     "retrieval": {
       "status": "metadata_only",
-      "method": "public_index_metadata",
-      "http_status": 200,
-      "robots_policy": "document_download_disallowed"
+      "method": "illustrative_fixture",
+      "http_status": null,
+      "robots_policy": "not_checked"
     },
     "completeness": "metadata_only",
     "documents": [
       {
-        "document_id": "sjrwmd:15570:92:application",
-        "agency_document_id": "EXAMPLE-AGENCY-DOCUMENT-ID",
-        "title": "Application",
+        "document_id": "demo:sjrwmd:example:001:document-1",
+        "agency_document_id": null,
+        "title": "Illustrative document metadata",
         "source_url": "https://www.sjrwmd.com/permitting/public/",
         "retrieved_at": null,
         "source_modified_at": null,
         "retrieval_status": "not_checked",
-        "provenance_class": "live_agency_document",
+        "provenance_class": "demo_fixture",
         "media_type": null,
         "sha256": null,
         "bytes_stored": false,
         "extracted_text_ref": null,
-        "limitation": "Document bytes were not fetched; link is illustrative and requires exact item verification."
+        "limitation": "Synthetic example only; not evidence of a real permit or document.",
+        "rights": {
+          "automated_capture": {
+            "status": "undetermined",
+            "evidence": []
+          },
+          "transformation": {
+            "status": "undetermined",
+            "evidence": []
+          },
+          "public_display": {
+            "status": "undetermined",
+            "evidence": []
+          },
+          "raw_redistribution": {
+            "status": "undetermined",
+            "evidence": []
+          },
+          "derived_redistribution": {
+            "status": "undetermined",
+            "evidence": []
+          }
+        },
+        "exemption_review": {
+          "status": "not_reviewed",
+          "reviewed_at": null,
+          "evidence": []
+        },
+        "publication": {
+          "eligibility": "blocked",
+          "decision_ref": null
+        }
       }
     ],
     "rights": {
-      "automated_capture": {"status": "permitted", "evidence": [{"url": "https://www.sjrwmd.com/permitting/public/", "reviewed_at": "2026-12-15", "scope": "public index metadata only"}]},
-      "transformation": {"status": "undetermined", "evidence": []},
-      "public_display": {"status": "undetermined", "evidence": []},
-      "raw_redistribution": {"status": "undetermined", "evidence": []},
-      "derived_redistribution": {"status": "undetermined", "evidence": []}
+      "automated_capture": {
+        "status": "undetermined",
+        "evidence": []
+      },
+      "transformation": {
+        "status": "undetermined",
+        "evidence": []
+      },
+      "public_display": {
+        "status": "undetermined",
+        "evidence": []
+      },
+      "raw_redistribution": {
+        "status": "undetermined",
+        "evidence": []
+      },
+      "derived_redistribution": {
+        "status": "undetermined",
+        "evidence": []
+      }
     },
     "exemption_review": {
       "status": "not_reviewed",
@@ -57,7 +98,7 @@
       "evidence": []
     },
     "publication": {
-      "eligibility": "review_required",
+      "eligibility": "blocked",
       "decision_ref": null
     }
   },
