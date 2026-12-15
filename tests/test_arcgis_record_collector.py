@@ -1,10 +1,11 @@
 import json
 import unittest
+import tempfile
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 from scripts.collect_arcgis_records import (
-    ALLOWED_ENDPOINTS, metadata_facts, stable_batches, validate_authorization, validate_private_root, validate_source,
+    ALLOWED_ENDPOINTS, collect, metadata_facts, stable_batches, validate_authorization, validate_private_root, validate_source,
 )
 
 
@@ -18,6 +19,20 @@ class ArcgisRecordCollectorTests(unittest.TestCase):
             ok, reason = validate_authorization(source)
             self.assertFalse(ok)
             self.assertIn("not authorized", reason)
+
+    def test_blocked_source_stops_before_network_or_storage(self):
+        import json
+        root = Path(__file__).resolve().parents[1]
+        config = json.loads((root / "config/arcgis-record-collection.json").read_text(encoding="utf-8"))
+        source = config["sources"][0]
+        class NoNetwork:
+            def open(self, *args, **kwargs):
+                raise AssertionError("blocked source must not make a request")
+        with tempfile.TemporaryDirectory() as temp:
+            target = Path(temp) / "private-captures"
+            with self.assertRaises(PermissionError):
+                collect(source, target, "blocked-run", opener=NoNetwork())
+            self.assertFalse(target.exists())
 
     def test_authorization_requires_query_storage_evidence_and_expiry(self):
         now = datetime(2026, 12, 15, tzinfo=timezone.utc)
