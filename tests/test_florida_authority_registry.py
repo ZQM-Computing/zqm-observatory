@@ -215,5 +215,25 @@ class FloridaAuthorityRegistryTests(unittest.TestCase):
         self.assertEqual(summary["integration_states"]["<invalid>"], 1)
 
 
+    def test_mapdirect_pa_easement_and_managed_entity_sources_keep_scope_and_privacy_controls(self):
+        sources = {item["id"]: item for item in self.registry["source_systems"]}
+        pa = sources["fdep-mapdirect-pa-statewide-layer"]
+        easements = sources["fdep-mapdirect-erp-conservation-easement-areas-layer"]
+        managed = sources["fdep-mapdirect-managed-entities-layer"]
+        self.assertTrue(pa["url"].endswith("/MapServer/19"))
+        self.assertTrue(easements["url"].endswith("/MapServer/16"))
+        self.assertTrue(managed["url"].endswith("/MapServer/18"))
+        self.assertTrue(any("broader source candidate" in item for item in pa["limitations"]))
+        self.assertTrue(any("Names, company/job-title" in item for item in pa["limitations"]))
+        self.assertTrue(any("separate MapDirect Program Support service" in item for item in easements["limitations"]))
+        self.assertTrue(any("not a permit or application register" in item for item in managed["limitations"]))
+        for source in (pa, easements, managed):
+            self.assertEqual(source["integration"], "not_started")
+            self.assertEqual(source["coverage"], "unknown")
+            self.assertEqual(source["parity"], "not_measured")
+            self.assertEqual(source["freshness"], "not_measured")
+            self.assertTrue(all(value == "unknown" for value in source["operation_rights"].values()))
+
+
 if __name__ == "__main__":
     unittest.main()
