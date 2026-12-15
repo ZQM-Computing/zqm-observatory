@@ -207,6 +207,13 @@ def validate_config_object(config: Any) -> dict[str, Any]:
             raise ValueError(f"reconciliation config is missing sources.{key}.source_id")
         if not isinstance(source.get("fields"), dict) or not source["fields"]:
             raise ValueError(f"reconciliation config is missing sources.{key}.fields")
+        metadata = source.get("metadata")
+        if not isinstance(metadata, dict) or not str(metadata.get("url", "")).startswith("https://"):
+            raise ValueError(f"sources.{key}.metadata must include an HTTPS URL")
+        if not isinstance(metadata.get("max_record_count"), int) or metadata["max_record_count"] <= 0:
+            raise ValueError(f"sources.{key}.metadata.max_record_count must be positive")
+        if not isinstance(metadata.get("supports_pagination"), bool) or not isinstance(metadata.get("has_attachments"), bool):
+            raise ValueError(f"sources.{key}.metadata pagination and attachment flags must be boolean")
         for group in ("profile_fields", "date_fields", "category_fields"):
             values = source.get(group)
             if not isinstance(values, list) or any(not isinstance(item, str) for item in values):
@@ -302,14 +309,14 @@ def validate_extract_manifest(
             "returned_record_count": returned,
             "input_record_count": actual_count,
             "record_count_matches": count_matches,
-            "pagination_complete": pagination_complete,
+            "declared_pagination_complete": pagination_complete,
             "error_count": len(errors),
-            "status": "complete" if complete else "partial_or_inconsistent",
+            "status": "manifest_consistent" if complete else "partial_or_inconsistent",
         }
     return {
-        "status": "complete" if all(item["status"] == "complete" for item in result.values()) else "partial_or_inconsistent",
+        "status": "manifest_consistent" if all(item["status"] == "manifest_consistent" for item in result.values()) else "partial_or_inconsistent",
         "sources": result,
-        "note": "Query parameter values are not copied into the report; preserve the source manifest privately for reproducibility.",
+        "note": "This checks supplied manifest assertions and file counts; it does not independently verify source-side pagination. Query parameter values are not copied into the report; preserve the source manifest privately for reproducibility.",
     }
 
 
@@ -360,7 +367,7 @@ def reconcile(
             "network_requests_made": 0,
             "identity_semantics_verified": False,
             "source_rights_verified": False,
-            "extract_manifest_complete": extraction["status"] == "complete",
+            "extract_manifest_consistent": extraction["status"] == "manifest_consistent",
             "publication_authorized": False,
             "statewide_permit_completeness_established": False,
         },
