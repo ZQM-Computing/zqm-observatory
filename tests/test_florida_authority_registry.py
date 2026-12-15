@@ -160,5 +160,80 @@ class FloridaAuthorityRegistryTests(unittest.TestCase):
         self.assertIn("not permit counts", summary["note"])
 
 
+    def test_non_object_registry_root_is_reported_and_summarized_safely(self):
+        data = []
+        self.assertEqual(validate_registry(data), ["registry root must be an object"])
+        summary = coverage_summary(data)
+        self.assertEqual(summary["authority_count"], 0)
+        self.assertEqual(summary["source_system_count"], 0)
+        self.assertEqual(summary["integration_states"], {})
+
+    def test_unhashable_authority_and_source_ids_are_reported_not_raised(self):
+        data = copy.deepcopy(self.registry)
+        data["authorities"][0]["id"] = {"bad": "id"}
+        data["source_systems"][0]["id"] = ["bad", "id"]
+        errors = validate_registry(data)
+        self.assertTrue(any("authority at index 0: id is required" in error for error in errors))
+        self.assertTrue(any("source at index 0: id is required" in error for error in errors))
+        self.assertTrue(any("authority_id does not reference" in error for error in errors))
+
+    def test_non_string_authority_reference_is_rejected_safely(self):
+        data = copy.deepcopy(self.registry)
+        data["source_systems"][0]["authority_id"] = ["fdep"]
+        errors = validate_registry(data)
+        self.assertTrue(any("authority_id does not reference" in error for error in errors))
+
+
+    def test_additional_dep_erp_layers_keep_entity_and_coverage_boundaries(self):
+        sources = {item["id"]: item for item in self.registry["source_systems"]}
+        expected = {
+            "fdep-open-data-erp-compliance-enforcement-layer": "/MapServer/4",
+            "fdep-open-data-erp-conservation-easements-points-layer": "/MapServer/5",
+            "fdep-open-data-erp-site-inspection-status-layer": "/MapServer/6",
+            "fdep-open-data-erp-delegation-areas-layer": "/MapServer/7",
+        }
+        for source_id, suffix in expected.items():
+            source = sources[source_id]
+            self.assertTrue(source["url"].endswith(suffix))
+            self.assertEqual(source["integration"], "not_started")
+            self.assertEqual(source["coverage"], "unknown")
+            self.assertEqual(source["parity"], "not_measured")
+            self.assertEqual(source["freshness"], "not_measured")
+            self.assertTrue(all(value == "unknown" for value in source["operation_rights"].values()))
+        self.assertTrue(any("not the complete COMET system" in item for item in sources["fdep-open-data-erp-compliance-enforcement-layer"]["limitations"]))
+        self.assertTrue(any("Point features are not easement polygons" in item for item in sources["fdep-open-data-erp-conservation-easements-points-layer"]["limitations"]))
+        self.assertTrue(any("not a complete inspection-event history" in item for item in sources["fdep-open-data-erp-site-inspection-status-layer"]["limitations"]))
+        self.assertTrue(any("published in 2016" in item for item in sources["fdep-open-data-erp-delegation-areas-layer"]["limitations"]))
+
+
+    def test_unhashable_state_values_are_rejected_and_summary_remains_safe(self):
+        data = copy.deepcopy(self.registry)
+        data["source_systems"][0]["integration"] = ["not", "a", "state"]
+        errors = validate_registry(data)
+        self.assertTrue(any("invalid integration state" in error for error in errors))
+        summary = coverage_summary(data)
+        self.assertEqual(summary["integration_states"]["<invalid>"], 1)
+
+
+    def test_mapdirect_pa_easement_and_managed_entity_sources_keep_scope_and_privacy_controls(self):
+        sources = {item["id"]: item for item in self.registry["source_systems"]}
+        pa = sources["fdep-mapdirect-pa-statewide-layer"]
+        easements = sources["fdep-mapdirect-erp-conservation-easement-areas-layer"]
+        managed = sources["fdep-mapdirect-managed-entities-layer"]
+        self.assertTrue(pa["url"].endswith("/MapServer/19"))
+        self.assertTrue(easements["url"].endswith("/MapServer/16"))
+        self.assertTrue(managed["url"].endswith("/MapServer/18"))
+        self.assertTrue(any("broader source candidate" in item for item in pa["limitations"]))
+        self.assertTrue(any("Names, company/job-title" in item for item in pa["limitations"]))
+        self.assertTrue(any("separate MapDirect Program Support service" in item for item in easements["limitations"]))
+        self.assertTrue(any("not a permit or application register" in item for item in managed["limitations"]))
+        for source in (pa, easements, managed):
+            self.assertEqual(source["integration"], "not_started")
+            self.assertEqual(source["coverage"], "unknown")
+            self.assertEqual(source["parity"], "not_measured")
+            self.assertEqual(source["freshness"], "not_measured")
+            self.assertTrue(all(value == "unknown" for value in source["operation_rights"].values()))
+
+
 if __name__ == "__main__":
     unittest.main()

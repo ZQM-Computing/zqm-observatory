@@ -1,0 +1,104 @@
+{
+  "features": [
+    {
+      "attributes": {
+        "APP_NO": "erp-100",
+        "SITE_ID": "s-001",
+        "PROJ_NO": "001",
+        "PP_PROJECT_ID": 501,
+        "PROGRAM": "ERP",
+        "PROGRAM_ABBREV": "ERP",
+        "RCVD_DATE": 1764547200000,
+        "ACT_DATE": 1764892800000,
+        "EXPIR_DATE": null,
+        "COMP_DATE": null,
+        "APP_NAME": "Synthetic Applicant",
+        "COMPANY": "Example LLC",
+        "ADDRESS": "1 Test Road",
+        "CITY": "Testville",
+        "COUNTY_ID": 1,
+        "DISTRICT": "N"
+      }
+    },
+    {
+      "attributes": {
+        "APP_NO": "ERP-200",
+        "SITE_ID": "S-002",
+        "PROJ_NO": "002",
+        "PP_PROJECT_ID": 502,
+        "PROGRAM": "BS",
+        "PROGRAM_ABBREV": "BS",
+        "RCVD_DATE": 1764633600000,
+        "ACT_DATE": null,
+        "EXPIR_DATE": null,
+        "COMP_DATE": null,
+        "APP_NAME": "Example Applicant",
+        "COMPANY": "Sample Inc",
+        "ADDRESS": "2 Test Road",
+        "CITY": "Sampletown",
+        "COUNTY_ID": 2,
+        "DISTRICT": "N"
+      }
+    },
+    {
+      "attributes": {
+        "APP_NO": "DUP-1",
+        "SITE_ID": "S-003",
+        "PROJ_NO": "003",
+        "PP_PROJECT_ID": 503,
+        "PROGRAM": "ERP",
+        "PROGRAM_ABBREV": "ERP",
+        "RCVD_DATE": null,
+        "ACT_DATE": null,
+        "EXPIR_DATE": null,
+        "COMP_DATE": null,
+        "APP_NAME": "Synthetic One",
+        "COMPANY": "Test Corp",
+        "ADDRESS": "3 Test Road",
+        "CITY": "Example City",
+        "COUNTY_ID": 3,
+        "DISTRICT": "N"
+      }
+    },
+    {
+      "attributes": {
+        "APP_NO": "DUP-1",
+        "SITE_ID": "S-003",
+        "PROJ_NO": "004",
+        "PP_PROJECT_ID": 504,
+        "PROGRAM": "ERP",
+        "PROGRAM_ABBREV": "ERP",
+        "RCVD_DATE": null,
+        "ACT_DATE": null,
+        "EXPIR_DATE": null,
+        "COMP_DATE": null,
+        "APP_NAME": "Synthetic Two",
+        "COMPANY": "Test Corp",
+        "ADDRESS": "4 Test Road",
+        "CITY": "Example City",
+        "COUNTY_ID": 3,
+        "DISTRICT": "N"
+      }
+    },
+    {
+      "attributes": {
+        "APP_NO": "ERP-999",
+        "SITE_ID": null,
+        "PROJ_NO": "999",
+        "PP_PROJECT_ID": 505,
+        "PROGRAM": "ERP",
+        "PROGRAM_ABBREV": "ERP",
+        "RCVD_DATE": null,
+        "ACT_DATE": null,
+        "EXPIR_DATE": null,
+        "COMP_DATE": null,
+        "APP_NAME": "Synthetic Three",
+        "COMPANY": "Test Corp",
+        "ADDRESS": "5 Test Road",
+        "CITY": "Example City",
+        "COUNTY_ID": 3,
+        "DISTRICT": "N"
+      }
+    }
+  ]
+}

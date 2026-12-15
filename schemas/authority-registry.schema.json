@@ -1,0 +1,313 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zqmlabs.com/observatory/schemas/authority-registry.schema.json",
+  "title": "ZQM Observatory authority and delegation registry",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "registry_status",
+    "policy",
+    "authority_count",
+    "authorities",
+    "inventory_as_of",
+    "program_routing",
+    "authority_relationships"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "registry_status": {
+      "enum": [
+        "seeded_not_exhaustive",
+        "inventory_in_progress",
+        "coverage_verified"
+      ]
+    },
+    "authority_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "policy": {
+      "type": "object",
+      "required": [
+        "default_authority_status",
+        "jurisdictional_overlap_allowed",
+        "county_membership_is_not_a_substitute_for_official_boundary_geometry",
+        "delegation_must_be_program_and_scope_specific",
+        "source_collection_authorized",
+        "publication_authorized"
+      ],
+      "properties": {
+        "default_authority_status": {
+          "const": "candidate"
+        },
+        "jurisdictional_overlap_allowed": {
+          "const": true
+        },
+        "county_membership_is_not_a_substitute_for_official_boundary_geometry": {
+          "const": true
+        },
+        "delegation_must_be_program_and_scope_specific": {
+          "const": true
+        },
+        "source_collection_authorized": {
+          "const": false
+        },
+        "publication_authorized": {
+          "const": false
+        }
+      }
+    },
+    "authorities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/authority"
+      }
+    },
+    "inventory_as_of": {
+      "type": "string",
+      "format": "date"
+    },
+    "program_routing": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "program",
+          "routing_status",
+          "authority_candidates",
+          "decision_inputs",
+          "source_refs"
+        ],
+        "properties": {
+          "program": {
+            "type": "string"
+          },
+          "routing_status": {
+            "type": "string"
+          },
+          "authority_candidates": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "decision_inputs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "source_refs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
+          }
+        }
+      }
+    },
+    "authority_relationships": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/authorityRelationship"
+      }
+    }
+  },
+  "$defs": {
+    "authority": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "tier",
+        "role",
+        "programs",
+        "geography",
+        "legal_basis",
+        "source_refs",
+        "notes",
+        "verification_status"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tier": {
+          "enum": [
+            "federal",
+            "state",
+            "regional_wmd",
+            "county",
+            "municipal",
+            "tribal",
+            "special_district"
+          ]
+        },
+        "role": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "enum": [
+              "regulatory_authority",
+              "local_regulatory_authority",
+              "delegated_regulator",
+              "oversight",
+              "consultation",
+              "review_authority",
+              "program_administrator",
+              "data_provider",
+              "standards_setter",
+              "response_authority"
+            ]
+          }
+        },
+        "programs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "geography": {
+          "type": "object",
+          "required": [
+            "coverage",
+            "boundary_source_required"
+          ],
+          "properties": {
+            "coverage": {
+              "type": "string"
+            },
+            "boundary_source_required": {
+              "type": "boolean"
+            },
+            "county_coverage": {
+              "type": "object",
+              "required": [
+                "whole_counties",
+                "partial_counties"
+              ],
+              "properties": {
+                "whole_counties": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "partial_counties": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "legal_basis": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "source_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "verification_status": {
+          "enum": [
+            "candidate",
+            "source_backed",
+            "reviewed",
+            "rejected"
+          ]
+        }
+      }
+    },
+    "authorityRelationship": {
+      "type": "object",
+      "required": [
+        "id",
+        "relationship_type",
+        "from_authority",
+        "to_authority",
+        "program",
+        "status",
+        "effective_date",
+        "scope",
+        "source_refs"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "relationship_type": {
+          "enum": [
+            "operating_agreement",
+            "delegation",
+            "shared_program_administration",
+            "oversight",
+            "consultation"
+          ]
+        },
+        "from_authority": {
+          "type": "string"
+        },
+        "to_authority": {
+          "type": "string"
+        },
+        "program": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "active_operating_agreement",
+            "adopted_delegation",
+            "county_specific_transition",
+            "expired",
+            "unknown",
+            "under_review"
+          ]
+        },
+        "effective_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "source_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    }
+  }
+}

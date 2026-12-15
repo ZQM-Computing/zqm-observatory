@@ -1,0 +1,150 @@
+import json
+import unittest
+import tempfile
+from datetime import datetime, timezone, timedelta
+from pathlib import Path
+
+from scripts.collect_arcgis_records import (
+    ALLOWED_ENDPOINTS, RequestPacer, build_where_clause, collect, metadata_facts, retry_after_seconds, stable_batches, validate_authorization, validate_private_root, validate_source,
+)
+
+
+class ArcgisRecordCollectorTests(unittest.TestCase):
+    def test_real_source_registry_is_disabled_by_default(self):
+        root = Path(__file__).resolve().parents[1]
+        config = json.loads((root / "config/arcgis-record-collection.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(config["sources"]), 4)
+        for source in config["sources"]:
+            self.assertIn(source["metadata_url"], ALLOWED_ENDPOINTS)
+            ok, reason = validate_authorization(source)
+            self.assertFalse(ok)
+            self.assertIn("not authorized", reason)
+
+    def test_blocked_source_stops_before_network_or_storage(self):
+        import json
+        root = Path(__file__).resolve().parents[1]
+        config = json.loads((root / "config/arcgis-record-collection.json").read_text(encoding="utf-8"))
+        source = config["sources"][0]
+        class NoNetwork:
+            def open(self, *args, **kwargs):
+                raise AssertionError("blocked source must not make a request")
+        with tempfile.TemporaryDirectory() as temp:
+            target = Path(temp) / "private-captures"
+            with self.assertRaises(PermissionError):
+                collect(source, target, "blocked-run", opener=NoNetwork())
+            self.assertFalse(target.exists())
+
+    def test_authorization_requires_query_storage_evidence_and_expiry(self):
+        now = datetime(2026, 12, 15, tzinfo=timezone.utc)
+        source = {
+            "feature_query_authorized": True, "raw_storage_authorized": True, "personal_data_handling_authorized": True, "storage_encryption_verified": True,
+            "authorization_reference": "review-record-123", "approved_by": "reviewer",
+            "authorization_expires_utc": (now + timedelta(days=30)).isoformat(),
+        }
+        self.assertEqual(validate_authorization(source, now), (True, "authorized"))
+        source["raw_storage_authorized"] = False
+        self.assertFalse(validate_authorization(source, now)[0])
+        source["raw_storage_authorized"] = True
+        source["personal_data_handling_authorized"] = False
+        self.assertFalse(validate_authorization(source, now)[0])
+        source["personal_data_handling_authorized"] = True
+        source["storage_encryption_verified"] = False
+        self.assertFalse(validate_authorization(source, now)[0])
+
+    def test_expired_or_timezone_naive_authorization_is_rejected(self):
+        now = datetime(2026, 12, 15, tzinfo=timezone.utc)
+        source = {
+            "feature_query_authorized": True, "raw_storage_authorized": True,
+            "authorization_reference": "review-record", "approved_by": "reviewer",
+            "authorization_expires_utc": "2026-12-14T00:00:00",
+        }
+        self.assertFalse(validate_authorization(source, now)[0])
+        source["authorization_expires_utc"] = "2026-12-14T00:00:00Z"
+        self.assertFalse(validate_authorization(source, now)[0])
+
+    def test_mapserver_oid_field_is_discovered_from_real_arcgis_field_type(self):
+        payload = {
+            "id": 19, "name": "PA", "fields": [
+                {"name": "APP_PER_NO", "type": "esriFieldTypeString"},
+                {"name": "OBJECTID", "type": "esriFieldTypeOID"},
+            ],
+            "maxRecordCount": 4000, "capabilities": "Map,Query,Data",
+            "advancedQueryCapabilities": {"supportsPagination": True},
+        }
+        facts = metadata_facts(payload, 19)
+        self.assertEqual(facts["object_id_field"], "OBJECTID")
+        self.assertEqual(facts["max_record_count"], 4000)
+
+    def test_sjrwmd_delta_query_uses_verified_field_and_overlap(self):
+        source = {"delta_field": "LAST_EDITED_DATE", "delta_overlap_seconds": 86400}
+        where, effective, overlap, field = build_where_clause(source, 1765756800000)
+        self.assertEqual(field, "LAST_EDITED_DATE")
+        self.assertEqual(overlap, 86400)
+        self.assertEqual(effective, 1765670400000)
+        self.assertIn("LAST_EDITED_DATE >= TIMESTAMP", where)
+
+    def test_delta_query_rejects_unverified_fields_and_invalid_overlap(self):
+        with self.assertRaisesRegex(ValueError, "no verified delta field"):
+            build_where_clause({}, 1765756800000)
+        with self.assertRaisesRegex(ValueError, "overlap"):
+            build_where_clause({"delta_field": "LAST_EDITED_DATE"}, 1765756800000, 604801)
+
+    def test_request_pacer_enforces_minimum_interval(self):
+        now = [0.0]
+        sleeps = []
+        def clock():
+            return now[0]
+        def sleep(seconds):
+            sleeps.append(seconds)
+            now[0] += seconds
+        pacer = RequestPacer(0.5, clock=clock, sleep=sleep)
+        pacer.wait()
+        pacer.wait()
+        self.assertEqual(sleeps, [0.5])
+        with self.assertRaisesRegex(ValueError, "500 ms safety floor"):
+            RequestPacer(0.2, clock=clock, sleep=sleep)
+        with self.assertRaisesRegex(ValueError, "finite"):
+            RequestPacer(float("nan"), clock=clock, sleep=sleep)
+        with self.assertRaisesRegex(ValueError, "finite"):
+            RequestPacer(True, clock=clock, sleep=sleep)
+
+    def test_request_pacer_adapts_then_stops_on_sustained_latency(self):
+        pacer = RequestPacer(0.5)
+        pacer.observe(5.1)
+        self.assertEqual(pacer.interval_seconds, 1.0)
+        pacer.observe(5.2)
+        self.assertEqual(pacer.interval_seconds, 2.0)
+        with self.assertRaisesRegex(RuntimeError, "stopping collection"):
+            pacer.observe(5.3)
+
+    def test_retry_after_supports_seconds_and_http_date_without_shortening(self):
+        self.assertEqual(retry_after_seconds("12"), 12)
+        self.assertEqual(retry_after_seconds("120"), 120)
+        self.assertIsNotNone(retry_after_seconds("Wed, 21 Oct 2037 07:28:00 GMT"))
+        self.assertIsNone(retry_after_seconds("not-a-date"))
+
+    def test_batches_are_bounded_and_lossless(self):
+        values = list(range(1, 1004))
+        batches = stable_batches(values, 500)
+        self.assertEqual([len(batch) for batch in batches], [500, 500, 3])
+        self.assertEqual([value for batch in batches for value in batch], values)
+
+    def test_private_storage_cannot_be_inside_repository(self):
+        root = Path(__file__).resolve().parents[1]
+        with self.assertRaisesRegex(ValueError, "outside the Git repository"):
+            validate_private_root(root / "private")
+        with self.assertRaisesRegex(ValueError, "filesystem root"):
+            validate_private_root(Path("/"))
+
+    def test_only_four_fixed_official_endpoints_are_allowed(self):
+        for url in ALLOWED_ENDPOINTS:
+            valid, reason = validate_source({"metadata_url": url, "layer_id": int(url.rsplit("/", 1)[-1])})
+            self.assertIsNone(reason)
+            self.assertEqual(valid, url)
+        valid, reason = validate_source({"metadata_url": "https://example.com/FeatureServer/0", "layer_id": 0})
+        self.assertIsNone(valid)
+        self.assertIsNotNone(reason)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -33,12 +33,28 @@ RIGHTS_OPERATIONS = (
 )
 
 
-def load_registry(path: str | Path = DEFAULT_REGISTRY) -> dict[str, Any]:
+def load_registry(path: str | Path = DEFAULT_REGISTRY) -> Any:
     with Path(path).open("r", encoding="utf-8") as stream:
         return json.load(stream)
 
 
-def validate_registry(data: dict[str, Any]) -> list[str]:
+def _unique_string_ids(items: list[Any], kind: str, errors: list[str]) -> set[str]:
+    valid_ids: list[str] = []
+    for index, item in enumerate(items):
+        if not isinstance(item, dict):
+            continue
+        identifier = item.get("id")
+        if not isinstance(identifier, str) or not identifier.strip():
+            errors.append(f"{kind} at index {index}: id is required")
+            continue
+        valid_ids.append(identifier)
+    if len(valid_ids) != len(set(valid_ids)):
+        duplicate_label = "source-system" if kind == "source" else kind
+        errors.append(f"{duplicate_label} ids must be unique")
+    return set(valid_ids)
+
+
+def validate_registry(data: Any) -> list[str]:
     errors: list[str] = []
     if not isinstance(data, dict):
         return ["registry root must be an object"]
@@ -59,19 +75,8 @@ def validate_registry(data: dict[str, Any]) -> list[str]:
         errors.append("source_systems must be a non-empty array")
         sources = []
 
-    authority_ids = [item.get("id") for item in authorities if isinstance(item, dict)]
-    source_ids = [item.get("id") for item in sources if isinstance(item, dict)]
-    for index, item in enumerate(authorities):
-        if isinstance(item, dict) and (not isinstance(item.get("id"), str) or not item["id"].strip()):
-            errors.append(f"authority at index {index}: id is required")
-    for index, item in enumerate(sources):
-        if isinstance(item, dict) and (not isinstance(item.get("id"), str) or not item["id"].strip()):
-            errors.append(f"source at index {index}: id is required")
-    if len(authority_ids) != len(set(authority_ids)):
-        errors.append("authority ids must be unique")
-    if len(source_ids) != len(set(source_ids)):
-        errors.append("source-system ids must be unique")
-    authority_set = set(authority_ids)
+    authority_ids = _unique_string_ids(authorities, "authority", errors)
+    _unique_string_ids(sources, "source", errors)
 
     states = data.get("controlled_states", {})
     if not isinstance(states, dict):
@@ -82,11 +87,12 @@ def validate_registry(data: dict[str, Any]) -> list[str]:
             errors.append("each source_system must be an object")
             continue
         sid = source.get("id", "<missing-id>")
-        if source.get("authority_id") not in authority_set:
+        authority_id = source.get("authority_id")
+        if not isinstance(authority_id, str) or authority_id not in authority_ids:
             errors.append(f"{sid}: authority_id does not reference a registered authority")
         for field, state_key in STATE_FIELDS.items():
             allowed = states.get(state_key, [])
-            if source.get(field) not in allowed:
+            if not isinstance(allowed, list) or source.get(field) not in allowed:
                 errors.append(f"{sid}: invalid {field} state {source.get(field)!r}")
         for field in ("name", "url", "evidence_date"):
             if not isinstance(source.get(field), str) or not source[field].strip():
@@ -139,20 +145,40 @@ def validate_registry(data: dict[str, Any]) -> list[str]:
     return errors
 
 
-def coverage_summary(data: dict[str, Any]) -> dict[str, Any]:
+def coverage_summary(data: Any) -> dict[str, Any]:
+    """Return a safe summary even when the registry root is malformed."""
+    if not isinstance(data, dict):
+        return {
+            "registry_id": None,
+            "reviewed_on": None,
+            "authority_count": 0,
+            "source_system_count": 0,
+            "context_source_count": 0,
+            "integration_states": {},
+            "access_states": {},
+            "coverage_states": {},
+            "rights_approved_source_operations": 0,
+            "statewide_completeness_claimed": False,
+            "note": "Invalid registry root; no coverage summary can be derived."
+        }
     raw_sources = data.get("source_systems", [])
     sources = [source for source in raw_sources if isinstance(source, dict)] if isinstance(raw_sources, list) else []
     authorities = data.get("authorities", [])
     contexts = data.get("context_sources", [])
+    def summary_key(value: Any) -> Any:
+        if isinstance(value, (str, int, float, bool)) or value is None:
+            return value
+        return "<invalid>"
+
     return {
         "registry_id": data.get("registry_id"),
         "reviewed_on": data.get("reviewed_on"),
         "authority_count": len(authorities) if isinstance(authorities, list) else 0,
         "source_system_count": len(raw_sources) if isinstance(raw_sources, list) else 0,
         "context_source_count": len(contexts) if isinstance(contexts, list) else 0,
-        "integration_states": dict(sorted(Counter(s.get("integration", "<missing>") for s in sources).items(), key=lambda item: str(item[0]))),
-        "access_states": dict(sorted(Counter(s.get("access", "<missing>") for s in sources).items(), key=lambda item: str(item[0]))),
-        "coverage_states": dict(sorted(Counter(s.get("coverage", "<missing>") for s in sources).items(), key=lambda item: str(item[0]))),
+        "integration_states": dict(sorted(Counter(summary_key(s.get("integration", "<missing>")) for s in sources).items(), key=lambda item: str(item[0]))),
+        "access_states": dict(sorted(Counter(summary_key(s.get("access", "<missing>")) for s in sources).items(), key=lambda item: str(item[0]))),
+        "coverage_states": dict(sorted(Counter(summary_key(s.get("coverage", "<missing>")) for s in sources).items(), key=lambda item: str(item[0]))),
         "rights_approved_source_operations": 0,
         "statewide_completeness_claimed": False,
         "note": "Inventory counts are not permit counts or coverage denominators. No statewide completeness or publication rights are established."
