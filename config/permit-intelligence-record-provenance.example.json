@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "record": {
+    "record_id": "sjrwmd:15570:92",
+    "agency_record_id": "15570-92",
+    "source_id": "sjrwmd-permitting",
+    "source_system": "SJRWMD ePermit public index",
+    "publisher": "St. Johns River Water Management District",
+    "canonical_url": "https://www.sjrwmd.com/permitting/public/",
+    "retrieved_at": "2026-12-15T12:00:00Z",
+    "last_successful_check": "2026-12-15T12:00:00Z",
+    "source_modified_at": null,
+    "provenance_class": "live_agency_record",
+    "raw_fields": {
+      "permit_number": "15570",
+      "sequence": "92",
+      "agency_status": "EXAMPLE_VALUE_PRESERVED_AS_SOURCE_VALUE"
+    },
+    "record_status": {
+      "field_name": "agency_status",
+      "value": "EXAMPLE_VALUE_PRESERVED_AS_SOURCE_VALUE"
+    },
+    "retrieval": {
+      "status": "metadata_only",
+      "method": "public_index_metadata",
+      "http_status": 200,
+      "robots_policy": "document_download_disallowed"
+    },
+    "completeness": "metadata_only",
+    "documents": [
+      {
+        "document_id": "sjrwmd:15570:92:application",
+        "agency_document_id": "EXAMPLE-AGENCY-DOCUMENT-ID",
+        "title": "Application",
+        "source_url": "https://www.sjrwmd.com/permitting/public/",
+        "retrieved_at": null,
+        "source_modified_at": null,
+        "retrieval_status": "not_checked",
+        "provenance_class": "live_agency_document",
+        "media_type": null,
+        "sha256": null,
+        "bytes_stored": false,
+        "extracted_text_ref": null,
+        "limitation": "Document bytes were not fetched; link is illustrative and requires exact item verification."
+      }
+    ],
+    "rights": {
+      "automated_capture": {"status": "permitted", "evidence": [{"url": "https://www.sjrwmd.com/permitting/public/", "reviewed_at": "2026-12-15", "scope": "public index metadata only"}]},
+      "transformation": {"status": "undetermined", "evidence": []},
+      "public_display": {"status": "undetermined", "evidence": []},
+      "raw_redistribution": {"status": "undetermined", "evidence": []},
+      "derived_redistribution": {"status": "undetermined", "evidence": []}
+    },
+    "exemption_review": {
+      "status": "not_reviewed",
+      "reviewed_at": null,
+      "evidence": []
+    },
+    "publication": {
+      "eligibility": "review_required",
+      "decision_ref": null
+    }
+  },
+  "derived_claims": []
+}
