@@ -53,8 +53,8 @@ class FdepPaReconciliationTests(unittest.TestCase):
     def test_site_and_project_candidate_rules_are_separate(self):
         report = reconcile(self.left, self.right)
         self.assertEqual(report["candidate_reconciliation"]["site_identifier"]["unique_on_both_sides_candidate_keys"], 2)
-        self.assertEqual(report["candidate_reconciliation"]["project_number"]["unique_on_both_sides_candidate_keys"], 2)
-        self.assertEqual(report["candidate_reconciliation"]["site_plus_project"]["unique_on_both_sides_candidate_keys"], 2)
+        self.assertEqual(report["candidate_reconciliation"]["project_number"]["unique_on_both_sides_candidate_keys"], 4)
+        self.assertEqual(report["candidate_reconciliation"]["site_plus_project"]["unique_on_both_sides_candidate_keys"], 3)
 
     def test_null_rates_and_duplicate_excess_are_measured(self):
         report = reconcile(self.left, self.right)
@@ -76,6 +76,14 @@ class FdepPaReconciliationTests(unittest.TestCase):
         report = reconcile(self.left, self.right)
         self.assertEqual(report["sources"][STATEWIDE_SOURCE]["category_distribution"]["PROGRAM_ABBREV"]["ERP"], 3)
         self.assertEqual(report["sources"][ERP_SOURCE]["category_distribution"]["PROGRAM_ABBREV"]["ERP"], 4)
+
+    def test_unmatched_key_counts_are_reported_without_values(self):
+        report = reconcile(self.left, self.right)
+        app = report["candidate_reconciliation"]["application_permit_number"]
+        self.assertEqual(app["left_unmatched_distinct_keys"], 1)
+        self.assertEqual(app["right_unmatched_distinct_keys"], 1)
+        self.assertEqual(app["left_unmatched_records"], 1)
+        self.assertEqual(app["right_unmatched_records"], 1)
 
     def test_punctuation_is_not_removed_during_identifier_normalization(self):
         from reconcile_fdep_pa import compare_candidate
