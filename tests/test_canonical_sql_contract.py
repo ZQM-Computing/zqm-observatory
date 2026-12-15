@@ -16,6 +16,13 @@ class CanonicalSqlContractTests(unittest.TestCase):
         self.assertIn("geom_4326 geometry(Geometry, 4326)", SQL)
         self.assertIn("legal_boundary_assertion boolean NOT NULL DEFAULT false CHECK (legal_boundary_assertion = false)", SQL)
 
+    def test_authority_footprints_and_watershed_context_are_versioned(self):
+        self.assertIn("CREATE TABLE IF NOT EXISTS observatory.authority_jurisdiction_geometries", SQL)
+        self.assertIn("context_kind text NOT NULL", SQL)
+        self.assertIn("vintage text NOT NULL", SQL)
+        self.assertIn("authority_jurisdiction_geometries_4326_gix", SQL)
+        self.assertIn("legal_boundary_assertion boolean NOT NULL DEFAULT false CHECK (legal_boundary_assertion = false)", SQL)
+
     def test_case_privacy_and_lineage_are_persisted(self):
         self.assertIn("redaction_review_status text NOT NULL DEFAULT 'not_reviewed'", SQL)
         self.assertIn("sensitive_location_review_status text NOT NULL DEFAULT 'not_reviewed'", SQL)
