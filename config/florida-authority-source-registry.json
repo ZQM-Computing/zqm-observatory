@@ -1243,6 +1243,143 @@
       },
       "evidence_date": "2026-12-15",
       "freshness": "not_measured"
+    },
+    {
+      "id": "fdep-open-data-erp-compliance-enforcement-layer",
+      "authority_id": "fdep",
+      "programs": [
+        "environmental_resource_permitting",
+        "compliance_enforcement"
+      ],
+      "name": "FDEP OpenData ERP — compliance and enforcement facilities (COMET subset)",
+      "url": "https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/4",
+      "discovery": "verified",
+      "access": "observed_public_interface",
+      "integration": "not_started",
+      "coverage": "unknown",
+      "parity": "not_measured",
+      "documents": "metadata_only",
+      "evidence_urls": [
+        "https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/layers"
+      ],
+      "limitations": [
+        "DEP describes this as a statewide subset of ERP compliance and enforcement facilities and activities from its Compliance and Enforcement Tracking System (COMET); it is not the complete COMET system or all DEP enforcement activity.",
+        "The published layer exposes site/facility attributes and document/report link fields, but no attachments. Record-level coverage, enforcement-event detail, document retrieval, freshness, and parity against COMET are unmeasured.",
+        "Do not count facility features as permits or enforcement actions; preserve facility, permit, inspection, compliance event, and enforcement action as distinct entities."
+      ],
+      "rights_state": "unknown",
+      "operation_rights": {
+        "automated_capture": "unknown",
+        "transformation": "unknown",
+        "public_display": "unknown",
+        "raw_redistribution": "unknown",
+        "derived_redistribution": "unknown"
+      },
+      "evidence_date": "2026-12-15",
+      "freshness": "not_measured"
+    },
+    {
+      "id": "fdep-open-data-erp-conservation-easements-points-layer",
+      "authority_id": "fdep",
+      "programs": [
+        "environmental_resource_permitting",
+        "conservation_easements"
+      ],
+      "name": "FDEP OpenData ERP — regulatory conservation easement points",
+      "url": "https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/5",
+      "discovery": "verified",
+      "access": "observed_public_interface",
+      "integration": "not_started",
+      "coverage": "unknown",
+      "parity": "not_measured",
+      "documents": "metadata_only",
+      "evidence_urls": [
+        "https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/layers"
+      ],
+      "limitations": [
+        "DEP describes this as statewide point coverage of ERP regulatory conservation easements and says it should be used with a separate ERP Conservation Easements (Areas) layer.",
+        "Point features are not easement polygons, legal descriptions, recorded instruments, or proof of the full easement boundary. The companion areas layer and authoritative recorded documents require separate discovery and validation.",
+        "Do not count easement features as permits. Record counts, document availability, source freshness, and parity are unmeasured."
+      ],
+      "rights_state": "unknown",
+      "operation_rights": {
+        "automated_capture": "unknown",
+        "transformation": "unknown",
+        "public_display": "unknown",
+        "raw_redistribution": "unknown",
+        "derived_redistribution": "unknown"
+      },
+      "evidence_date": "2026-12-15",
+      "freshness": "not_measured"
+    },
+    {
+      "id": "fdep-open-data-erp-site-inspection-status-layer",
+      "authority_id": "fdep",
+      "programs": [
+        "environmental_resource_permitting",
+        "inspections",
+        "compliance_enforcement"
+      ],
+      "name": "FDEP OpenData ERP — site inspection status",
+      "url": "https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/6",
+      "discovery": "verified",
+      "access": "observed_public_interface",
+      "integration": "not_started",
+      "coverage": "unknown",
+      "parity": "not_measured",
+      "documents": "metadata_only",
+      "evidence_urls": [
+        "https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/layers"
+      ],
+      "limitations": [
+        "DEP describes this as tracking ERP inspection status at sites, with status categories including overdue, due, pending, and completed in the last six months.",
+        "This is a site-level inspection-status representation, not a complete inspection-event history, inspection report repository, compliance determination, or enforcement-action register.",
+        "Do not infer a violation or noncompliance from a status category alone. Preserve the source status, observation date, site/application references, and source vintage; counts, freshness, and parity are unmeasured."
+      ],
+      "rights_state": "unknown",
+      "operation_rights": {
+        "automated_capture": "unknown",
+        "transformation": "unknown",
+        "public_display": "unknown",
+        "raw_redistribution": "unknown",
+        "derived_redistribution": "unknown"
+      },
+      "evidence_date": "2026-12-15",
+      "freshness": "not_measured"
+    },
+    {
+      "id": "fdep-open-data-erp-delegation-areas-layer",
+      "authority_id": "fdep",
+      "programs": [
+        "delegated_environmental_resource_permitting",
+        "compliance_enforcement"
+      ],
+      "name": "FDEP OpenData ERP — Broward/SFWMD delegation areas",
+      "url": "https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/7",
+      "discovery": "verified",
+      "access": "observed_public_interface",
+      "integration": "not_started",
+      "coverage": "unknown",
+      "parity": "not_measured",
+      "documents": "metadata_only",
+      "evidence_urls": [
+        "https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/layers"
+      ],
+      "limitations": [
+        "DEP describes this as delegated-area geography for Broward County under its agreement with SFWMD and DEP, with retained DEP/SFWMD projects and specific geographic exceptions. The source says boundaries were compiled and published in 2016.",
+        "This is jurisdiction/delegation context, not a permit-record layer. The boundary is dated and must not be treated as current legal jurisdiction without checking the current operating agreement and amendments.",
+        "Do not infer the issuing authority from a point-in-polygon result alone; activity, program, retained-project exceptions, and effective agreement dates govern."
+      ],
+      "rights_state": "unknown",
+      "operation_rights": {
+        "automated_capture": "unknown",
+        "transformation": "unknown",
+        "public_display": "unknown",
+        "raw_redistribution": "unknown",
+        "derived_redistribution": "unknown"
+      },
+      "evidence_date": "2026-12-15",
+      "freshness": "not_measured"
     }
   ],
   "context_sources": [
