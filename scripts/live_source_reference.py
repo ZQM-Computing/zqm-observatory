@@ -117,7 +117,7 @@ def _request_json(url: str, opener: Any) -> tuple[dict[str, Any], int, str]:
         raise ValueError("response JSON root is not an object")
     return payload, len(raw), hashlib.sha256(raw).hexdigest()
 
-def capture_source(source: dict[str, Any], include_counts: bool = True, opener: Any = None) -> dict[str, Any]:
+def capture_source(source: dict[str, Any], include_counts: bool = False, opener: Any = None) -> dict[str, Any]:
     result: dict[str, Any] = {
         "source_id": source.get("id"), "title": source.get("title"), "publisher": source.get("publisher"),
         "source_scope": source.get("source_scope"), "rights_state": source.get("rights_state", "unknown"),
@@ -142,7 +142,9 @@ def capture_source(source: dict[str, Any], include_counts: bool = True, opener: 
     except (URLError, TimeoutError, OSError, HTTPException, UnicodeError, json.JSONDecodeError, ValueError) as exc:
         result["reason"] = f"metadata request failed: {exc}"
         return result
-    if include_counts:
+    if include_counts and source.get("aggregate_count_query_allowed") is not True:
+        result["count_status"] = "BLOCKED_BY_SOURCE_REVIEW"
+    elif include_counts:
         query_url = url + "/query?" + urlencode({"where": "1=1", "returnCountOnly": "true", "f": "json"})
         try:
             count_payload, count_bytes, count_digest = _request_json(query_url, opener)
@@ -159,7 +161,7 @@ def capture_source(source: dict[str, Any], include_counts: bool = True, opener: 
             result.update(count_status="ERROR", count_error=str(exc))
     return result
 
-def build_report(config: Any, include_counts: bool = True, opener: Any = None) -> dict[str, Any]:
+def build_report(config: Any, include_counts: bool = False, opener: Any = None) -> dict[str, Any]:
     if not isinstance(config, dict) or config.get("schema_version") != 1 or not isinstance(config.get("sources"), list):
         raise ValueError("config must be schema_version 1 with a sources array")
     ids = [item.get("id") for item in config["sources"] if isinstance(item, dict)]
@@ -179,6 +181,7 @@ def build_report(config: Any, include_counts: bool = True, opener: Any = None) -
             "sources": len(sources), "ok": sum(x.get("status") == "OK" for x in sources),
             "errors": sum(x.get("status") == "ERROR" for x in sources),
             "count_errors": sum(x.get("count_status") == "ERROR" for x in sources),
+            "count_queries_blocked_by_source_review": sum(x.get("count_status") == "BLOCKED_BY_SOURCE_REVIEW" for x in sources),
             "with_live_count": sum("record_count_reference" in x for x in sources),
         },
         "sources": sources,
@@ -188,12 +191,12 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     parser.add_argument("--output", type=Path, help="Write report to a private/local path; stdout if omitted.")
-    parser.add_argument("--metadata-only", action="store_true", help="Do not issue aggregate count-only requests.")
+    parser.add_argument("--include-counts", action="store_true", help="Request aggregate counts only where the source registry explicitly allows this operation.")
     parser.add_argument("--strict", action="store_true", help="Exit nonzero if any source reference fails.")
     args = parser.parse_args()
     try:
         config = json.loads(args.config.read_text(encoding="utf-8"))
-        report = build_report(config, include_counts=not args.metadata_only)
+        report = build_report(config, include_counts=args.include_counts)
         serialized = json.dumps(report, indent=2, ensure_ascii=False) + "\n"
         if args.output:
             args.output.parent.mkdir(parents=True, exist_ok=True)
