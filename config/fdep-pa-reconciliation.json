@@ -18,7 +18,38 @@
         "issued_date": "ISS_DATE",
         "expiration_date": "EXPIR_DATE",
         "completion_date": "COMP_DATE"
-      }
+      },
+      "profile_fields": [
+        "PK_PROJECT",
+        "AK_SITE",
+        "APP_PER_NO",
+        "PROJ_NO",
+        "PROGRAM",
+        "PROGRAM_ABBREV",
+        "AP_RCVD_DT",
+        "ISS_DATE",
+        "EXPIR_DATE",
+        "COMP_DATE",
+        "LASTNAME",
+        "FIRSTNAME",
+        "COMPANY",
+        "JOB_TITLE",
+        "ADDRESS_1",
+        "CITY",
+        "COUNTY"
+      ],
+      "date_fields": [
+        "AP_RCVD_DT",
+        "ISS_DATE",
+        "EXPIR_DATE",
+        "COMP_DATE"
+      ],
+      "category_fields": [
+        "PROGRAM",
+        "PROGRAM_ABBREV",
+        "PER_TYPE",
+        "PER_SUB"
+      ]
     },
     "erp_pa": {
       "source_id": "fdep-open-data-erp-pa-layer",
@@ -34,7 +65,37 @@
         "agency_action_date": "ACT_DATE",
         "expiration_date": "EXPIR_DATE",
         "completion_date": "COMP_DATE"
-      }
+      },
+      "profile_fields": [
+        "APP_NO",
+        "SITE_ID",
+        "PROJ_NO",
+        "PP_PROJECT_ID",
+        "PROGRAM",
+        "PROGRAM_ABBREV",
+        "RCVD_DATE",
+        "ACT_DATE",
+        "EXPIR_DATE",
+        "COMP_DATE",
+        "APP_NAME",
+        "COMPANY",
+        "ADDRESS",
+        "CITY",
+        "COUNTY_ID",
+        "DISTRICT"
+      ],
+      "date_fields": [
+        "RCVD_DATE",
+        "ACT_DATE",
+        "EXPIR_DATE",
+        "COMP_DATE"
+      ],
+      "category_fields": [
+        "PROGRAM",
+        "PROGRAM_ABBREV",
+        "PER_TYPE",
+        "PER_SUB"
+      ]
     }
   },
   "candidate_rules": [
