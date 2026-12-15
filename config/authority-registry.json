@@ -38,7 +38,8 @@
       "notes": [
         "Do not infer USACE jurisdiction solely from a wetland polygon; determine applicable waters, activity, exemptions, and current federal rules.",
         "Coordinate with state ERP and other authorities; separate authorizations may apply."
-      ]
+      ],
+      "verification_status": "candidate"
     },
     {
       "id": "epa-region-4",
@@ -75,7 +76,8 @@
       "notes": [
         "Florida DEP has delegated authority to issue Florida NPDES permits; EPA retains federal oversight and other federal functions.",
         "Do not represent EPA as the routine issuer of state-issued Florida NPDES permits."
-      ]
+      ],
+      "verification_status": "candidate"
     },
     {
       "id": "usfws-florida-ecological-services",
@@ -104,7 +106,8 @@
       ],
       "notes": [
         "Species responsibility is not interchangeable with NOAA Fisheries; route by species, action, and statutory responsibility."
-      ]
+      ],
+      "verification_status": "candidate"
     },
     {
       "id": "noaa-fisheries-southeast",
@@ -133,7 +136,8 @@
       ],
       "notes": [
         "Determine species and program-specific lead agency before attributing a consultation or authorization."
-      ]
+      ],
+      "verification_status": "candidate"
     },
     {
       "id": "fema-region-4",
@@ -163,7 +167,8 @@
       ],
       "notes": [
         "FEMA supplies mapping, program standards, and oversight; local governments administer most development permits and floodplain controls."
-      ]
+      ],
+      "verification_status": "candidate"
     },
     {
       "id": "uscg-district-7",
@@ -191,7 +196,8 @@
       ],
       "notes": [
         "Include only when the specific activity falls within Coast Guard statutory authority; not a general environmental permit issuer."
-      ]
+      ],
+      "verification_status": "candidate"
     },
     {
       "id": "fdep",
@@ -231,7 +237,8 @@
       "notes": [
         "ERP issuing responsibility is activity- and location-specific under operating agreements.",
         "Maintain current program and county-level delegation mapping; do not assume DEP is the sole issuer for all ERPs."
-      ]
+      ],
+      "verification_status": "candidate"
     },
     {
       "id": "fwc",
@@ -261,7 +268,8 @@
       ],
       "notes": [
         "Differentiate FWC state authority from USFWS and NOAA federal species jurisdiction."
-      ]
+      ],
+      "verification_status": "candidate"
     },
     {
       "id": "fdacs",
@@ -290,7 +298,8 @@
       ],
       "notes": [
         "Specific program authority and source systems require program-level verification."
-      ]
+      ],
+      "verification_status": "candidate"
     },
     {
       "id": "fdoh",
@@ -321,7 +330,8 @@
       "notes": [
         "DEP administers the statewide OSTDS program; county health departments continue operational permitting/inspection in counties not transitioned. DEP's published transition timeline identifies Northwest Florida phase 1 and Marion County; do not hardcode a permanent statewide split.",
         "Store county-specific effective dates and issuing-office identity for each permit."
-      ]
+      ],
+      "verification_status": "candidate"
     },
     {
       "id": "florida-dos-dhr",
@@ -350,7 +360,8 @@
       ],
       "notes": [
         "Often a reviewing/consulting party rather than the issuer of a local building or environmental permit."
-      ]
+      ],
+      "verification_status": "candidate"
     },
     {
       "id": "nwfwmd",
@@ -380,7 +391,8 @@
       ],
       "notes": [
         "ERP responsibilities are divided with DEP by operating agreement and activity type."
-      ]
+      ],
+      "verification_status": "candidate"
     },
     {
       "id": "srwmd",
@@ -410,7 +422,8 @@
       ],
       "notes": [
         "ERP responsibilities are divided with DEP by operating agreement and activity type."
-      ]
+      ],
+      "verification_status": "candidate"
     },
     {
       "id": "sjrwmd",
@@ -440,7 +453,8 @@
       ],
       "notes": [
         "ERP responsibilities are divided with DEP by operating agreement and activity type."
-      ]
+      ],
+      "verification_status": "candidate"
     },
     {
       "id": "swfwmd",
@@ -470,7 +484,8 @@
       ],
       "notes": [
         "ERP responsibilities are divided with DEP by operating agreement and activity type."
-      ]
+      ],
+      "verification_status": "candidate"
     },
     {
       "id": "sfwmd",
@@ -500,7 +515,8 @@
       ],
       "notes": [
         "ERP responsibilities are divided with DEP by operating agreement and activity type."
-      ]
+      ],
+      "verification_status": "candidate"
     },
     {
       "id": "volusia-county",
@@ -528,7 +544,8 @@
       ],
       "notes": [
         "Do not label Volusia as an ERP-delegated local government based on the current FDEP ERP delegation list; separate local environmental, building, and floodplain authorities still apply."
-      ]
+      ],
+      "verification_status": "candidate"
     },
     {
       "id": "new-smyrna-beach",
@@ -557,7 +574,8 @@
       ],
       "notes": [
         "Municipal permit authority does not replace county, WMD, state, or federal authorizations."
-      ]
+      ],
+      "verification_status": "candidate"
     },
     {
       "id": "broward-county",
@@ -583,7 +601,8 @@
       ],
       "notes": [
         "FDEP delegation registry lists Broward ERP delegation as adopted; verify agreement scope and current version before routing cases."
-      ]
+      ],
+      "verification_status": "candidate"
     },
     {
       "id": "hillsborough-county",
@@ -609,7 +628,8 @@
       ],
       "notes": [
         "FDEP delegation registry lists Hillsborough ERP delegation as adopted; verify agreement scope and current version before routing cases."
-      ]
+      ],
+      "verification_status": "candidate"
     },
     {
       "id": "miami-dade-county",
@@ -634,7 +654,8 @@
       ],
       "notes": [
         "FDEP registry identifies Miami-Dade-SSL, not a blanket Miami-Dade ERP delegation."
-      ]
+      ],
+      "verification_status": "candidate"
     }
   ],
   "delegations": [
@@ -750,6 +771,100 @@
       "source_refs": [
         "https://floridadep.gov/water/onsite-sewage/content/onsite-sewage-faq-permitting",
         "https://www.floridahealth.gov/licensing-regulations/regulated-facilities/onsite-sewage-septic/"
+      ]
+    }
+  ],
+  "inventory_as_of": "2026-12-15",
+  "program_routing": [
+    {
+      "program": "Environmental Resource Permitting",
+      "routing_status": "activity_and_agreement_specific",
+      "authority_candidates": [
+        "fdep",
+        "nwfwmd",
+        "srwmd",
+        "sjrwmd",
+        "swfwmd",
+        "sfwmd",
+        "broward-county",
+        "hillsborough-county"
+      ],
+      "decision_inputs": [
+        "project location and official district boundary",
+        "regulated activity and resource type",
+        "current DEP/WMD operating agreement",
+        "local delegation agreement and exact scope"
+      ],
+      "source_refs": [
+        "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/environmental-resource-permitting",
+        "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/erp-local-program-delegation"
+      ]
+    },
+    {
+      "program": "Florida NPDES permits",
+      "routing_status": "state_issued_federal_oversight",
+      "authority_candidates": [
+        "fdep",
+        "epa-region-4"
+      ],
+      "decision_inputs": [
+        "permit program and facility/activity class",
+        "current delegation and any retained federal authority"
+      ],
+      "source_refs": [
+        "https://www.epa.gov/npdes-permits/florida-npdes-permits"
+      ]
+    },
+    {
+      "program": "Onsite sewage treatment and disposal systems",
+      "routing_status": "county_specific_transition",
+      "authority_candidates": [
+        "fdep",
+        "fdoh"
+      ],
+      "decision_inputs": [
+        "county",
+        "program transfer effective date",
+        "permit/inspection function and current operating agreement"
+      ],
+      "source_refs": [
+        "https://floridadep.gov/water/onsite-sewage/content/onsite-sewage-faq-permitting",
+        "https://www.floridahealth.gov/licensing-regulations/regulated-facilities/onsite-sewage-septic/"
+      ]
+    },
+    {
+      "program": "Federal dredge and fill / navigable waters",
+      "routing_status": "federal_case_specific",
+      "authority_candidates": [
+        "usace-saj",
+        "fdep"
+      ],
+      "decision_inputs": [
+        "waterbody jurisdiction and current federal/state assumption status",
+        "activity type and statutory trigger",
+        "applicable general or individual permit"
+      ],
+      "source_refs": [
+        "https://www.saj.usace.army.mil/Missions/Regulatory/",
+        "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/federal-permits-and-coordination"
+      ]
+    },
+    {
+      "program": "Floodplain development",
+      "routing_status": "local_administration_with_federal_program_standards",
+      "authority_candidates": [
+        "fema-region-4",
+        "volusia-county",
+        "new-smyrna-beach"
+      ],
+      "decision_inputs": [
+        "community participation and ordinance",
+        "effective FIRM panel and map revision",
+        "local floodplain administrator and permit scope"
+      ],
+      "source_refs": [
+        "https://www.fema.gov/flood-maps",
+        "https://www.fema.gov/floodplain-management"
       ]
     }
   ]
