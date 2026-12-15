@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-12-15",
+  "product_model": "agency_record_mirror_plus_separate_observatory_intelligence",
+  "policy": {
+    "public_record_contact_fields_are_not_automatically_leaks": true,
+    "public_access_does_not_automatically_grant_unrestricted_redistribution": true,
+    "source_status_and_rights_are_independent": true,
+    "restricted_or_authenticated_sources_must_not_be_bypassed": true,
+    "unknown_status_must_not_be_rendered_as_no_activity": true
+  },
+  "sources": [
+    {
+      "id": "sjrwmd-permitting",
+      "publisher": "St. Johns River Water Management District",
+      "public_search": "CONFIRMED_BY_AGENCY",
+      "observed_interface": "document-index-metadata",
+      "document_download": "ROBOTS_DISALLOWED_FOR_OBSERVED_APPS_PATH",
+      "record_fixture_status": "EXTRACTED_TEXT_FIXTURES_PRESENT_SOURCE_LEVEL_PUBLICATION_REVIEW_REQUIRED",
+      "rights": {
+        "automated_capture": "SCOPE_TO_OBSERVED_ENDPOINT_AND_ROBOTS_POLICY",
+        "transformation": "UNDETERMINED",
+        "public_display": "UNDETERMINED_PER_ITEM",
+        "raw_redistribution": "UNDETERMINED_PER_ITEM",
+        "derived_redistribution": "UNDETERMINED"
+      },
+      "known_limitations": [
+        "Public permit search is documented by the agency.",
+        "Agency warns applicants that exempt material should be identified.",
+        "Index metadata verification does not establish document download permission.",
+        "Do not represent robots-disallowed document downloads as collected."
+      ],
+      "references": [
+        "https://www.sjrwmd.com/publicrecordsrequest/",
+        "https://www.sjrwmd.com/permitting/public/",
+        "https://www.sjrwmd.com/permitting/businesses/"
+      ]
+    },
+    {
+      "id": "srwmd-permitting",
+      "publisher": "Suwannee River Water Management District",
+      "public_search": "CONFIRMED_BY_AGENCY",
+      "observed_interface": "selected-permit-index-and-metadata-captures",
+      "document_download": "NOT_ESTABLISHED_DISTRICT_WIDE",
+      "rights": {
+        "automated_capture": "UNDETERMINED_PER_ENDPOINT",
+        "transformation": "UNDETERMINED",
+        "public_display": "UNDETERMINED_PER_ITEM",
+        "raw_redistribution": "UNDETERMINED_PER_ITEM",
+        "derived_redistribution": "UNDETERMINED"
+      },
+      "known_limitations": [
+        "Agency directs users to e-permitting for issued permits.",
+        "Public notices have a limited recent-record window; older records require search.",
+        "Selected metadata captures do not establish district-wide coverage."
+      ],
+      "references": [
+        "https://www.mysuwanneeriver.com/456/Public-Records-Request",
+        "https://www.srwmd.org/89/Water-Use-Permit"
+      ]
+    },
+    {
+      "id": "sfwmd-permitting",
+      "publisher": "South Florida Water Management District",
+      "public_search": "PARTIAL_CONFIRMED",
+      "observed_interface": "PUBLIC_ARCGIS_METADATA",
+      "document_download": "LOGIN_WALLED_FOR_OBSERVED_REGPERMITTING_DOCUMENTS",
+      "rights": {
+        "automated_capture": "UNDETERMINED_PER_ENDPOINT",
+        "transformation": "UNDETERMINED",
+        "public_display": "UNDETERMINED_PER_ITEM",
+        "raw_redistribution": "UNDETERMINED_PER_ITEM",
+        "derived_redistribution": "UNDETERMINED"
+      },
+      "known_limitations": [
+        "Do not infer public document access from public GIS metadata.",
+        "Do not bypass authentication."
+      ],
+      "references": [
+        "https://www.sfwmd.gov/ePermitting"
+      ]
+    },
+    {
+      "id": "swfwmd-permitting",
+      "publisher": "Southwest Florida Water Management District",
+      "public_search": "CONFIRMED_BY_AGENCY",
+      "observed_interface": "LEGACY_AND_APPIAN_TRANSITION",
+      "document_download": "NOT_VERIFIED",
+      "rights": {
+        "automated_capture": "UNDETERMINED_PER_ENDPOINT",
+        "transformation": "UNDETERMINED",
+        "public_display": "UNDETERMINED_PER_ITEM",
+        "raw_redistribution": "UNDETERMINED_PER_ITEM",
+        "derived_redistribution": "UNDETERMINED"
+      },
+      "known_limitations": [
+        "Agency states ERP moved to Appian beginning 2026-07-07.",
+        "Existing adapter remains disabled/fail-closed pending current endpoint verification.",
+        "HTTP/backend errors are not evidence of no permit activity."
+      ],
+      "references": [
+        "https://www.swfwmd.state.fl.us/permits"
+      ]
+    },
+    {
+      "id": "nwfwmd-permitting",
+      "publisher": "Northwest Florida Water Management District",
+      "public_search": "SELECTED_INDEX_METADATA_CAPTURE_EVIDENCE",
+      "observed_interface": "SELECTED_DOCUMENT_INDEX_AND_PROJECT_METADATA",
+      "document_download": "NOT_ESTABLISHED_DISTRICT_WIDE",
+      "rights": {
+        "automated_capture": "UNDETERMINED_PER_ENDPOINT",
+        "transformation": "UNDETERMINED",
+        "public_display": "UNDETERMINED_PER_ITEM",
+        "raw_redistribution": "UNDETERMINED_PER_ITEM",
+        "derived_redistribution": "UNDETERMINED"
+      },
+      "known_limitations": [
+        "Evidence applies only to selected captured records/endpoints.",
+        "No district-wide coverage or redistribution determination."
+      ],
+      "references": []
+    }
+  ],
+  "publication_rule": "Publish only exact records and operations supported by source-specific access, exemption, provenance, and rights evidence. Otherwise show an explicit limitation and official source link."
+}
