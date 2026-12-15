@@ -110,8 +110,8 @@ def _request_json(url: str, opener: Any) -> tuple[dict[str, Any], int, str]:
         raise ValueError(f"unexpected HTTP status {status}")
     if len(raw) > MAX_RESPONSE_BYTES:
         raise ValueError("response exceeds configured byte limit")
-    if "json" not in content_type.lower():
-        raise ValueError("response content type is not JSON")
+    if "json" not in content_type.lower() and "text/plain" not in content_type.lower():
+        raise ValueError("response content type is neither JSON nor ArcGIS text/plain JSON")
     payload = json.loads(raw.decode("utf-8"))
     if not isinstance(payload, dict):
         raise ValueError("response JSON root is not an object")
@@ -124,6 +124,7 @@ def capture_source(source: dict[str, Any], include_counts: bool = True, opener: 
         "record_collection": "blocked_pending_source_specific_rights_review",
         "feature_records_requested": False, "attachments_requested": False,
         "retrieved_at_utc": datetime.now(timezone.utc).isoformat(), "status": "ERROR",
+        "count_status": "NOT_REQUESTED",
     }
     url, reason = validate_source(source)
     if reason:
@@ -133,10 +134,17 @@ def capture_source(source: dict[str, Any], include_counts: bool = True, opener: 
     opener = opener or build_opener(NoRedirectHandler())
     try:
         payload, byte_count, digest = _request_json(result["metadata_url"], opener)
-        result.update(status="OK", metadata=summarize_metadata(payload, source["layer_id"]),
-                      metadata_response_bytes=byte_count, metadata_sha256=digest)
-        if include_counts:
-            query_url = url + "/query?" + urlencode({"where": "1=1", "returnCountOnly": "true", "f": "json"})
+        metadata = summarize_metadata(payload, source["layer_id"])
+        result.update(status="OK", metadata=metadata, metadata_response_bytes=byte_count, metadata_sha256=digest)
+    except HTTPError as exc:
+        result["reason"] = f"metadata HTTP error {exc.code}"
+        return result
+    except (URLError, TimeoutError, OSError, HTTPException, UnicodeError, json.JSONDecodeError, ValueError) as exc:
+        result["reason"] = f"metadata request failed: {exc}"
+        return result
+    if include_counts:
+        query_url = url + "/query?" + urlencode({"where": "1=1", "returnCountOnly": "true", "f": "json"})
+        try:
             count_payload, count_bytes, count_digest = _request_json(query_url, opener)
             result["record_count_reference"] = {
                 "count": parse_count(count_payload), "query_type": "aggregate_count_only",
@@ -144,11 +152,11 @@ def capture_source(source: dict[str, Any], include_counts: bool = True, opener: 
                 "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
                 "interpretation": "Live source-reported feature count; not a permit census or completeness claim.",
             }
-        return result
-    except HTTPError as exc:
-        result["reason"] = f"HTTP error {exc.code}"
-    except (URLError, TimeoutError, OSError, HTTPException, UnicodeError, json.JSONDecodeError, ValueError) as exc:
-        result["reason"] = str(exc)
+            result["count_status"] = "OK"
+        except HTTPError as exc:
+            result.update(count_status="ERROR", count_error=f"HTTP error {exc.code}")
+        except (URLError, TimeoutError, OSError, HTTPException, UnicodeError, json.JSONDecodeError, ValueError) as exc:
+            result.update(count_status="ERROR", count_error=str(exc))
     return result
 
 def build_report(config: Any, include_counts: bool = True, opener: Any = None) -> dict[str, Any]:
@@ -170,6 +178,7 @@ def build_report(config: Any, include_counts: bool = True, opener: Any = None) -
         "counts": {
             "sources": len(sources), "ok": sum(x.get("status") == "OK" for x in sources),
             "errors": sum(x.get("status") == "ERROR" for x in sources),
+            "count_errors": sum(x.get("count_status") == "ERROR" for x in sources),
             "with_live_count": sum("record_count_reference" in x for x in sources),
         },
         "sources": sources,
