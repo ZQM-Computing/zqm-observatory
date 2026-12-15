@@ -22,6 +22,12 @@ class AuthoritySourceCatalogTests(unittest.TestCase):
         self.assertFalse(CATALOG["policy"]["collection_authorized"])
         self.assertFalse(CATALOG["policy"]["publication_authorized"])
 
+    def test_all_discovered_sources_remain_blocked_with_unknown_permissions(self):
+        for source in CATALOG["sources"]:
+            rights_source = next(s for s in RIGHTS["sources"] if s["id"] == source["rights_register_source_id"])
+            self.assertEqual(rights_source["decision"], "BLOCKED_PENDING_REVIEW")
+            self.assertTrue(all(value is None for value in rights_source["rights_assessment"]["operations"].values()))
+
     def test_all_source_rights_ids_resolve(self):
         rights_ids = {s["id"] for s in RIGHTS["sources"]}
         for source in CATALOG["sources"]:
