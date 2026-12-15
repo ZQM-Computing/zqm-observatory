@@ -40,25 +40,13 @@ class CanonicalSqlContractTests(unittest.TestCase):
 
     def test_schema_ddl_is_structurally_complete(self):
         self.assertIn("CREATE TABLE IF NOT EXISTS observatory.regulatory_cases", SQL)
-        self.assertIn("content_sha256 char(64) NOT NULL CHECK (content_sha256 ~ '^[a-fA-F0-9]{64}
-        self.assertIn("UNIQUE (authority_id, native_case_id)", SQL)
-        self.assertIn("UNIQUE (source_id, native_record_id, record_type)", SQL)
-        self.assertIn("UNIQUE (record_uid, event_type, occurred_at, sequence_no)", SQL)
-        self.assertNotIn("UNIQUE (native_geom", SQL)
-        self.assertNotIn("UNIQUE (geom_4326", SQL)
-
-    def test_spatial_overlap_cannot_verify_identity(self):
-        self.assertIn("assertion_method <> 'spatial_intersection_only' OR review_status <> 'verified'", SQL)
-
-
-if __name__ == "__main__":
-    unittest.main()
-)", SQL)
+        self.assertIn("content_sha256 char(64) NOT NULL CHECK (content_sha256 ~", SQL)
+        self.assertIn("64}$')", SQL)
         self.assertIn("jsonb_typeof(attributes_raw) = 'object'", SQL)
         self.assertIn("jsonb_typeof(attributes_normalized) = 'object'", SQL)
         self.assertNotIn("jsonb_typeof(raw_attributes)", SQL)
         self.assertNotIn("jsonb_typeof(normalized_attributes)", SQL)
-        self.assertNotIn("^[a-fA-F0-9]{64}\\n", SQL)
+        self.assertNotIn("^[a-fA-F0-9]{64}\n", SQL)
 
         # Check balanced parentheses while ignoring SQL comments and quoted strings.
         depth = 0
@@ -67,7 +55,7 @@ if __name__ == "__main__":
         while i < len(SQL):
             char = SQL[i]
             if not in_string and char == "-" and i + 1 < len(SQL) and SQL[i + 1] == "-":
-                newline = SQL.find("\\n", i)
+                newline = SQL.find("\n", i)
                 i = len(SQL) if newline < 0 else newline
                 continue
             if char == "'":
