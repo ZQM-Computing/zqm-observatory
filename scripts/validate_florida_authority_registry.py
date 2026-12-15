@@ -165,15 +165,20 @@ def coverage_summary(data: Any) -> dict[str, Any]:
     sources = [source for source in raw_sources if isinstance(source, dict)] if isinstance(raw_sources, list) else []
     authorities = data.get("authorities", [])
     contexts = data.get("context_sources", [])
+    def summary_key(value: Any) -> Any:
+        if isinstance(value, (str, int, float, bool)) or value is None:
+            return value
+        return "<invalid>"
+
     return {
         "registry_id": data.get("registry_id"),
         "reviewed_on": data.get("reviewed_on"),
         "authority_count": len(authorities) if isinstance(authorities, list) else 0,
         "source_system_count": len(raw_sources) if isinstance(raw_sources, list) else 0,
         "context_source_count": len(contexts) if isinstance(contexts, list) else 0,
-        "integration_states": dict(sorted(Counter(s.get("integration", "<missing>") for s in sources).items(), key=lambda item: str(item[0]))),
-        "access_states": dict(sorted(Counter(s.get("access", "<missing>") for s in sources).items(), key=lambda item: str(item[0]))),
-        "coverage_states": dict(sorted(Counter(s.get("coverage", "<missing>") for s in sources).items(), key=lambda item: str(item[0]))),
+        "integration_states": dict(sorted(Counter(summary_key(s.get("integration", "<missing>")) for s in sources).items(), key=lambda item: str(item[0]))),
+        "access_states": dict(sorted(Counter(summary_key(s.get("access", "<missing>")) for s in sources).items(), key=lambda item: str(item[0]))),
+        "coverage_states": dict(sorted(Counter(summary_key(s.get("coverage", "<missing>")) for s in sources).items(), key=lambda item: str(item[0]))),
         "rights_approved_source_operations": 0,
         "statewide_completeness_claimed": False,
         "note": "Inventory counts are not permit counts or coverage denominators. No statewide completeness or publication rights are established."
