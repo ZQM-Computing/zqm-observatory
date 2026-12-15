@@ -90,7 +90,7 @@ class FdepPaReconciliationTests(unittest.TestCase):
             geo.write_text(json.dumps({"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"APP_NO": "A"}, "geometry": None}]}), encoding="utf-8")
             self.assertEqual(load_records(geo), [{"APP_NO": "A"}])
             csv_path = Path(temp) / "input.csv"
-            csv_path.write_text("APP_NO,SITE_ID\\nA,S1\\n", encoding="utf-8")
+            csv_path.write_text("APP_NO,SITE_ID\nA,S1\n", encoding="utf-8")
             self.assertEqual(load_records(csv_path), [{"APP_NO": "A", "SITE_ID": "S1"}])
 
 
