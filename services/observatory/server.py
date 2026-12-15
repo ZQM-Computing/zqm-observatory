@@ -13,7 +13,9 @@ import re
 import sqlite3
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import unquote, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
+
+from permit_api import PermitReadStore, PermitStoreUnavailable
 
 MAX_BODY = 8_000_000
 MAX_PROJECT_REQUEST = MAX_BODY + 1024  # Bounded revision/operation wrapper; document stays at 8 MB.
@@ -168,7 +170,7 @@ class Store:
                 db.execute(f"DELETE FROM {table} WHERE id=?", (project_id,))
 
 
-def make_server(address, token, store, static):
+def make_server(address, token, store, static, permit_store=None):
     if not isinstance(token, str) or len(token) < 32:
         raise ValueError("OBSERVATORY_TOKEN must contain at least 32 characters.")
     static = Path(static).resolve()
@@ -233,6 +235,31 @@ def make_server(address, token, store, static):
                 self.json(403, {"error": "Cross-origin requests are not accepted."}); return
             if path == "/api/health" and method == "GET":
                 self.json(200, {"status": "ready", "publication_authorized": False}); return
+            if path.startswith("/api/permit-intelligence"):
+                if method != "GET":
+                    self.json(405, {"error": "Method not allowed."}); return
+                if permit_store is None or not permit_store.enabled:
+                    self.json(404, {"error": "Endpoint not found."}); return
+                try:
+                    if path == "/api/permit-intelligence/summary":
+                        self.json(200, permit_store.summary()); return
+                    if path == "/api/permit-intelligence/permits":
+                        params = parse_qs(urlsplit(self.path).query, keep_blank_values=True)
+                        def one(name, default=""):
+                            values = params.get(name, [default])
+                            if len(values) != 1:
+                                raise ValueError("Duplicate query parameter.")
+                            return values[0]
+                        result = permit_store.list_permits(
+                            limit=one("limit", "25"), offset=one("offset", "0"),
+                            q=one("q"), agency=one("agency"), county=one("county"),
+                            status=one("status"))
+                        self.json(200, result); return
+                    self.json(404, {"error": "Endpoint not found."}); return
+                except PermissionError:
+                    self.json(404, {"error": "Endpoint not found."}); return
+                except PermitStoreUnavailable:
+                    self.json(503, {"error": "Permit Intelligence store is unavailable."}); return
             match = re.fullmatch(r"/api/projects/([a-zA-Z0-9_-]{1,80})", path)
             if match:
                 key = match[1]
@@ -291,7 +318,10 @@ if __name__ == "__main__":
     token = os.environ.get("OBSERVATORY_TOKEN", "")
     if len(token) < 32: parser.error("Set OBSERVATORY_TOKEN to a random secret of at least 32 characters.")
     Path(args.db).parent.mkdir(parents=True, exist_ok=True)
-    server = make_server((args.host, args.port), token, Store(args.db), args.static)
+    permit_api_enabled = os.environ.get("OBSERVATORY_PERMIT_INTELLIGENCE_ENABLED", "").strip() == "1"
+    permit_db = os.environ.get("PERMIT_INTEL_DB")
+    permit_store = PermitReadStore(permit_db, enabled=permit_api_enabled)
+    server = make_server((args.host, args.port), token, Store(args.db), args.static, permit_store=permit_store)
     print(f"Observatory private service listening on {args.host}:{server.server_port}; no public deployment configured.", flush=True)
     try: server.serve_forever()
     except KeyboardInterrupt: pass
