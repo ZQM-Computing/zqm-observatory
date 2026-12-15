@@ -126,7 +126,7 @@ def validate_manifest(data: object) -> list[str]:
     if not isinstance(retrieval, dict):
         errors.append("record.retrieval must be an object")
     else:
-        if retrieval.get("status") not in COMPLETENESS - {"complete"}:
+        if retrieval.get("status") not in {"success", "metadata_only", "partial", "inaccessible", "stale", "not_checked", "failed"}:
             errors.append("record.retrieval.status is invalid")
         if not _is_nonempty(retrieval.get("method")) or not _is_nonempty(retrieval.get("robots_policy")):
             errors.append("record.retrieval.method and robots_policy must be non-empty")
