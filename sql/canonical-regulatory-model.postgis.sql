@@ -159,12 +159,13 @@ SELECT
     authority_id,
     host_group,
     approval_status,
-    (
+    COALESCE(
         approval_status = 'approved'
         AND rights_assessment #>> '{legal_review,status}' = 'approved'
         AND rights_assessment #>> '{operations,automated_capture}' = 'true'
         AND rights_assessment #>> '{operations,raw_storage}' = 'true'
-        AND rights_assessment #>> '{operations,transformation}' = 'true'
+        AND rights_assessment #>> '{operations,transformation}' = 'true',
+        false
     ) AS ingestion_allowed
 FROM observatory.sources;
 
