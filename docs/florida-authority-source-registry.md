@@ -140,6 +140,22 @@ Useful official discovery sources:
 - [SFWMD GIS and open data](https://www.sfwmd.gov/science-data/gis)
 - [SWFWMD Geospatial Open Data](https://data-swfwmd.opendata.arcgis.com/)
 
+### Priority environmental context datasets
+
+These are contextual evidence layers, not permit authorities and not interchangeable with legal determinations.
+
+| Dataset | Primary use in Observatory | Critical limitation to preserve |
+| --- | --- | --- |
+| FEMA National Flood Hazard Layer (NFHL) | Effective mapped flood hazard, FIRM panels, LOMRs | Effective regulatory mapping; not a complete model of rainfall/pluvial flooding, future climate, or every local drainage condition. Preserve effective study and LOMR dates. |
+| USFWS National Wetlands Inventory (NWI) | Wetland/deepwater habitat screening and landscape context | FWS explicitly says NWI is not the presence, absence, or extent of wetlands regulated by federal, state, Tribal, or local law. Never present it as a jurisdictional delineation. |
+| USGS 3D Hydrography Program (3DHP) | Streams, rivers, waterbodies, and elevation-derived hydrography | 3DHP is the current national program; legacy NHD remains available but is no longer maintained. 3DHP elevation-derived services are updated quarterly. Preserve product generation and vintage. |
+| DEP Impaired Waters / Verified List / TMDL layers | Waterbody-parameter impairment, monitoring stations, restoration/TMDL context | The Verified List is specifically waters verified impaired and awaiting TMDL; it is not all waters failing standards. The 2024-2026 Final Verified/Delist Lists were adopted October 2, 2026 and announced October 7, 2026. |
+| Florida Cooperative Land Cover v4.0 | Natural communities, habitat and land-cover context | Published June 2025; FWC leads ongoing updates. Ecological land-cover classification is not zoning, parcel land use approval, or a permit boundary. |
+
+Join these datasets to permit records using versioned spatial and temporal methods. Store source item/service, layer ID, source vintage/effective date, retrieval date, CRS, scale/resolution, geometry method, overlap metric, and uncertainty. Keep observations distinct from regulatory status and causal claims.
+
+Official sources: [FEMA NFHL](https://www.fema.gov/flood-maps/national-flood-hazard-layer), [USFWS NWI services](https://www.fws.gov/program/national-wetlands-inventory/web-mapping-services), [USGS 3DHP](https://www.usgs.gov/3d-hydrography-program/access-3dhp-data-products), [DEP 2024-2026 assessment lists](https://floridadep.gov/dear/watershed-assessment-section/content/biennial-assessment-2024-2026-final-verified-and-delist), [DEP impaired-waters services](https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/IMPAIRED_WATERS/MapServer/layers), [Florida Cooperative Land Cover](https://www.fnai.org/services/coop-land-cover).
+
 ## Coverage-state model
 
 Every source system carries independent dimensions:
