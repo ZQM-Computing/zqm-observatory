@@ -22,11 +22,16 @@
       "profile_fields": [
         "PK_PROJECT",
         "AK_SITE",
+        "AK_PARTY",
+        "PROG_AREA",
         "APP_PER_NO",
         "PROJ_NO",
         "PROGRAM",
         "PROGRAM_ABBREV",
         "AP_RCVD_DT",
+        "PUB_NOT_DT",
+        "AG_ACT",
+        "ACT_DATE",
         "ISS_DATE",
         "EXPIR_DATE",
         "COMP_DATE",
@@ -36,20 +41,42 @@
         "JOB_TITLE",
         "ADDRESS_1",
         "CITY",
+        "STATE",
+        "ZIP5",
+        "ZIP4",
         "COUNTY"
       ],
       "date_fields": [
         "AP_RCVD_DT",
+        "PUB_NOT_DT",
+        "ACT_DATE",
         "ISS_DATE",
         "EXPIR_DATE",
         "COMP_DATE"
       ],
       "category_fields": [
+        "PROG_AREA",
         "PROGRAM",
         "PROGRAM_ABBREV",
         "PER_TYPE",
-        "PER_SUB"
-      ]
+        "PER_SUB",
+        "AG_ACT"
+      ],
+      "metadata": {
+        "url": "https://ca.dep.state.fl.us/arcgis/rest/services/Map_Direct/Program_Support/MapServer/19",
+        "geometry_type": "esriGeometryPoint",
+        "spatial_reference_wkid": 6439,
+        "max_record_count": 4000,
+        "supports_pagination": true,
+        "has_attachments": false,
+        "candidate_key_field_types": {
+          "PK_PROJECT": "esriFieldTypeInteger",
+          "AK_SITE": "esriFieldTypeString(length=8)",
+          "AK_PARTY": "esriFieldTypeInteger",
+          "APP_PER_NO": "esriFieldTypeString(length=30)",
+          "PROJ_NO": "esriFieldTypeString(length=3)"
+        }
+      }
     },
     "erp_pa": {
       "source_id": "fdep-open-data-erp-pa-layer",
@@ -95,7 +122,21 @@
         "PROGRAM_ABBREV",
         "PER_TYPE",
         "PER_SUB"
-      ]
+      ],
+      "metadata": {
+        "url": "https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/3",
+        "geometry_type": "esriGeometryPoint",
+        "spatial_reference_wkid": 6439,
+        "max_record_count": 1000,
+        "supports_pagination": true,
+        "has_attachments": false,
+        "candidate_key_field_types": {
+          "APP_NO": "esriFieldTypeString(length=30)",
+          "SITE_ID": "esriFieldTypeString(length=30)",
+          "PROJ_NO": "esriFieldTypeString(length=3)",
+          "PP_PROJECT_ID": "esriFieldTypeInteger"
+        }
+      }
     }
   },
   "candidate_rules": [
@@ -154,5 +195,6 @@
     "Treat every cross-source overlap as a candidate pending authoritative data-dictionary confirmation and record-level review.",
     "Input exports must be obtained only after source-specific access and rights review.",
     "The tool is offline and must not make network requests."
-  ]
+  ],
+  "metadata_reviewed_on": "2026-12-15"
 }
