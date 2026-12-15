@@ -3,7 +3,7 @@
 **Date:** 2026-12-15  
 **Repository:** https://github.com/ZQM-Computing/zqm-observatory.git  
 **Local path:** d:\zqm-computing\zqm-observatory  
-**Active branch:** developing/permit-intelligence (local HEAD, ahead 9, not pushed);  
+**Active branch:** developing/permit-intelligence (local HEAD, ahead 12, not pushed);  
 **main:** 0f208fd (PR #107, merged 2026-12-15T16:53:58Z)  
 **Scope:** All Observatory capability groups, including SIGINT (now in scope)
 
@@ -43,17 +43,18 @@ However, the repository is not a production system. It is a Stage 0 / working pr
   insertions, 8 deletions). Local `main` was fast-forwarded to it during this
   review.
 - `origin/developing/permit-intelligence` is `36611f6`. The active local
-  branch is local HEAD, ahead 9 (`359c3db`, `182e96f`, `b981dce`, `96bb7d2`,
-  `e11a7f4`, `dbcfdad`, `75738fe`, `7495f36`, `73d55b6`) and not pushed.
+  branch is local HEAD, ahead 11 (`359c3db`, `182e96f`, `b981dce`, `96bb7d2`,
+  `e11a7f4`, `dbcfdad`, `75738fe`, `7495f36`, `73d55b6`, `7240db3`, and this
+  summary refresh) and not pushed.
 - `main` is 0 commits behind `origin/main` and 0 ahead after the fast-forward.
-- `developing/permit-intelligence` is 0 commits behind but 9 ahead of
+- `developing/permit-intelligence` is 0 commits behind but 12 ahead of
   `origin/developing/permit-intelligence`.
 - `main` and the active branch differ by PR #104's 100-file publication, PR
   #105's 42-file backfill, PR #106's 1-file regression test, PR #107's
-  10-file snapshot-history update, and the 10 active-only commits; they are
+  10-file snapshot-history update, and the 12 active-only commits; they are
   not the same line.
-- No stashes exist. The working tree is clean of modifications and has 96
-  untracked files: 70 log-ish and 26 non-log. Non-log untracked paths:
+- No stashes exist. The working tree has 98 untracked files: 71 log-ish and
+  27 non-log, plus local edits to this summary. Non-log untracked paths:
   `authorities/registry.yaml`, `config/planned-sources.yaml`,
   `config/source-rights.json.bak`, `data/permit_history.db`,
   `docs/canonical-architecture-service-contracts.md`,
@@ -65,6 +66,7 @@ However, the repository is not a production system. It is a Stage 0 / working pr
   `observatory_adapter/self_test.py`, `observatory_adapter/sjrwmd_arcgis.py`,
   `permit-intelligence/data/permit_history.db`,
   `permit-intelligence/src/data/permit_intel.db`,
+  `permit-intelligence/src/permit_intel/doc_index_sweep.py`,
   `permit-intelligence/src/permit_intel/repair_swfwmd.py`,
   `requirements-manifest.txt`, `scripts/generate_source_registry.py`, and
   the eight `sources/inventory/*.yaml` files.
@@ -340,7 +342,7 @@ Individual names, emails, phones, addresses of private citizens: **out of scope*
 
 ## 9. Latest Local Work — Document Reference Modes (2026-12-15)
 
-Commit `359c3db` on local `developing/permit-intelligence` was ahead 1 at that point, not pushed. Current local HEAD is `73d55b6`, ahead 9 and not pushed.
+Commit `359c3db` on local `developing/permit-intelligence` was ahead 1 at that point, not pushed. Current local HEAD is `7240db3` plus this summary refresh, ahead 12 and not pushed.
 
 - Added `documents.source_document_id` and `documents.reference_mode`
   (`live_direct` / `local_copy` / `unknown`).
@@ -401,7 +403,7 @@ monitor/ingest loop, not a production scheduler.
 ### Test status
 
 - Permit Intelligence suite on `developing/permit-intelligence`
-  (commit `182e96f`): **280 tests, 4.133s, OK**. At the current HEAD
+  (commit `182e96f`): **280 tests, 4.133s, OK**. At prior HEAD
   `73d55b6`, the full suite on `origin/main` (`0f208fd`) is **14 failed,
   520 passed, 33 skipped, 70 subtests**; all 14 failures are environmental:
   7 symlink/permission, 6 `ModuleNotFoundError: geopandas`, 1 HTTP 503. The
@@ -443,9 +445,9 @@ This section records the state at 15:25Z; §12 supersedes the PR #93 and
   PR is needed for it.
 - PR #93 is CLOSED as superseded; its blueprint and service inventory are
   byte-identical to `origin/main` (diff exit 0). No rebase is needed.
-- Local `developing/permit-intelligence` HEAD is local (ahead 9, not
+- Local `developing/permit-intelligence` HEAD is local (ahead 12, not
   pushed); local `main` has been fast-forwarded to `0f208fd` and the
-  summary was committed at `dbcfdad` (current HEAD `73d55b6`). §12 supersedes
+  summary was committed at `7240db3` plus this refresh. §12 supersedes
   the `c4aa4d0`, `93fae33`, and `019853f` facts above.
 - Critical follow-ups: (a) complete: PR #106 is merged and the validator
   hardening is in PR #105; (b) resolve the rights status of the
