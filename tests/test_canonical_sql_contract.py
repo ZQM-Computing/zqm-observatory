@@ -8,7 +8,7 @@ SQL = (ROOT / "sql" / "canonical-regulatory-model.postgis.sql").read_text(encodi
 class CanonicalSqlContractTests(unittest.TestCase):
     def test_five_core_entities_and_relationship_edges_exist(self):
         for table in ("authorities", "sources", "regulatory_cases", "regulatory_records", "regulatory_events", "record_relationships"):
-            self.assertRegex(SQL, rf"CREATE TABLE IF NOT EXISTS observatory\\.{table}\\b")
+            self.assertIn(f"CREATE TABLE IF NOT EXISTS observatory.{table}", SQL)
 
     def test_native_and_derived_geometries_are_separate(self):
         self.assertIn("native_geom geometry(Geometry)", SQL)
@@ -26,7 +26,12 @@ class CanonicalSqlContractTests(unittest.TestCase):
         self.assertIn("UNIQUE (authority_id, native_case_id)", SQL)
         self.assertIn("UNIQUE (source_id, native_record_id, record_type)", SQL)
         self.assertIn("UNIQUE (record_uid, event_type, occurred_at, sequence_no)", SQL)
-        self.assertNotRegex(SQL, r"UNIQUE\\s*\\([^)]*(?:geom|geometry)[^)]*\\)")
+        self.assertNotIn("UNIQUE (native_geom", SQL)
+        self.assertNotIn("UNIQUE (geom_4326", SQL)
 
     def test_spatial_overlap_cannot_verify_identity(self):
         self.assertIn("assertion_method <> 'spatial_intersection_only' OR review_status <> 'verified'", SQL)
+
+
+if __name__ == "__main__":
+    unittest.main()
