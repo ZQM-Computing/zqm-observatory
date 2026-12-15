@@ -87,6 +87,8 @@ def validate_authorization(source, now=None):
         return False, "feature queries are not authorized for this source"
     if source.get("raw_storage_authorized") is not True:
         return False, "private raw-record storage is not authorized for this source"
+    if source.get("personal_data_handling_authorized") is not True:
+        return False, "handling of personal and precise-location fields is not authorized for this source"
     if not isinstance(source.get("authorization_reference"), str) or not source["authorization_reference"].strip():
         return False, "authorization reference is missing"
     if not isinstance(source.get("approved_by"), str) or not source["approved_by"].strip():
@@ -166,11 +168,14 @@ def metadata_facts(payload, layer_id):
     advanced = advanced if isinstance(advanced, dict) else {}
     editing = payload.get("editingInfo")
     editing = editing if isinstance(editing, dict) else {}
-    oid = payload.get("objectIdField") or payload.get("objectIdFieldName")
-    max_records = payload.get("maxRecordCount")
     names = {item.get("name") for item in fields if isinstance(item, dict)}
+    oid = payload.get("objectIdField") or payload.get("objectIdFieldName")
     if not isinstance(oid, str) or oid not in names:
-        raise ValueError("object ID field is missing from live field schema")
+        oid_fields = [item.get("name") for item in fields if isinstance(item, dict) and item.get("type") == "esriFieldTypeOID"]
+        oid = oid_fields[0] if len(oid_fields) == 1 else None
+    max_records = payload.get("maxRecordCount")
+    if not isinstance(oid, str) or oid not in names:
+        raise ValueError("object ID field is missing or ambiguous in live field schema")
     if not isinstance(max_records, int) or max_records < 1:
         raise ValueError("invalid live maxRecordCount")
     if advanced.get("supportsPagination") is not True:
@@ -245,8 +250,8 @@ def collect(source, private_root, run_id, resume=False, opener=None, max_records
         object_ids = ids_payload.get("objectIds")
         if not isinstance(object_ids, list) or any(value is None for value in object_ids):
             raise ValueError("ArcGIS did not return a valid objectIds array")
-        if ids_payload.get("exceededTransferLimit") is True:
-            raise ValueError("object ID response exceeded transfer limit")
+        if ids_payload.get("exceededTransferLimit") is True or len(object_ids) >= 1_000_000:
+            raise ValueError("object ID response may be truncated by the ArcGIS one-million-ID ceiling; refusing completeness claim")
         if len(object_ids) != len(set(object_ids)):
             raise ValueError("object ID snapshot contains duplicates")
         object_ids = sorted(object_ids, key=lambda value: (isinstance(value, str), str(value)))
@@ -300,7 +305,8 @@ def collect(source, private_root, run_id, resume=False, opener=None, max_records
         write_json(run_dir / "manifest.json", manifest)
     final_metadata, final_raw = request_json(url + "?f=pjson", opener)
     final_facts = metadata_facts(final_metadata, source["layer_id"])
-    changed = final_facts.get("data_last_edit_date_ms") != facts.get("data_last_edit_date_ms")
+    timestamp_available = facts.get("data_last_edit_date_ms") is not None
+    changed = (not timestamp_available) or final_facts.get("data_last_edit_date_ms") != facts.get("data_last_edit_date_ms")
     expected = len(object_ids)
     captured = sum(item["returned_records"] for item in manifest.get("pages", []))
     capped = max_records is not None and max_records < manifest.get("object_id_count", 0)
@@ -309,6 +315,7 @@ def collect(source, private_root, run_id, resume=False, opener=None, max_records
         "finished_at_utc": utc_now(), "final_metadata_sha256": sha256(final_raw),
         "final_data_last_edit_date_ms": final_facts.get("data_last_edit_date_ms"),
         "source_data_changed_during_capture": changed,
+        "source_change_check_available": timestamp_available,
         "pagination_complete": complete, "status": "complete" if complete else "partial_or_source_changed",
         "records_captured": captured, "expected_records": expected,
         "partial_reason": None if complete else ("source data changed during capture" if changed else "record cap or incomplete page coverage"),
