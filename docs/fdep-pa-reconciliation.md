@@ -38,6 +38,36 @@ python scripts/reconcile_fdep_pa.py \
   --manifest /path/to/private-extraction-manifest.json
 ```
 
+Example manifest shape (replace counts, timestamps, query parameters, and metadata hashes with values from the actual authorized extraction; this example is not evidence of a real extraction):
+
+```json
+{
+  "schema_version": 1,
+  "sources": {
+    "fdep-mapdirect-pa-statewide-layer": {
+      "retrieved_at_utc": "2026-12-15T12:00:00Z",
+      "service_metadata_url": "https://ca.dep.state.fl.us/arcgis/rest/services/Map_Direct/Program_Support/MapServer/19",
+      "service_metadata_retrieved_at_utc": "2026-12-15T11:50:00Z",
+      "service_metadata_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "query_parameters": {"where": "1=1", "outFields": "*", "returnGeometry": "false"},
+      "returned_record_count": 0,
+      "pagination_complete": false,
+      "errors": []
+    },
+    "fdep-open-data-erp-pa-layer": {
+      "retrieved_at_utc": "2026-12-15T12:05:00Z",
+      "service_metadata_url": "https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/3",
+      "service_metadata_retrieved_at_utc": "2026-12-15T11:55:00Z",
+      "service_metadata_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "query_parameters": {"where": "1=1", "outFields": "*", "returnGeometry": "false"},
+      "returned_record_count": 0,
+      "pagination_complete": false,
+      "errors": []
+    }
+  }
+}
+```
+
 It makes no network requests. It emits record counts, null rates, distinct counts, duplicate excess, date ranges, non-personal program distributions, and candidate key overlap. It does not emit raw attribute values.
 
 When an extraction manifest is supplied, it checks that each source records retrieval time, service-metadata URL and SHA-256 fingerprint, query parameters, returned record count, pagination completion, and extraction errors. Query-parameter values are not copied into the report; only a SHA-256 digest is included. A manifest is marked consistent only when its returned count matches the supplied file, its declared pagination flag is true, and its error list is empty. This is not independent verification that the source server returned every record. Without a manifest, provenance status is explicitly `not_provided`.
