@@ -68,7 +68,7 @@ class PermitReadStore:
                 return {
                     "total_records": int(row["total"] or 0),
                     "demo_only_records": int(row["demo_only"] or 0),
-                    "non_demo_only_records": int(row["live_only"] or 0),
+                    "non_demo_only_records": int(row["non_demo_only"] or 0),
                     "mixed_demo_and_non_demo_records": int(row["mixed"] or 0),
                     "provenance_unknown_records": int(row["unknown"] or 0),
                     "agency_count": int(row["agencies"] or 0),
