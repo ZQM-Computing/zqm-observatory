@@ -87,6 +87,22 @@ The Suwannee River WMD publishes a separate public ERP FeatureServer from its SD
 
 Sources: [SRWMD ERP FeatureServer](https://gis.srwmd.state.fl.us/arcgis/rest/services/RMGIS/RM_Permits_ERP/FeatureServer), [SRWMD layer metadata](https://gis.srwmd.state.fl.us/arcgis/rest/services/RMGIS/RM_Permits_ERP/FeatureServer/layers), [SJRWMD ERP layer metadata](https://services.arcgis.com/s8wtJX9suxFen6TA/ArcGIS/rest/services/Environmental_Resource_Permit_ERP/FeatureServer/0).
 
+### DEP OpenData ERP layers — broader than the FWPP mirror
+
+A second official DEP ArcGIS service, `OpenData/ERP/MapServer`, exposes three materially different layers:
+
+| Layer | Published scope | Why it matters | Known boundary |
+| --- | --- | --- | --- |
+| 0 — ERP SPGP (2012-present) | ERP/Beaches and Coastal Systems projects eligible for State Programmatic General Permit | Joint state/federal authorization is represented in a statewide spatial layer. | Only SPGP-eligible projects; ineligible/denied projects require separate Corps applications. |
+| 1 — ERP issued (2007-present) | DEP PA permits issued for ERP and Beaches and Coastal Systems | A historical issued-permit slice beyond a currently permitted-only view. | Excludes DE, EE, ME, FD-07; does not establish pending, exempt, denied, withdrawn, amendment, compliance or enforcement coverage. |
+| 3 — ERP from PA | Statewide PA records filtered to ERP and Beaches and Coastal Systems programs | Application-processing dates/status and location fields can support lifecycle reconciliation. | Program-filtered PA layer; not all DEP programs or all permit lifecycle/document records. |
+
+This materially changes the source plan: compare these three DEP layers with FWPP Pending/Currently Permitted, EDMS/Nexus, and WMD sources as separate representations of different lifecycle stages and scopes. Do not union them naively: overlapping records may represent the same application/project at different lifecycle stages, and SPGP projects may be jointly authorized by DEP and USACE. Preserve source-layer identity and cross-authority relationships.
+
+The PA layer exposes APP_NO, SITE_ID, PROJ_NO, PP_PROJECT_ID, received/begin/due/end dates, inspection status, office/district, county and location fields. The issued-permit layer exposes permit/application IDs, permit status, action dates, and document-link metadata. A versioned field crosswalk is required before matching.
+
+Source: [DEP OpenData ERP MapServer layers](https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/layers).
+
 ### Reconciliation keys and rules
 
 1. Preserve the native authority, source-system ID, layer/table ID, native object ID, native permit/application IDs, sequence number, site ID, and raw source values.
