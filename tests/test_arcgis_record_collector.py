@@ -102,8 +102,16 @@ class ArcgisRecordCollectorTests(unittest.TestCase):
         pacer.wait()
         self.assertEqual(sleeps, [0.35])
 
-    def test_retry_after_supports_seconds_and_http_date(self):
+    def test_request_pacer_adapts_to_slow_source_responses(self):
+        pacer = RequestPacer(0.5)
+        pacer.observe(2.1)
+        self.assertEqual(pacer.interval_seconds, 1.0)
+        pacer.observe(2.2)
+        self.assertEqual(pacer.interval_seconds, 2.0)
+
+    def test_retry_after_supports_seconds_and_http_date_without_shortening(self):
         self.assertEqual(retry_after_seconds("12"), 12)
+        self.assertEqual(retry_after_seconds("120"), 120)
         self.assertIsNotNone(retry_after_seconds("Wed, 21 Oct 2037 07:28:00 GMT"))
         self.assertIsNone(retry_after_seconds("not-a-date"))
 
