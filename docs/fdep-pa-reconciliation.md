@@ -1,0 +1,64 @@
+# DEP PA candidate reconciliation harness
+
+## Purpose
+
+This is an **offline, candidate-only** comparison of two DEP ArcGIS representations:
+
+- MapDirect Program Support, layer 19: statewide coverage of Permit Application Tracking System/PA.
+- OpenData/ERP, layer 3: PA records filtered to Environmental Resource Permitting and Beaches and Coastal Systems.
+
+The sources are not interchangeable. The statewide layer is described as statewide PA coverage; the ERP layer is explicitly program-filtered. Neither is a complete issued-permit, exempt-activity, document, inspection, compliance, or enforcement history.
+
+## Current field-level identity hypotheses
+
+| Concept | MapDirect PA layer 19 | OpenData ERP PA layer 3 | Treatment |
+| --- | --- | --- | --- |
+| Application/permit number | `APP_PER_NO` | `APP_NO` | Candidate overlap only; semantics not confirmed |
+| Site | `AK_SITE` | `SITE_ID` | Candidate overlap only; semantics not confirmed |
+| Project number | `PROJ_NO` | `PROJ_NO` | Candidate overlap only; same name does not prove same namespace |
+| Project PK | `PK_PROJECT` | No confirmed counterpart | Do not match to `PP_PROJECT_ID` without a data dictionary |
+| Site + project | `AK_SITE + PROJ_NO` | `SITE_ID + PROJ_NO` | Candidate only; never auto-merge |
+
+The layer metadata also exposes different date semantics. MapDirect has `AP_RCVD_DT` and `ISS_DATE`; the ERP PA layer has `RCVD_DATE` and `ACT_DATE`. Do not equate `ISS_DATE` with `ACT_DATE` without source documentation. Shared `EXPIR_DATE` and `COMP_DATE` names are also only candidate correspondences until their definitions are confirmed.
+
+## Execution
+
+The harness accepts local JSON (ArcGIS `features[].attributes`, GeoJSON `features[].properties`, a `records` array, or a plain record array) and CSV exports.
+
+```bash
+python scripts/reconcile_fdep_pa.py \
+  --statewide-pa /path/to/authorized-mapdirect-pa-export.json \
+  --erp-pa /path/to/authorized-erp-pa-export.json \
+  --output build/fdep-pa-reconciliation/report.json
+```
+
+It makes no network requests. It emits record counts, null rates, distinct counts, duplicate excess, date ranges, non-personal program distributions, and candidate key overlap. It does not emit raw attribute values.
+
+## Interpretation
+
+- **Unique on both sides** means one normalized key occurs once in each supplied export. It is still a candidate, not a verified identity.
+- **Ambiguous overlap** means a key occurs on both sides but is duplicated on at least one side.
+- Normalization is limited to trimming surrounding whitespace and case-folding. Punctuation and leading zeros are preserved.
+- Party names, company, job title, address, usernames, comments, and geometry are not identity keys.
+- No records are merged, deduplicated, written back, or published.
+- Counts and distributions apply only to the input exports and extraction windows.
+
+## Rights and data handling gate
+
+The source registry currently records unknown operation-specific rights. Do not acquire exports or run this harness against agency records until source-specific access and rights review authorizes the intended acquisition and handling. Keep any authorized exports outside the repository, restrict access, and avoid attaching raw exports to pull requests or CI.
+
+## Acceptance criteria before a real parity exercise
+
+1. Obtain authoritative data dictionaries for both layers, including identifier namespace, lifecycle, nullability, and update semantics.
+2. Confirm written source-use conditions for the intended acquisition, storage, analysis, display, and redistribution operations.
+3. Define a controlled, access-restricted sample design across program, status, year, district/county, and document availability.
+4. Record extraction timestamp, query/filter parameters, returned counts, pagination completion, errors, and source metadata version.
+5. Review candidate overlaps and mismatches with source-owner guidance before approving any identity mapping.
+6. Expand to PA versus issued permits, EDMS/document references, and lifecycle events only after entity semantics are established.
+
+## Source metadata
+
+- [DEP MapDirect Program Support layer metadata](https://ca.dep.state.fl.us/arcgis/rest/services/Map_Direct/Program_Support/MapServer/layers)
+- [DEP OpenData ERP layer 3 metadata](https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/3)
+
+Metadata was inspected on 2026-12-15. No permit records were retrieved for this implementation.
