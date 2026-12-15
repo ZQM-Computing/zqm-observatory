@@ -77,6 +77,14 @@ class FloridaAuthorityRegistryTests(unittest.TestCase):
             self.assertEqual(source["parity"], "not_measured")
             self.assertTrue(all(value == "unknown" for value in source["operation_rights"].values()))
 
+    def test_ostds_marion_assignment_is_reconciled_to_dep(self):
+        authorities = {item["id"]: item for item in self.registry["authorities"]}
+        sources = {item["id"]: item for item in self.registry["source_systems"]}
+        self.assertIn("Marion", authorities["fdep"]["notes"])
+        self.assertIn("17", sources["fdep-ostds-phase1"]["limitations"][0])
+        self.assertIn("Marion", sources["fdoH-ostds-county-health-departments"]["limitations"][1])
+        self.assertIn("Marion", sources["fdep-ostds-phase1"]["evidence_urls"][-1])
+
     def test_duplicate_source_id_is_rejected(self):
         data = copy.deepcopy(self.registry)
         data["source_systems"].append(copy.deepcopy(data["source_systems"][0]))
