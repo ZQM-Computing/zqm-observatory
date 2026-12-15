@@ -28,7 +28,6 @@ and `PERMIT_INTEL_DB` to the existing Permit Intelligence SQLite database path.
 Do not enable this on a public-facing instance: the service currently uses one
 shared bearer token and does not provide per-user or per-record authorization.
 
-
 ```sh
 .venv/bin/python server.py
 ```
