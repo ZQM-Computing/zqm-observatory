@@ -465,4 +465,14 @@ This section records the state at 15:25Z; §12 supersedes the PR #93 and
 - No live collection, adapter activation, production deployment, or public
   data publication was performed.
 
+## 13. Snapshot History Rights Record — 2026-12-15
+
+- PR #107 ("Document snapshot history scope and record source rights") merged at 2026-12-15 as `0f208fd`; `origin/main` is now `0f208fd`.
+- Added `docs/snapshot-history-publication-2026-12-15.md`, recording the owner decision: snapshots are not for public consumption but may be made available for documenting the history of development of the platform.
+- Updated the root and dated snapshot manifests, snapshot records, STAC catalogs, change feeds, and intel digests with `publication_scope: platform-development-history-documentation-only`, `public_consumption: false`, `redistribution_allowed: false`, `documentation_use: true`, and a revised license note retaining `license: UNDECIDED`.
+- Added `zqm-observatory-snapshot-history` (`APPROVED_WITH_CONDITIONS`) to `config/source-rights.json`: documentation display permitted; raw/derived redistribution, automated capture, transformation, and spatial join prohibited; no license granted.
+- Extended `tests/test_validate_source_rights.py` so the single documented-only exception is explicit and fail-closed.
+- Verification on `origin/main`: `validate_source_rights.py` passes with 40 source decisions; `validate_florida_authority_registry.py` passes; targeted source-rights suite 19/19; PR #107 CI green (product-structure, markdownlint, link check, CodeRabbit) and mergeable CLEAN.
+- Still `UNDECIDED` as a license: this record is a documentation scope, not a license grant and not a public-data publication. No live collection, adapter activation, deployment, or public data publication was performed.
+
 **End of master summary.** This document should be treated as a living draft; update it after Phase A remediation and before beginning Phase B SIGINT implementation.
