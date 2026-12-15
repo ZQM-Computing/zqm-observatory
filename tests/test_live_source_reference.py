@@ -24,6 +24,11 @@ class LiveSourceReferenceTests(unittest.TestCase):
         ]:
             self.assertIsNotNone(validate_source(source)[1])
 
+
+    def test_count_queries_remain_blocked_without_source_specific_permission(self):
+        config = json.loads((ROOT / "config/live-florida-source-reference.json").read_text(encoding="utf-8"))
+        self.assertTrue(all(item["aggregate_count_query_allowed"] is False for item in config["sources"]))
+
     def test_summarizes_metadata_and_arcgis_millisecond_timestamp(self):
         payload = {"id":19,"name":"PA","description":"Statewide PA layer","type":"Feature Layer",
             "geometryType":"esriGeometryPoint","extent":{"spatialReference":{"wkid":102967,"latestWkid":6439}},
@@ -63,6 +68,7 @@ class LiveSourceReferenceTests(unittest.TestCase):
                 self.calls += 1
                 if self.calls == 1: return Response()
                 raise OSError("count endpoint unavailable")
+        source["aggregate_count_query_allowed"] = True
         result = capture_source(source, include_counts=True, opener=Opener())
         self.assertEqual(result["status"], "OK")
         self.assertEqual(result["count_status"], "ERROR")
