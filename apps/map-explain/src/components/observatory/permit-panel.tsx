@@ -144,6 +144,14 @@ export function PermitPanel({
   const [status, setStatus] = useState("");
   const [loaded, setLoaded] = useState(false);
 
+  function resetResults() {
+    setLoaded(false);
+    setItems([]);
+    setTotal(0);
+    setNextOffset(0);
+    setSummary(null);
+  }
+
   function fetchPage(offset: number) {
     const params = new URLSearchParams({ limit: "50", offset: String(offset) });
     if (q.trim()) params.set("q", q.trim());
@@ -196,21 +204,21 @@ export function PermitPanel({
           type="password"
           autoComplete="off"
           value={token}
-          onChange={(event) => setToken(event.target.value)}
+          onChange={(event) => { setToken(event.target.value); resetResults(); }}
         />
       </Field>
       <div className="field-grid">
         <Field label="Permit number or title">
-          <input value={q} maxLength={120} onChange={(event) => setQ(event.target.value)} />
+          <input value={q} maxLength={120} onChange={(event) => { setQ(event.target.value); resetResults(); }} />
         </Field>
         <Field label="Agency">
-          <input value={agency} maxLength={120} onChange={(event) => setAgency(event.target.value)} />
+          <input value={agency} maxLength={120} onChange={(event) => { setAgency(event.target.value); resetResults(); }} />
         </Field>
         <Field label="County">
-          <input value={county} maxLength={120} onChange={(event) => setCounty(event.target.value)} />
+          <input value={county} maxLength={120} onChange={(event) => { setCounty(event.target.value); resetResults(); }} />
         </Field>
         <Field label="Status">
-          <input value={status} maxLength={120} onChange={(event) => setStatus(event.target.value)} />
+          <input value={status} maxLength={120} onChange={(event) => { setStatus(event.target.value); resetResults(); }} />
         </Field>
       </div>
       <button className="primary" disabled={busy} onClick={load}>
