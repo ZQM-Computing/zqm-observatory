@@ -39,6 +39,24 @@ class SourceRightsValidatorTests(unittest.TestCase):
                     self.assertTrue(any("INTERNAL_ONLY requires at least one explicitly permitted non-public use"
                                         in error for error in validate_document(document)))
 
+    def test_unreviewed_blocked_source_can_omit_reviewer_and_review_date(self):
+        document = copy.deepcopy(REGISTER)
+        source = document["sources"][-1]
+        source["decision"] = "BLOCKED_PENDING_REVIEW"
+        source["reviewer"] = None
+        source["reviewed_at"] = None
+        source["metadata_review_only"] = True
+        source["rights_assessment"]["legal_review"]["status"] = "not_reviewed"
+        self.assertEqual(validate_document(document), [])
+
+    def test_approved_source_cannot_omit_review_metadata(self):
+        document = copy.deepcopy(REGISTER)
+        source = document["sources"][0]
+        source["decision"] = "APPROVED"
+        source["reviewer"] = None
+        source["reviewed_at"] = None
+        self.assertTrue(any("null reviewer/reviewed_at is allowed only" in error for error in validate_document(document)))
+
     def test_cli_rejects_duplicate_json_keys(self):
         with tempfile.TemporaryDirectory() as temporary:
             path = Path(temporary) / "source-rights.json"
