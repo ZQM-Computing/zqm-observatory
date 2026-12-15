@@ -206,5 +206,14 @@ class FloridaAuthorityRegistryTests(unittest.TestCase):
         self.assertTrue(any("published in 2016" in item for item in sources["fdep-open-data-erp-delegation-areas-layer"]["limitations"]))
 
 
+    def test_unhashable_state_values_are_rejected_and_summary_remains_safe(self):
+        data = copy.deepcopy(self.registry)
+        data["source_systems"][0]["integration"] = ["not", "a", "state"]
+        errors = validate_registry(data)
+        self.assertTrue(any("invalid integration state" in error for error in errors))
+        summary = coverage_summary(data)
+        self.assertEqual(summary["integration_states"]["<invalid>"], 1)
+
+
 if __name__ == "__main__":
     unittest.main()
