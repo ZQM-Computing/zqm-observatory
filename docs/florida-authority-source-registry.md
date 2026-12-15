@@ -60,6 +60,7 @@ Every source system carries independent dimensions:
 - **Coverage:** partial, unknown, not assessed, or not applicable.
 - **Parity:** sample metadata verified, not measured, or not applicable.
 - **Documents:** metadata only, blocked, not tested, partial, or not assessed.
+- **Freshness:** not measured, unknown, current as of a source date, stale, or not applicable. A successful historical test is not evidence of current freshness.
 - **Rights:** independent operation decisions for automated capture, transformation, public display, raw redistribution, and derived redistribution.
 
 The validator intentionally rejects any non-unknown source operation-rights decision in this initial inventory. Record-level/source-item rights must be assessed in the existing `config/source-rights.json` workflow before an operation is enabled. Public-record status and an accessible search portal do not automatically authorize automated capture or redistribution.
