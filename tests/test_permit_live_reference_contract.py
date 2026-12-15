@@ -19,7 +19,7 @@ class PermitLiveReferenceContractTests(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
         self.assertGreaterEqual(len(sources), 6)
         self.assertTrue(all(source["authority_id"] for source in sources))
-        self.assertTrue(all(source["service_url"].startswith("https://") or source["portal_url"].startswith("https://") for source in sources))
+        self.assertTrue(all((source.get("service_url") or source.get("portal_url") or "").startswith("https://") for source in sources))
 
     def test_collection_and_redistribution_remain_disabled_by_default(self):
         policy = self.catalog["default_policy"]
