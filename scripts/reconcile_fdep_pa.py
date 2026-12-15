@@ -370,7 +370,7 @@ def reconcile(
                 "record_count": len(erp),
                 "field_profile": field_profile(erp, right_source["profile_fields"]),
                 "date_profile": date_profiles(erp, right_source["date_fields"]),
-                "category_distribution": category_profiles(erp, right_source["category_fields"]),
+                "category_profile": category_profiles(erp, right_source["category_fields"]),
             },
         },
         "candidate_reconciliation": candidates,
