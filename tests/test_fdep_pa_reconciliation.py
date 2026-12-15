@@ -16,6 +16,7 @@ from reconcile_fdep_pa import (  # noqa: E402
     load_records,
     reconcile,
     validate_config_object,
+    validate_extract_manifest,
 )
 
 
@@ -98,6 +99,76 @@ class FdepPaReconciliationTests(unittest.TestCase):
         self.assertEqual(app["right_unmatched_distinct_keys"], 1)
         self.assertEqual(app["left_unmatched_records"], 0)
         self.assertEqual(app["right_unmatched_records"], 1)
+
+    def test_missing_extract_manifest_is_explicitly_unverified(self):
+        report = reconcile(self.left, self.right)
+        self.assertEqual(report["extract_manifest"]["status"], "not_provided")
+
+    def test_complete_extract_manifest_records_hashes_and_counts_without_query_values(self):
+        manifest = {
+            "schema_version": 1,
+            "sources": {
+                STATEWIDE_SOURCE: {
+                    "retrieved_at_utc": "2026-12-15T00:00:00Z",
+                    "service_metadata_url": "https://example.invalid/statewide/layers",
+                    "service_metadata_retrieved_at_utc": "2026-12-14T00:00:00Z",
+                    "service_metadata_sha256": "a" * 64,
+                    "query_parameters": {"where": "PROGRAM = 'ERP'", "outFields": "*"},
+                    "returned_record_count": 4,
+                    "pagination_complete": True,
+                    "errors": [],
+                },
+                ERP_SOURCE: {
+                    "retrieved_at_utc": "2026-12-15T00:00:00Z",
+                    "service_metadata_url": "https://example.invalid/erp/layers",
+                    "service_metadata_retrieved_at_utc": "2026-12-14T00:00:00Z",
+                    "service_metadata_sha256": "b" * 64,
+                    "query_parameters": {"where": "1=1", "outFields": "*"},
+                    "returned_record_count": 5,
+                    "pagination_complete": True,
+                    "errors": [],
+                },
+            },
+        }
+        report = reconcile(self.left, self.right, extract_manifest=manifest)
+        self.assertEqual(report["extract_manifest"]["status"], "complete")
+        self.assertTrue(report["extract_manifest"]["sources"][STATEWIDE_SOURCE]["record_count_matches"])
+        self.assertNotIn("PROGRAM = 'ERP'", json.dumps(report))
+        self.assertEqual(report["extract_manifest"]["sources"][STATEWIDE_SOURCE]["query_parameters_sha256"], __import__("hashlib").sha256(json.dumps(manifest["sources"][STATEWIDE_SOURCE]["query_parameters"], sort_keys=True, separators=(",", ":")).encode()).hexdigest())
+
+    def test_incomplete_or_count_mismatched_extract_manifest_is_not_complete(self):
+        manifest = {
+            "schema_version": 1,
+            "sources": {},
+        }
+        for source_id, count in ((STATEWIDE_SOURCE, 4), (ERP_SOURCE, 5)):
+            manifest["sources"][source_id] = {
+                "retrieved_at_utc": "2026-12-15T00:00:00Z",
+                "service_metadata_url": "https://example.invalid/layers",
+                "service_metadata_retrieved_at_utc": "2026-12-14T00:00:00Z",
+                "service_metadata_sha256": "c" * 64,
+                "query_parameters": {},
+                "returned_record_count": count + (1 if source_id == ERP_SOURCE else 0),
+                "pagination_complete": source_id == STATEWIDE_SOURCE,
+                "errors": ["page timeout"] if source_id == ERP_SOURCE else [],
+            }
+        result = validate_extract_manifest(manifest, 4, 5)
+        self.assertEqual(result["status"], "partial_or_inconsistent")
+        self.assertEqual(result["sources"][ERP_SOURCE]["error_count"], 1)
+        self.assertFalse(result["sources"][ERP_SOURCE]["record_count_matches"])
+
+    def test_extract_manifest_requires_metadata_fingerprint(self):
+        item = {
+            "retrieved_at_utc": "2026-12-15T00:00:00Z",
+            "service_metadata_url": "https://example.invalid/layers",
+            "service_metadata_retrieved_at_utc": "2026-12-14T00:00:00Z",
+            "query_parameters": {},
+            "returned_record_count": 0,
+            "pagination_complete": True,
+            "errors": [],
+        }
+        with self.assertRaisesRegex(ValueError, "service_metadata_sha256"):
+            validate_extract_manifest({"schema_version": 1, "sources": {STATEWIDE_SOURCE: item}}, 0, 0)
 
     def test_punctuation_is_not_removed_during_identifier_normalization(self):
         from reconcile_fdep_pa import compare_candidate
