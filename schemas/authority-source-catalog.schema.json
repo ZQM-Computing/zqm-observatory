@@ -218,6 +218,35 @@
                 ]
               }
             }
+          },
+          "layer_names_claim": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "supports_pagination_claim": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "max_record_count_claim": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "claims_verification_status": {
+            "enum": [
+              "unverified_user_supplied",
+              "verified_official_metadata"
+            ]
           }
         }
       }
