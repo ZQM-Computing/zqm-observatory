@@ -183,6 +183,40 @@ def validate_manifest(data: object) -> list[str]:
             errors.append(f"{prefix}.extracted_text_ref must be null or non-empty")
         if doc.get("limitation") is not None and not isinstance(doc.get("limitation"), str):
             errors.append(f"{prefix}.limitation must be null or a string")
+        _validate_rights(doc.get("rights"), f"{prefix}.rights", errors)
+        doc_exemption = doc.get("exemption_review")
+        if not isinstance(doc_exemption, dict) or doc_exemption.get("status") not in {
+            "not_reviewed", "cleared", "exempt", "restricted", "needs_review"
+        }:
+            errors.append(f"{prefix}.exemption_review.status is invalid")
+        elif doc_exemption.get("status") == "cleared":
+            if not _is_date(doc_exemption.get("reviewed_at")) or not doc_exemption.get("evidence"):
+                errors.append(f"{prefix}.cleared exemption review requires reviewed_at and evidence")
+        if isinstance(doc_exemption, dict) and not isinstance(doc_exemption.get("evidence"), list):
+            errors.append(f"{prefix}.exemption_review.evidence must be an array")
+        doc_publication = doc.get("publication")
+        if not isinstance(doc_publication, dict) or doc_publication.get("eligibility") not in {
+            "eligible", "metadata_only", "blocked", "review_required"
+        }:
+            errors.append(f"{prefix}.publication.eligibility is invalid")
+        elif doc_publication["eligibility"] in {"eligible", "metadata_only"}:
+            doc_rights = doc.get("rights") if isinstance(doc.get("rights"), dict) else {}
+            doc_statuses = {
+                key: (doc_rights.get(key) or {}).get("status")
+                for key in RIGHTS_OPERATIONS if isinstance(doc_rights.get(key), dict)
+            }
+            if not isinstance(doc_exemption, dict) or doc_exemption.get("status") != "cleared":
+                errors.append(f"{prefix} publishable document requires cleared exemption review")
+            if doc_publication["eligibility"] == "eligible":
+                if doc.get("retrieval_status") != "retrieved" or not doc.get("bytes_stored"):
+                    errors.append(f"{prefix} eligible document requires retrieved original bytes")
+                if any(doc_statuses.get(key) != "permitted" for key in RIGHTS_OPERATIONS):
+                    errors.append(f"{prefix} eligible document requires all five rights operations permitted")
+            else:
+                if doc.get("retrieval_status") != "metadata_only" or doc.get("bytes_stored") or doc.get("extracted_text_ref") is not None:
+                    errors.append(f"{prefix} metadata_only document cannot expose bytes or extracted text")
+                if doc_statuses.get("automated_capture") != "permitted" or doc_statuses.get("public_display") != "permitted":
+                    errors.append(f"{prefix} metadata_only document requires permitted automated_capture and public_display")
 
     _validate_rights(record.get("rights"), "record.rights", errors)
 
