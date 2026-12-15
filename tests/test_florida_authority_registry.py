@@ -1,0 +1,58 @@
+from __future__ import annotations
+
+import copy
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from validate_florida_authority_registry import (  # noqa: E402
+    coverage_summary,
+    load_registry,
+    validate_registry,
+)
+
+
+class FloridaAuthorityRegistryTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.registry = load_registry()
+
+    def test_checked_in_registry_is_structurally_valid(self):
+        self.assertEqual(validate_registry(self.registry), [])
+
+    def test_registry_does_not_claim_statewide_completeness(self):
+        self.assertEqual(self.registry["scope"]["completeness_claim"], "none")
+        self.assertFalse(coverage_summary(self.registry)["statewide_completeness_claimed"])
+
+    def test_all_source_operations_remain_unknown(self):
+        for source in self.registry["source_systems"]:
+            self.assertEqual(source["rights_state"], "unknown")
+            self.assertTrue(all(value == "unknown" for value in source["operation_rights"].values()))
+
+    def test_duplicate_source_id_is_rejected(self):
+        data = copy.deepcopy(self.registry)
+        data["source_systems"].append(copy.deepcopy(data["source_systems"][0]))
+        self.assertTrue(any("source-system ids must be unique" in error for error in validate_registry(data)))
+
+    def test_unknown_authority_reference_is_rejected(self):
+        data = copy.deepcopy(self.registry)
+        data["source_systems"][0]["authority_id"] = "not-registered"
+        self.assertTrue(any("does not reference" in error for error in validate_registry(data)))
+
+    def test_rights_cannot_be_implicitly_approved(self):
+        data = copy.deepcopy(self.registry)
+        data["source_systems"][0]["operation_rights"]["raw_redistribution"] = "approved"
+        self.assertTrue(any("must remain unknown" in error for error in validate_registry(data)))
+
+    def test_coverage_summary_is_not_a_permit_count(self):
+        summary = coverage_summary(self.registry)
+        self.assertEqual(summary["authority_count"], len(self.registry["authorities"]))
+        self.assertEqual(summary["source_system_count"], len(self.registry["source_systems"]))
+        self.assertIn("not permit counts", summary["note"])
+
+
+if __name__ == "__main__":
+    unittest.main()
