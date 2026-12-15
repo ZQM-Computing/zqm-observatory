@@ -84,7 +84,7 @@ def validate_document(document: Any) -> list[str]:
             errors.append(f"{label}.id duplicates {source_id!r}")
         else:
             seen.add(source_id)
-        for field in ("title", "publisher", "intended_product", "reviewer"):
+        for field in ("title", "publisher", "intended_product"):
             if not isinstance(source[field], str) or not source[field].strip():
                 errors.append(f"{label}.{field} must be a non-empty string")
         valid_service_url = https_url(source["service_url"])
@@ -102,13 +102,21 @@ def validate_document(document: Any) -> list[str]:
                 errors.append(f"{label}.layer_id must be null for a non-layer service URL")
         if source["terms_url"] is not None and not https_url(source["terms_url"]):
             errors.append(f"{label}.terms_url must be null or a valid HTTPS URL")
-        if not iso_date(source["reviewed_at"]):
-            errors.append(f"{label}.reviewed_at must be an ISO date")
-
         decision = source["decision"]
         if not isinstance(decision, str) or decision not in DECISIONS:
             errors.append(f"{label}.decision is not an allowed decision")
             decision = None
+        reviewer = source["reviewer"]
+        reviewed_at = source["reviewed_at"]
+        legal_review_status = source.get("rights_assessment", {}).get("legal_review", {}).get("status")
+        if reviewer is None and reviewed_at is None:
+            if decision != "BLOCKED_PENDING_REVIEW" or source.get("metadata_review_only") is not True or legal_review_status != "not_reviewed":
+                errors.append(f"{label}: null reviewer/reviewed_at is allowed only for an unreviewed metadata-only blocked entry")
+        else:
+            if not isinstance(reviewer, str) or not reviewer.strip():
+                errors.append(f"{label}.reviewer must be a non-empty string")
+            if not iso_date(reviewed_at):
+                errors.append(f"{label}.reviewed_at must be an ISO date")
 
         uses = source["permitted_uses"]
         if not isinstance(uses, dict) or set(uses) != USES:
