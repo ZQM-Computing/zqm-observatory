@@ -17,7 +17,7 @@ The existing JSON registries remain the source-of-truth inventories. This DDL is
 
 Store `native_geom` with its original `native_srid`. Store `geom_4326` only as a derived representation, with transformation lineage and source geometry hash. Do not overwrite native geometry during reprojection. Every submitted or digitized feature has `legal_boundary_assertion = false`.
 
-Authority jurisdiction geometries are versioned external datasets referenced by the authority registry; record-level spatial features are not substitutes for official jurisdiction boundaries.
+Authority jurisdiction geometries and watershed/context layers have a dedicated versioned PostGIS store (`authority_jurisdiction_geometries`) with source ID, dataset ID, vintage, retrieval time, content hash, native CRS/geometry and derived EPSG:4326 geometry. A dataset may be linked to an authority or retained as non-authority spatial context (for example HUC watersheds). The schema does not itself declare any geometry legally controlling. Record-level spatial features are not substitutes for official jurisdiction boundaries.
 
 ## Rights and ingestion gate
 
