@@ -76,10 +76,10 @@ def validate_documents(catalog: object, authorities: object, rights: object) -> 
             errors.append(f"{label}.authority_id must reference a registered authority")
         if not https_url(source.get("source_url")):
             errors.append(f"{label}.source_url must be HTTPS")
-        if source.get("discovery_status") != "official_source_page_found":
-            errors.append(f"{label}.discovery_status must remain official_source_page_found until verified")
+        if source.get("discovery_status") not in {"official_source_page_found", "user_supplied_candidate_not_verified"}:
+            errors.append(f"{label}.discovery_status must distinguish official discovery from user-supplied candidates")
         if source.get("endpoint_status") not in {
-            "landing_page_only", "documented_or_visible_endpoint_not_runtime_tested", "endpoint_runtime_tested"
+            "landing_page_only", "documented_or_visible_endpoint_not_runtime_tested", "user_supplied_candidate_not_verified", "endpoint_runtime_tested"
         }:
             errors.append(f"{label}.endpoint_status is invalid")
         if source.get("rights_register_source_id") not in rights_ids:
