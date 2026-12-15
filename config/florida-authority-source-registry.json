@@ -87,7 +87,9 @@
         "state_404",
         "submerged_lands_authorizations",
         "water_quality_and_wastewater_authorizations",
-        "permit_compliance_and_enforcement"
+        "permit_compliance_and_enforcement",
+        "npdes_stormwater_permitting",
+        "onsite_sewage_treatment_and_disposal"
       ],
       "evidence_urls": [
         "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/environmental-resource-permitting",
@@ -95,7 +97,7 @@
         "https://floridadep.gov/central/central/content/public-records"
       ],
       "inventory_state": "verified",
-      "notes": "DEP administers statewide programs and coordinates ERP responsibilities with five WMDs and delegated local governments. Six DEP district offices process the activities assigned under current operating agreements."
+      "notes": "DEP administers statewide programs and coordinates ERP responsibilities with five WMDs and delegated local governments. Six DEP district offices process the activities assigned under current operating agreements. DEP also administers NPDES stormwater permitting and has assumed OSTDS permitting/inspection operations in a phased county transition; the exact current county roster must be reconciled from current DEP transfer records."
     },
     {
       "id": "nwfwmd",
@@ -248,6 +250,40 @@
       ],
       "inventory_state": "discovered",
       "notes": "Official jurisdiction page confirms Florida coverage. Public record/search interfaces, collection operations, and overlap with state 404/ERP records have not been inventoried or tested."
+    },
+    {
+      "id": "florida-department-of-health-county-health-departments",
+      "name": "Florida Department of Health — county health departments",
+      "authority_level": "state_local_health_department_network",
+      "jurisdiction": "OSTDS permitting and inspections remain with county health departments outside the counties transferred to DEP; exact current transfer roster requires reconciliation.",
+      "programs": [
+        "onsite_sewage_treatment_and_disposal"
+      ],
+      "evidence_urls": [
+        "https://www.floridahealth.gov/licensing-regulations/regulated-facilities/onsite-sewage-septic/",
+        "https://floridadep.gov/water/onsite-sewage/content/program-transfer",
+        "https://floridadep.gov/water/onsite-sewage/content/program-update-phase-i-transition"
+      ],
+      "inventory_state": "inventory_incomplete",
+      "notes": "DOH states county health departments continue OSTDS permitting/inspections outside transferred counties. DEP transition reporting also records Marion County coming online in July 2025, while the DOH summary page lists 16 Panhandle counties; reconcile current authority by county before assigning records."
+    },
+    {
+      "id": "florida-local-county-municipal-environmental-authorities",
+      "name": "Florida county and municipal environmental, stormwater, drainage, and floodplain authorities — inventory placeholder",
+      "authority_level": "local_county_municipal_network",
+      "jurisdiction": "Florida's 67 counties and municipal governments; exact issuing authority and local program scope must be determined per permit and jurisdiction.",
+      "programs": [
+        "local_stormwater_and_drainage_approvals",
+        "floodplain_development_permits",
+        "land_alteration_and_environmental_approvals",
+        "local_wastewater_and_septic_related_approvals"
+      ],
+      "evidence_urls": [
+        "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/submitting-erp",
+        "https://geodata.floridagio.gov/"
+      ],
+      "inventory_state": "inventory_incomplete",
+      "notes": "This is a discovery placeholder, not one agency or an exhaustive list. Local stormwater/floodplain/land-development permits and delegated ERP are distinct authorities; enumerate county and municipal programs and source systems individually."
     }
   ],
   "source_systems": [
@@ -261,7 +297,7 @@
       "name": "Florida Water Permitting Portal",
       "url": "https://flwaterpermits.com/",
       "discovery": "verified",
-      "access": "observed_public_interface",
+      "access": "not_tested",
       "integration": "not_started",
       "coverage": "partial",
       "parity": "not_measured",
@@ -295,7 +331,7 @@
       "name": "DEP EDMS / Nexus public records",
       "url": "https://floridadep.gov/central/central/content/public-records",
       "discovery": "verified",
-      "access": "observed_public_interface",
+      "access": "not_tested",
       "integration": "not_started",
       "coverage": "unknown",
       "parity": "not_measured",
@@ -328,7 +364,7 @@
       "name": "DEP Map Direct — Environmental Resource Permitting",
       "url": "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/finding-erp-permit-dep-internet",
       "discovery": "verified",
-      "access": "observed_public_interface",
+      "access": "not_tested",
       "integration": "not_started",
       "coverage": "unknown",
       "parity": "not_measured",
@@ -359,7 +395,7 @@
       "name": "DEP Business Portal / Permit Application Subscription Service",
       "url": "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/finding-erp-permit-dep-internet",
       "discovery": "verified",
-      "access": "observed_public_interface",
+      "access": "not_tested",
       "integration": "not_started",
       "coverage": "partial",
       "parity": "not_measured",
@@ -517,7 +553,7 @@
       "name": "SWFWMD Appian ePermitting — ERP",
       "url": "https://www.swfwmd.state.fl.us/permits",
       "discovery": "verified",
-      "access": "observed_public_interface",
+      "access": "not_tested",
       "integration": "built_dark",
       "coverage": "unknown",
       "parity": "not_measured",
@@ -683,6 +719,171 @@
       ],
       "limitations": [
         "Florida jurisdiction confirmed; record-search interface, notices, permit data, historic coverage, and source terms remain unassessed."
+      ],
+      "rights_state": "unknown",
+      "operation_rights": {
+        "automated_capture": "unknown",
+        "transformation": "unknown",
+        "public_display": "unknown",
+        "raw_redistribution": "unknown",
+        "derived_redistribution": "unknown"
+      },
+      "evidence_date": "2026-12-15"
+    },
+    {
+      "id": "fdep-npdes-stormwater-permits",
+      "authority_id": "fdep",
+      "programs": [
+        "npdes_stormwater_permitting"
+      ],
+      "name": "DEP NPDES stormwater permit lists and permit lookup",
+      "url": "https://floridadep.gov/water/stormwater/content/find-permit",
+      "discovery": "verified",
+      "access": "not_tested",
+      "integration": "not_started",
+      "coverage": "unknown",
+      "parity": "not_measured",
+      "documents": "not_tested",
+      "evidence_urls": [
+        "https://floridadep.gov/water/stormwater/content/find-permit",
+        "https://floridadep.gov/water/stormwater/content/municipal-separate-storm-sewer-systems-ms4"
+      ],
+      "limitations": [
+        "DEP identifies separate lists for construction, industrial, Phase I MS4, and Phase II MS4 stormwater permits.",
+        "List publication is described by DEP, but record-level retrieval, historical depth, update cadence, API access, and parity have not been tested."
+      ],
+      "rights_state": "unknown",
+      "operation_rights": {
+        "automated_capture": "unknown",
+        "transformation": "unknown",
+        "public_display": "unknown",
+        "raw_redistribution": "unknown",
+        "derived_redistribution": "unknown"
+      },
+      "evidence_date": "2026-12-15"
+    },
+    {
+      "id": "fdep-ostds-phase1",
+      "authority_id": "fdep",
+      "programs": [
+        "onsite_sewage_treatment_and_disposal"
+      ],
+      "name": "DEP Onsite Sewage Program — phased county transition",
+      "url": "https://floridadep.gov/water/onsite-sewage/content/program-update-phase-i-transition",
+      "discovery": "verified",
+      "access": "not_tested",
+      "integration": "not_started",
+      "coverage": "partial",
+      "parity": "not_measured",
+      "documents": "not_tested",
+      "evidence_urls": [
+        "https://floridadep.gov/water/onsite-sewage/content/program-update-phase-i-transition",
+        "https://floridadep.gov/water/onsite-sewage/content/program-transfer"
+      ],
+      "limitations": [
+        "DEP reports a digital permitting platform and phased transfer of permitting/inspection operations.",
+        "DEP transition reporting states Marion County came online in July 2025; reconcile current county roster and operational responsibility before attributing records.",
+        "A program status page is not proof of a public search API or public document access."
+      ],
+      "rights_state": "unknown",
+      "operation_rights": {
+        "automated_capture": "unknown",
+        "transformation": "unknown",
+        "public_display": "unknown",
+        "raw_redistribution": "unknown",
+        "derived_redistribution": "unknown"
+      },
+      "evidence_date": "2026-12-15"
+    },
+    {
+      "id": "fdoH-ostds-county-health-departments",
+      "authority_id": "florida-department-of-health-county-health-departments",
+      "programs": [
+        "onsite_sewage_treatment_and_disposal"
+      ],
+      "name": "County health department OSTDS permitting and inspection records",
+      "url": "https://www.floridahealth.gov/licensing-regulations/regulated-facilities/onsite-sewage-septic/",
+      "discovery": "verified",
+      "access": "not_tested",
+      "integration": "not_started",
+      "coverage": "unknown",
+      "parity": "not_measured",
+      "documents": "not_tested",
+      "evidence_urls": [
+        "https://www.floridahealth.gov/licensing-regulations/regulated-facilities/onsite-sewage-septic/",
+        "https://floridadep.gov/water/onsite-sewage/content/program-transfer"
+      ],
+      "limitations": [
+        "County health departments continue permitting and inspections outside counties transferred to DEP.",
+        "County-specific public records systems and historical coverage vary; do not assume one statewide portal or a complete uniform dataset.",
+        "DEP transition reporting and DOH summary wording differ on Marion County; county-level responsibility needs current confirmation."
+      ],
+      "rights_state": "unknown",
+      "operation_rights": {
+        "automated_capture": "unknown",
+        "transformation": "unknown",
+        "public_display": "unknown",
+        "raw_redistribution": "unknown",
+        "derived_redistribution": "unknown"
+      },
+      "evidence_date": "2026-12-15"
+    },
+    {
+      "id": "volusia-chd-ostds",
+      "authority_id": "florida-department-of-health-county-health-departments",
+      "programs": [
+        "onsite_sewage_treatment_and_disposal"
+      ],
+      "name": "Florida DOH in Volusia County — OSTDS public information and permitting",
+      "url": "https://volusia.floridahealth.gov/programs-services/environmental-public-health/ostds-septic-and-sewer-systems/",
+      "discovery": "verified",
+      "access": "not_tested",
+      "integration": "not_started",
+      "coverage": "unknown",
+      "parity": "not_measured",
+      "documents": "not_tested",
+      "evidence_urls": [
+        "https://volusia.floridahealth.gov/programs-services/environmental-public-health/ostds-septic-and-sewer-systems/",
+        "https://volusia.floridahealth.gov/programs-services/environmental-public-health/"
+      ],
+      "limitations": [
+        "Volusia County DOH identifies OSTDS services and online permitting/processing; a public searchable permit/document index has not been verified.",
+        "Use as the local proving-ground candidate for septic/water-quality permitting; request or inspect only public records through documented official routes."
+      ],
+      "rights_state": "unknown",
+      "operation_rights": {
+        "automated_capture": "unknown",
+        "transformation": "unknown",
+        "public_display": "unknown",
+        "raw_redistribution": "unknown",
+        "derived_redistribution": "unknown"
+      },
+      "evidence_date": "2026-12-15"
+    },
+    {
+      "id": "florida-local-stormwater-floodplain-systems",
+      "authority_id": "florida-local-county-municipal-environmental-authorities",
+      "programs": [
+        "local_stormwater_and_drainage_approvals",
+        "floodplain_development_permits",
+        "land_alteration_and_environmental_approvals"
+      ],
+      "name": "County and municipal stormwater, drainage, and floodplain permit systems — inventory pending",
+      "url": "https://geodata.floridagio.gov/",
+      "discovery": "inventory_incomplete",
+      "access": "not_tested",
+      "integration": "not_started",
+      "coverage": "not_assessed",
+      "parity": "not_measured",
+      "documents": "not_assessed",
+      "evidence_urls": [
+        "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/submitting-erp",
+        "https://geodata.floridagio.gov/"
+      ],
+      "limitations": [
+        "Florida-wide authority and program enumeration has not been completed.",
+        "Do not treat Florida GIO as the permit record system; it is only a discovery catalog for jurisdictional geography and agency data.",
+        "Enumerate each county and municipality, program, source portal, records custodian, and date range before reporting coverage."
       ],
       "rights_state": "unknown",
       "operation_rights": {
