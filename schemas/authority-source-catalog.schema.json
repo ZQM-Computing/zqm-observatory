@@ -78,7 +78,10 @@
           "endpoint_status",
           "rights_register_source_id",
           "collection_authorized",
-          "notes"
+          "notes",
+          "approval_status",
+          "host_group",
+          "operational_constraints"
         ],
         "properties": {
           "id": {
@@ -130,6 +133,88 @@
             "type": "array",
             "items": {
               "type": "string"
+            }
+          },
+          "approval_status": {
+            "enum": [
+              "unapproved",
+              "under_review",
+              "approved",
+              "suspended"
+            ]
+          },
+          "host_group": {
+            "type": "string",
+            "minLength": 1
+          },
+          "native_srid_claim": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "layer_ids_claim": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "uniqueItems": true
+          },
+          "operational_constraints": {
+            "type": "object",
+            "required": [
+              "max_requests_per_second",
+              "concurrency",
+              "pagination_strategy",
+              "availability_window"
+            ],
+            "properties": {
+              "max_requests_per_second": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 2
+              },
+              "concurrency": {
+                "const": 1
+              },
+              "pagination_strategy": {
+                "type": "string",
+                "minLength": 1
+              },
+              "availability_window": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "value",
+                      "timezone",
+                      "verification_status"
+                    ],
+                    "properties": {
+                      "value": {
+                        "type": "string"
+                      },
+                      "timezone": {
+                        "type": "string"
+                      },
+                      "verification_status": {
+                        "enum": [
+                          "unverified_user_supplied",
+                          "verified_official_metadata"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
             }
           }
         }
