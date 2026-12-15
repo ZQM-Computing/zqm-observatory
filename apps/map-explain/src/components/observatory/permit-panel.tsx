@@ -45,6 +45,18 @@ function record(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
+function safeHref(value: unknown): value is string {
+  if (typeof value !== "string") return false;
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && Boolean(url.hostname) &&
+      !url.username && !url.password &&
+      url.hostname !== "localhost" && !url.hostname.endsWith(".local");
+  } catch {
+    return false;
+  }
+}
+
 function validateSummary(value: unknown): Summary {
   if (
     !record(value) ||
@@ -75,17 +87,26 @@ function validatePage(value: unknown): PermitPage {
   const allowed = new Set([
     "demo", "live_monitored", "mixed_demo_and_live", "provenance_unknown",
   ]);
+  const fields = new Set([
+    "id", "agency", "permit_no", "sequence", "title", "status", "county",
+    "source_url", "first_seen", "last_seen", "data_status", "has_coordinates",
+    "location_review_status", "publication_authorized",
+  ]);
   for (const item of value.items) {
     if (
       !record(item) ||
+      Object.keys(item).some((key) => !fields.has(key)) ||
       typeof item.id !== "string" ||
+      !item.id ||
       !allowed.has(String(item.data_status)) ||
       typeof item.has_coordinates !== "boolean" ||
       item.location_review_status !== "not_reviewed" ||
       item.publication_authorized !== false ||
-      (item.source_url !== null &&
-        (typeof item.source_url !== "string" ||
-          !item.source_url.startsWith("https://")))
+      !["agency", "permit_no", "sequence", "title", "status", "county",
+        "first_seen", "last_seen"].every(
+        (key) => item[key] === null || typeof item[key] === "string",
+      ) ||
+      (item.source_url !== null && !safeHref(item.source_url))
     ) {
       throw new Error("Permit Intelligence returned a record outside the safe projection.");
     }
@@ -116,28 +137,43 @@ export function PermitPanel({
   const [summary, setSummary] = useState<Summary | null>(null);
   const [items, setItems] = useState<PermitItem[]>([]);
   const [total, setTotal] = useState(0);
+  const [nextOffset, setNextOffset] = useState(0);
   const [q, setQ] = useState("");
   const [agency, setAgency] = useState("");
   const [county, setCounty] = useState("");
   const [status, setStatus] = useState("");
   const [loaded, setLoaded] = useState(false);
 
+  function fetchPage(offset: number) {
+    const params = new URLSearchParams({ limit: "50", offset: String(offset) });
+    if (q.trim()) params.set("q", q.trim());
+    if (agency.trim()) params.set("agency", agency.trim());
+    if (county.trim()) params.set("county", county.trim());
+    if (status.trim()) params.set("status", status.trim());
+    return request<unknown>(
+      `permit-intelligence/permits?${params.toString()}`,
+      token,
+    ).then(validatePage);
+  }
+
+  function loadMore() {
+    perform(async () => {
+      const page = await fetchPage(nextOffset);
+      setItems((current) => [...current, ...page.items]);
+      setNextOffset(nextOffset + page.items.length);
+    });
+  }
+
   function load() {
     perform(async () => {
       const nextSummary = validateSummary(
         await request<unknown>("permit-intelligence/summary", token),
       );
-      const params = new URLSearchParams({ limit: "50", offset: "0" });
-      if (q.trim()) params.set("q", q.trim());
-      if (agency.trim()) params.set("agency", agency.trim());
-      if (county.trim()) params.set("county", county.trim());
-      if (status.trim()) params.set("status", status.trim());
-      const page = validatePage(
-        await request<unknown>(`permit-intelligence/permits?${params.toString()}`, token),
-      );
+      const page = await fetchPage(0);
       setSummary(nextSummary);
       setItems(page.items);
       setTotal(page.total);
+      setNextOffset(page.items.length);
       setLoaded(true);
     });
   }
@@ -206,7 +242,7 @@ export function PermitPanel({
       )}
       {loaded && (
         <section className="analysis-result" aria-label="Permit search results">
-          <div className="tag">SEARCH RESULTS · {total.toLocaleString()} MATCHES</div>
+          <div className="tag">SEARCH RESULTS · SHOWING {items.length} OF {total.toLocaleString()} MATCHES</div>
           {items.length === 0 ? (
             <p>No records match these filters in the local database.</p>
           ) : (
@@ -225,6 +261,9 @@ export function PermitPanel({
                 </article>
               ))}
             </div>
+          )}
+          {items.length < total && (
+            <button disabled={busy} onClick={loadMore}>Load next 50 records</button>
           )}
         </section>
       )}
