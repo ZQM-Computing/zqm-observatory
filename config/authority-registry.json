@@ -658,122 +658,6 @@
       "verification_status": "candidate"
     }
   ],
-  "delegations": [
-    {
-      "id": "dep-wmd-nwfwmd",
-      "delegator": "fdep",
-      "delegate": "nwfwmd",
-      "program": "ERP",
-      "status": "active_operating_agreement",
-      "effective_date": "2013-10-01",
-      "scope": "Activity-specific division of ERP review, permitting, compliance, and enforcement responsibilities.",
-      "source_refs": [
-        "https://floridadep.gov/ogc/ogc/content/operating-agreements",
-        "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/environmental-resource-permitting"
-      ]
-    },
-    {
-      "id": "dep-wmd-srwmd",
-      "delegator": "fdep",
-      "delegate": "srwmd",
-      "program": "ERP",
-      "status": "active_operating_agreement",
-      "effective_date": null,
-      "scope": "Activity-specific division of ERP review, permitting, compliance, and enforcement responsibilities.",
-      "source_refs": [
-        "https://floridadep.gov/ogc/ogc/content/operating-agreements",
-        "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/environmental-resource-permitting"
-      ]
-    },
-    {
-      "id": "dep-wmd-sjrwmd",
-      "delegator": "fdep",
-      "delegate": "sjrwmd",
-      "program": "ERP",
-      "status": "active_operating_agreement",
-      "effective_date": null,
-      "scope": "Activity-specific division of ERP review, permitting, compliance, and enforcement responsibilities.",
-      "source_refs": [
-        "https://floridadep.gov/ogc/ogc/content/operating-agreements",
-        "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/environmental-resource-permitting"
-      ]
-    },
-    {
-      "id": "dep-wmd-swfwmd",
-      "delegator": "fdep",
-      "delegate": "swfwmd",
-      "program": "ERP",
-      "status": "active_operating_agreement",
-      "effective_date": null,
-      "scope": "Activity-specific division of ERP review, permitting, compliance, and enforcement responsibilities.",
-      "source_refs": [
-        "https://floridadep.gov/ogc/ogc/content/operating-agreements",
-        "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/environmental-resource-permitting"
-      ]
-    },
-    {
-      "id": "dep-wmd-sfwmd",
-      "delegator": "fdep",
-      "delegate": "sfwmd",
-      "program": "ERP",
-      "status": "active_operating_agreement",
-      "effective_date": null,
-      "scope": "Activity-specific division of ERP review, permitting, compliance, and enforcement responsibilities.",
-      "source_refs": [
-        "https://floridadep.gov/ogc/ogc/content/operating-agreements",
-        "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/environmental-resource-permitting"
-      ]
-    },
-    {
-      "id": "fdep-broward-erp",
-      "delegator": "fdep",
-      "delegate": "broward-county",
-      "program": "ERP",
-      "status": "adopted_delegation",
-      "effective_date": "2001-07-19",
-      "scope": "Local ERP delegation; consult agreement for precise program and geographic scope.",
-      "source_refs": [
-        "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/erp-local-program-delegation"
-      ]
-    },
-    {
-      "id": "fdep-hillsborough-erp",
-      "delegator": "fdep",
-      "delegate": "hillsborough-county",
-      "program": "ERP",
-      "status": "adopted_delegation",
-      "effective_date": "2012-02-09",
-      "scope": "Local ERP delegation; consult agreement for precise program and geographic scope.",
-      "source_refs": [
-        "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/erp-local-program-delegation"
-      ]
-    },
-    {
-      "id": "fdep-miami-dade-ssl",
-      "delegator": "fdep",
-      "delegate": "miami-dade-county",
-      "program": "Sovereignty submerged lands",
-      "status": "adopted_delegation",
-      "effective_date": "1996-04-05",
-      "scope": "Submerged lands delegation only; do not generalize to the county's ERP program.",
-      "source_refs": [
-        "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/erp-local-program-delegation"
-      ]
-    },
-    {
-      "id": "fdep-ostds-county-health-departments",
-      "delegator": "fdep",
-      "delegate": "fdoh",
-      "program": "Onsite sewage treatment and disposal systems",
-      "status": "county_specific_transition",
-      "effective_date": "2021-07-01",
-      "scope": "DEP administers statewide OSTDS program; county health departments continue operational permitting and inspections in counties not yet transitioned. Track county-specific transfer effective dates; DEP describes phased transitions.",
-      "source_refs": [
-        "https://floridadep.gov/water/onsite-sewage/content/onsite-sewage-faq-permitting",
-        "https://www.floridahealth.gov/licensing-regulations/regulated-facilities/onsite-sewage-septic/"
-      ]
-    }
-  ],
   "inventory_as_of": "2026-12-15",
   "program_routing": [
     {
@@ -866,6 +750,131 @@
         "https://www.fema.gov/flood-maps",
         "https://www.fema.gov/floodplain-management"
       ]
+    }
+  ],
+  "authority_relationships": [
+    {
+      "id": "dep-wmd-nwfwmd",
+      "program": "ERP",
+      "status": "active_operating_agreement",
+      "effective_date": "2013-10-01",
+      "scope": "Activity-specific division of ERP review, permitting, compliance, and enforcement responsibilities.",
+      "source_refs": [
+        "https://floridadep.gov/ogc/ogc/content/operating-agreements",
+        "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/environmental-resource-permitting"
+      ],
+      "relationship_type": "operating_agreement",
+      "from_authority": "fdep",
+      "to_authority": "nwfwmd"
+    },
+    {
+      "id": "dep-wmd-srwmd",
+      "program": "ERP",
+      "status": "active_operating_agreement",
+      "effective_date": null,
+      "scope": "Activity-specific division of ERP review, permitting, compliance, and enforcement responsibilities.",
+      "source_refs": [
+        "https://floridadep.gov/ogc/ogc/content/operating-agreements",
+        "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/environmental-resource-permitting"
+      ],
+      "relationship_type": "operating_agreement",
+      "from_authority": "fdep",
+      "to_authority": "srwmd"
+    },
+    {
+      "id": "dep-wmd-sjrwmd",
+      "program": "ERP",
+      "status": "active_operating_agreement",
+      "effective_date": null,
+      "scope": "Activity-specific division of ERP review, permitting, compliance, and enforcement responsibilities.",
+      "source_refs": [
+        "https://floridadep.gov/ogc/ogc/content/operating-agreements",
+        "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/environmental-resource-permitting"
+      ],
+      "relationship_type": "operating_agreement",
+      "from_authority": "fdep",
+      "to_authority": "sjrwmd"
+    },
+    {
+      "id": "dep-wmd-swfwmd",
+      "program": "ERP",
+      "status": "active_operating_agreement",
+      "effective_date": null,
+      "scope": "Activity-specific division of ERP review, permitting, compliance, and enforcement responsibilities.",
+      "source_refs": [
+        "https://floridadep.gov/ogc/ogc/content/operating-agreements",
+        "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/environmental-resource-permitting"
+      ],
+      "relationship_type": "operating_agreement",
+      "from_authority": "fdep",
+      "to_authority": "swfwmd"
+    },
+    {
+      "id": "dep-wmd-sfwmd",
+      "program": "ERP",
+      "status": "active_operating_agreement",
+      "effective_date": null,
+      "scope": "Activity-specific division of ERP review, permitting, compliance, and enforcement responsibilities.",
+      "source_refs": [
+        "https://floridadep.gov/ogc/ogc/content/operating-agreements",
+        "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/environmental-resource-permitting"
+      ],
+      "relationship_type": "operating_agreement",
+      "from_authority": "fdep",
+      "to_authority": "sfwmd"
+    },
+    {
+      "id": "fdep-broward-erp",
+      "program": "ERP",
+      "status": "adopted_delegation",
+      "effective_date": "2001-07-19",
+      "scope": "Local ERP delegation; consult agreement for precise program and geographic scope.",
+      "source_refs": [
+        "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/erp-local-program-delegation"
+      ],
+      "relationship_type": "delegation",
+      "from_authority": "fdep",
+      "to_authority": "broward-county"
+    },
+    {
+      "id": "fdep-hillsborough-erp",
+      "program": "ERP",
+      "status": "adopted_delegation",
+      "effective_date": "2012-02-09",
+      "scope": "Local ERP delegation; consult agreement for precise program and geographic scope.",
+      "source_refs": [
+        "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/erp-local-program-delegation"
+      ],
+      "relationship_type": "delegation",
+      "from_authority": "fdep",
+      "to_authority": "hillsborough-county"
+    },
+    {
+      "id": "fdep-miami-dade-ssl",
+      "program": "Sovereignty submerged lands",
+      "status": "adopted_delegation",
+      "effective_date": "1996-04-05",
+      "scope": "Submerged lands delegation only; do not generalize to the county's ERP program.",
+      "source_refs": [
+        "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/erp-local-program-delegation"
+      ],
+      "relationship_type": "delegation",
+      "from_authority": "fdep",
+      "to_authority": "miami-dade-county"
+    },
+    {
+      "id": "fdep-ostds-county-health-departments",
+      "program": "Onsite sewage treatment and disposal systems",
+      "status": "county_specific_transition",
+      "effective_date": "2021-07-01",
+      "scope": "DEP administers statewide OSTDS program; county health departments continue operational permitting and inspections in counties not yet transitioned. Track county-specific transfer effective dates; DEP describes phased transitions.",
+      "source_refs": [
+        "https://floridadep.gov/water/onsite-sewage/content/onsite-sewage-faq-permitting",
+        "https://www.floridahealth.gov/licensing-regulations/regulated-facilities/onsite-sewage-septic/"
+      ],
+      "relationship_type": "shared_program_administration",
+      "from_authority": "fdep",
+      "to_authority": "fdoh"
     }
   ]
 }
