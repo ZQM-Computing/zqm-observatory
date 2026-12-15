@@ -8,8 +8,8 @@ The HTTP integration is disabled unless explicitly enabled by the operator.
 from __future__ import annotations
 
 import sqlite3
+from contextlib import closing
 from pathlib import Path
-from urllib.parse import quote
 
 DEFAULT_LIMIT = 25
 MAX_LIMIT = 100
@@ -42,7 +42,7 @@ class PermitReadStore:
 
     def summary(self) -> dict:
         try:
-            with self._connect() as conn:
+            with closing(self._connect()) as conn:
                 row = conn.execute(
                     """
                     SELECT COUNT(*) AS total,
