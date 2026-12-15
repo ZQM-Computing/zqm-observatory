@@ -981,3 +981,8 @@ The wider audit changes the stabilization checklist:
 8. Preserve the current no-private-data/no-individual-tracking boundaries across every domain and prevent game telemetry or unrelated customer data from entering Observatory.
 
 **Updated architecture conclusion:** Observatory is best understood as a source-governed geospatial intelligence platform with multiple domain products—not a permit scraper, not merely a map app, and not yet a deployed nationwide intelligence service. Its most valuable pre-existing work is the combination of spatial workspaces, public-source research discipline, geospatial QA handoffs, permit-document intelligence, product governance, and release-integrity tooling. The next design step is to unify these under shared service contracts and evidence lineage while keeping deployment and trust boundaries explicit.
+
+
+## 15. Service and deployment inventory
+
+The companion [service and deployment inventory](service-deployment-inventory.md) records the current repository ownership, Cloudflare Pages and Worker configuration, public static dashboard, local browser workbench, optional private Python service, Permit Intelligence runtime boundary, CI/release-integrity services, security gaps, and phased stabilization sequence. It distinguishes repository evidence, Cloudflare control-plane observations, documented-but-unverified controls, and proposed architecture. The inventory deliberately excludes private host identifiers, credentials, tunnel details, and unrelated Project Volusia data.
