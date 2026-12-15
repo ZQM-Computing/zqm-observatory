@@ -86,6 +86,23 @@ def validate_documents(catalog: object, authorities: object, rights: object) -> 
             errors.append(f"{label}.rights_register_source_id must resolve in source-rights register")
         if source.get("collection_authorized") is not False:
             errors.append(f"{label}.collection_authorized must remain false")
+        if source.get("approval_status") not in {"unapproved", "under_review", "approved", "suspended"}:
+            errors.append(f"{label}.approval_status must use the explicit approval lifecycle")
+        if not isinstance(source.get("host_group"), str) or not source["host_group"]:
+            errors.append(f"{label}.host_group must be set for host-wide rate limiting")
+        constraints = source.get("operational_constraints")
+        if not isinstance(constraints, dict) or constraints.get("concurrency") != 1:
+            errors.append(f"{label}.operational_constraints must enforce concurrency=1")
+        elif not isinstance(constraints.get("max_requests_per_second"), (int, float)) or not 0 < constraints["max_requests_per_second"] <= 2:
+            errors.append(f"{label}.operational_constraints.max_requests_per_second must be in (0, 2]")
+        if source.get("approval_status") == "approved":
+            linked_rights = next((r for r in rights_items if isinstance(r, dict) and r.get("id") == source.get("rights_register_source_id")), {})
+            assessment = linked_rights.get("rights_assessment", {})
+            operations = assessment.get("operations", {}) if isinstance(assessment, dict) else {}
+            if linked_rights.get("decision") != "APPROVED" or assessment.get("legal_review", {}).get("status") != "approved":
+                errors.append(f"{label} cannot be approved before the linked rights and legal review are approved")
+            if any(operations.get(k) is not True for k in ("automated_capture", "raw_storage", "transformation")):
+                errors.append(f"{label} cannot be approved without explicit capture, storage, and transformation rights")
         if not isinstance(source.get("notes"), list) or not source["notes"]:
             errors.append(f"{label}.notes must preserve source-specific caveats")
     return errors
