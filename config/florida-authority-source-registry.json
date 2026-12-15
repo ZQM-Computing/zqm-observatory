@@ -956,6 +956,77 @@
       },
       "evidence_date": "2026-12-15",
       "freshness": "not_measured"
+    },
+    {
+      "id": "sjrwmd-public-permit-search",
+      "authority_id": "sjrwmd",
+      "programs": [
+        "environmental_resource_permitting",
+        "consumptive_use_or_water_use",
+        "well_construction"
+      ],
+      "name": "SJRWMD public Permit Search",
+      "url": "https://secure.sjrwmd.com/agws10/sjrprmt/default.aspx?grs=2-1",
+      "discovery": "verified",
+      "access": "observed_public_interface",
+      "integration": "not_started",
+      "coverage": "unknown",
+      "parity": "not_measured",
+      "documents": "not_tested",
+      "evidence_urls": [
+        "https://secure.sjrwmd.com/agws10/sjrprmt/default.aspx?grs=2-1",
+        "https://www.sjrwmd.com/permitting/services/"
+      ],
+      "limitations": [
+        "The public search UI exposes ERP, Consumptive Use Permit, and Water Well Construction search options and a DOWNLOAD ALL control; record retrieval, export format, historical date range, and parity have not been tested.",
+        "The portal states that SJRWMD prepares and uses the information for its own purposes, that it may not be suitable for other purposes, and that further documentation should be obtained from the Bureau of Regulatory Support. Obtain agency clarification before relying on exports or republishing derived data.",
+        "This search surface is distinct from the existing prmtDocs document-index adapter; do not assume record/document completeness or a shared stable identifier without matching native IDs."
+      ],
+      "rights_state": "unknown",
+      "operation_rights": {
+        "automated_capture": "unknown",
+        "transformation": "unknown",
+        "public_display": "unknown",
+        "raw_redistribution": "unknown",
+        "derived_redistribution": "unknown"
+      },
+      "evidence_date": "2026-12-15",
+      "freshness": "not_measured"
+    },
+    {
+      "id": "sjrwmd-erp-arcgis-feature-service",
+      "authority_id": "sjrwmd",
+      "programs": [
+        "environmental_resource_permitting"
+      ],
+      "name": "SJRWMD Environmental Resource Permit public ArcGIS FeatureServer",
+      "url": "https://services.arcgis.com/s8wtJX9suxFen6TA/ArcGIS/rest/services/Environmental_Resource_Permit_ERP/FeatureServer",
+      "discovery": "verified",
+      "access": "observed_public_interface",
+      "integration": "not_started",
+      "coverage": "unknown",
+      "parity": "not_measured",
+      "documents": "not_tested",
+      "evidence_urls": [
+        "https://services.arcgis.com/s8wtJX9suxFen6TA/ArcGIS/rest/services/Environmental_Resource_Permit_ERP/FeatureServer",
+        "https://www.sjrwmd.com/permitting/services/"
+      ],
+      "limitations": [
+        "The service describes ERP applications supplied by applicants and permitted by SJRWMD; spatial boundary quality may vary with applicant-supplied location maps.",
+        "The service description says it includes a current set of FDEP 10/2 self-certification permits, replaced nightly from an FDEP FTP source, but only where they have also been processed through SJRWMD E-Reg. This is a scoped subset, not a statewide or complete ERP denominator.",
+        "The service metadata exposes a query operation, but live record retrieval, native-ID reconciliation, date coverage, update cadence, and parity against SJRWMD's permit search have not been tested.",
+        "Public service visibility does not establish automated capture or redistribution rights; all operation rights remain unknown."
+      ],
+      "rights_state": "unknown",
+      "operation_rights": {
+        "automated_capture": "unknown",
+        "transformation": "unknown",
+        "public_display": "unknown",
+        "raw_redistribution": "unknown",
+        "derived_redistribution": "unknown"
+      },
+      "evidence_date": "2026-12-15",
+      "freshness": "not_measured"
     }
   ],
   "context_sources": [
