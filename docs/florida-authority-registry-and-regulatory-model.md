@@ -77,7 +77,7 @@ Run:
 
 ```bash
 python scripts/validate_authority_registry.py
-python -m unittest tests.test_authority_registry
+python -m unittest discover -s tests -p 'test_authority_registry.py'
 ```
 
 The validator checks registry integrity, five WMD entries, delegation references, source URLs, routing evidence, and fail-closed collection/publication flags. It does not establish legal completeness, validate agency boundaries, or authorize any live data acquisition.
