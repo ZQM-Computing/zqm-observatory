@@ -42,7 +42,19 @@ class RecordProvenanceTests(unittest.TestCase):
         }
         data["record"]["documents"][0]["extracted_text_ref"] = "text/permit.txt"
         data["record"]["publication"]["eligibility"] = "metadata_only"
-        self.assertTrue(any("cannot expose document bytes or extracted text" in e for e in validate_manifest(data)))
+        data["record"]["documents"][0]["extracted_text_ref"] = None
+        data["record"]["documents"][0]["publication"]["eligibility"] = "metadata_only"
+        data["record"]["documents"][0]["exemption_review"] = {
+            "status": "cleared", "reviewed_at": "2026-12-15", "evidence": ["review-ticket-3"]
+        }
+        data["record"]["documents"][0]["rights"]["automated_capture"] = {
+            "status": "permitted", "evidence": [{"reference": "review-ticket-4", "reviewed_at": "2026-12-15", "scope": "document metadata"}]
+        }
+        data["record"]["documents"][0]["rights"]["public_display"] = {
+            "status": "permitted", "evidence": [{"reference": "review-ticket-5", "reviewed_at": "2026-12-15", "scope": "document metadata"}]
+        }
+        data["record"]["documents"][0]["extracted_text_ref"] = "text/permit.txt"
+        self.assertTrue(any("cannot expose bytes or extracted text" in e for e in validate_manifest(data)))
 
     def test_rights_approval_requires_evidence(self):
         data = copy.deepcopy(self.example)
