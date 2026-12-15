@@ -102,6 +102,12 @@ def validate_document(document: object) -> list[str]:
         geography = authority.get("geography")
         if not isinstance(geography, dict) or not isinstance(geography.get("coverage"), str) or not isinstance(geography.get("boundary_source_required"), bool):
             errors.append(f"{label}.geography must identify coverage and boundary evidence requirement")
+        if authority.get("tier") == "regional_wmd":
+            county_coverage = geography.get("county_coverage")
+            if not isinstance(county_coverage, dict) or not isinstance(county_coverage.get("whole_counties"), list) or not isinstance(county_coverage.get("partial_counties"), list):
+                errors.append(f"{label}.geography.county_coverage must separate whole and partial counties")
+            if geography.get("boundary_source_required") is not True:
+                errors.append(f"{label} must require official WMD boundary geometry")
         refs = authority.get("source_refs")
         if not isinstance(refs, list) or not refs or any(not https_url(ref) for ref in refs):
             errors.append(f"{label}.source_refs must contain HTTPS evidence URLs")
