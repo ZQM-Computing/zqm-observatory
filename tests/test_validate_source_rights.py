@@ -30,11 +30,32 @@ class SourceRightsValidatorTests(unittest.TestCase):
                 source["permitted_uses"] = {key: None for key in source["permitted_uses"]}
                 if isinstance(grant, str):
                     source["permitted_uses"][grant] = True
+                    rights_key = "spatial_join" if grant == "spatial_join" else grant
+                    source["rights_assessment"]["operations"][rights_key] = True
+                    source["rights_assessment"]["legal_review"]["status"] = "approved"
                     self.assertEqual(validate_document(document), [])
                 else:
                     source["permitted_uses"] = {key: grant for key in source["permitted_uses"]}
                     self.assertTrue(any("INTERNAL_ONLY requires at least one explicitly permitted non-public use"
                                         in error for error in validate_document(document)))
+
+    def test_unreviewed_blocked_source_can_omit_reviewer_and_review_date(self):
+        document = copy.deepcopy(REGISTER)
+        source = document["sources"][-1]
+        source["decision"] = "BLOCKED_PENDING_REVIEW"
+        source["reviewer"] = None
+        source["reviewed_at"] = None
+        source["metadata_review_only"] = True
+        source["rights_assessment"]["legal_review"]["status"] = "not_reviewed"
+        self.assertEqual(validate_document(document), [])
+
+    def test_approved_source_cannot_omit_review_metadata(self):
+        document = copy.deepcopy(REGISTER)
+        source = document["sources"][0]
+        source["decision"] = "APPROVED"
+        source["reviewer"] = None
+        source["reviewed_at"] = None
+        self.assertTrue(any("null reviewer/reviewed_at is allowed only" in error for error in validate_document(document)))
 
     def test_cli_rejects_duplicate_json_keys(self):
         with tempfile.TemporaryDirectory() as temporary:
