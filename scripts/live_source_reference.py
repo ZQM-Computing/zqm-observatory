@@ -19,8 +19,8 @@ DEFAULT_CONFIG = ROOT / "config" / "live-florida-source-reference.json"
 MAX_RESPONSE_BYTES = 2_000_000
 TIMEOUT_SECONDS = 20
 USER_AGENT = "ZQM-Observatory-Live-Source-Reference/1.0 (+https://github.com/ZQM-Computing/zqm-observatory)"
-PARTY_FIELD_MARKERS = ("APPLICANT", "PERMITTEE", "OWNER", "FIRSTNAME", "LASTNAME", "MIDDLENAME", "COMPANY", "JOB_TITLE", "PARTY", "CONTACT", "CREATED_USER", "LAST_EDITED_USER", "EDITOR", "REVIEWER")
-LOCATION_FIELD_MARKERS = ("ADDRESS", "LATITUDE", "LONGITUDE", "COORD", "GEOMETRY", "LOCATION")
+PARTY_FIELD_MARKERS = ("APPLICANT", "PERMITTEE", "OWNER", "FIRSTNAME", "LASTNAME", "MIDDLENAME", "COMPANY", "JOB_TITLE", "PARTY", "CONTACT", "EMAIL", "PHONE", "MOBILE", "FAX", "CREATED_USER", "LAST_EDITED_USER", "EDITOR", "REVIEWER")
+LOCATION_FIELD_MARKERS = ("ADDRESS", "ZIP", "POSTAL", "LATITUDE", "LONGITUDE", "LAT_", "LONG_", "LON_", "COORD", "GEOMETRY", "LOCATION")
 ALLOWED_ENDPOINTS = {
     "https://ca.dep.state.fl.us/arcgis/rest/services/Map_Direct/Program_Support/MapServer/19",
     "https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/3",
