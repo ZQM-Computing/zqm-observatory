@@ -110,7 +110,7 @@ Every future product must distinguish source-recorded facts, calculated values, 
 2. **Passive collection against third parties.** Active tests or scans are limited to owned or explicitly authorized systems.
 3. **Verify before claim.** Record source identity, retrieval date, version, method, and material limitations for every product.
 4. **Free and open-source stack.** No purchases are required as a project principle.
-5. **Privacy by design.** Publish only appropriately aggregated or generalized information. Never publish individual tracks, personal data, or identifiable children's data.
+5. **Privacy by design.** Preserve applicant, agent, consultant, and other contact fields when they are present in a verified public agency record and are not exempt or restricted; do not classify them as leaks solely because they identify a person. Do not add private contact data or expose credentials, private operational information, individual tracks, or identifiable children's data. Apply source-specific exemption and publication review.
 6. **No silent corrections.** Material corrections to a published product must be dated and explained.
 7. **Fail closed.** Unknown source rights, missing provenance, unresolved privacy risks, or incomplete review block publication.
 
@@ -121,6 +121,7 @@ The governance checks run locally without connecting to a data source or collect
 ```sh
 python -m unittest discover -s tests -v
 python scripts/validate_source_rights.py
+python scripts/validate_permit_intelligence_source_access.py
 python scripts/validate_products.py
 ```
 
@@ -179,6 +180,8 @@ Every question travels the same cycle: **Direction → Collection → Processing
 - [Data sources](docs/data-sources.md) — candidate source categories and the current Volusia research.
 - [Source rights review](docs/source-rights-review.md) — item-level rights-evidence workflow.
 - [Machine-readable source rights register](docs/source-rights-register.md) — conservative decisions and validation rules.
+- [Permit Intelligence source-access and mirror review](docs/permit-intelligence-source-access-mirror-review-2026-12-15.md) — public-record mirror policy, district-specific access evidence, and parity requirements.
+- [Machine-readable Permit Intelligence source-access manifest](config/permit-intelligence-source-access.json) — current five-district access observations and operation-specific rights status.
 - [Metadata-only source preflight](docs/metadata-only-source-preflight.md) — bounded ArcGIS metadata inspection; no feature collection.
 - [Item-level Volusia source audit](docs/item-level-source-audit.md) — layer semantics, staleness, rights gaps, and exclusions.
 - [Geospatial repository integration map](docs/geospatial-repository-integration.md) — proposed handoffs and the evidence needed before calling them integrated.
