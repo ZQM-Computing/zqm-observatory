@@ -410,19 +410,21 @@ This section records the state at 15:25Z; §12 supersedes the PR #93 and
   `fix/nwfwater-registry-regression`, asserting both URLs contain
   `nwfwater.com` and neither contains `nwfwm.com`. The test is not pushed.
 - `a9a79b8` (validator hardening + URL + tests) is based on old PR head
-  `d283f7d`; it is not in main. The URL half is superseded by PR #105;
-  the validator hardening still has no PR.
+  `d283f7d`; it is not in main. Its URL half was superseded by PR #105,
+  and its validator hardening is also present in PR #105, so no separate
+  PR is needed for it.
 - PR #93 is CLOSED as superseded; its blueprint and service inventory are
   byte-identical to `origin/main` (diff exit 0). No rebase is needed.
-- Local `developing/permit-intelligence` HEAD is local (ahead 4, not
-  pushed); local `main` is `93fae33` and needs a fast-forward to
-  `c4aa4d0`. `MASTER_SUMMARY_OF_FINDINGS.md` is committed at local HEAD.
-- Critical follow-ups: (a) push/merge the regression test branch and
-  open a PR for the validator hardening; (b) resolve the rights status of
-  the UNDECIDED-licensed snapshot data still included in public main
-  (see §12); (c) push the local development branch only with approval;
-  (d) this review performed no live record collection, adapter activation,
-  production deployment, or public data publication.
+- Local `developing/permit-intelligence` HEAD is local (ahead 6, not
+  pushed); local `main` has been fast-forwarded to `019853f` and the
+  summary is committed at `dbcfdad`. §12 supersedes the `c4aa4d0` and
+  `93fae33` facts above.
+- Critical follow-ups: (a) complete: PR #106 is merged and the validator
+  hardening is in PR #105; (b) resolve the rights status of the
+  UNDECIDED-licensed snapshot data still included in public main (see §12);
+  (c) push the local development branch only with approval; (d) this review
+  performed no live record collection, adapter activation, production
+  deployment, or public data publication.
 
 ## 12. Live Reference Verification and Data-Publication Gap — 2026-12-15 16:10Z
 
