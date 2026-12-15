@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "purpose": "Per-source fail-closed authorization register for private capture of official Florida agency ArcGIS permit records. No source is authorized by default.",
+  "sources": [
+    {
+      "id": "fdep-mapdirect-pa-statewide-layer",
+      "metadata_url": "https://ca.dep.state.fl.us/arcgis/rest/services/Map_Direct/Program_Support/MapServer/19",
+      "layer_id": 19,
+      "feature_query_authorized": false,
+      "raw_storage_authorized": false,
+      "authorization_reference": null,
+      "approved_by": null,
+      "authorization_expires_utc": null
+    },
+    {
+      "id": "fdep-open-data-erp-pa-layer",
+      "metadata_url": "https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/3",
+      "layer_id": 3,
+      "feature_query_authorized": false,
+      "raw_storage_authorized": false,
+      "authorization_reference": null,
+      "approved_by": null,
+      "authorization_expires_utc": null
+    },
+    {
+      "id": "fdep-open-data-erp-issued-permits-layer",
+      "metadata_url": "https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/1",
+      "layer_id": 1,
+      "feature_query_authorized": false,
+      "raw_storage_authorized": false,
+      "authorization_reference": null,
+      "approved_by": null,
+      "authorization_expires_utc": null
+    },
+    {
+      "id": "sjrwmd-erp-feature-layer",
+      "metadata_url": "https://services.arcgis.com/s8wtJX9suxFen6TA/ArcGIS/rest/services/Environmental_Resource_Permit_ERP/FeatureServer/0",
+      "layer_id": 0,
+      "feature_query_authorized": false,
+      "raw_storage_authorized": false,
+      "authorization_reference": null,
+      "approved_by": null,
+      "authorization_expires_utc": null
+    }
+  ]
+}
