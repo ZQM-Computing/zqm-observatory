@@ -34,7 +34,7 @@ python scripts/reconcile_fdep_pa.py \
   --config config/fdep-pa-reconciliation.json \
   --statewide-pa /path/to/authorized-mapdirect-pa-export.json \
   --erp-pa /path/to/authorized-erp-pa-export.json \
-  --output build/fdep-pa-reconciliation/report.json \\
+  --output build/fdep-pa-reconciliation/report.json \
   --manifest /path/to/private-extraction-manifest.json
 ```
 
