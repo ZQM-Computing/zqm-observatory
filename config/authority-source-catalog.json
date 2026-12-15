@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "catalog_status": "official_portal_discovery_not_endpoint_validation",
+  "catalog_status": "endpoint_inventory_in_progress",
   "inventory_as_of": "2026-12-15",
   "policy": {
     "collection_authorized": false,
@@ -10,7 +10,7 @@
     "unlinked_identifier_enumeration_allowed": false,
     "bulk_download_preferred_when_officially_provided": true
   },
-  "source_count": 20,
+  "source_count": 28,
   "sources": [
     {
       "id": "usace-saj-public-notices",
@@ -350,6 +350,245 @@
       "notes": [
         "City states general public can access Permit Inquiry and Parcel Inquiry; online permit applications and contractor functions require registration.",
         "Do not create contractor accounts or automate gated applicant workflows; verify public inquiry terms and query limits."
+      ]
+    },
+    {
+      "id": "sjrwmd-erp-mapserver",
+      "authority_id": "sjrwmd",
+      "name": "SJRWMD EPermit ERP ArcGIS MapServer candidate",
+      "source_url": "https://permitting.sjrwmd.com/arcgis02/rest/services/SJRWMD/EPermit_ERP/MapServer",
+      "source_kind": "arcgis_mapserver_candidate",
+      "data_classes": "environmental_resource_permits",
+      "access_model": "public_rest_candidate_unverified",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
+      "rights_register_source_id": "sjrwmd-erp-mapserver",
+      "collection_authorized": false,
+      "host_group": "sjrwmd-arcgis02",
+      "native_srid_claim": 3857,
+      "layer_ids_claim": null,
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "object_id_snapshot_then_bounded_batches_candidate",
+        "availability_window": null
+      },
+      "approval_status": "unapproved",
+      "notes": [
+        "User-supplied candidate endpoint; not independently runtime-verified in this change.",
+        "Native CRS and layer IDs must be confirmed from service/layer metadata before adapter configuration.",
+        "No request has been made; source remains blocked pending rights, privacy, terms and access review."
+      ]
+    },
+    {
+      "id": "srwmd-erp-mapserver",
+      "authority_id": "srwmd",
+      "name": "SRWMD EPermit ERP ArcGIS MapServer candidate",
+      "source_url": "https://permitting.sjrwmd.com/arcgis02/rest/services/SRWMD/EPermit_ERP/MapServer",
+      "source_kind": "arcgis_mapserver_candidate",
+      "data_classes": "environmental_resource_permits",
+      "access_model": "public_rest_candidate_unverified",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
+      "rights_register_source_id": "srwmd-erp-mapserver",
+      "collection_authorized": false,
+      "host_group": "sjrwmd-arcgis02",
+      "native_srid_claim": 3857,
+      "layer_ids_claim": null,
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "object_id_snapshot_then_bounded_batches_candidate",
+        "availability_window": null
+      },
+      "approval_status": "unapproved",
+      "notes": [
+        "User-supplied candidate endpoint; shared host claim is unverified here.",
+        "Do not infer that service folders or layer schemas are interchangeable across districts.",
+        "No request has been made; source remains blocked pending rights, privacy, terms and access review."
+      ]
+    },
+    {
+      "id": "nwfwmd-erp-mapserver",
+      "authority_id": "nwfwmd",
+      "name": "NWFWMD EPermit ERP ArcGIS MapServer candidate",
+      "source_url": "https://permitting.sjrwmd.com/arcgis02/rest/services/NWFWMD/EPermit_ERP/MapServer",
+      "source_kind": "arcgis_mapserver_candidate",
+      "data_classes": "environmental_resource_permits",
+      "access_model": "public_rest_candidate_unverified",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
+      "rights_register_source_id": "nwfwmd-erp-mapserver",
+      "collection_authorized": false,
+      "host_group": "sjrwmd-arcgis02",
+      "native_srid_claim": 3857,
+      "layer_ids_claim": null,
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "object_id_snapshot_then_bounded_batches_candidate",
+        "availability_window": null
+      },
+      "approval_status": "unapproved",
+      "notes": [
+        "User-supplied candidate endpoint; shared host claim is unverified here.",
+        "No request has been made; source remains blocked pending rights, privacy, terms and access review."
+      ]
+    },
+    {
+      "id": "swfwmd-regulation-mapserver",
+      "authority_id": "swfwmd",
+      "name": "SWFWMD Regulation Layers ArcGIS MapServer candidate",
+      "source_url": "https://www25.swfwmd.state.fl.us/arcgis10/rest/services/Permits/RegulationLayers/MapServer",
+      "source_kind": "arcgis_mapserver_candidate",
+      "data_classes": "environmental_resource_permits_wup_well_compliance_exemptions",
+      "access_model": "public_rest_candidate_unverified",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
+      "rights_register_source_id": "swfwmd-regulation-mapserver",
+      "collection_authorized": false,
+      "host_group": "swfwmd-arcgis10",
+      "native_srid_claim": 2882,
+      "layer_ids_claim": [
+        1,
+        2,
+        4,
+        8,
+        10,
+        11,
+        12
+      ],
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "metadata_first_determine_supported_query_mode",
+        "availability_window": {
+          "value": "06:00-22:00",
+          "timezone": "America/New_York",
+          "verification_status": "unverified_user_supplied"
+        }
+      },
+      "approval_status": "unapproved",
+      "notes": [
+        "User-supplied candidate; operating-hours claim, layer IDs, CRS, maxRecordCount and pagination support are not verified.",
+        "The stated availability window is a scheduling hint only and must not be enforced until confirmed from current official metadata or operator documentation.",
+        "No request has been made; source remains blocked pending rights, privacy, terms and access review."
+      ]
+    },
+    {
+      "id": "fdep-ogc-api-records",
+      "authority_id": "fdep",
+      "name": "FDEP Geospatial Open Data OGC API Records candidate",
+      "source_url": "https://geodata.dep.state.fl.us/api/search/definition/",
+      "source_kind": "ogc_api_records_candidate",
+      "data_classes": "geospatial_catalog_metadata",
+      "access_model": "public_api_candidate_unverified",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
+      "rights_register_source_id": "fdep-ogc-api-records",
+      "collection_authorized": false,
+      "host_group": "fdep-geodata",
+      "native_srid_claim": null,
+      "layer_ids_claim": null,
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "api_definition_then_bounded_catalog_pages",
+        "availability_window": null
+      },
+      "approval_status": "unapproved",
+      "notes": [
+        "User-supplied OGC API Records definition URL; OpenAPI version, pagination and endpoint behavior require validation.",
+        "Catalog discovery does not authorize collection of linked datasets or records.",
+        "No request has been made; source remains blocked pending rights, privacy, terms and access review."
+      ]
+    },
+    {
+      "id": "fwc-open-data-rest",
+      "authority_id": "fwc",
+      "name": "FWC Open Data ArcGIS REST directory candidate",
+      "source_url": "https://gis.myfwc.com/hosting/rest/services/Open_Data",
+      "source_kind": "arcgis_rest_directory_candidate",
+      "data_classes": "species_habitat_wildlife_and_environmental_gis",
+      "access_model": "public_rest_directory_candidate_unverified",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
+      "rights_register_source_id": "fwc-open-data-rest",
+      "collection_authorized": false,
+      "host_group": "fwc-hosting-rest",
+      "native_srid_claim": null,
+      "layer_ids_claim": null,
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "metadata_first_per_service",
+        "availability_window": null
+      },
+      "approval_status": "unapproved",
+      "notes": [
+        "User-supplied service-directory candidate; each service needs independent source and sensitivity review.",
+        "Species, nesting, submerged-land and critical-habitat data may require generalized or suppressed public projections.",
+        "No request has been made; source remains blocked pending rights, privacy, terms and access review."
+      ]
+    },
+    {
+      "id": "volusia-county-zoning-mapserver",
+      "authority_id": "volusia-county",
+      "name": "Volusia County Countywide Zoning ArcGIS MapServer candidate",
+      "source_url": "https://maps1.vcgov.org/arcgis/rest/services/CountywideZoning/MapServer",
+      "source_kind": "arcgis_mapserver_candidate",
+      "data_classes": "countywide_zoning_and_land_use",
+      "access_model": "public_rest_candidate_unverified",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
+      "rights_register_source_id": "volusia-county-zoning-mapserver",
+      "collection_authorized": false,
+      "host_group": "volusia-maps1",
+      "native_srid_claim": 2881,
+      "layer_ids_claim": [
+        0,
+        1,
+        2
+      ],
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "metadata_first_determine_supported_query_mode",
+        "availability_window": null
+      },
+      "approval_status": "unapproved",
+      "notes": [
+        "User-supplied endpoint and layer/CRS descriptions are unverified in this change.",
+        "County zoning layers are not permit records and do not establish city-level regulatory authority.",
+        "No request has been made; source remains blocked pending rights, privacy, terms and access review."
+      ]
+    },
+    {
+      "id": "nsb-development-activity-dashboards",
+      "authority_id": "new-smyrna-beach",
+      "name": "New Smyrna Beach Development Activity Report dashboards candidate",
+      "source_url": "https://www.arcgis.com/apps/dashboards/0212eefb7a9949a89e1b0179443c0293",
+      "source_kind": "arcgis_dashboard_candidate",
+      "data_classes": "development_activity_project_tracking",
+      "access_model": "public_dashboard_underlying_layers_unresolved",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
+      "rights_register_source_id": "nsb-development-activity-dashboards",
+      "collection_authorized": false,
+      "host_group": "arcgis-online-nsb",
+      "native_srid_claim": null,
+      "layer_ids_claim": null,
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "dashboard_item_metadata_then_explicit_layer_resolution",
+        "availability_window": null
+      },
+      "approval_status": "unapproved",
+      "notes": [
+        "Dashboard is a discovery surface, not itself a verified FeatureLayer endpoint.",
+        "Underlying hosted layer item IDs, fields, sharing settings, edit history and rights must be independently resolved.",
+        "No hidden/sequential item or record ID enumeration; no request has been made."
       ]
     }
   ]
