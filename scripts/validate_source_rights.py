@@ -177,7 +177,7 @@ def validate_document(document: Any) -> list[str]:
             errors.append(f"{label}: copyright status must be explicit and valid")
         operation_rights = assessment["operations"]
         required_operations = {
-            "automated_capture", "raw_storage", "transformation", "fact_extraction",
+            "automated_capture", "raw_storage", "transformation", "spatial_join", "fact_extraction",
             "public_display", "raw_redistribution", "derived_redistribution", "commercial_use",
         }
         if not isinstance(operation_rights, dict) or set(operation_rights) != required_operations:
@@ -191,6 +191,17 @@ def validate_document(document: Any) -> list[str]:
         if decision in {"APPROVED", "APPROVED_WITH_CONDITIONS", "INTERNAL_ONLY"}:
             if not isinstance(assessment["legal_review"], dict) or assessment["legal_review"].get("status") not in {"approved", "approved_with_conditions"}:
                 errors.append(f"{label}: an approved source decision requires completed legal_review")
+        legacy_to_rights = {
+            "automated_capture": "automated_capture",
+            "transformation": "transformation",
+            "spatial_join": "spatial_join",
+            "public_display": "public_display",
+            "raw_redistribution": "raw_redistribution",
+            "derived_redistribution": "derived_redistribution",
+        }
+        for legacy_use, rights_use in legacy_to_rights.items():
+            if uses.get(legacy_use) is True and operation_rights.get(rights_use) is not True:
+                errors.append(f"{label}: {legacy_use} cannot be permitted unless rights_assessment.operations.{rights_use} is explicitly approved")
         privacy = assessment["privacy"]
         if not isinstance(privacy, dict) or privacy.get("classification") not in {"public", "mixed", "confidential", "restricted", "unknown"}:
             errors.append(f"{label}: privacy classification must be explicit")
