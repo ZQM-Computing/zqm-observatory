@@ -30,6 +30,10 @@ class AuthorityRegistryTests(unittest.TestCase):
             self.assertIn(delegation["from_authority"], ids)
             self.assertIn(delegation["to_authority"], ids)
 
+    def test_ostds_relationship_is_shared_administration_not_delegation(self):
+        item = next(d for d in REGISTRY["authority_relationships"] if d["id"] == "fdep-ostds-county-health-departments")
+        self.assertEqual(item["relationship_type"], "shared_program_administration")
+
     def test_miami_dade_submerged_lands_is_not_mislabeled_erp(self):
         item = next(d for d in REGISTRY["authority_relationships"] if d["id"] == "fdep-miami-dade-ssl")
         self.assertEqual(item["program"], "Sovereignty submerged lands")
