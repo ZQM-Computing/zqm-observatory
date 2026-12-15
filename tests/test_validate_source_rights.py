@@ -30,6 +30,9 @@ class SourceRightsValidatorTests(unittest.TestCase):
                 source["permitted_uses"] = {key: None for key in source["permitted_uses"]}
                 if isinstance(grant, str):
                     source["permitted_uses"][grant] = True
+                    rights_key = "spatial_join" if grant == "spatial_join" else grant
+                    source["rights_assessment"]["operations"][rights_key] = True
+                    source["rights_assessment"]["legal_review"]["status"] = "approved"
                     self.assertEqual(validate_document(document), [])
                 else:
                     source["permitted_uses"] = {key: grant for key in source["permitted_uses"]}
