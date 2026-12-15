@@ -235,5 +235,16 @@ class FloridaAuthorityRegistryTests(unittest.TestCase):
             self.assertTrue(all(value == "unknown" for value in source["operation_rights"].values()))
 
 
+    def test_nwfwmd_evidence_uses_official_domain_not_legacy_nwfwm(self):
+        authority = next(item for item in self.registry["authorities"]
+                         if item["id"] == "nwfwmd")
+        source = next(item for item in self.registry["source_systems"]
+                      if item["id"] == "nwfwmd-prmtdocs")
+        for item in (authority, source):
+            urls = item.get("evidence_urls", [])
+            self.assertTrue(any("nwfwater.com" in url for url in urls))
+            self.assertFalse(any("nwfwm.com" in url for url in urls))
+
+
 if __name__ == "__main__":
     unittest.main()
