@@ -24,7 +24,7 @@ class AuthorityRegistryTests(unittest.TestCase):
         wmds = {a["id"] for a in REGISTRY["authorities"] if a["tier"] == "regional_wmd"}
         self.assertEqual(wmds, {"nwfwmd", "srwmd", "sjrwmd", "swfwmd", "sfwmd"})
 
-    def test_delegations_reference_registered_authorities(self):
+    def test_authority_relationships_reference_registered_authorities(self):
         ids = {a["id"] for a in REGISTRY["authorities"]}
         for delegation in REGISTRY["authority_relationships"]:
             self.assertIn(delegation["from_authority"], ids)
