@@ -1,0 +1,66 @@
+import json
+import unittest
+from datetime import datetime, timezone, timedelta
+from pathlib import Path
+
+from scripts.collect_arcgis_records import (
+    ALLOWED_ENDPOINTS, stable_batches, validate_authorization, validate_private_root, validate_source,
+)
+
+
+class ArcgisRecordCollectorTests(unittest.TestCase):
+    def test_real_source_registry_is_disabled_by_default(self):
+        root = Path(__file__).resolve().parents[1]
+        config = json.loads((root / "config/arcgis-record-collection.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(config["sources"]), 4)
+        for source in config["sources"]:
+            self.assertIn(source["metadata_url"], ALLOWED_ENDPOINTS)
+            ok, reason = validate_authorization(source)
+            self.assertFalse(ok)
+            self.assertIn("not authorized", reason)
+
+    def test_authorization_requires_query_storage_evidence_and_expiry(self):
+        now = datetime(2026, 12, 15, tzinfo=timezone.utc)
+        source = {
+            "feature_query_authorized": True, "raw_storage_authorized": True,
+            "authorization_reference": "review-record-123", "approved_by": "reviewer",
+            "authorization_expires_utc": (now + timedelta(days=30)).isoformat(),
+        }
+        self.assertEqual(validate_authorization(source, now), (True, "authorized"))
+        source["raw_storage_authorized"] = False
+        self.assertFalse(validate_authorization(source, now)[0])
+
+    def test_expired_or_timezone_naive_authorization_is_rejected(self):
+        now = datetime(2026, 12, 15, tzinfo=timezone.utc)
+        source = {
+            "feature_query_authorized": True, "raw_storage_authorized": True,
+            "authorization_reference": "review-record", "approved_by": "reviewer",
+            "authorization_expires_utc": "2026-12-14T00:00:00",
+        }
+        self.assertFalse(validate_authorization(source, now)[0])
+        source["authorization_expires_utc"] = "2026-12-14T00:00:00Z"
+        self.assertFalse(validate_authorization(source, now)[0])
+
+    def test_batches_are_bounded_and_lossless(self):
+        values = list(range(1, 1004))
+        batches = stable_batches(values, 500)
+        self.assertEqual([len(batch) for batch in batches], [500, 500, 3])
+        self.assertEqual([value for batch in batches for value in batch], values)
+
+    def test_private_storage_cannot_be_inside_repository(self):
+        root = Path(__file__).resolve().parents[1]
+        with self.assertRaisesRegex(ValueError, "outside the Git repository"):
+            validate_private_root(root / "private")
+
+    def test_only_four_fixed_official_endpoints_are_allowed(self):
+        for url in ALLOWED_ENDPOINTS:
+            valid, reason = validate_source({"metadata_url": url, "layer_id": int(url.rsplit("/", 1)[-1])})
+            self.assertIsNone(reason)
+            self.assertEqual(valid, url)
+        valid, reason = validate_source({"metadata_url": "https://example.com/FeatureServer/0", "layer_id": 0})
+        self.assertIsNone(valid)
+        self.assertIsNotNone(reason)
+
+
+if __name__ == "__main__":
+    unittest.main()
