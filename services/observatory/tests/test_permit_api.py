@@ -1,4 +1,5 @@
 import sqlite3
+from contextlib import closing
 import tempfile
 from pathlib import Path
 import unittest
@@ -79,7 +80,7 @@ class PermitReadStoreTests(unittest.TestCase):
 
     def test_database_is_read_only(self):
         with self.assertRaises(sqlite3.OperationalError):
-            with self.store._connect() as db:
+            with closing(self.store._connect()) as db:
                 db.execute("DELETE FROM permits")
         self.assertEqual(self.store.summary()["total_records"], 3)
 
