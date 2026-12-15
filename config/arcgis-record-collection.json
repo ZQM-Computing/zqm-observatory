@@ -12,7 +12,8 @@
       "approved_by": null,
       "authorization_expires_utc": null,
       "personal_data_handling_authorized": false,
-      "storage_encryption_verified": false
+      "storage_encryption_verified": false,
+      "minimum_request_interval_seconds": 0.35
     },
     {
       "id": "fdep-open-data-erp-pa-layer",
@@ -24,7 +25,8 @@
       "approved_by": null,
       "authorization_expires_utc": null,
       "personal_data_handling_authorized": false,
-      "storage_encryption_verified": false
+      "storage_encryption_verified": false,
+      "minimum_request_interval_seconds": 0.35
     },
     {
       "id": "fdep-open-data-erp-issued-permits-layer",
@@ -36,7 +38,8 @@
       "approved_by": null,
       "authorization_expires_utc": null,
       "personal_data_handling_authorized": false,
-      "storage_encryption_verified": false
+      "storage_encryption_verified": false,
+      "minimum_request_interval_seconds": 0.35
     },
     {
       "id": "sjrwmd-erp-feature-layer",
@@ -48,7 +51,8 @@
       "approved_by": null,
       "authorization_expires_utc": null,
       "personal_data_handling_authorized": false,
-      "storage_encryption_verified": false
+      "storage_encryption_verified": false,
+      "minimum_request_interval_seconds": 0.35
     }
   ]
 }
