@@ -150,7 +150,7 @@ class FdepPaReconciliationTests(unittest.TestCase):
             },
         }
         report = reconcile(self.left, self.right, extract_manifest=manifest)
-        self.assertEqual(report["extract_manifest"]["status"], "complete")
+        self.assertEqual(report["extract_manifest"]["status"], "manifest_consistent")
         self.assertTrue(report["extract_manifest"]["sources"][STATEWIDE_SOURCE]["record_count_matches"])
         self.assertNotIn("PROGRAM = 'ERP'", json.dumps(report))
         self.assertEqual(report["extract_manifest"]["sources"][STATEWIDE_SOURCE]["query_parameters_sha256"], __import__("hashlib").sha256(json.dumps(manifest["sources"][STATEWIDE_SOURCE]["query_parameters"], sort_keys=True, separators=(",", ":")).encode()).hexdigest())
