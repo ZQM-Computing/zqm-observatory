@@ -81,10 +81,10 @@ The above commands currently exit with code 3 and make no network requests becau
 This is a strict collection invariant for every agency adapter, not just SJRWMD:
 
 - Sequential requests only; no concurrency or request fan-out.
-- At least 500 ms between requests by default, with adaptive slowing when responses take two seconds or more.
+- At least 500 ms between requests by default, with adaptive slowing when responses take five seconds or more; three consecutive slow responses stop the run.
 - Respect HTTP 429/503 and the complete `Retry-After` interval. At most one retry is allowed; repeated rate limiting stops the run. If the requested wait exceeds five minutes, stop and require operator review rather than retrying early.
 - Do not retry ordinary HTTP errors or network failures automatically. Never retry around a 401/403, CAPTCHA, WAF challenge, or access-control decision.
-- Stop immediately on an agency objection, service warning, sustained latency increase, or evidence that the collection is affecting interactive users. Preserve the stop reason in the operator run log.
+- Stop immediately on an agency objection, service warning, three consecutive responses taking five seconds or longer, or evidence that the collection is affecting interactive users. Preserve the stop reason in the operator run log.
 - Use official bulk-download products first when they are equivalent and current. Do not force enormous dynamic API exports; follow the agency's published records-request or cost-recovery process when directed.
 - No CAPTCHA bypass, credential spoofing, hidden-ID enumeration, proxy/IP rotation to evade controls, or other access-control circumvention.
 - Cache stable metadata and preserve delta watermarks to avoid repeated full scans. A delta run is not a substitute for periodic, deliberately scheduled completeness reconciliation.
