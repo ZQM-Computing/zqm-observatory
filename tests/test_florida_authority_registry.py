@@ -47,6 +47,10 @@ class FloridaAuthorityRegistryTests(unittest.TestCase):
         data["source_systems"][0]["operation_rights"]["raw_redistribution"] = "approved"
         self.assertTrue(any("must remain unknown" in error for error in validate_registry(data)))
 
+    def test_source_freshness_is_not_assumed(self):
+        for source in self.registry["source_systems"]:
+            self.assertEqual(source["freshness"], "not_measured")
+
     def test_coverage_summary_is_not_a_permit_count(self):
         summary = coverage_summary(self.registry)
         self.assertEqual(summary["authority_count"], len(self.registry["authorities"]))
