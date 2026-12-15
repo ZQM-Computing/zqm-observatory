@@ -21,7 +21,9 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CONFIG = ROOT / "config" / "arcgis-record-collection.json"
 MAX_RESPONSE_BYTES = 32 * 1024 * 1024
 TIMEOUT_SECONDS = 45
-MAX_RETRIES = 3
+MAX_RATE_LIMIT_RETRIES = 1
+MAX_RATE_LIMIT_WAIT_SECONDS = 300
+MAX_ADAPTIVE_INTERVAL_SECONDS = 10
 USER_AGENT = "ZQM-Observatory-Authorized-Record-Collector/1.0 (+https://github.com/ZQM-Computing/zqm-observatory)"
 ALLOWED_ENDPOINTS = {
     "https://ca.dep.state.fl.us/arcgis/rest/services/Map_Direct/Program_Support/MapServer/19",
@@ -136,13 +138,24 @@ def validate_private_root(path):
 
 class RequestPacer:
     """Enforce a minimum delay between requests to a single source."""
-    def __init__(self, interval_seconds=0.35, clock=time.monotonic, sleep=time.sleep):
+    def __init__(self, interval_seconds=0.5, clock=time.monotonic, sleep=time.sleep):
         if not isinstance(interval_seconds, (int, float)) or interval_seconds < 0:
             raise ValueError("request interval must be non-negative")
         self.interval_seconds = float(interval_seconds)
         self.clock = clock
         self.sleep = sleep
         self.last_request_at = None
+        self.slow_responses = 0
+
+    def observe(self, elapsed_seconds):
+        if elapsed_seconds >= 2.0:
+            self.interval_seconds = min(MAX_ADAPTIVE_INTERVAL_SECONDS, max(0.5, self.interval_seconds * 2))
+            self.slow_responses += 1
+        elif elapsed_seconds < 1.0:
+            self.slow_responses += 1
+            if self.slow_responses >= 10:
+                self.interval_seconds = max(0.5, self.interval_seconds * 0.9)
+                self.slow_responses = 0
 
     def wait(self):
         now = self.clock()
@@ -157,12 +170,12 @@ def retry_after_seconds(value):
     if not value:
         return None
     if value.isdigit():
-        return min(60, int(value))
+        return int(value)
     try:
         target = email.utils.parsedate_to_datetime(value)
         if target.tzinfo is None:
             target = target.replace(tzinfo=timezone.utc)
-        return max(0, min(60, (target - datetime.now(timezone.utc)).total_seconds()))
+        return max(0, (target - datetime.now(timezone.utc)).total_seconds())
     except (TypeError, ValueError, OverflowError):
         return None
 
@@ -173,14 +186,18 @@ def request_json(url, opener, params=None, pacer=None):
     if body is not None:
         headers["Content-Type"] = "application/x-www-form-urlencoded"
     request = Request(url, data=body, headers=headers, method="POST" if body is not None else "GET")
-    for attempt in range(MAX_RETRIES + 1):
+    for attempt in range(MAX_RATE_LIMIT_RETRIES + 1):
         try:
             if pacer is not None:
                 pacer.wait()
+            started = time.monotonic()
             with opener.open(request, timeout=TIMEOUT_SECONDS) as response:
                 status = response.status
                 content_type = response.headers.get("Content-Type", "")
                 raw = response.read(MAX_RESPONSE_BYTES + 1)
+            elapsed = time.monotonic() - started
+            if pacer is not None:
+                pacer.observe(elapsed)
             if status != 200 or len(raw) > MAX_RESPONSE_BYTES:
                 raise ValueError("unexpected HTTP status or response exceeds 32 MiB")
             if "json" not in content_type.lower() and "text/plain" not in content_type.lower():
@@ -190,18 +207,17 @@ def request_json(url, opener, params=None, pacer=None):
                 raise ValueError("ArcGIS response is not a successful JSON object")
             return payload, raw
         except HTTPError as exc:
-            if exc.code not in (429, 500, 502, 503, 504) or attempt == MAX_RETRIES:
+            # Only a single bounded retry is allowed for explicit rate limiting.
+            if exc.code not in (429, 503) or attempt >= MAX_RATE_LIMIT_RETRIES:
                 raise
             retry = exc.headers.get("Retry-After") if exc.headers else None
             delay = retry_after_seconds(retry)
             if delay is None:
-                delay = min(2 ** attempt, 8)
-        except (URLError, TimeoutError, OSError):
-            if attempt == MAX_RETRIES:
-                raise
-            delay = min(2 ** attempt, 8)
-        time.sleep(delay)
-    raise RuntimeError("request retry budget exhausted")
+                delay = 30
+            if delay > MAX_RATE_LIMIT_WAIT_SECONDS:
+                raise RuntimeError("Retry-After exceeds five-minute safety ceiling; stopping collection") from exc
+            time.sleep(delay)
+    raise RuntimeError("rate-limit retry budget exhausted")
 
 
 def metadata_facts(payload, layer_id):
@@ -326,7 +342,7 @@ def collect(source, private_root, run_id, resume=False, opener=None, max_records
     except OSError:
         pass
     opener = opener or build_opener(NoRedirectHandler())
-    interval = source.get("minimum_request_interval_seconds", 0.35)
+    interval = source.get("minimum_request_interval_seconds", 0.5)
     pacer = RequestPacer(interval)
     metadata, metadata_raw = request_json(url + "?f=pjson", opener, pacer=pacer)
     facts = metadata_facts(metadata, source["layer_id"])
