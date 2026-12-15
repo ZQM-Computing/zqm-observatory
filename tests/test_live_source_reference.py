@@ -20,6 +20,7 @@ class LiveSourceReferenceTests(unittest.TestCase):
             {"metadata_url":"http://example.com/arcgis/rest/services/X/FeatureServer/0","layer_id":0},
             {"metadata_url":"https://example.com/arcgis/rest/services/X/FeatureServer/1","layer_id":0},
             {"metadata_url":"https://example.com/arcgis/rest/services/X/FeatureServer/0?token=x","layer_id":0},
+            {"metadata_url":"https://example.com/arcgis/rest/services/X/FeatureServer/0","layer_id":0},
         ]:
             self.assertIsNotNone(validate_source(source)[1])
 
