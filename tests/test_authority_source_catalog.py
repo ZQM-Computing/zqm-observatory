@@ -44,6 +44,16 @@ class AuthoritySourceCatalogTests(unittest.TestCase):
         ipac = next(s for s in CATALOG["sources"] if s["id"] == "usfws-ipac-location-api")
         self.assertEqual(ipac["access_model"], "public_api_key_policy_unresolved")
 
+    def test_user_supplied_candidates_are_not_misrepresented_as_verified(self):
+        for source in CATALOG["sources"]:
+            if source["id"] in {"sjrwmd-erp-mapserver", "srwmd-erp-mapserver", "nwfwmd-erp-mapserver", "swfwmd-regulation-mapserver", "fdep-ogc-api-records", "fwc-open-data-rest", "volusia-county-zoning-mapserver", "nsb-development-activity-dashboards"}:
+                self.assertEqual(source["discovery_status"], "user_supplied_candidate_not_verified")
+                self.assertEqual(source["endpoint_status"], "user_supplied_candidate_not_verified")
+
+    def test_shared_wmd_endpoints_share_host_limit_group(self):
+        ids = {"sjrwmd-erp-mapserver", "srwmd-erp-mapserver", "nwfwmd-erp-mapserver"}
+        self.assertEqual({s["host_group"] for s in CATALOG["sources"] if s["id"] in ids}, {"permitting.sjrwmd.com"})
+
     def test_all_sources_have_fail_closed_approval_and_host_limits(self):
         for source in CATALOG["sources"]:
             self.assertEqual(source["approval_status"], "unapproved")
