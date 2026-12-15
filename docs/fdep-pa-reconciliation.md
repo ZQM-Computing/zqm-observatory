@@ -53,6 +53,20 @@ The manifest is a private sidecar. Preserve it with the authorized source export
 - No records are merged, deduplicated, written back, or published.
 - Counts and distributions apply only to the input exports and extraction windows.
 
+## DEP source and historical-completeness limitations
+
+DEP's MapDirect disclaimer disclaims warranties and responsibility for accuracy, completeness, and usefulness, and does not represent that use would not infringe privately owned rights. This is not a reuse license or a grant of automated-capture, transformation, public-display, or redistribution rights. Keep each operation's rights decision separate and unknown until reviewed.
+
+DEP's public-records page identifies EDMS as a document repository organized by program and facility/site, and the Information Portal as a search interface by facility, site, street address, or document type. DEP also states that extensive staff research may incur charges. A publicly searchable map feature is therefore not a substitute for the authoritative record/document inventory.
+
+DEP's public-records materials also explain that state records are subject to retention schedules and that records disposed under those schedules may no longer be retained or available. The Observatory cannot promise a complete historical mirror beyond records that still exist and are lawfully accessible. Record absence must be reported as an evidence gap, not proof that a permit, application, or enforcement event never existed.
+
+Sources:
+- [DEP MapDirect disclaimer](https://ca.dep.state.fl.us/mapdirect/v7.260309/disclaimer.htm)
+- [DEP public records access and EDMS description](https://floridadep.gov/central/central/content/public-records)
+- [DEP public records and retention presentation](https://floridadep.gov/sites/default/files/Oculus%20and%20Info%20Portal_0.pdf)
+- [DEP GIS resources: Map Direct and Open Data Portal](https://floridadep.gov/otis/enterprise-application-services/gis)
+
 ## Rights and data handling gate
 
 The source registry currently records unknown operation-specific rights. Do not acquire exports or run this harness against agency records until source-specific access and rights review authorizes the intended acquisition and handling. Keep any authorized exports outside the repository, restrict access, and avoid attaching raw exports to pull requests or CI.
