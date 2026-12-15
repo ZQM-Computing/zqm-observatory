@@ -3,15 +3,15 @@
 **Date:** 2026-12-15  
 **Repository:** https://github.com/ZQM-Computing/zqm-observatory.git  
 **Local path:** d:\zqm-computing\zqm-observatory  
-**Active branch:** developing/permit-intelligence (local HEAD, ahead 4, not pushed);  
-**main:** 93fae33 (PR #104, merged 2026-12-15T15:21:30Z)  
+**Active branch:** developing/permit-intelligence (local HEAD, ahead 9, not pushed);  
+**main:** 0f208fd (PR #107, merged 2026-12-15T16:53:58Z)  
 **Scope:** All Observatory capability groups, including SIGINT (now in scope)
 
 ---
 
 ## 1. Executive Summary
 
-The local clone was fetched and pruned, and local `main` was fast-forwarded to `origin/main` `93fae33` (PR #104, merged 2026-12-15T15:21:30Z). GitHub has 27 remote heads and the clone has 27 remote-tracking refs. The active branch `developing/permit-intelligence` is at local HEAD, ahead 4 (`359c3db`, `182e96f`, `b981dce`, and the summary commit) and not pushed; its remote is still `36611f6`. Only `main` and `developing/permit-intelligence` exist as local branches; the other 25 remote branches are available as remote-tracking refs but not checked out. No stashes exist.
+The local clone was fetched and pruned, and local `main` was fast-forwarded to `origin/main` `0f208fd` (PR #107, merged 2026-12-15T16:53:58Z). GitHub has 40 remote heads and the clone has 40 remote-tracking refs. The active branch `developing/permit-intelligence` is at local HEAD, ahead 9 (`359c3db`, `182e96f`, `b981dce`, `96bb7d2`, `e11a7f4`, `dbcfdad`, `75738fe`, `7495f36`, `73d55b6`) and not pushed; its remote is still `36611f6`. Only `main` and `developing/permit-intelligence` exist as local branches; the other 38 remote branches are available as remote-tracking refs but not checked out. No stashes exist.
 
 However, the repository is not a production system. It is a Stage 0 / working prototype containing eight tracked capability areas with highly uneven implementation maturity:
 
@@ -22,7 +22,7 @@ However, the repository is not a production system. It is a Stage 0 / working pr
 | SIGINT (public signals/change) | Stub only | Documented in scope; `fetch_procurement_opportunities()` raises `NotImplementedError`; no live collectors |
 | Product domains | Documentation only | Place/safety/situational/operational awareness described, no products |
 | Geospatial pipeline | CI integration only | QGIS/GeoParquet/PostGIS validations run in CI; no production service |
-| Data-product lifecycle | Governance defined, no product | Source-rights register + release gates exist; root `data/` empty and Permit Intelligence data unpublished |
+| Data-product lifecycle | Governance defined, no product | Source-rights register + release gates exist; root `data/` contains only README.md and a 0-byte permit_history.db, and no Permit Intelligence data product is published |
 | Release integrity | Scripts exist, unused | Attestation/checkpoint scripts present; nothing signed yet |
 | Public dashboard | Live externally, license undecided | `zqmlabs.com/observatory` serves 934,281 bytes of UNDECIDED data |
 
@@ -33,56 +33,72 @@ However, the repository is not a production system. It is a Stage 0 / working pr
 
 ### Sync status
 
-- `git fetch --all --prune` completed successfully. GitHub has 27 remote heads;
-  the clone has 27 remote-tracking refs, with no missing heads after the fetch.
+- `git fetch --all --prune` completed successfully. GitHub has 40 remote heads;
+  the clone has 40 remote-tracking refs, with no missing heads after the fetch.
 - Local branches are only `main` and `developing/permit-intelligence`. The
-  other 25 remote branches are available as remote-tracking refs but are not
+  other 38 remote branches are available as remote-tracking refs but are not
   checked out locally.
-- `origin/main` is `93fae33` ("publish: complete Observatory system to main
-  (#104)"), merged 2026-12-15T15:21:30Z (137 files, 49,088 insertions, 3
-  deletions). Local `main` was fast-forwarded to it during this review.
+- `origin/main` is `0f208fd` ("Document snapshot history scope and record
+  source rights" / PR #107), merged 2026-12-15T16:53:58Z (10 files, 252
+  insertions, 8 deletions). Local `main` was fast-forwarded to it during this
+  review.
 - `origin/developing/permit-intelligence` is `36611f6`. The active local
-  branch is local HEAD, ahead 4 (`359c3db`, `182e96f`, `b981dce`, and the summary commit) and not
-  pushed.
-- `main` is 0 commits behind `origin/main` after the fast-forward.
-- `developing/permit-intelligence` is 0 commits behind but 3 ahead of
+  branch is local HEAD, ahead 9 (`359c3db`, `182e96f`, `b981dce`, `96bb7d2`,
+  `e11a7f4`, `dbcfdad`, `75738fe`, `7495f36`, `73d55b6`) and not pushed.
+- `main` is 0 commits behind `origin/main` and 0 ahead after the fast-forward.
+- `developing/permit-intelligence` is 0 commits behind but 9 ahead of
   `origin/developing/permit-intelligence`.
-- `main` and the active branch differ by PR #104's 137-file publication plus
-  the three local commits; they are not the same line.
-- No stashes exist. The working tree is clean except for untracked review
-  drafts and local artifacts:
-  `MASTER_SUMMARY_OF_FINDINGS.md`,
-  `docs/exposure-classification-2026-12-15.md`,
+- `main` and the active branch differ by PR #104's 100-file publication, PR
+  #105's 42-file backfill, PR #106's 1-file regression test, PR #107's
+  10-file snapshot-history update, and the 10 active-only commits; they are
+  not the same line.
+- No stashes exist. The working tree is clean of modifications and has 96
+  untracked files: 70 log-ish and 26 non-log. Non-log untracked paths:
+  `authorities/registry.yaml`, `config/planned-sources.yaml`,
+  `config/source-rights.json.bak`, `data/permit_history.db`,
   `docs/canonical-architecture-service-contracts.md`,
+  `docs/exposure-classification-2026-12-15.md`,
+  `docs/florida-permit-intelligence.md`,
   `docs/integrated-milestone-implementation-plan.md`,
   `docs/product-requirements-specification.md`,
-  `docs/florida-environmental-water-management-proving-ground.md`, and
-  `docs/florida-permit-intelligence.md`.
+  `observatory_adapter/__init__.py`, `observatory_adapter/__main__.py`,
+  `observatory_adapter/self_test.py`, `observatory_adapter/sjrwmd_arcgis.py`,
+  `permit-intelligence/data/permit_history.db`,
+  `permit-intelligence/src/data/permit_intel.db`,
+  `permit-intelligence/src/permit_intel/repair_swfwmd.py`,
+  `requirements-manifest.txt`, `scripts/generate_source_registry.py`, and
+  the eight `sources/inventory/*.yaml` files.
 
 ### Open PRs relevant to this clone
 
-| PR | State | Base | Head | Size | CI / merge |
-|---|---|---|---|---|---|
-| #93 | Draft, open | `developing/permit-intelligence` | `origin/docs/observatory-complete-system-blueprint-2026-12-15` (`51632dc`) | +1,243 / -1 across 3 files | Clean, mergeable; no CI checks returned |
-| #92 | Draft, open | `audit/permit-source-access-mirror-contract-2026-12-15` | `origin/feat/permit-record-document-provenance-2026-12-15` (`ea9d881`) | +1,253 / 0 across 7 files | Clean, mergeable; product-structure green |
-| #90 | Draft, open | `main` | `origin/audit/permit-source-access-mirror-contract-2026-12-15` (`59b1bbc`) | +442 / -2 across 7 files | Clean, mergeable; product-structure/prose green |
-| #89 | Open, not draft | `main` | `origin/fix/prose-security-markdownlint` (`851b9ff`) | docs lint fix | Clean, mergeable; markdownlint/link/CodeRabbit green |
+No open PRs remain among #89/#90/#92/#93/#104-#107. Current GitHub state:
 
-PR #92 is stacked on #90. PR #93 is documentation-only against the Permit
-Intelligence branch. None is merged.
+| PR | State | Head | Size | Merge / close |
+|---|---|---|---|---|
+| #89 | CLOSED | `fix/prose-security-markdownlint` (`851b9ff`) | +4/-1, 1 file | closed 15:35:58Z |
+| #90 | CLOSED (draft) | `audit/permit-source-access-mirror-contract-2026-12-15` (`59b1bbc`) | +442/-2, 7 files | closed 15:36:00Z |
+| #92 | CLOSED (draft) | `feat/permit-record-document-provenance-2026-12-15` (`ea9d881`) | +1,253/0, 7 files | closed 15:36:02Z |
+| #93 | CLOSED (draft) | `docs/observatory-complete-system-blueprint-2026-12-15` (`af80976`) | +3,519/-92, 28 files | closed 15:36:04Z |
+| #104 | MERGED | `af80976` | +49,192/-2, 100 files | merge `93fae33`, 15:21:30Z |
+| #105 | MERGED | `cf73da96` | +13,028/-35, 42 files | merge `c4aa4d0`, 15:34:49Z |
+| #106 | MERGED | `d538634` | +11/0, 1 file | merge `019853f`, 16:14:19Z |
+| #107 | MERGED | `b573516` | +252/-8, 10 files | merge `0f208fd`, 16:53:58Z |
+
+PR #92 was stacked on #90; both closed unmerged. PR #93 was
+documentation-only against the Permit Intelligence branch and closed
+superseded; #104 merged the same blueprint. None of #89/#90/#92/#93 is open.
 
 ### PR #93 blueprint
 
 - Base: `developing/permit-intelligence`.
-- Files: `README.md` (+1/-1), `docs/complete-system-blueprint.md` (988 added
-  lines), `docs/service-deployment-inventory.md` (259 added lines).
-- Status: Draft / unmerged; mergeable; no CI run returned.
-- Local ref: `origin/docs/observatory-complete-system-blueprint-2026-12-15`.
-  The old `origin/pr/93-blueprint` ref was deleted by fetch and is not current.
+- Files: 28 files, +3,519/-92, including `README.md`, `docs/complete-system-blueprint.md`, and `docs/service-deployment-inventory.md`.
+- Status: CLOSED as superseded; the blueprint and service inventory are byte-identical to `origin/main` (diff exit 0). No rebase is needed.
+- Local ref: `origin/docs/observatory-complete-system-blueprint-2026-12-15`. The old `origin/pr/93-blueprint` ref was deleted by fetch and is not current.
 
 ### Untracked files in working tree
 
-- `MASTER_SUMMARY_OF_FINDINGS.md` — this draft.
+- Working tree: 98 untracked files (71 log-ish, 27 non-log), 1 modified
+  (this summary).
 - `docs/exposure-classification-2026-12-15.md` — 346-line source-by-source
   exposure classification, not committed and not part of PR #93.
 - `docs/canonical-architecture-service-contracts.md` — 11,839-byte draft of
@@ -92,10 +108,18 @@ Intelligence branch. None is merged.
   `zqm-observatory`, `zqmlabs-site`, and `zqm-labs`.
 - `docs/product-requirements-specification.md` — 8,503-byte draft of product
   requirements, user classes, domains, and acceptance criteria.
-- `docs/florida-environmental-water-management-proving-ground.md` — 13,005-byte
-  Florida environmental/water-management proving-ground direction.
 - `docs/florida-permit-intelligence.md` — 22,033-byte Florida Permit
   Intelligence adaptive direction.
+- The other 21 non-log paths are: `authorities/registry.yaml`,
+  `config/planned-sources.yaml`, `config/source-rights.json.bak`,
+  `data/permit_history.db`,
+  `permit-intelligence/data/permit_history.db`,
+  `permit-intelligence/src/data/permit_intel.db`,
+  `permit-intelligence/src/permit_intel/doc_index_sweep.py`,
+  `permit-intelligence/src/permit_intel/repair_swfwmd.py`,
+  `requirements-manifest.txt`, `scripts/generate_source_registry.py`,
+  four `observatory_adapter/*.py` modules, and eight `sources/inventory/*.yaml` files.
+  The 71 log-ish paths are `.tmp-logs/*` and `permit-intelligence/logs/*`.
 
 
 
@@ -130,7 +154,7 @@ Intelligence branch. None is merged.
 - Consultant/party graph with confidence scoring (<0.7 = uncertain)
 - Evidence claim lifecycle (extracted/verified/corrected/retired)
 - Dated Observatory snapshots (2026-12-14 baseline): snapshot.json, STAC catalog, intel digest, change feed, GeoJSON layers
-- Source-rights register: `config/source-rights.json` — all Volusia sources `BLOCKED_PENDING_REVIEW`, layer 30 `REJECTED`
+- Source-rights register: `config/source-rights.json` — origin/main has 40 entries (38 `BLOCKED_PENDING_REVIEW`, 1 `REJECTED`, 1 `APPROVED_WITH_CONDITIONS`); the active branch has 7 entries (6 `BLOCKED_PENDING_REVIEW`, 1 `REJECTED`).
 - Full permit-history backfill: `history.py` with SHA-256 attr hashes, resumable pagination, coverage reports, document-index queue
 
 **Not implemented / limits:**
@@ -256,7 +280,7 @@ PR #93's blueprint mixes verified code (5 Florida adapters, classification engin
 
 ### 5.3 No data product has been published
 
-Despite complete governance machinery (source-rights register, release gates, validation scripts, attestation/checkpoint infrastructure), the root `data/` directory is intentionally empty and no product has passed the gate. `permit-intelligence/data` contains the demo and 2026-12-14 snapshot working data. Before 2026-12-15 it had not been published; PR #104 then merged a 137-file snapshot and the Florida registry to `origin/main`. The merged snapshot manifest still records `license: UNDECIDED` and says not to redistribute as open data, so this is a source-control publication requiring a rights decision, not an approved open-data release or a deployment. The first product must pass Stage 2 gates before `DATA-LICENSE` and publication can occur.
+Despite complete governance machinery (source-rights register, release gates, validation scripts, attestation/checkpoint infrastructure), the root `data/` directory contains only README.md and a 0-byte permit_history.db, and no product has passed the gate. `permit-intelligence/data` contains the demo and 2026-12-14 snapshot working data. Before 2026-12-15 it had not been published; PR #104 then merged a 100-file snapshot and the Florida registry to `origin/main`. The merged snapshot manifest still records `license: UNDECIDED` and says not to redistribute as open data, so this is a source-control publication requiring a rights decision, not an approved open-data release or a deployment. The first product must pass Stage 2 gates before `DATA-LICENSE` and publication can occur.
 
 ### 5.4 Missing `docs/FULL_HISTORY.md`
 
@@ -271,7 +295,7 @@ Despite complete governance machinery (source-rights register, release gates, va
 2. **Remediate the six classification findings** — public page UNDECIDED data, demo fixture PII, synthetic `live` flags, incomplete demo provenance, page copy inconsistencies.
 3. **Resolve missing `docs/FULL_HISTORY.md`** referenced by `history.py`.
 4. **Establish canonical data models** — authority, source, permit, event, document, evidence. SIGINT needs its own source model (procurement posting, page change, hiring post, press release) distinct from permit records.
-5. **Local `main` is fast-forwarded** to `93fae33` (`origin/main`, PR #104)
+5. **Local `main` is fast-forwarded** to `0f208fd` (`origin/main`, PR #107)
    during this review. No further fast-forward is needed for `main`.
 
 ### Phase B — SIGINT implementation (new, since SIGINT is in scope)
@@ -299,7 +323,7 @@ Despite complete governance machinery (source-rights register, release gates, va
 - **Create Phase A branch:** `git checkout -b phase-a-stabilization` from `developing/permit-intelligence`
 - **Commit or remove** the untracked exposure-classification file
 - **Draft SIGINT source model** alongside existing permit model
-- `main` is current at `93fae33` (PR #104); the active branch is ahead 3 and not pushed.
+- `main` is current at `0f208fd` (PR #107); the active branch is ahead 9 and not pushed.
 
 ---
 
@@ -316,7 +340,7 @@ Individual names, emails, phones, addresses of private citizens: **out of scope*
 
 ## 9. Latest Local Work — Document Reference Modes (2026-12-15)
 
-Commit `359c3db` on local `developing/permit-intelligence` (ahead 1, not pushed).
+Commit `359c3db` on local `developing/permit-intelligence` was ahead 1 at that point, not pushed. Current local HEAD is `73d55b6`, ahead 9 and not pushed.
 
 - Added `documents.source_document_id` and `documents.reference_mode`
   (`live_direct` / `local_copy` / `unknown`).
@@ -332,7 +356,7 @@ Commit `359c3db` on local `developing/permit-intelligence` (ahead 1, not pushed)
   `live_direct` without a locator and `local_copy` without content/path.
 - Added `tests/test_reference_modes.py` (7 tests) covering live/local/
   unknown, rejection, migration, reporting, and legacy inventory/geo
-  compatibility. Full suite: 279 tests, 4.111s, OK.
+  compatibility. At commit `359c3db`, full suite: 279 tests, 4.111s, OK.
 - Docs: `CONTRACT.md`, `README.md`,
   `docs/reference-modes-2026-12-15.md`.
 
@@ -345,7 +369,7 @@ check. A local copy can still be stale or incomplete.
 ## 10. Latest Local Work — Harvest and Monitor Ingest (2026-12-15)
 
 Commits `359c3db` and `182e96f` are on local
-`developing/permit-intelligence`; HEAD is local (ahead 4, not pushed).
+`developing/permit-intelligence`; HEAD is local (ahead 9, not pushed).
 
 - Added `permit_intel.harvest.run_harvest()`: walks every enabled
   watchlist entry, fetches through the existing collectors, ingests
@@ -364,19 +388,24 @@ Commits `359c3db` and `182e96f` are on local
 - Added `tests/test_harvest.py` (1 test): first run collects 10 documents,
   second run reports 0 new / 10 unchanged, and an unsupported SFWMD
   entry is recorded as a failed monitor row while SJRWMD still succeeds.
-  Full suite: 280 tests, 4.133s, OK.
+  Full suite at commit `182e96f`: 280 tests, 4.133s, OK.
 
 Limits: offline fixtures only; live collection, adapter activation,
 deployment, and publication are not performed. `harvest` is a local
 monitor/ingest loop, not a production scheduler.
 
 - `docs/exposure-classification-2026-12-15.md` (346 lines) — present locally, not committed, not part of PR #93. Contains PII/remediation findings for demo fixtures, synthetic layer `live` flag bugs, and public page license-undecided violations.
-- `MASTER_SUMMARY_OF_FINDINGS.md` (415 lines) — committed locally, not pushed.
+- `MASTER_SUMMARY_OF_FINDINGS.md` — 508 lines in working tree (478 at
+  commit `73d55b6`); edited during this verification.
 
 ### Test status
 
 - Permit Intelligence suite on `developing/permit-intelligence`
-  (local HEAD): **280 tests, 4.133s, OK**.
+  (commit `182e96f`): **280 tests, 4.133s, OK**. At the current HEAD
+  `73d55b6`, the full suite on `origin/main` (`0f208fd`) is **14 failed,
+  520 passed, 33 skipped, 70 subtests**; all 14 failures are environmental:
+  7 symlink/permission, 6 `ModuleNotFoundError: geopandas`, 1 HTTP 503. The
+  33 skips are optional cryptography.
 - No live agency systems were contacted by the tests; the suite is offline.
 - PR #93 has no CI checks; PRs #90/#92/#89 have green relevant checks.
 - PR #93 is now CLOSED as superseded; its blueprint and service inventory
@@ -391,7 +420,7 @@ This section records the state at 15:25Z; §12 supersedes the PR #93 and
   merged at 2026-12-15T09:10:45Z as squash commit `bbbedd0` (5 files,
   1,935 insertions). It is in `origin/main`.
 - PR #104 ("publish: complete Observatory system to main") merged at
-  2026-12-15T15:21:30Z as `93fae33` (137 files, 49,088 insertions, 3
+  2026-12-15T15:21:30Z as `93fae33` (100 files, 49,192 insertions, 2
   deletions). It added the permit-intelligence working set, the complete
   system blueprint, and the Florida registry to main. The PR describes
   itself as a source-control publication, not a production deployment.
@@ -400,9 +429,8 @@ This section records the state at 15:25Z; §12 supersedes the PR #93 and
   insertions, 35 deletions). It backfilled PR #103 content missing from
   PR #104, corrected the NWFWMD source evidence URL from
   `https://www.nwfwm.com/` to `https://nwfwater.com/`, and expanded the
-  registry. `origin/main` is `c4aa4d0`; its CI is green (Product
-  validation, Prose, and Observatory workspace validation at
-  15:34:52Z).
+  registry. At that point `origin/main` was `c4aa4d0`; PR #106 and then
+  PR #107 advanced it.
 - The NWFWMD authority evidence still uses `https://www.nwfwater.com/`;
   the source uses `https://nwfwater.com/` (no `www`). That is consistent
   with the official domain but not byte-identical. A regression test was
@@ -415,10 +443,10 @@ This section records the state at 15:25Z; §12 supersedes the PR #93 and
   PR is needed for it.
 - PR #93 is CLOSED as superseded; its blueprint and service inventory are
   byte-identical to `origin/main` (diff exit 0). No rebase is needed.
-- Local `developing/permit-intelligence` HEAD is local (ahead 6, not
-  pushed); local `main` has been fast-forwarded to `019853f` and the
-  summary is committed at `dbcfdad`. §12 supersedes the `c4aa4d0` and
-  `93fae33` facts above.
+- Local `developing/permit-intelligence` HEAD is local (ahead 9, not
+  pushed); local `main` has been fast-forwarded to `0f208fd` and the
+  summary was committed at `dbcfdad` (current HEAD `73d55b6`). §12 supersedes
+  the `c4aa4d0`, `93fae33`, and `019853f` facts above.
 - Critical follow-ups: (a) complete: PR #106 is merged and the validator
   hardening is in PR #105; (b) resolve the rights status of the
   UNDECIDED-licensed snapshot data still included in public main (see §12);
@@ -437,12 +465,12 @@ This section records the state at 15:25Z; §12 supersedes the PR #93 and
   review fields 6/1/2/7; location-precision review fields 4/10/12/0.
   This is direct source metadata, not a local copy.
 - PR #106 ("Add NWFWMD official-domain regression test") merged at
-  2026-12-15T16:14:19Z as `019853f`; `origin/main` is now `019853f`.
-  The test asserts that both the nwfwmd authority and the nwfwmd-prmtdocs
-  source carry an nwfwater.com URL and neither still contains nwfwm.com.
-  The targeted registry suite is 27/27 on main; CI (product-structure,
-  markdownlint, link check, CodeRabbit) is green and the PR was mergeable
-  CLEAN.
+  2026-12-15T16:14:19Z as `019853f`; PR #107 then advanced `origin/main`
+  to `0f208fd`. The test asserts that both the nwfwmd authority and the
+  nwfwmd-prmtdocs source carry an nwfwater.com URL and neither still
+  contains nwfwm.com. The targeted registry suite was 27/27 on main; CI
+  (product-structure, markdownlint, link check, CodeRabbit) was green and
+  the PR was mergeable CLEAN.
 - Florida registry on `origin/main`: 12 authorities, 35 source systems,
   9 context sources; coverage 5 not_assessed / 7 partial / 23 unknown;
   integration 3 integrated_verified / 1 partial / 1 built_dark / 30
@@ -452,16 +480,18 @@ This section records the state at 15:25Z; §12 supersedes the PR #93 and
   8 errors. All 8 are symlink-specific Windows tests (symlink creation
   denied, WinError 1314), unrelated to the added regression test. PR
   #105 CI at 15:34:52Z was green.
-- Data-publication gap: `permit-intelligence/data/observatory/snapshots/
-  manifest.json` still says `license: UNDECIDED` and "do not redistribute
-  as open data", but the snapshot is present in public `origin/main`.
-  `config/source-rights.json` has 39 source entries and contains no entry
-  for the snapshot or `permit-intelligence/data`; therefore the public
-  inclusion is not backed by a recorded rights decision. This is the
-  unresolved contradiction. Required before any further public publication:
-  either (a) an explicit owner authorization recorded in the register with
-  the exact license/redistribution scope, or (b) remove/quarantine the
-  snapshot from public main. No change was made in this step.
+- Data-publication gap: at the 16:10Z check,
+  `permit-intelligence/data/observatory/snapshots/manifest.json` still said
+  `license: UNDECIDED` and "do not redistribute as open data", while the
+  snapshot was present in public `origin/main`, and `config/source-rights.json`
+  had 39 entries with no entry for the snapshot or `permit-intelligence/data`.
+  PR #107 added a 40th entry, `zqm-observatory-snapshot-history`
+  (`APPROVED_WITH_CONDITIONS`), limited to platform-development-history
+  documentation; `public_consumption: false`, `redistribution_allowed: false`,
+  and no license grant. The residual issue is therefore scoped, not cleared:
+  the snapshot is documented as internal development history, not approved
+  open data. Any later public-data use requires a separate license/redistribution
+  decision. No change was made to the snapshot in this step.
 - No live collection, adapter activation, production deployment, or public
   data publication was performed.
 
