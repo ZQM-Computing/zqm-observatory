@@ -19,6 +19,10 @@ The sources are not interchangeable. The statewide layer is described as statewi
 | Project PK | `PK_PROJECT` | No confirmed counterpart | Do not match to `PP_PROJECT_ID` without a data dictionary |
 | Site + project | `AK_SITE + PROJ_NO` | `SITE_ID + PROJ_NO` | Candidate only; never auto-merge |
 
+DEP's current layer metadata also records materially different query ceilings: MapDirect layer 19 advertises a 4,000-record maximum, while OpenData/ERP layer 3 advertises 1,000. Both advertise pagination support and neither exposes attachments. The source metadata identifies both as point layers in WKID 6439. A real extraction must prove pagination completion and compare returned record counts to the export; a single first-page response is not a valid census.
+
+The candidate-key field types also differ: MapDirect `AK_SITE` is an 8-character string while ERP `SITE_ID` is a 30-character string; both project-number fields are 3-character strings; `APP_PER_NO` and `APP_NO` are 30-character strings. MapDirect `PK_PROJECT` and ERP `PP_PROJECT_ID` are both integer fields, but this does not establish a shared namespace. MapDirect also exposes `AK_PARTY`; it is profiled only and is not used as an identity key.
+
 The layer metadata also exposes different date semantics. MapDirect has `AP_RCVD_DT` and `ISS_DATE`; the ERP PA layer has `RCVD_DATE` and `ACT_DATE`. Do not equate `ISS_DATE` with `ACT_DATE` without source documentation. Shared `EXPIR_DATE` and `COMP_DATE` names are also only candidate correspondences until their definitions are confirmed.
 
 ## Execution
