@@ -1,0 +1,70 @@
+# Resumable Florida permit record collector
+
+## Status and rights boundary
+
+The collector is implemented for four official Florida agency ArcGIS layers, but every source is disabled by default. A live endpoint or publicly viewable feature service is not, by itself, authorization to bulk query, retain raw records, display them, or redistribute them.
+
+The authorization register in config/arcgis-record-collection.json requires source-specific approval for both individual feature queries and private raw-record storage. It also requires an authorization reference, approver identity, and timezone-aware expiry. The program checks these fields before making any network request or creating a storage directory. No current source passes the gate.
+
+## Registered sources
+
+| Source ID | Agency layer | Default |
+| --- | --- | --- |
+| fdep-mapdirect-pa-statewide-layer | FDEP MapDirect PA statewide, layer 19 | Blocked |
+| fdep-open-data-erp-pa-layer | FDEP OpenData ERP PA applications, layer 3 | Blocked |
+| fdep-open-data-erp-issued-permits-layer | FDEP OpenData ERP issued permits, layer 1 | Blocked |
+| sjrwmd-erp-feature-layer | SJRWMD ERP applications, layer 0 | Blocked |
+
+## Capture method
+
+After authorization is independently recorded for a source, the collector:
+
+1. Fetches and fingerprints current layer metadata; validates the object-ID field, pagination capability, and server record ceiling.
+2. Requests the source object-ID list once and persists an immutable ID snapshot.
+3. Sorts IDs deterministically and fetches bounded batches (at most 500 or the source-advertised maximum, whichever is lower) by explicit object IDs. It does not rely on offsets over a changing source.
+4. Stores each exact ArcGIS JSON response page without normalization or mutation.
+5. Writes a checkpoint after every verified page, including requested/returned ID counts and SHA-256 digest.
+6. On resume, verifies the ID snapshot and every completed page checksum and requires the current metadata fingerprint to match the original run.
+7. Re-reads source metadata after capture. If the source data edit timestamp changes during the run, the result is marked incomplete and must be reconciled in a new run.
+
+A page is accepted only when returned feature IDs exactly match the requested ID batch, there are no duplicate IDs, and the server has not indicated a transfer-limit condition. A short page is not silently accepted as completion.
+
+The method follows Esri's documented object-ID query workflow and record-set limits. If the source returns an incomplete object-ID list or any page reports a transfer-limit condition, the collector fails closed rather than claiming completeness.
+
+## Private storage and evidence
+
+Use a private directory outside the Git checkout. The tool attempts owner-only directory and file permissions (0700/0600 on POSIX). Raw pages, object IDs, and manifests may contain personal or sensitive location information and must never be committed to Git, attached to public issues, or uploaded to public CI artifacts.
+
+Each run contains:
+- source-metadata.json: metadata used to validate the capture.
+- object-ids.json: source object-ID snapshot.
+- pages/page-XXXXXX.json: unmodified ArcGIS query responses.
+- manifest.json: metadata fingerprints, query description, page hashes, counts, timestamps, and completion status.
+
+The manifest is updated atomically after every page. A completed run requires exact page coverage of the ID snapshot and an unchanged source data edit timestamp. A capped run is always partial. Resume the same run ID after interruption; do not reuse a run ID for a new source snapshot.
+
+## Usage (only after authorization)
+
+    python scripts/collect_arcgis_records.py \
+      --source-id fdep-mapdirect-pa-statewide-layer \
+      --private-root /secure/private/observatory-captures \
+      --run-id 20261215T120000Z
+
+Resume:
+
+    python scripts/collect_arcgis_records.py \
+      --source-id fdep-mapdirect-pa-statewide-layer \
+      --private-root /secure/private/observatory-captures \
+      --run-id 20261215T120000Z --resume
+
+The above commands currently exit with code 3 and make no network requests because all source authorization flags are false.
+
+## Explicitly out of scope
+
+- Attachments, EDMS documents, and related records.
+- Normalization, deduplication, cross-source joins, and AI extraction.
+- Publication, display, and redistribution.
+- Scheduled execution and credentials.
+- Statewide completeness claims.
+
+This is a private raw-acquisition component only. Separate authorization and later review are required for transformation, indexing, public display, and redistribution.
