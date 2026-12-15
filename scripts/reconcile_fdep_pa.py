@@ -250,6 +250,7 @@ def validate_extract_manifest(
     manifest: Any,
     statewide_count: int,
     erp_count: int,
+    expected_metadata_urls: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     if manifest is None:
         return {
@@ -282,6 +283,8 @@ def validate_extract_manifest(
             raise ValueError(f"{source_id}: retrieved_at_utc is required")
         if not isinstance(metadata_url, str) or not metadata_url.startswith("https://"):
             raise ValueError(f"{source_id}: service_metadata_url must be HTTPS")
+        if expected_metadata_urls is not None and metadata_url != expected_metadata_urls.get(source_id):
+            raise ValueError(f"{source_id}: service_metadata_url does not match the configured source metadata URL")
         if not isinstance(metadata_retrieved, str) or not metadata_retrieved.strip():
             raise ValueError(f"{source_id}: service_metadata_retrieved_at_utc is required")
         metadata_hash = item.get("service_metadata_sha256")
@@ -304,7 +307,7 @@ def validate_extract_manifest(
             "retrieved_at_utc": retrieved,
             "service_metadata_url": metadata_url,
             "service_metadata_retrieved_at_utc": metadata_retrieved,
-            "service_metadata_sha256": item.get("service_metadata_sha256"),
+            "declared_service_metadata_sha256": item.get("service_metadata_sha256"),
             "query_parameters_sha256": query_hash,
             "returned_record_count": returned,
             "input_record_count": actual_count,
@@ -338,7 +341,8 @@ def reconcile(
         rule["id"]: compare_candidate(statewide, erp, rule["left"], rule["right"])
         for rule in config["candidate_rules"]
     }
-    extraction = validate_extract_manifest(extract_manifest, len(statewide), len(erp))
+    expected_metadata_urls = {left_id: left_source["metadata"]["url"], right_id: right_source["metadata"]["url"]}
+    extraction = validate_extract_manifest(extract_manifest, len(statewide), len(erp), expected_metadata_urls)
     return {
         "schema_version": 1,
         "tool": "fdep-pa-offline-reconciliation",
