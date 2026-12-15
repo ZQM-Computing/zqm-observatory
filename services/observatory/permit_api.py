@@ -10,10 +10,28 @@ from __future__ import annotations
 import sqlite3
 from contextlib import closing
 from pathlib import Path
+from urllib.parse import urlsplit
 
 DEFAULT_LIMIT = 25
 MAX_LIMIT = 100
 MAX_OFFSET = 10_000
+
+
+def safe_source_url(value):
+    """Allow only ordinary HTTPS source links; never pass active URL schemes through."""
+    if not isinstance(value, str) or len(value) > 2048:
+        return None
+    try:
+        parsed = urlsplit(value)
+        if parsed.scheme.lower() != "https" or not parsed.hostname:
+            return None
+        if parsed.username is not None or parsed.password is not None:
+            return None
+        if parsed.hostname.lower() == "localhost" or parsed.hostname.lower().endswith(".local"):
+            return None
+        return value
+    except ValueError:
+        return None
 
 
 class PermitStoreUnavailable(RuntimeError):
@@ -121,7 +139,7 @@ class PermitReadStore:
                         "title": row["title"],
                         "status": row["status"],
                         "county": row["county"],
-                        "source_url": row["source_url"],
+                        "source_url": safe_source_url(row["source_url"]),
                         "first_seen": row["first_seen"],
                         "last_seen": row["last_seen"],
                         "is_demo": is_demo,
