@@ -129,7 +129,7 @@ class FdepPaReconciliationTests(unittest.TestCase):
             "sources": {
                 STATEWIDE_SOURCE: {
                     "retrieved_at_utc": "2026-12-15T00:00:00Z",
-                    "service_metadata_url": "https://example.invalid/statewide/layers",
+                    "service_metadata_url": "https://ca.dep.state.fl.us/arcgis/rest/services/Map_Direct/Program_Support/MapServer/19",
                     "service_metadata_retrieved_at_utc": "2026-12-14T00:00:00Z",
                     "service_metadata_sha256": "a" * 64,
                     "query_parameters": {"where": "PROGRAM = 'ERP'", "outFields": "*"},
@@ -139,7 +139,7 @@ class FdepPaReconciliationTests(unittest.TestCase):
                 },
                 ERP_SOURCE: {
                     "retrieved_at_utc": "2026-12-15T00:00:00Z",
-                    "service_metadata_url": "https://example.invalid/erp/layers",
+                    "service_metadata_url": "https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/3",
                     "service_metadata_retrieved_at_utc": "2026-12-14T00:00:00Z",
                     "service_metadata_sha256": "b" * 64,
                     "query_parameters": {"where": "1=1", "outFields": "*"},
@@ -163,7 +163,7 @@ class FdepPaReconciliationTests(unittest.TestCase):
         for source_id, count in ((STATEWIDE_SOURCE, 4), (ERP_SOURCE, 5)):
             manifest["sources"][source_id] = {
                 "retrieved_at_utc": "2026-12-15T00:00:00Z",
-                "service_metadata_url": "https://example.invalid/layers",
+                "service_metadata_url": "https://ca.dep.state.fl.us/arcgis/rest/services/Map_Direct/Program_Support/MapServer/19",
                 "service_metadata_retrieved_at_utc": "2026-12-14T00:00:00Z",
                 "service_metadata_sha256": "c" * 64,
                 "query_parameters": {},
@@ -175,6 +175,25 @@ class FdepPaReconciliationTests(unittest.TestCase):
         self.assertEqual(result["status"], "partial_or_inconsistent")
         self.assertEqual(result["sources"][ERP_SOURCE]["error_count"], 1)
         self.assertFalse(result["sources"][ERP_SOURCE]["record_count_matches"])
+
+    def test_extract_manifest_rejects_unconfigured_metadata_endpoint(self):
+        item = {
+            "retrieved_at_utc": "2026-12-15T00:00:00Z",
+            "service_metadata_url": "https://wrong.example/layers",
+            "service_metadata_retrieved_at_utc": "2026-12-14T00:00:00Z",
+            "service_metadata_sha256": "a" * 64,
+            "query_parameters": {},
+            "returned_record_count": 0,
+            "pagination_complete": True,
+            "errors": [],
+        }
+        with self.assertRaisesRegex(ValueError, "does not match the configured"):
+            validate_extract_manifest(
+                {"schema_version": 1, "sources": {STATEWIDE_SOURCE: item}},
+                0,
+                0,
+                {STATEWIDE_SOURCE: "https://ca.dep.state.fl.us/arcgis/rest/services/Map_Direct/Program_Support/MapServer/19"},
+            )
 
     def test_extract_manifest_requires_metadata_fingerprint(self):
         item = {
