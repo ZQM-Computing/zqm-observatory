@@ -19,6 +19,12 @@ DEFAULT_CONFIG = ROOT / "config" / "live-florida-source-reference.json"
 MAX_RESPONSE_BYTES = 2_000_000
 TIMEOUT_SECONDS = 20
 USER_AGENT = "ZQM-Observatory-Live-Source-Reference/1.0 (+https://github.com/ZQM-Computing/zqm-observatory)"
+ALLOWED_ENDPOINTS = {
+    "https://ca.dep.state.fl.us/arcgis/rest/services/Map_Direct/Program_Support/MapServer/19",
+    "https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/3",
+    "https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/1",
+    "https://services.arcgis.com/s8wtJX9suxFen6TA/ArcGIS/rest/services/Environmental_Resource_Permit_ERP/FeatureServer/0",
+}
 
 class NoRedirectHandler(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
@@ -39,6 +45,8 @@ def validate_source(source: Any) -> tuple[str | None, str | None]:
         return None, "only credential-free HTTPS URLs on the standard port are allowed"
     if parsed.query or parsed.fragment:
         return None, "registered metadata URLs must not contain a query or fragment"
+    if url not in ALLOWED_ENDPOINTS:
+        return None, "metadata URL is not in the code-level source allowlist"
     if parsed.path.rstrip("/").rsplit("/", 1)[-1] != str(layer_id):
         return None, "layer_id does not match the final URL path segment"
     if not ("/arcgis/rest/services/" in parsed.path and parsed.path.endswith(("/MapServer/" + str(layer_id), "/FeatureServer/" + str(layer_id)))):
