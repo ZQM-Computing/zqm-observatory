@@ -5,8 +5,8 @@ import { Field } from "./shared";
 type Summary = {
   total_records: number;
   demo_only_records: number;
-  live_monitored_only_records: number;
-  mixed_demo_and_live_records: number;
+  non_demo_only_records: number;
+  mixed_demo_and_non_demo_records: number;
   provenance_unknown_records: number;
   agency_count: number;
   county_count: number;
@@ -26,7 +26,7 @@ type PermitItem = {
   source_url: string | null;
   first_seen: string | null;
   last_seen: string | null;
-  data_status: "demo" | "live_monitored" | "mixed_demo_and_live" | "provenance_unknown";
+  data_status: "demo" | "non_demo_unverified" | "mixed_demo_and_non_demo" | "provenance_unknown";
   has_coordinates: boolean;
   location_review_status: "not_reviewed";
   publication_authorized: false;
@@ -45,26 +45,14 @@ function record(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-function safeHref(value: unknown): value is string {
-  if (typeof value !== "string") return false;
-  try {
-    const url = new URL(value);
-    return url.protocol === "https:" && Boolean(url.hostname) &&
-      !url.username && !url.password &&
-      url.hostname !== "localhost" && !url.hostname.endsWith(".local");
-  } catch {
-    return false;
-  }
-}
-
 function validateSummary(value: unknown): Summary {
   if (!record(value)) {
     throw new Error("Permit Intelligence returned an invalid summary contract.");
   }
   const data = value;
   const numericFields = [
-    "total_records", "demo_only_records", "live_monitored_only_records",
-    "mixed_demo_and_live_records", "provenance_unknown_records",
+    "total_records", "demo_only_records", "non_demo_only_records",
+    "mixed_demo_and_non_demo_records", "provenance_unknown_records",
     "agency_count", "county_count",
   ];
   if (
@@ -94,7 +82,7 @@ function validatePage(value: unknown): PermitPage {
     throw new Error("Permit Intelligence returned an invalid records response.");
   }
   const allowed = new Set([
-    "demo", "live_monitored", "mixed_demo_and_live", "provenance_unknown",
+    "demo", "non_demo_unverified", "mixed_demo_and_non_demo", "provenance_unknown",
   ]);
   const fields = new Set([
     "id", "agency", "permit_no", "sequence", "title", "status", "county",
@@ -115,7 +103,7 @@ function validatePage(value: unknown): PermitPage {
         "first_seen", "last_seen"].every(
         (key) => item[key] === null || typeof item[key] === "string",
       ) ||
-      (item.source_url !== null && !safeHref(item.source_url))
+      item.title !== null || item.source_url !== null
     ) {
       throw new Error("Permit Intelligence returned a record outside the safe projection.");
     }
@@ -129,8 +117,8 @@ function validatePage(value: unknown): PermitPage {
 function label(status: PermitItem["data_status"]) {
   return {
     demo: "Demo records",
-    live_monitored: "Live-monitored records",
-    mixed_demo_and_live: "Mixed demo + monitored",
+    non_demo_unverified: "Non-demo · monitoring unverified",
+    mixed_demo_and_non_demo: "Mixed demo + non-demo",
     provenance_unknown: "Provenance unknown",
   }[status];
 }
@@ -220,7 +208,7 @@ export function PermitPanel({
         />
       </Field>
       <div className="field-grid">
-        <Field label="Permit number or title">
+        <Field label="Permit number">
           <input value={q} maxLength={120} onChange={(event) => { setQ(event.target.value); resetResults(); }} />
         </Field>
         <Field label="Agency">
@@ -247,8 +235,8 @@ export function PermitPanel({
           <h3>{summary.total_records.toLocaleString()} permit records indexed</h3>
           <div className="result-list">
             <div className="record"><strong>{summary.demo_only_records}</strong><span>Demo-only</span></div>
-            <div className="record"><strong>{summary.live_monitored_only_records}</strong><span>Live-monitored only</span></div>
-            <div className="record"><strong>{summary.mixed_demo_and_live_records}</strong><span>Mixed provenance</span></div>
+            <div className="record"><strong>{summary.non_demo_only_records}</strong><span>Non-demo only · monitoring unverified</span></div>
+            <div className="record"><strong>{summary.mixed_demo_and_non_demo_records}</strong><span>Mixed demo/non-demo</span></div>
             <div className="record"><strong>{summary.provenance_unknown_records}</strong><span>Provenance unknown</span></div>
           </div>
           <p className="small">
