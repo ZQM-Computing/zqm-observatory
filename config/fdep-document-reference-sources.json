@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "id": "florida-environmental-permit-live-reference-sources",
+  "purpose": "Source-faithful discovery and live-reference catalog for the Florida environmental and water-management proving ground. This is a metadata catalog, not authorization to collect or redistribute records.",
+  "reviewed_on": "2026-12-15",
+  "default_policy": {
+    "automated_capture": "unknown",
+    "transformation": "unknown",
+    "public_display": "unknown",
+    "raw_redistribution": "unknown",
+    "derived_redistribution": "unknown",
+    "acquisition_enabled": false,
+    "bulk_download_enabled": false,
+    "continuous_monitoring_enabled": false,
+    "note": "Public discoverability does not itself authorize automated acquisition, transformation, display, or redistribution."
+  },
+  "sources": [
+    {
+      "id": "fdep-erp-external-service",
+      "authority_id": "fdep",
+      "program": "environmental_resource_permitting",
+      "role": "public_search_and_live_reference",
+      "service_type": "arcgis_mapserver",
+      "service_url": "https://ca.dep.state.fl.us/arcgis/rest/services/External_Services/FDEP_ERP/MapServer",
+      "layers": [
+        {
+          "id": 1,
+          "name": "Pending",
+          "record_class": "application_or_pending_permit"
+        },
+        {
+          "id": 2,
+          "name": "Currently Permitted",
+          "record_class": "issued_or_current_permit"
+        }
+      ],
+      "scope": "DEP ERP permit types except DE, EE, ME and FD-07; source description says FWPP displays application number, permit number, project name, permittee, issue date and document link when available.",
+      "limitations": [
+        "Not all DEP permit programs or authorization types.",
+        "Source says updates are provided to SJRWMD for the Florida Water Permitting Portal.",
+        "A document link may be absent."
+      ],
+      "live_reference_pattern": "https://flwaterpermits.com/",
+      "rights_state": "unknown"
+    },
+    {
+      "id": "fdep-opendata-erp",
+      "authority_id": "fdep",
+      "program": "environmental_resource_permitting",
+      "role": "separate_record_collections",
+      "service_type": "arcgis_mapserver",
+      "service_url": "https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer",
+      "layers": [
+        {
+          "id": 0,
+          "name": "ERP SPGP (2012-present)",
+          "record_class": "joint_programmatic_authorization"
+        },
+        {
+          "id": 1,
+          "name": "ERP issued permits (2007-present)",
+          "record_class": "issued_permit"
+        },
+        {
+          "id": 2,
+          "name": "ERP historic",
+          "record_class": "historic_permit"
+        },
+        {
+          "id": 3,
+          "name": "ERP from PA",
+          "record_class": "application_tracking"
+        },
+        {
+          "id": 4,
+          "name": "ERP compliance and enforcement facilities",
+          "record_class": "compliance_enforcement_facility"
+        },
+        {
+          "id": 5,
+          "name": "ERP conservation easements",
+          "record_class": "conservation_easement"
+        },
+        {
+          "id": 6,
+          "name": "ERP site inspection status",
+          "record_class": "inspection_status"
+        },
+        {
+          "id": 7,
+          "name": "ERP delegation areas",
+          "record_class": "delegation_boundary"
+        }
+      ],
+      "limitations": [
+        "Layers have different semantics and time ranges; do not union or count as one population without documented crosswalks.",
+        "SPGP may represent joint DEP/USACE authorization; avoid duplicate authorization counts.",
+        "Historic coverage and document availability require measurement."
+      ],
+      "rights_state": "unknown"
+    },
+    {
+      "id": "fdep-mapdirect-pa-statewide-layer",
+      "authority_id": "fdep",
+      "program": "multiple_programs",
+      "role": "statewide_application_tracking_reference",
+      "service_type": "arcgis_layer",
+      "service_url": "https://ca.dep.state.fl.us/arcgis/rest/services/Map_Direct/Program_Support/MapServer/19",
+      "layer_id": 19,
+      "record_class": "permit_application_tracking",
+      "limitations": [
+        "PA coverage, not an issued-permit or full lifecycle census.",
+        "No attachments exposed by layer metadata.",
+        "Pagination and complete extraction must be demonstrated for any authorized collection."
+      ],
+      "rights_state": "unknown"
+    },
+    {
+      "id": "fdep-edms",
+      "authority_id": "fdep",
+      "program": "multiple_programs",
+      "role": "authoritative_document_discovery",
+      "service_type": "official_web_portal",
+      "portal_url": "https://floridadep.gov/central/central/content/public-records",
+      "document_system_name": "EDMS / OCULUS",
+      "lookup_keys": [
+        "program",
+        "facility_or_site_id",
+        "facility_or_site_name"
+      ],
+      "limitations": [
+        "DEP describes EDMS as organized by program and facility/site.",
+        "Public guidance does not establish a supported bulk API or automated download permission.",
+        "Retain official document link and access restrictions; do not mirror document bytes until separately authorized."
+      ],
+      "rights_state": "unknown"
+    },
+    {
+      "id": "sjrwmd-erp-featureserver",
+      "authority_id": "sjrwmd",
+      "program": "environmental_resource_permitting",
+      "role": "district_permit_spatial_reference",
+      "service_type": "arcgis_featureserver",
+      "service_url": "https://services.arcgis.com/s8wtJX9suxFen6TA/ArcGIS/rest/services/Environmental_Resource_Permit_ERP/FeatureServer/0",
+      "layer_id": 0,
+      "limitations": [
+        "Applicant-supplied project location maps may vary in quality and are not legal parcel or wetland boundaries.",
+        "Source-specific reuse and bulk download conditions remain to be confirmed."
+      ],
+      "rights_state": "unknown"
+    },
+    {
+      "id": "swfwmd-wmis-water-use-permits",
+      "authority_id": "swfwmd",
+      "program": "consumptive_use_permitting",
+      "role": "live_search_reference",
+      "service_type": "official_web_portal",
+      "portal_url": "https://www18.swfwmd.state.fl.us/Search/Search/SearchWupSimple.aspx",
+      "limitations": [
+        "Search portal, not a documented API.",
+        "Portal states data warehouse current timestamp; capture source timestamp when a user opens a live reference.",
+        "Bulk download and automation terms not established."
+      ],
+      "rights_state": "unknown"
+    }
+  ],
+  "entity_policy": {
+    "distinct_types": [
+      "application",
+      "project",
+      "site",
+      "location",
+      "permit",
+      "authorization",
+      "document",
+      "inspection",
+      "compliance_case",
+      "enforcement_action",
+      "amendment",
+      "renewal",
+      "transfer",
+      "exemption",
+      "delegation"
+    ],
+    "preserve_native_identifiers": true,
+    "cross_source_joins": "verified_only_for_automatic_links",
+    "ambiguous_joins": "candidate_review_required",
+    "retain_source_record_and_derived_record_separately": true
+  }
+}
