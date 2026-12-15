@@ -90,6 +90,11 @@ class AuthoritySourceCatalogTests(unittest.TestCase):
         self.assertEqual(access["authentication_required"]["type"], ["boolean", "null"])
         self.assertEqual(access["captcha_present"]["type"], ["boolean", "null"])
 
+    def test_unreviewed_rights_inventory_can_have_no_reviewer_or_review_date(self):
+        source_schema = RIGHTS_SCHEMA["$defs"]["source"]["properties"]
+        self.assertIn("null", source_schema["reviewed_at"]["type"])
+        self.assertIn("null", source_schema["reviewer"]["type"])
+
     def test_unknown_source_authentication_and_official_endpoint_are_valid(self):
         source_system = RIGHTS_SCHEMA["$defs"]["rightsAssessment"]["properties"]["source_system"]["properties"]
         self.assertIn(None, source_system["authentication"]["enum"])
