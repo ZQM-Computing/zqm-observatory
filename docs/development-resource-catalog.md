@@ -1199,3 +1199,38 @@ The ECHO catalog host group is now resolved to `echo.epa.gov`. Endpoint-specific
 - The general CO-OPS overview states request limits vary by interval, but this review did not establish DPAPI-specific request limits. The Observatory's 10-second internal interval remains a conservative internal default, not an NOAA quota.
 
 The DPAPI is registered as a distinct source, rights record and Florida evidence-matrix row. Its decision remains `BLOCKED_PENDING_REVIEW`. No API request, station inventory or product retrieval was performed.
+
+## 31. NOAA CO-OPS GIS portal — distinct coastal GIS services and products — 2026-12-16
+
+Official index: [CO-OPS GIS Data Portal](https://tidesandcurrents.noaa.gov/gis-data-portal/). NOAA's [web-services overview](https://www.co-ops.nos.noaa.gov/web_services_info.html) distinguishes the Data Retrieval, Metadata and Derived Product APIs and separately lists the GIS distribution surface.
+
+### ArcGIS REST services
+
+- [CO-OPS Stations FeatureServer](https://mapservices.weather.noaa.gov/static/rest/services/NOS_Observations/CO_OPS_Stations/FeatureServer): ten layers (IDs 0–9) for active/historic water-level and current stations, meteorological stations, conductivity, water temperature, air gap, tsunami water levels and visibility.
+- [CO-OPS Products FeatureServer](https://mapservices.weather.noaa.gov/static/rest/services/NOS_Observations/CO_OPS_Products/FeatureServer): eight layers (IDs 0–7) for datums, published benchmarks, benchmarks, extreme-water-level station locations, current predictions, water-level predictions, water-level constituents and sea-level trends.
+- [CO-OPS OFS Models FeatureServer](https://mapservices.weather.noaa.gov/static/rest/services/NOS_Observations/CO_OPS_OFS_Models/FeatureServer): one OFS model-coverage polygon layer. This depicts coverage, not forecast values. NOAA describes separate operational nowcast/forecast guidance out to 48 hours for water levels, temperature, salinity and currents.
+
+**Critical quality controls from the linked ArcGIS service metadata:**
+
+- The Stations, Products and OFS GIS services state their raw data have not undergone NOS quality assurance/quality control and are preliminary; they must not be labelled verified/official observations.
+- These services are not time-enabled. They are GIS layers/coverage products, not complete station time series.
+- The Stations and Products services are updated on weekdays; the job runs around 14:45 UTC and completes around 15:00 UTC. NOAA suggests 15:15 UTC as a safe freshness bound. OFS coverage is described as updated once daily.
+- Each service reports \`MaxRecordCount: 2000\`; actual pagination and query behavior require an approved, bounded metadata test before any feature retrieval.
+- The Products service documents \`-99999.99\` as a missing/null sentinel. Preserve the raw value and a normalized null-reason mapping; never treat it as a numeric measurement.
+- Native service spatial reference is EPSG:4326. Preserve native geometry/CRS and source attribution.
+- Required attribution: \`NOAA / NOS / CO-OPS\`.
+
+### Other CO-OPS GIS distribution surfaces
+
+- **High Tide Flooding hosted layers:** Annual Flood Days (item \`084f254b14ba449ca5f3f936911917f2\`); Annual High Tide Flooding Outlook (\`c6ae4c6718e44e549cfe8093b168bcfc\`); Projected High Tide Flood Days through 2100 (\`0accb694ceae4e49a2accfcf349e4467\`); Monthly Max Flood Likelihood (\`8815455ac165426a9f0e0ce8270a4562\`); Daily Flood Likelihood (\`fc1e0ff3e05b42178f939a37f72496fd\`). Individual item metadata, schemas, vintages and rights remain unreviewed.
+- **Latest water-level observations in ERMA:** NOAA describes underlying observations delivered every six minutes, while the ERMA map layer refreshes every 15 minutes (:00, :15, :30, :45). The WMS is a display surface, not a substitute for station-level verified observations.
+- **PORTS:** portal lists PORTS Stations and PORTS Locations data. The page reports 43 active facilities and 361 active stations in a September 2026 snapshot; counts are dated metadata, not current invariants. The station shapefile link is \`https://tidesandcurrents.noaa.gov/gis-data-portal/data/portsstation.zip\`.
+- **NWLON coverage and gaps:** official shapefiles are \`https://tidesandcurrents.noaa.gov/gis-data-portal/data/NWLON_coverage.zip\` and \`https://tidesandcurrents.noaa.gov/gis-data-portal/data/NWLON_gaps.zip\`. Portal vintage is June 2023; treat as potentially stale.
+- **CO-OPS tidal zoning:** \`https://tidesandcurrents.noaa.gov/gis-data-portal/data/CO-OPS_Regional_Zoning.zip\`; discrete polygons use tidal datum and station-derived time/range correctors. Portal vintage is March 2025; not a parcel flood boundary or survey control.
+- **OFS model data:** NOAA separately documents THREDDS/OPeNDAP access to NetCDF model data and subsets. Keep model grids and forecast cycles separate from the GIS model-coverage polygons.
+
+### Rights, access and integration status
+
+NOAA's portal states government-server information is public domain unless specifically annotated, says content must not be modified and then presented as official government material, and disclaims warranties. The linked GIS services request attribution. These statements are recorded as source evidence, not a blanket approval of Observatory capture, retention, transformation, display or redistribution. Item-level terms and third-party annotations still require review.
+
+PR #118 now registers nine distinct NOAA GIS/model source families in the catalog, rights register and Florida evidence matrix. Each has its own \`BLOCKED_PENDING_REVIEW\` rights record. No ArcGIS query, WMS request, hosted-layer query, shapefile download, THREDDS browse or NetCDF retrieval was performed.
