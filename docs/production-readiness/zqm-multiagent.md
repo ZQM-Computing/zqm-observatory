@@ -353,3 +353,15 @@ A fresh Actions lookup has now returned runs for multiagent candidate `7cabfe4c9
 - Supply Chain Security Scan `49736430686`: audit job **IN PROGRESS** at last read.
 - The 32-byte API key configuration check, new weak-key tests, and documentation are present in the candidate commit. Their test result remains pending until the Python job completes.
 - Do not treat the earlier 52-test result on `c83369b` as validation of this new head.
+
+
+### Additional current-service functional/security observations
+
+The exact-head `service.py` readback confirms the global API-key middleware wraps the API routes, including council mutations, workflow execution, model inventory, cache statistics, and cache clearing. The following issues remain outside the just-added API-key-strength fix:
+
+- `/agent/chat` and `/agent/tool` still return hard-coded placeholder text rather than invoking the agent. `/rag` still returns a context-derived placeholder string rather than a verified model-generated answer. These routes are authenticated, but their current behavior is not production functionality; either implement and test them or explicitly disable/remove them from the supported API contract.
+- `/generate` and `/tool` log raw exception messages and return exception text in HTTP 500 responses. Review these paths for secrets, filesystem details, and provider internals; production responses should use stable generic error identifiers while detailed, sanitized diagnostics stay in protected logs.
+- The remote documentation reader's path validation and subsequent open remain separate operations. The documented residual TOCTOU risk remains for environments where another local actor can mutate the service tree.
+- The minimum API key length now has code and test coverage, but no pass is claimed until the exact candidate's Python CI job completes.
+
+These observations do not change the current disposition: the service remains loopback-only by default, and production exposure remains blocked.
