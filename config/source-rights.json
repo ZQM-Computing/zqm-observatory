@@ -8198,6 +8198,137 @@
           "notes": "Metadata discovery only. No API request or station inventory performed. No automated collection, retention, transformation, display or redistribution is authorized."
         }
       }
+    },
+    {
+      "id": "noaa-coops-derived-product-api",
+      "title": "NOAA CO-OPS Derived Product API",
+      "publisher": "NOAA National Ocean Service — Center for Operational Oceanographic Products and Services",
+      "service_url": "https://api.tidesandcurrents.noaa.gov/dpapi/prod",
+      "layer_id": null,
+      "source_vintage": "Official CO-OPS Derived Product API documentation reviewed 2026-12-16; Florida station/product inventory not performed.",
+      "intended_product": "Florida coastal water-level extremes, event histories, observed sea-level trends and high-tide-flooding historical/projection context",
+      "decision": "BLOCKED_PENDING_REVIEW",
+      "terms_url": "https://www.co-ops.nos.noaa.gov/web_services_info.html",
+      "terms_evidence": [
+        "NOAA's official CO-OPS service overview identifies the Derived Product API as a distinct interface for derived coastal products.",
+        "The DPAPI documentation describes top-ten water levels, event peaks, extreme water levels, observed sea-level trends and high-tide-flooding products.",
+        "No operation-specific permission decision has been made for automated capture, retention, transformation, spatial join, display or redistribution."
+      ],
+      "reviewed_at": "2026-12-15",
+      "reviewer": "ZQM Observatory source discovery inventory",
+      "permitted_uses": {
+        "automated_capture": null,
+        "transformation": null,
+        "spatial_join": null,
+        "public_display": null,
+        "raw_redistribution": null,
+        "derived_redistribution": null
+      },
+      "required_attribution": null,
+      "unresolved_questions": [
+        "Determine source terms, attribution and permitted operations for each DPAPI product separately from Data Retrieval and Metadata APIs.",
+        "Inventory Florida product availability, station coverage, event identifiers, historical depth, trend types, scenarios and update cadence.",
+        "Validate definitions, reference datums, units, event dates, source qualifiers and methodology for every derived product.",
+        "Distinguish observed/recorded values, statistical trends, modeled projections and event metadata; document scenario and baseline assumptions.",
+        "Confirm product-specific request limits, response-size limits and any authentication/API-key requirements; retain conservative throttling until verified."
+      ],
+      "metadata_review_only": true,
+      "rights_assessment": {
+        "jurisdiction": {
+          "country": "US",
+          "state": "Florida",
+          "locality": null,
+          "level": "federal"
+        },
+        "source_system": {
+          "type": "NOAA CO-OPS Derived Product API",
+          "authentication": "Public GET metadata documentation; key/authentication requirements not established by this review",
+          "official_endpoint": true
+        },
+        "public_records": {
+          "status": "unknown",
+          "authority": [
+            "Federal public-records and program-specific rules; applicability requires review"
+          ],
+          "exemptions_reviewed": false
+        },
+        "copyright": {
+          "status": "unknown",
+          "rights_holder": null,
+          "upstream_license": null,
+          "third_party_content_possible": true,
+          "commercial_reuse_assessed": false,
+          "notes": "Public availability does not itself establish rights to retain, transform, display, or redistribute source content."
+        },
+        "operations": {
+          "automated_capture": null,
+          "raw_storage": null,
+          "transformation": null,
+          "spatial_join": null,
+          "fact_extraction": null,
+          "public_display": null,
+          "raw_redistribution": null,
+          "derived_redistribution": null,
+          "commercial_use": null
+        },
+        "privacy": {
+          "classification": "unknown",
+          "protected_person_data": "unknown",
+          "sensitive_locations": "unknown",
+          "mosaic_risk_assessed": false,
+          "controls": []
+        },
+        "attachments": {
+          "availability": "unknown",
+          "classes": [
+            "unknown"
+          ],
+          "download_allowed": false,
+          "ephemeral_extraction_allowed": false,
+          "public_mirroring_allowed": false
+        },
+        "access": {
+          "captcha_present": null,
+          "authentication_required": null,
+          "explicit_block_or_objection": null,
+          "bypass_prohibited": true,
+          "unlinked_id_enumeration_prohibited": true,
+          "request_concurrency": 1,
+          "minimum_interval_seconds": 10,
+          "honor_retry_after": true,
+          "stop_on_sustained_latency": true,
+          "notes": "Documentation-only discovery. Observatory proposes a conservative 10-second internal request interval; this is not an NOAA-published DPAPI quota. No API request or product retrieval performed."
+        },
+        "provenance": {
+          "source_record_id_required": true,
+          "source_url_required": true,
+          "retrieved_at_required": true,
+          "content_hash_required": true,
+          "source_vintage_required": true,
+          "transformation_lineage_required": true
+        },
+        "legal_review": {
+          "status": "not_reviewed",
+          "scope": [
+            "access",
+            "public_records",
+            "exemptions",
+            "copyright",
+            "license",
+            "commercial_use",
+            "privacy",
+            "sensitive_locations",
+            "attachments",
+            "retention",
+            "redistribution",
+            "terms"
+          ],
+          "reviewer": null,
+          "reviewed_at": null,
+          "next_review_at": null,
+          "notes": "No source-specific permission decision has been made. No automated collection, retention, transformation, display or redistribution is authorized."
+        }
+      }
     }
   ],
   "inventory_as_of": "2026-12-16"
