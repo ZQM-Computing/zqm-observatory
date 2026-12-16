@@ -66,13 +66,16 @@ class FloridaEnvironmentalEvidenceMatrixTests(unittest.TestCase):
         self.assertTrue(any("not_registered_blocked" in error for error in validate_matrix(matrix, AUTHORITIES, CATALOG, RIGHTS)))
 
 
-if __name__ == "__main__":
-    unittest.main()
+
     def test_broward_enviros_is_limited_discovery_and_swfwmd_cutover_is_recorded(self):
-        matrix = self.load_json("config/florida-environmental-evidence-matrix.json")
-        broward = next(item for item in matrix["sources"] if item["id"] == "broward-enviros-public-search")
+        broward = next(item for item in MATRIX["sources"] if item["id"] == "broward-enviros-public-search")
         self.assertIn("limited", " ".join(broward["known_exclusions"]).lower())
         self.assertIn("2019-03-31", " ".join(broward["interface_constraints"]))
-        swfwmd = next(item for item in matrix["sources"] if item["id"] == "swfwmd-regulatory")
+        self.assertEqual(broward["interface_status"], "public_portal")
+        self.assertEqual(broward["rights_status"], "blocked_pending_review")
+        swfwmd = next(item for item in MATRIX["sources"] if item["id"] == "swfwmd-regulatory")
         self.assertIn("2026-07-07", " ".join(swfwmd["interface_constraints"]))
 
+
+if __name__ == "__main__":
+    unittest.main()
