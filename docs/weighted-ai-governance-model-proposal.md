@@ -32,9 +32,9 @@ The following allocation is a proposal for ordinary decision recommendations:
 | All other registered AI agents and assistants | **25 points collectively** | Shared capped pool; each eligible identity receives a bounded share, not an unlimited new vote |
 | **Total** | **100 points** | AI participants collectively cannot outvote the human operator |
 
-The three Chief offices are repo-level delegates, not three additional humans. Their votes are distinct domain assessments. They may consult their own configured specialist roles and child agents before submitting one office position. An office cannot transfer its 8 points to another office or to a child agent.
+The three Chief offices are repo-level delegates, not three additional humans. Their 8-point votes are distinct domain assessments. Each office may consult its configured specialist roles and child agents, but Chief-local specialists may also submit their own independently attributable positions in the shared 25-point pool when they have a separately registered, eligible identity. The Chief's office vote remains separate and cannot absorb, duplicate, transfer, or multiply a specialist's pool weight. A Chief or specialist may not cast multiple positions under aliases or inherited subprocess identities.
 
-The 25-point agent/assistant pool is shared by all other registered AI identities. It is not multiplied by the number of subprocesses, model calls, retries, sessions, or aliases. For a decision, only agents whose registered capabilities are relevant may cast a position. Start with equal shares among eligible, distinct identities; do not apply performance-based multipliers until a documented calibration dataset and review process exist. Unused weight remains uncast rather than being silently reassigned to the most active agent.
+The 25-point agent/assistant pool is shared by all eligible registered AI identities other than the three Chief office seats, including Chief-local specialists, Void Council agents, and other registered assistants. It is not multiplied by the number of subprocesses, model calls, retries, sessions, or aliases. For a decision, only agents whose registered capabilities are relevant may cast a position. Start with equal shares among eligible, distinct identities; do not apply performance-based multipliers until a documented calibration dataset and review process exist. Unused weight remains uncast rather than being silently reassigned to the most active agent. A Chief may synthesize specialist findings into its office position, but that synthesis does not create additional pool weight or erase the specialist's separately recorded position.
 
 **Important:** These are recommendation weights, not signing authority, GitHub permissions, or a replacement for protected-branch rules.
 
@@ -164,8 +164,7 @@ The human override is not a substitute for authentication. Enforce it through ow
 
 ## 9. Unresolved human decisions
 
-The human operator approved the proposed 51 / 8 / 8 / 8 / 25 allocation as the starting governance model on 2026-12-16. This approval does not activate voting, change repository permissions, or authorize production trust-root provisioning. The following items remain for explicit human review:
-- decide whether Chief-local specialist profiles should contribute individually to the 25-point pool or submit through their Chief office only;
+The human operator approved the proposed 51 / 8 / 8 / 8 / 25 allocation as the starting governance model on 2026-12-16 and approved the participation structure on 2026-12-16: Chief-local specialists may submit independently attributable positions in the shared 25-point pool when separately registered and eligible; each Chief office retains its distinct 8-point seat; Chief synthesis does not duplicate or absorb specialist pool weight. This approval does not activate voting, change repository permissions, or authorize production trust-root provisioning. The following items remain for explicit human review:
 - identify Wally's canonical runtime, owner, and repository/ledger identity;
 - decide which additional external assistants/providers are currently in scope;
 - approve the identity de-duplication rules and eligible-voter quorum;
