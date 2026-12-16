@@ -787,6 +787,7 @@ Subsequent authoritative developments materially change the historical picture:
 - The [Northwest Florida Water Management District ERP page](https://nwfwater.com/Permits/Environmental-Resource-Permits/) independently states that the Corps processes all Florida Section 404 permit applications.
 
 **Observatory modeling rule:** as of this review, classify Florida Section 404 permitting authority as **USACE / federal**. Keep DEP's historical State 404 Program records as a separate historical program/source class. Do not route current Section 404 applications to DEP or represent the old DEP State 404 service as evidence of active state issuance. Distinguish:
+
 1. ERP authorization under Chapter 62-330, F.A.C.;
 2. historical Florida State 404 authorizations issued during the state-assumption period;
 3. current USACE Section 404 authorizations in Florida;
@@ -800,6 +801,7 @@ The DEP page also contains older text describing program procedures and joint ER
 ### 12.2 Distinguish DEP ERP, SPGP, State 404, and USACE Section 404 records
 
 DEP's [OpenData/ERP MapServer](https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer) exposes separate layers for:
+
 - SPGP (2012 onward);
 - ERP (2007 onward);
 - historic ERP;
@@ -828,7 +830,6 @@ DEP's [OpenData/WMS MapServer](https://ags.dep.state.fl.us/arcgis/rest/services/
 | P1 | Separate ERP/SPGP/USACE Section 404 case classes | Crosswalk tests prevent SPGP eligibility, DEP ERP, and Section 404 authority from being conflated. |
 | P1 | Review DEP WMS well-related layers | Private household well points excluded by default; agency monitoring networks reviewed separately. |
 | P1 | Verify rehearing and Supreme Court proceedings from primary dockets | Court orders and docket events retained with filing dates and exact procedural status. |
-
 
 ## Source review notes
 
