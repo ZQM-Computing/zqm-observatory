@@ -8242,7 +8242,7 @@
         },
         "source_system": {
           "type": "NOAA CO-OPS Derived Product API",
-          "authentication": "Public GET metadata documentation; key/authentication requirements not established by this review",
+          "authentication": "Public GET API documentation; authentication or API-key requirements were not established by this review.",
           "official_endpoint": true
         },
         "public_records": {
