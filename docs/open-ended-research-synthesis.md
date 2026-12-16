@@ -1,6 +1,6 @@
 # Open-ended research and evidence synthesis
 
-**Status:** Proposed capability contract; documentation only; not implemented or enabled  
+**Status:** Capability contract with an initial typed data-model implementation; no research capability is enabled
 **Scope:** ZQM Observatory  
 **Applies to:** General research, regulatory intelligence, environmental/water management, geospatial analysis, and technical investigations  
 **Related foundations:** [Multi-domain regulatory intelligence](architecture/multi-domain-regulatory-intelligence.md), [Florida environmental and water-management proving ground](florida-environmental-water-management-proving-ground.md), [source-rights and provenance contract](source-rights-provenance-contract.md), [product standard](product-standard.md)
@@ -250,3 +250,24 @@ Set numerical thresholds only after a representative baseline corpus and human-r
 8. **Expansion:** add domains and geographies only when source inventory, rights, evaluation coverage, and operating capacity support them.
 
 Each phase requires its own PR, tests, evidence, and release review. Documentation approval does not imply implementation approval or production readiness.
+
+## Initial typed-model implementation
+
+The initial model slice is implemented in [research/models.py](../research/models.py),
+with deterministic synthetic validation cases in
+[test_research_models.py](../tests/test_research_models.py). It defines
+typed requests, plans and bounded retrieval budgets, evidence items,
+claims, claim-support links, conflicts, and answer versions.
+
+The validator checks required links and time fields, evidence provenance,
+rights decisions and per-operation authorization, conditional-rights
+conditions, privacy review, and human reviewer attribution. Unknown or
+blocked evidence cannot support claims; retained content requires
+explicit query and retention authorization plus a passed privacy review.
+The tests use invented fixtures only.
+
+This is a data-model slice, not an enabled research system. It does not
+serialize workspaces, connect to the authoritative rights register,
+retrieve source material, expose an API, or authorize collection,
+publication, or deployment. The versioned evaluation corpus, broad
+evaluation harness, and remaining delivery stages are still outstanding.
