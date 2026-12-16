@@ -856,3 +856,30 @@ Validation is implemented in [validate_florida_environmental_evidence_matrix.py]
 ## Source review notes
 
 This document is a dated research index, not a completeness claim. Resource pages, APIs, terms, and data vintages change. Re-check the underlying source and its current metadata when onboarding or running a collection. The strongest sources in the document are official state, district, federal, standards-body, and publisher documentation; academic papers and open-source project documents are used for design/evaluation references, not as authority for source access rights.
+
+
+## 14. DEP ERP MapServer metadata validation — 2026-12-15
+
+A read-only metadata review was completed against the official [DEP ERP MapServer root](https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer?f=pjson) and child-layer metadata for [layer 0 (SPGP)](https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/0?f=pjson), [layer 1 (issued ERP)](https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/1?f=pjson), and [layer 3 (PA ERP/Beaches and Coastal Systems)](https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/3?f=pjson). No feature query, record retrieval, attachment access, or collection was performed.
+
+### Confirmed service structure
+
+- The root service is ArcGIS Server 11.1 and lists eight child layers, IDs 0–7: SPGP, current ERP, historic ERP, PA ERP, compliance/enforcement facilities, conservation-easement points, site-inspection status, and ERP delegation areas.
+- Geometry differs by layer: root metadata identifies layers 0, 1, 3, 4, 5, and 6 as points; layer 2 as multipoint; and layer 7 as polygon.
+- The MapServer service/output spatial reference is WKID 102967 with latestWkid 6439. The inspected child-layer metadata reports sourceSpatialReference WKID 3086 for layers 0, 1, and 3. Do not flatten these into one “native CRS” field; preserve layer source CRS and service/output CRS separately and verify each child layer.
+- The root service and inspected child layers advertise a 1,000-record maximum and advanced pagination support. This confirms advertised capability only; actual object-ID paging, stable ordering, count reconciliation, and refresh behavior remain untested.
+
+### Program and record semantics
+
+- Layer 0 is not a universal Section 404 register. It contains only projects eligible for the State Programmatic General Permit (SPGP); the description says the SPGP, when issued, authorizes eligible work on behalf of DEP and USACE. Denied or ineligible work requires a separate Corps application. Preserve DEP and Corps SPGP status separately.
+- Layer 1 contains issued ERP permits from 2007 onward but explicitly excludes permit types DE, EE, ME, and FD-07. It is not a complete PA export or universal Florida permit register.
+- Layer 3 is a PA system layer limited to the ERP and Beaches and Coastal Systems programs. It must not be conflated with layer 1's issued ERP scope.
+- Historic, compliance/enforcement, conservation-easement, inspection-status, and delegation-area layers are distinct record classes. Their geometry and statuses must not be treated as a single permit lifecycle.
+
+### Privacy and rights implications
+
+The inspected field dictionaries include applicant/permittee names, company fields, site addresses, coordinate components, and document/report link fields in some layers. Metadata exposure is not publication authorization. Protected-person screening, data minimization, attachment/copyright review, and per-operation rights approval remain mandatory. The current source-rights record remains blocked.
+
+### Remaining validation
+
+The metadata review did not test feature retrieval, pagination, record counts, refresh cadence, full schemas for layers 2 and 4–7, or document access. Those remain blocked by the source-rights register and require separate authorization before any record-level test. The machine-readable matrix records the inspected layers, CRS distinction, advertised pagination ceiling, privacy flags, and outstanding checks.
