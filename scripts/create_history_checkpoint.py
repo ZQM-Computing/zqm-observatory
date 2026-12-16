@@ -66,6 +66,7 @@ def create_checkpoint(
         or history_summary.get("sequence") != len(entry_hashes)
         or history_summary.get("entry_sha256") != entry_hashes[-1]
         or not isinstance(history_summary.get("trusted_signer_key_ids"), list)
+        or not history_summary.get("trusted_signer_key_ids")
     ):
         return ["complete trusted history verifier returned an inconsistent verified head"]
     try:
