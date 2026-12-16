@@ -6568,7 +6568,7 @@
           "country": "US",
           "state": "Florida",
           "locality": "Hillsborough County",
-          "level": "county_delegated_authority"
+          "level": "county"
         },
         "source_system": {
           "type": "public_records_search_portal",

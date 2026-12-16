@@ -478,8 +478,8 @@
         "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/environmental-resource-permitting",
         "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/erp-local-program-delegation"
       ],
-      "inventory_state": "partially_verified",
-      "notes": "DEP's ERP page and 2024 Applicant's Handbook identify Broward County as a delegated local ERP program. The DEP ERP service layer 7 describes a Broward delegation-area representation compiled/published in 2016; this is not sufficient to establish current boundaries or all retained DEP/SFWMD exceptions. No current Broward permit dataset endpoint validated in this review."
+      "inventory_state": "discovered",
+      "notes": "DEP's ERP page and 2024 Applicant's Handbook identify Broward County as a delegated local ERP program. The DEP ERP service layer 7 describes a Broward delegation-area representation compiled/published in 2016; this is not sufficient to establish current boundaries or all retained DEP/SFWMD exceptions. No current Broward permit dataset endpoint validated in this review. Inventory state uses schema value discovered (authored as partially_verified): program identified in DEP sources but current dataset/boundaries not fully verified."
     },
     {
       "id": "hillsborough-epc-delegated-program",
@@ -496,8 +496,8 @@
         "https://portal.epchc.org/search",
         "https://www.epchc.org/I-Want-To/Request-a-Public-Record"
       ],
-      "inventory_state": "partially_verified",
-      "notes": "Identified by DEP and the 2024 Applicant's Handbook as a delegated local ERP program. EPC public portal provides general electronic records search but warns that not all records are accessible online and some are held by other agencies or only on paper. Portal is not yet proven to be a complete ERP-specific register."
+      "inventory_state": "discovered",
+      "notes": "Identified by DEP and the 2024 Applicant's Handbook as a delegated local ERP program. EPC public portal provides general electronic records search but warns that not all records are accessible online and some are held by other agencies or only on paper. Portal is not yet proven to be a complete ERP-specific register. Inventory state uses schema value discovered (authored as partially_verified): program identified in DEP sources but current dataset/boundaries not fully verified."
     }
   ],
   "source_systems": [
