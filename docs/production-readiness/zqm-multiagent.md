@@ -194,3 +194,51 @@ No merge, release, or deployment has occurred. Continue to require exact-head CI
 - Supply Chain Security Scan: **FAIL** on the private `zqm-intel-platforms>=0.1.0` package resolution. This remains a blocker.
 - CI: docs and detection jobs **PASS**; Python test job is **in progress**. The focused test dependency workflow change is not yet validated by a completed test result.
 - The current PR remains draft and unmerged. No release or deployment authorization is implied.
+
+
+## Follow-up execution — CI validation and shared dependency provenance (2026-12-16)
+
+### Multiagent security candidate
+
+- PR #16 latest head after remote tool argument hardening: `c83369b885d076ef844a547481c327aae2b8100d`.
+- The immediately preceding head `989842476be2183beb562a1232b6f90604fa229a` completed CI successfully:
+  - Documentation check: pass.
+  - Detection job: pass.
+  - Python security/regression suite: **51 passed**.
+  - Gitleaks: pass.
+  - Supply-chain scan: fail at dependency resolution for private `zqm-intel-platforms>=0.1.0`; pip-audit reported no known vulnerabilities for the resolvable public requirements before failing to resolve the private package.
+- Additional hardening on `c83369b` bounds the only remotely enabled tool arguments: `read_file` accepts only a filepath up to 512 characters; `search_documents` accepts only a query up to 8,000 characters. Unexpected keys and oversized values return 422.
+- Fresh CI, Gitleaks and supply-chain workflows for `c83369b` were queued/in progress at the last read. Do not inherit prior-head passes as proof for the new head.
+- PR #16 remains draft/open/unmerged. No production release.
+
+### Shared package source repository: `ZQM-Computing/zqm-intel`
+
+- Package metadata identifies distribution `zqm-intel-platforms`, version `0.1.0`, Python 3.11+, under a private source repository.
+- Inspected source main commit: `c07ea7c6a2ca9f49a6d500ccfff8537122a8431b`.
+- No GitHub Releases were present at inspection; package distribution is not yet demonstrated through a versioned release artifact or private Python index.
+- A current scheduled supply-chain scan on that source commit (run `49286608482`, 2026-12-14) passed. The earlier 2026-11-30 push-triggered CI/test failures had no runner assigned and no retained job logs; they are not evidence of code test failures.
+- Draft source PR #15: [CI install and test dependency repair](https://github.com/ZQM-Computing/zqm-intel/pull/15), head `56bd4fe15dc610d1842aaf25cf8822b8c28285ab`.
+  - CI Python job: pass, **13 tests passed**.
+  - Dedicated Tests workflow: pass, **13 tests passed**.
+  - Supply-chain scan: pass.
+  - Workflow changes install the package and its declared `dev` extra before pytest, making the `src/` package importable and ensuring pytest is present.
+  - PR #15 remains draft/open/unmerged; no changes have been merged to source main.
+- Source package's own supply-chain scan is positive evidence for its declared public dependencies, but it does not solve installation by the private consumer.
+
+### Distribution decision — still blocked
+
+The consumer currently declares `zqm-intel-platforms>=0.1.0` as a normal PyPI-style dependency. The private source repository has no published wheel/index entry, so a standard pip/pip-audit resolver cannot retrieve it. GitHub's official registry support list does not include Python/PyPI packages; GitHub Packages is therefore not a direct native private-PyPI solution. See GitHub's [supported package formats](https://docs.github.com/en/packages/learn-github-packages/introduction-to-github-packages) and [private registry guidance](https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/manage-your-dependency-security/configure-private-registries).
+
+Possible supported paths:
+1. Install from the private Git repository at an immutable commit, using a read-only GitHub credential available to CI/deployment.
+2. Operate or select a private Python package index, subject to cost/security review.
+3. Change the consuming integration contract only after confirming whether the package is actually imported and whether the current README's integration claims are accurate.
+
+No credential was created, rotated, or added; no private repository was made public; no recurring service was provisioned. Do not silently exclude this dependency from supply-chain auditing or downgrade it to optional merely to obtain a green check. The source package must remain separately versioned, provenance-verifiable, and installable before the multiagent release gate can pass.
+
+### Next validation
+
+1. Obtain completed exact-head CI/security/supply-chain results for `c83369b`.
+2. Review the source PR #15 checks after their successful runs; keep draft pending independent review.
+3. Resolve the private dependency distribution path without weakening repository privacy or creating unapproved credentials/recurring spend.
+4. Re-run consumer supply-chain validation using the approved distribution mechanism and immutable package provenance.
