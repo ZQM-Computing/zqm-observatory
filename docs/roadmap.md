@@ -110,3 +110,14 @@ Current inventory is a discovery register only. The 36 matrix rows do not imply 
 - PR #133 current head: c1811ddfdd6e06e38ffd7ff2db3cf31a11691a9b. Product validation run 49720817968 and Prose run 49720817873 are queued. No test or CI pass is claimed.
 - PR #118 current inspected head: c3ed53e0560fd87d66a9d7022690cf8d59bf7a8a. Product validation run 49720653462 and Prose run 49720653423 are queued.
 - Both branches are draft/open/unmerged and synchronized with main at their last comparison. No production key, checkpoint, source query, external transparency submission, merge or deployment has occurred.
+
+
+
+### P0 crypto review — standards and residual boundary update (2026-12-15)
+
+- NIST IR 8547 (October 2026) explicitly includes EdDSA among quantum-vulnerable signature families: generally deprecated after 2030 and disallowed under NIST standards/guidelines after 2035. Federal high-value/high-impact systems have earlier signature migration deadline 2031-12-31. These federal milestones are planning references, not a direct Observatory compliance mandate.
+- Ed25519 v1 remains a historical verification profile. New-signature migration should be planned before the 2030 deprecation boundary; ML-DSA (FIPS 204) and SLH-DSA (FIPS 205) are the leading evaluation candidates. Stateful LMS/XMSS require stricter one-time-key state management.
+- SCITT RFC 9943 is a published architecture; SCRAPI reference API draft-11 remains an Internet-Draft in RFC Editor final review, not a final API standard. No provider-specific adapter should be committed to as stable yet.
+- Checkpoint creation/acceptance invoke complete-history verification. Residual path-based checkpoint/key/state reads and state-lock race/reparse-point protections remain pre-production hardening items.
+- PR #133 head: 0a114c8b2dedfd765b482f9432b8aeb5400feafc (73 ahead, 0 behind). Exact-head Product validation run 49721648350 and Prose run 49721648424 are queued; no pass claimed.
+
