@@ -58,6 +58,31 @@ class ExternalResourceSourceContractTests(unittest.TestCase):
         self.assertIn("latest-continuous", constraints)
         self.assertEqual(item["rights_status"], "blocked_pending_review")
 
+    def test_noaa_coops_derived_product_api_is_separate_and_blocked(self):
+        source_id = "noaa-coops-derived-product-api"
+        catalog = {item["id"]: item for item in CATALOG["sources"]}
+        rights = {item["id"]: item for item in RIGHTS["sources"]}
+        matrix = {item["id"]: item for item in MATRIX["sources"]}
+        self.assertIn(source_id, catalog)
+        self.assertIn(source_id, rights)
+        self.assertIn(source_id, matrix)
+        self.assertEqual(catalog[source_id]["authority_id"], "noaa-nos-coops")
+        self.assertEqual(rights[source_id]["decision"], "BLOCKED_PENDING_REVIEW")
+        self.assertEqual(matrix[source_id]["rights_status"], "blocked_pending_review")
+        self.assertNotEqual(catalog[source_id]["source_url"], catalog["noaa-coops-data-api"]["source_url"])
+        self.assertNotEqual(catalog[source_id]["source_url"], catalog["noaa-coops-metadata-api"]["source_url"])
+
+    def test_noaa_derived_products_preserve_projection_and_trend_semantics(self):
+        item = next(x for x in MATRIX["sources"] if x["id"] == "noaa-coops-derived-product-api")
+        classes = " ".join(item["record_classes"]).lower()
+        constraints = " ".join(item["interface_constraints"]).lower()
+        exclusions = " ".join(item["known_exclusions"]).lower()
+        self.assertIn("sea-level trend", classes)
+        self.assertIn("projection", classes)
+        self.assertIn("not raw", constraints)
+        self.assertIn("scenario", constraints)
+        self.assertIn("deterministic parcel-level", exclusions)
+
 
 if __name__ == "__main__":
     unittest.main()
