@@ -99,7 +99,7 @@ def _read_at(directory_fd: int, filename: object, label: str, *, max_bytes: int 
                 return None, [f"{label} must be a regular file"]
             if info.st_size > max_bytes:
                 return None, [f"{label} exceeds the {max_bytes}-byte read limit"]
-                    chunks: list[bytes] = []
+            chunks: list[bytes] = []
             total = 0
             while True:
                 chunk = os.read(fd, 1024 * 1024)
