@@ -157,3 +157,32 @@ RFC 8785 JCS is an informational RFC specifying I-JSON constraints, ECMAScript-c
 5. Recovery: second trust domain, persisted high-water mark, backup/restore, clock assumptions and compromised-key drill.
 
 No public log entry, key, TUF repository, or remote checkpoint was created during this review.
+
+
+## 8. Standards update — 2026-12-15
+
+### 8.1 SCITT is a relevant new transparency architecture
+
+IETF [RFC 9943](https://www.rfc-editor.org/rfc/rfc9943), published June 2026, defines signed statements, policy-enforced registration, COSE receipts and verifiable data structures for transparency services. It supports multiple transparency services and independent audit. A receipt proves inclusion under a service's trust key and rules; it does not prove the statement's factual truth. Issuers can selectively submit statements, and the architecture does not provide trusted backup storage.
+
+**Decision:** retain the existing offline signed-checkpoint format for local compatibility. Evaluate SCITT as a future external witness interface, not as a replacement for the evidence ledger or local verifier. No public log submission is authorized. A minimal checkpoint statement must be privacy-reviewed before submission; even a digest may disclose equality, timing or predictable content.
+
+### 8.2 Post-quantum signature planning
+
+NIST finalized [FIPS 204 (ML-DSA)](https://nvlpubs.nist.gov/nistpubs/fips/NIST.FIPS.204.pdf) and [FIPS 205 (SLH-DSA)](https://www.nist.gov/publications/stateless-hash-based-digital-signature-standard) on 2024-08-13. Ed25519 remains the existing Observatory v1 algorithm and must remain verifiable for historical records.
+
+**Decision:** do not perform an in-place algorithm or canonicalization change. Design a versioned signature suite with explicit algorithm and canonicalization identifiers, cross-language test vectors, downgrade resistance and an archival verification policy. Evaluate a dual-signature transition profile (Ed25519 plus ML-DSA, with SLH-DSA as an alternative) after implementation/library maturity and key-custody review. Do not generate or rotate production keys as part of this research.
+
+### 8.3 Canonicalization remains versioned
+
+[RFC 8785](https://www.rfc-editor.org/rfc/rfc8785) defines JCS using I-JSON constraints, ECMAScript primitive serialization and deterministic property ordering. The existing Observatory v1 serializer is not JCS: it has repository-specific sorted-key/compact JSON bytes and a final LF. Preserve v1 byte-for-byte. Any JCS/COSE-based future profile must use a new schema/suite identifier and conformance vectors; it must not silently reinterpret existing signatures.
+
+### 8.4 TUF is for trust-metadata distribution
+
+The [TUF specification](https://theupdateframework.org/docs/metadata/) separates Root, Targets, Snapshot and Timestamp roles, supports threshold signatures and delegation, and uses expiry/version metadata to detect rollback, freeze and mix-and-match attacks. TUF could distribute signed verifier releases and trust-registry metadata. It is not an external transparency log and does not replace the checkpoint verifier. Adoption remains a design option pending deployment and recovery requirements.
+
+### 8.5 Current implementation cross-reference
+
+- PR #133 contains the offline complete-history verifier and checkpoint integration candidate. Its current code requires review and exact-head tests; no merge or production trust-root deployment has occurred.
+- PR #133's checkpoint verifier now imports the complete-history verifier explicitly. An integration test exercises checkpoint creation and acceptance through the actual verifier path using synthetic fixtures. The fixture stubs the downstream evidence-manifest policy verifier, so it is not a substitute for the separate full manifest-verification test suite.
+- Current PR #118 inventory: 58 Florida evidence-matrix rows, 72 source catalog entries, 84 rights records and 27 authorities. All 58 matrix rows remain blocked. This is not a completeness denominator.
