@@ -290,6 +290,34 @@ collection without separate explicit approval.
   this decision; threshold custody is author work under the independent
   security review.
 
+### Review 8 — Threshold composition: sole human now, multi-human-ready (Packet B)
+
+- **Decision:** the human intends to remain the **only human operator for
+  now**, while the custody design is built for future multi-human operation.
+  - **Phase 1 (now):** Alex Zelenski is the sole human custodian and the
+    only activation signer. AI agents/Chiefs are proposers and evidence
+    contributors, never activation custodians; AI co-signatures, if ever
+    added, can at most block — never authorize alone (Review 7).
+  - **Design requirement:** the registry schema/policy must be
+    threshold-capable from day one — an explicit custodian set of distinct
+    human identities/fingerprints, a configurable m-of-n threshold,
+    monotonic registry versioning, and anti-rollback/expiry rules — so that
+    adding future human custodians is a policy amendment, not a redesign.
+  - **Expansion rule:** adding or removing custodians, or changing the
+    threshold itself, is a trust-root change: it requires approval under the
+    *current* policy plus the human's unremovable override/break-glass
+    (Reviews 1/3). No agent path may expand the custodian set, and a future
+    custodian's loss or refusal must never lock the operator out of recovery.
+- **Consequences:** honest about today's concentration — phase 1 has a single
+  human point of trust (mitigated only by key custody, backup, and tested
+  recovery, all still to be built) — while avoiding a schema that would have
+  to be discarded when a second human arrives. The residual risk is accepted
+  knowingly for now; it does not justify inventing custodian humans or
+  dressing up AI signatures as multi-party approval.
+- **Recorded:** this entry only. No custodians were designated beyond the
+  operator, no keys/signatures/schemas were created, and PR #133 (`8c9bdc4`)
+  is unchanged. Custodian expansion remains a future human decision.
+
 ### Lint remediation (this session)
 
 - Fixed all 16 markdownlint errors in PR #134's three files (MD022/MD032/MD012) on
