@@ -21,7 +21,7 @@
 The three Chief repositories each contain a distinct office-level configuration and charter:
 
 | Office seat | Repository | Configured role profiles | Registry evidence |
-|---|---|---:|---|
+| --- | --- | ---: | --- |
 | Chief of Staff | [zqm-chief-of-staff](https://github.com/ZQM-Computing/zqm-chief-of-staff) | 10 | `config/agents.json`, blob `4361cc467ceff6aed3170ed4e875423e10753c6d` |
 | Chief of Operations | [zqm-chief-of-operations](https://github.com/ZQM-Computing/zqm-chief-of-operations) | 8 | `config/agents.json`, blob `3cdccc7b3250563bf7e98b39fece5e10aa9fcd1e` |
 | Chief of Information | [zqm-chief-of-information](https://github.com/ZQM-Computing/zqm-chief-of-information) | 9 | `config/agents.json`, blob `eec9694e9ca94332c88b84e75df0312b5ca238e7` |
@@ -29,6 +29,7 @@ The three Chief repositories each contain a distinct office-level configuration 
 These 27 configured role profiles are not 27 independent voters. They are repository-scoped roles with overlapping labels and differing tool/enablement settings. The three office seats are the approved 8-point seats in the starting model; profiles named `chief`, `coo`, and `cio` are not extra seats or additional votes.
 
 Observed profile details:
+
 - CoS: `researcher`, `summarizer`, `critic`, `scout`, `auditor`, `hermes`, `chief`, `coo`, `cio`, `developer`. Its file-level `enabled` flag is true; scout, auditor, and Hermes profiles are disabled. Daily cap 50.
 - COO: `analyst`, `summarizer`, `scout`, `hermes`, `developer`, `chief`, `coo`, `cio`. Its file-level `enabled` flag is true; these listed profiles are enabled. Daily cap 1000.
 - CoI: `researcher`, `analyst`, `summarizer`, `scout`, `hermes`, `developer`, `chief`, `coo`, `cio`. Its file-level `enabled` flag is true; these listed profiles are enabled. Daily cap 1000.
@@ -73,6 +74,7 @@ The repository was subsequently unarchived by the user and GitHub metadata was v
 ### 2.4 Wally — Muse.ai
 
 The human operator explicitly confirmed:
+
 - Wally is the agent hosted through Muse.ai.
 - The operator owns Wally and its tasks.
 - Wally is one agent in the wider fleet.
@@ -90,6 +92,7 @@ Prior user context establishes a ChatGPT personal assistant referred to as **dot
 ### 2.6 ZQM Labs game-development AI and agent workflows
 
 The [ZQM-Computing/zqm-labs](https://github.com/ZQM-Computing/zqm-labs) monorepo documents an AI-assisted content and live-operations workflow:
+
 - `docs/GAME_LAB.md` (blob `40891f82209d4cad8319b1db9f7f1bc9ad6b9ea1`) describes a content/live-ops AI bridge for pack generation/validation, scare-level rewrites, and hint-ladder audits. It explicitly says outputs are candidates for Twine approval.
 - The same document describes playtest and organizer agents with validators for six stops, three-hint ladders, answer uniqueness, coordinate sanity, fallback presence, kit configuration, and idempotent seeding.
 - `lantern-content/README.md` (blob `929e2a501cb2a6bafbfd679c0b6c2005e5445325`) identifies an AI prompt pack for narrative, puzzle variants, reskins, social copy, and playtest QA, run against the local Ollama fleet. It requires human review before publication.
@@ -106,7 +109,7 @@ A dated host environment snapshot in `ZQM-Computing/zqm-labs/docs/operations/env
 ## 3. Shared runtimes, execution infrastructure, and historical systems — not additional voters by default
 
 | System / repository | Evidence and role | Governance classification |
-|---|---|---|
+| --- | --- | --- |
 | [ollama-hermes-mcp](https://github.com/ZQM-Computing/ollama-hermes-mcp) | Active MCP toolkit documents persistent Hermes agents, agent create/list/chat/summary operations, and local Ollama execution. README blob `81ffc482cd1319e3cb5eb4f6e048fab1e995aa7f`. | Runtime/tooling. Individual persistent agents may require separate identity review; the runtime itself is not a voter. |
 | [zqm-agent](https://github.com/ZQM-Computing/zqm-agent) | Archived Hermes agent runtime repository; README documents tools, skills, memory, scheduled jobs, browser/terminal, and delegated subagents. | Historical/runtime implementation evidence; do not infer current deployment from repository contents. |
 | [ollama-bridge](https://github.com/ZQM-Computing/ollama-bridge) | Active local model-routing bridge used by MCP clients and local Ollama fleet. README blob `08b3f666d64d43d9c9d6ded14aa45d6ef445284b`. | Execution infrastructure/model routing, not an independent participant. |
@@ -127,6 +130,7 @@ Other relevant Labs repositories were discovered but not yet inspected at source
 ## 5. Preliminary identity accounting — do not sum these rows
 
 The numbers below are different kinds of records and **must not be added together**:
+
 - 3 Chief office seats (governance seats).
 - 27 Chief-local configured role profiles (overlapping repository roles, not 27 identities).
 - 22 Void Council named default definitions (candidate identities; deployment and independence unverified).

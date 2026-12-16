@@ -25,7 +25,7 @@ AI participants may independently research, deliberate, vote, propose changes, c
 The following allocation is a proposal for ordinary decision recommendations:
 
 | Participant class | Proposed weight | Boundary |
-|---|---:|---|
+| --- | ---: | --- |
 | Human operator | **51 points** | Fixed majority; final decision and override authority |
 | Chief of Staff office | 8 points | Cross-project priorities, mission framing, evidence acceptance, canonical task/decision ledger |
 | Chief of Operations office | 8 points | Execution feasibility, implementation, delivery, QA, rollback |
@@ -68,7 +68,7 @@ Apply these human-approved identity and duplicate-prevention rules:
 The three Chief repositories establish three domain seats:
 
 | Office | Repository | Decision contribution |
-|---|---|---|
+| --- | --- | --- |
 | Chief of Staff (CoS) | [zqm-chief-of-staff](https://github.com/ZQM-Computing/zqm-chief-of-staff) | Mission framing, priorities, evidence acceptance, cross-Chief coordination, canonical ledger |
 | Chief of Operations (COO) | [zqm-chief-of-operations](https://github.com/ZQM-Computing/zqm-chief-of-operations) | Delivery feasibility, implementation, QA, artifact lineage, recovery and rollback |
 | Chief of Information (CoI) | [zqm-chief-of-information](https://github.com/ZQM-Computing/zqm-chief-of-information) | External evidence acquisition, ETL, source permissions, provenance, freshness, data quality |
@@ -158,8 +158,6 @@ A weighted AI tally may be treated as a valid AI recommendation only when at lea
 
 This is a human-approved policy rule, not an activation event. It does not enable voting, change participant permissions or weights, or authorize implementation, merge, deployment, or production trust-root provisioning.
 
-
-
 ### 6.3 Fleet-wide consensus, bounded scope expansion, and continuous development — human-approved working direction 2026-12-16
 
 The human operator has clarified that **“all other agents” means every other AI agent registered, tracked, and utilized by Alex Zelenski, ZQM Computing, and ZQM Labs**. This is a fleet-wide standard, not a decision-local subset or a single-office quorum.
@@ -197,6 +195,7 @@ Agents may identify, research, and request a permission change when they believe
 Agents may convert an existing recommendation or task approval into a broader, bounded working authorization only when every other canonical registered agent in the fleet explicitly agrees that the expansion is necessary.
 
 Such conversion is limited to work that:
+
 - advances the same already approved objective;
 - remains within existing permissions and security boundaries;
 - is reversible and non-destructive;
@@ -210,6 +209,7 @@ The record must link the original recommendation or task approval to the expande
 Uncertainty is a trigger for additional research, review, and validation—not an automatic reason to stop all software, platform, or data development.
 
 Agents should:
+
 1. Identify the uncertainty, assumptions, affected components, and potential consequences.
 2. Separate affected work from independent work and continue unaffected research, design, documentation, testing, and reversible development within existing authorization.
 3. Ask other agents to conduct independent research, challenge assumptions, review evidence, and validate competing hypotheses.
@@ -223,6 +223,7 @@ A credible security incident, compromised identity or trust root, unlawful or un
 #### 6.3.6 Traceable software development and release readiness
 
 Agents are expected to contribute proactively to software, platform, and data development through documented and observable steps, including:
+
 - requirements, design rationale, decision/task IDs, and explicit scope;
 - branches, commits, pull requests, code review, and linked artifacts;
 - tests, CI results, security checks, data validation, and reproducible evidence;
@@ -271,7 +272,7 @@ This protocol applies when any individual agent, Chief office, model/provider, r
 #### 6.2.3 Failure classes and required remediation
 
 | Failure class | Immediate containment and decision treatment | Remediation and return-to-service criteria |
-|---|---|---|
+| --- | --- | --- |
 | One agent crashes, times out, or is unreachable | Mark that identity unavailable; preserve any partial output as non-voting diagnostic material unless it independently passes validation. Recalculate quorum without it. | Check runtime health, resource limits, logs, dependency status, and last successful heartbeat/run. Restart only within existing permissions; retry once or under a bounded retry policy using the same identity and decision ID. Validate a complete fresh response, provenance, current policy version, and absence of duplicate voting before restoring eligibility. |
 | One agent returns malformed, contradictory, low-confidence, or unsupported output | Quarantine that position from the tally; retain it for review. Do not silently normalize its meaning or count unsupported claims. | Validate against the position schema; trace cited evidence; ask for a corrected, explicitly versioned response. If contradictions remain, record dissent/uncertainty and require independent review. Restore voting eligibility only for a validated position; repeated defects trigger suspension and human review of the profile. |
 | Identity, alias, owner, or authorization mismatch | Immediately exclude the affected identity and any ambiguous aliases from voting. If impersonation or privilege escalation is plausible, suspend the affected credential/session and halt dependent sensitive actions. | Reconcile canonical ID, accountable owner, repository/runtime origin, aliases, capabilities, and permissions against the human-approved registry. Review audit events and credential use. Only the human operator may approve identity separation, reactivation, or permission changes. |

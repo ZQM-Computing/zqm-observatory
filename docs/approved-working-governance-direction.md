@@ -8,7 +8,7 @@
 ## Decision register
 
 | Area | Approved direction | Operational interpretation |
-|---|---|---|
+| --- | --- | --- |
 | Trust-root governance | Multilateral, human-primacy governance | The user is the sole human operator and retains the highest decision weight, permanent access to overarching trust roots, and explicit override authority. The three ZQM Chiefs and other authorized AI agents may independently research, propose, vote, review, and advance scoped platform/data work, but carry lesser decision weight and cannot override the human or expand their own authority. Exact weights, quorum, named agents, and enforcement remain to be specified and tested. |
 | Signing-key rotation | Controlled overlap (approved 2026-12-16) | Bounded, event-driven transition: replacement authorized before activation, old/new coexist only for the defined window, new attestations use the new key after activation, and the old key stops being accepted for new attestations at the transition deadline. Maximum duration is set only after propagation/offline-verification/recovery/rollback testing. Compromise is revoked immediately even inside an unexpired overlap window; the human authorizes root changes, agents may prepare and review proposals but cannot execute them. |
 | Verification failures | Block / fail closed | Unknown, invalid, incomplete, stale, revoked, tampered, or unverifiable trust evidence blocks checkpoint acceptance and downstream release decisions. Preserve diagnostic evidence separately; do not downgrade to warning-only acceptance. |

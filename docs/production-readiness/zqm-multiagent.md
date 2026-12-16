@@ -89,7 +89,6 @@ The checked-in release workflow is a placeholder. No Dockerfile or Compose manif
 
 At the initial assessment, no code or workflow had been changed in `zqm-multiagent`. No infrastructure, credentials, secrets, model runtime, network exposure, release, or production deployment was changed or activated at that stage.
 
-
 ## Remediation work opened — 2026-12-16
 
 A bounded security remediation branch and draft PR were created in the target repository:
@@ -100,6 +99,7 @@ A bounded security remediation branch and draft PR were created in the target re
 - State: open, draft, unmerged.
 
 Changes on the PR branch:
+
 - API key authentication is required for all routes except low-disclosure `/health` and CORS preflight.
 - Protected routes fail closed if no API key is configured; missing/invalid credentials are rejected.
 - Health output no longer discloses model inventory, cache state, or limiter internals.
@@ -110,6 +110,7 @@ Changes on the PR branch:
 - Added security regression tests, test dependencies, CI test-dependency installation, README guidance, and `docs/API_SECURITY.md`.
 
 Validation status:
+
 - GitHub content API readback confirmed the branch changes and PR metadata.
 - GitHub Actions run lookup and combined commit-status lookup returned no runs/status checks for the inspected PR head. CI is **unverified**, not passed.
 - The repository's historical security workflow failures remain unresolved until current-head scans execute successfully.
@@ -117,23 +118,24 @@ Validation status:
 
 The original production blockers remain open: deployment architecture, dependency provenance, immutable action pins, branch protection, hardened ASGI ingress/TLS, secret lifecycle, durable state, observability, backup/restore, rollback, independent review, and human release approval. This remediation PR does not authorize merge or deployment.
 
-
 ## Follow-up validation and remediation — 2026-12-16 (latest readback)
 
 The earlier no-runs result was incomplete. A fresh Actions lookup for PR #16's original head `514e65c6e3e36bc5682e128feda2699974deccf9` returned three completed workflow runs:
 
 | Workflow | Result | Evidence |
-|---|---|---|
+| --- | --- | --- |
 | Security Scan | PASS | Gitleaks job completed successfully. |
 | CI | FAIL | Documentation check and Python install/test job failed. |
 | Supply Chain Security Scan | FAIL | pip-audit could not resolve the private `zqm-intel-platforms>=0.1.0` distribution from the public package index; this is a package-source/provenance blocker, not evidence of a reported CVE. |
 
 Failure diagnosis:
+
 - The documentation checker identified three stale sibling-workspace relative links in `INTEGRATION.md`: the wiki matrix, Hermes stability reference, and Universal Map integration guide.
 - The Python CI job failed during `pip install -e ".[test]"`: setuptools refused implicit flat-layout discovery because the repository contains multiple top-level packages (`rag`, `agents`, `workflows`, `harmonics`).
 - The supply-chain job successfully installed pip-audit and reported no known vulnerabilities in the first manifest audit, then failed while trying to resolve the private internal package from the public index.
 
 Scoped fixes committed to PR #16 after the original failing run:
+
 - `8959cfb` / `51a3ed7`: changed CI test dependency installation to install the declared public runtime dependencies and test tools without trying to build this multi-package repository as an editable distribution. The private internal dependency is explicitly excluded from this test-install step; private-source integration validation remains a separate release gate.
 - `398ec92`: replaced the two verified sibling-repository links with canonical GitHub file links and removed the unverifiable historical Hermes stability-file link, noting that its current tracked location remains unresolved.
 - `ae601c0`: narrowed remote `read_file` access to Markdown documentation under `docs/` plus root `README.md` and `INTEGRATION.md`; rejects traversal, backslash paths, symlinks, source/config files, and `.env` access.
@@ -141,6 +143,7 @@ Scoped fixes committed to PR #16 after the original failing run:
 - `2903473`: clarified the private dependency exclusion in CI.
 
 Current validation state:
+
 - Latest PR head readback: `2903473f30a96f1c8b8401da69daa90d923269c7`; PR #16 remains open, draft, and unmerged.
 - Readback confirms the remote-document guard and tests are present, the CI requirements generator uses newline separators, and the three original broken relative links are gone.
 - No workflow runs were returned for the latest remediation commits. The fixes are therefore **not yet validated by CI**; the prior failed runs are still the only completed evidence.
@@ -150,13 +153,12 @@ Current validation state:
 - Production deployment remains unauthorized. No merge, branch-protection change, secret rotation, network exposure, or deployment was performed.
 
 Next acceptance steps:
+
 1. Obtain a fresh CI run on the latest PR head and resolve any new test failures.
 2. Audit `zqm-intel-platforms` from its private source and establish immutable source/version provenance; do not suppress the failed dependency resolution.
 3. Re-run Gitleaks and supply-chain scans on the latest head.
 4. Complete independent review of the full route authorization surface, especially workflow/council/cache mutations and remote-read policy.
 5. Establish required branch protection through an authorized owner path, then require human approval of a specific release candidate.
-
-
 
 ## Latest dependency and CI follow-up — 2026-12-16
 
@@ -171,12 +173,14 @@ Further remediation commits and run evidence supersede the previous latest-head 
 - The docs checker now passes after the stale sibling-workspace links were corrected.
 
 Private dependency source review:
+
 - `ZQM-Computing/zqm-intel` is a private repository; its `pyproject.toml` declares distribution `zqm-intel-platforms` version `0.1.0`, which matches the consuming requirement.
 - Its inspected main head is `c07ea7c6a2ca9f49a6d500ccfff8537122a8431b`. The branch listing reports `protected=false`.
 - The source repository's latest inspected CI, Tests, and Supply Chain Security Scan runs all concluded **failure** (run IDs `46348754163`, `46348754081`, and `46348754220`). Detailed job logs were not available through the connected integration, so causes remain unknown.
 - Code search against the consumer's default branch did not find import references to `zqm-intel-platforms`; the dependency is declared and described in README, but runtime integration is not yet demonstrated. Do not remove or bypass the dependency merely to make the consumer audit green. Reconcile intended usage, private distribution delivery, source pinning, and the source repository's failing gates.
 
 Latest known remediation commit sequence includes:
+
 - `ae601c0`: remote documentation-only read boundary.
 - `3a00683`: remote read and request-limit regression tests.
 - `2903473`: CI public-dependency filtering and docs link fixes.
@@ -186,7 +190,6 @@ Latest known remediation commit sequence includes:
 
 No merge, release, or deployment has occurred. Continue to require exact-head CI, security and supply-chain passes, independent review, and explicit human release approval.
 
-
 ### Current-head follow-up — 2026-12-16 06:12Z
 
 - Exact PR head: `989842476be2183beb562a1232b6f90604fa229a`.
@@ -194,7 +197,6 @@ No merge, release, or deployment has occurred. Continue to require exact-head CI
 - Supply Chain Security Scan: **FAIL** on the private `zqm-intel-platforms>=0.1.0` package resolution. This remains a blocker.
 - CI: docs and detection jobs **PASS**; Python test job is **in progress**. The focused test dependency workflow change is not yet validated by a completed test result.
 - The current PR remains draft and unmerged. No release or deployment authorization is implied.
-
 
 ## Follow-up execution — CI validation and shared dependency provenance (2026-12-16)
 
@@ -230,6 +232,7 @@ No merge, release, or deployment has occurred. Continue to require exact-head CI
 The consumer currently declares `zqm-intel-platforms>=0.1.0` as a normal PyPI-style dependency. The private source repository has no published wheel/index entry, so a standard pip/pip-audit resolver cannot retrieve it. GitHub's official registry support list does not include Python/PyPI packages; GitHub Packages is therefore not a direct native private-PyPI solution. See GitHub's [supported package formats](https://docs.github.com/en/packages/learn-github-packages/introduction-to-github-packages) and [private registry guidance](https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/manage-your-dependency-security/configure-private-registries).
 
 Possible supported paths:
+
 1. Install from the private Git repository at an immutable commit, using a read-only GitHub credential available to CI/deployment.
 2. Operate or select a private Python package index, subject to cost/security review.
 3. Change the consuming integration contract only after confirming whether the package is actually imported and whether the current README's integration claims are accurate.
@@ -243,10 +246,10 @@ No credential was created, rotated, or added; no private repository was made pub
 3. Resolve the private dependency distribution path without weakening repository privacy or creating unapproved credentials/recurring spend.
 4. Re-run consumer supply-chain validation using the approved distribution mechanism and immutable package provenance.
 
-
 ### Shared intelligence package security review — 2026-12-16
 
 Static source review of `ZQM-Computing/zqm-intel` found a concrete credential-handling risk:
+
 - Shodan API credentials are supplied as a query parameter; raw `requests` exception text can include the full request URL, potentially disclosing `SHODAN_API_KEY` in logs.
 - The CLI exposed `--splunk-token`, placing a long-lived HEC credential in shell history and process arguments.
 - Draft PR #16: [redact OSINT secrets and remove CLI token argument](https://github.com/ZQM-Computing/zqm-intel/pull/16), head `478903f326f0241477b4e4dfccd151a66aa48e37`.
@@ -255,7 +258,6 @@ Static source review of `ZQM-Computing/zqm-intel` found a concrete credential-ha
 - Other inspected adapters use HTTPS endpoints and requests' default certificate verification with explicit timeouts. Configurable sink URLs still require deployment-time validation and trusted endpoint controls; no production integrations are approved.
 
 The earlier CI/source PR #15 has completed all three workflows successfully on its exact branch head, including 13 tests in both Python jobs. It remains draft and unmerged.
-
 
 ## Latest exact-head results — 2026-12-16 06:20Z
 
@@ -288,7 +290,6 @@ The source package itself now has passing tests and supply-chain validation on i
 2. Re-run the consumer supply-chain scan after that mechanism is implemented and pinned.
 3. Complete independent review of both draft PRs and then obtain explicit human merge/release approval.
 4. Resolve branch protection and production deployment architecture separately; neither is changed by these PRs.
-
 
 ## Independent implementation review — 2026-12-16 (exact-head follow-up)
 
@@ -329,7 +330,6 @@ The two security PRs were re-inspected at their recorded candidate heads using G
 4. Sanitize external sink error logging and run security tests on the resulting exact candidate heads.
 5. Obtain an actual independent code review, configure required branch protections through an authorized owner path, and require explicit approval for any merge/release candidate.
 
-
 ## API key-strength hardening follow-up — 2026-12-16
 
 The independent review identified that API authentication accepted any non-empty configured key despite documentation requiring a high-entropy secret. A bounded follow-up was committed to the existing draft PR #16 branch:
@@ -343,7 +343,6 @@ The independent review identified that API authentication accepted any non-empty
 
 This is a minimum-length control, not a proof of entropy. Production secret generation, storage, access policy, rotation, and revocation remain deployment gates. The API service still defaults to loopback; no exposure or deployment was performed.
 
-
 ### Candidate-head workflow update — 2026-12-16
 
 A fresh Actions lookup has now returned runs for multiagent candidate `7cabfe4c93244434a58a2d997b2bc8754045f76f`, superseding the earlier no-runs observation:
@@ -353,7 +352,6 @@ A fresh Actions lookup has now returned runs for multiagent candidate `7cabfe4c9
 - Supply Chain Security Scan `49736430686`: audit job **IN PROGRESS** at last read.
 - The 32-byte API key configuration check, new weak-key tests, and documentation are present in the candidate commit. Their test result remains pending until the Python job completes.
 - Do not treat the earlier 52-test result on `c83369b` as validation of this new head.
-
 
 ### Additional current-service functional/security observations
 
