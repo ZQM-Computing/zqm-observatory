@@ -25,7 +25,7 @@ For every release-history read or write:
 1. Acquire the history writer lock before reading the current head or deciding the next sequence.
 2. Validate the complete history chain and each referenced attestation hash.
 3. Verify every attestation signature against an explicitly trusted key and verify its signed manifest/evidence bundle.
-4. Compare the local chain head with the latest independently obtained, signature-verified checkpoint. The local history must contain the checkpointed sequence and match its entry hash exactly. A shorter history, different hash at the checkpointed sequence, stale checkpoint, or missing anchor blocks acceptance.
+4. Compare the local chain head with the latest independently obtained, signature-verified checkpoint. The checkpoint sequence and entry hash must match the current complete verified history head exactly; a checkpoint behind the local head leaves newer entries unanchored and blocks acceptance. A shorter history, different hash at the checkpointed sequence, stale checkpoint, or missing anchor blocks acceptance.
 5. For a proposed new release, append atomically under the lock, verify the resulting full chain, then submit the new sequence/head hash to the independent anchor service.
 6. Treat the new release as externally anchored only after the anchor service returns a verifiable signed checkpoint. If anchoring fails, preserve the local evidence but report **ANCHOR PENDING / BLOCKED**; do not claim independent tamper evidence or publication readiness.
 
