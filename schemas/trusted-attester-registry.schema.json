@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zqmlabs.com/schemas/zqm-observatory-trusted-attester-registry-v1.schema.json",
+  "title": "ZQM Observatory Trusted Attester Registry v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "registry_type", "keys"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "registry_type": {"const": "zqm_observatory_trusted_attesters"},
+    "keys": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/key"}
+    }
+  },
+  "$defs": {
+    "timestampOrNull": {
+      "oneOf": [
+        {"type": "string", "format": "date-time"},
+        {"type": "null"}
+      ]
+    },
+    "key": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key_id", "issuer", "public_key_file", "attestation_types",
+        "history_ids", "valid_from", "valid_until", "status", "revoked_at"
+      ],
+      "properties": {
+        "key_id": {
+          "type": "string",
+          "pattern": "^ed25519-sha256:[a-f0-9]{64}$"
+        },
+        "issuer": {"type": "string", "minLength": 1},
+        "public_key_file": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9._-]+$"
+        },
+        "attestation_types": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"const": "zqm_observatory_release_evidence_signature"}
+        },
+        "history_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "valid_from": {"type": "string", "format": "date-time"},
+        "valid_until": {"$ref": "#/$defs/timestampOrNull"},
+        "status": {"enum": ["active", "retired", "revoked"]},
+        "revoked_at": {"$ref": "#/$defs/timestampOrNull"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"status": {"const": "retired"}}, "required": ["status"]},
+          "then": {"properties": {"valid_until": {"type": "string", "format": "date-time"}}}
+        },
+        {
+          "if": {"properties": {"status": {"const": "revoked"}}, "required": ["status"]},
+          "then": {"properties": {"revoked_at": {"type": "string", "format": "date-time"}}}
+        },
+        {
+          "if": {"properties": {"status": {"enum": ["active", "retired"]}}, "required": ["status"]},
+          "then": {"properties": {"revoked_at": {"type": "null"}}}
+        }
+      ]
+    }
+  }
+}
