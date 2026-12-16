@@ -19,6 +19,7 @@ checked on every change.
 
 Gate: the docs describe a standard a product can actually be judged
 against, and the repository contains no claim it cannot support.
+The [development resource catalog](development-resource-catalog.md) provides a dated, researched index of candidate data systems, technical standards, document tools, and evaluation references. Listing a source is not permission to collect or publish it; source onboarding remains governed by the source-rights register.
 
 ## Stage 2: first data product
 
