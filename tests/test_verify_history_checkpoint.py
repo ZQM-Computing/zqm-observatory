@@ -126,6 +126,25 @@ class HistoryCheckpointTests(unittest.TestCase):
             )
         self.assertTrue(any("complete history verification" in error and "revoked" in error for error in errors), errors)
 
+    def test_checkpoint_acceptance_rejects_attester_key_reuse(self):
+        with patch("scripts.verify_history_checkpoint.verify_release_history", return_value=(
+            [],
+            {
+                "complete": True,
+                "sequence": len(self.entries),
+                "entry_sha256": self.entries[-1]["entry_sha256"],
+                "entry_hashes": [entry["entry_sha256"] for entry in self.entries],
+                "trusted_signer_key_ids": ["ed25519-sha256:" + self.fingerprint],
+            },
+        )):
+            errors = _verify_checkpoint(
+                self.history, self.checkpoint_path, self.public_path,
+                now=self.now, expected_history_id="test-history-01",
+                attestation_dir=self.root,
+                trust_registry_path=self.root / "trust-registry.json",
+            )
+        self.assertTrue(any("must be separate" in error for error in errors), errors)
+
     def test_modified_payload_fails_signature(self):
         envelope = json.loads(self.checkpoint_path.read_text(encoding="utf-8"))
         envelope["payload"]["issuer"] = "attacker"
