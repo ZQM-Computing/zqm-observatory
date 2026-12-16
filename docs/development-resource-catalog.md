@@ -1056,3 +1056,14 @@ The USGS Water Data API is now registered as a discovery-only source in the Flor
 - [TUF specification](https://theupdateframework.github.io/specification/latest/): software update trust metadata with threshold roles, root rotation, rollback checks and expiry. Complementary to, not a replacement for, evidence attestation and transparency.
 
 No USGS records were queried. No Rekor submission or TUF repository was created.
+
+
+## 27. NOAA CO-OPS external observation API — 2026-12-15
+
+- [NOAA CO-OPS Data API](https://api.tidesandcurrents.noaa.gov/api/dev): documented GET API for water-level, meteorological, currents, predictions and operational forecast products. Station IDs, product, dates, datum, units, timezone and interval are explicit parameters.
+- Request windows vary by product interval: 1-minute observations up to 4 days; 6-minute up to one month; hourly/high-low up to one year; daily means/max/min up to ten years; monthly means up to 200 years. Current predictions have separate interval limits.
+- Water-level requests require a datum except Air Gap. Local Standard Time (LST) is not daylight-adjusted; LST_LDT is daylight-adjusted. Prior-month water-level data are verified monthly. Preliminary and verified observations must remain distinct.
+- NOAA advises spacing successive requests and downloading only what is needed; its services throttle heavy single-customer query volume. Observatory's proposed 10-second interval is an internal conservative default, not an NOAA published quota.
+- Tide predictions and OFS model guidance are not observations. Station coverage and product availability require Florida station-by-station inventory.
+
+The source, authority and rights record are registered in the Observatory branch. Rights remain `BLOCKED_PENDING_REVIEW`; no API call or station/data retrieval was performed.
