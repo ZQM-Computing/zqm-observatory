@@ -498,6 +498,25 @@
       ],
       "inventory_state": "discovered",
       "notes": "Identified by DEP and the 2024 Applicant's Handbook as a delegated local ERP program. EPC public portal provides general electronic records search but warns that not all records are accessible online and some are held by other agencies or only on paper. Portal is not yet proven to be a complete ERP-specific register. Inventory state uses schema value discovered (authored as partially_verified): program identified in DEP sources but current dataset/boundaries not fully verified."
+    },
+    {
+      "id": "noaa-nos-coops",
+      "name": "NOAA National Ocean Service — Center for Operational Oceanographic Products and Services",
+      "authority_level": "federal",
+      "jurisdiction": "U.S. coastal and Great Lakes observing network; Florida station coverage is station- and product-specific and must be inventoried.",
+      "programs": [
+        "coastal_water_level_observations",
+        "tide_and_current_predictions",
+        "meteorological_station_observations",
+        "operational_forecast_system_guidance",
+        "station_and_datum_metadata"
+      ],
+      "evidence_urls": [
+        "https://api.tidesandcurrents.noaa.gov/api/dev",
+        "https://www.co-ops.nos.noaa.gov/web_services_info.html"
+      ],
+      "inventory_state": "discovered",
+      "notes": "CO-OPS publishes station observations, predictions, meteorological data, currents and operational forecast guidance. Observation, prediction and model guidance are distinct. Preserve station ID, product, datum, units, interval, timezone, preliminary/verified status and source vintage. Station inventory does not prove product/time coverage."
     }
   ],
   "source_systems": [
