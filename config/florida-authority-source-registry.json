@@ -291,6 +291,74 @@
       ],
       "inventory_state": "inventory_incomplete",
       "notes": "This is a discovery placeholder, not one agency or an exhaustive list. Local stormwater/floodplain/land-development permits and delegated ERP are distinct authorities; enumerate county and municipal programs and source systems individually."
+    },
+    {
+      "id": "epa-region-4",
+      "name": "U.S. Environmental Protection Agency — Region 4",
+      "authority_level": "federal_regional",
+      "jurisdiction": "EPA Region 4 includes Florida; program and delegated-state boundaries vary by statute and program.",
+      "programs": [
+        "NPDES oversight and delegated program oversight",
+        "ECHO facility and compliance data",
+        "Clean Water Act water-quality and enforcement information"
+      ],
+      "evidence_urls": [
+        "https://echo.epa.gov/tools/web-services",
+        "https://www.epa.gov/npdes"
+      ],
+      "inventory_state": "discovered",
+      "notes": "EPA ECHO aggregates facility, permit, inspection, and compliance information. It is not a substitute for Florida DEP program records; program scope, delegated authority, refresh timing, and facility/permit identity must be reconciled."
+    },
+    {
+      "id": "usfws-florida-ecological-services",
+      "name": "U.S. Fish and Wildlife Service — Florida Ecological Services Field Office",
+      "authority_level": "federal",
+      "jurisdiction": "Federal Endangered Species Act and related fish/wildlife responsibilities affecting Florida; program-specific jurisdiction applies.",
+      "programs": [
+        "listed species and critical habitat information",
+        "IPaC project screening and consultation resources",
+        "species consultation records"
+      ],
+      "evidence_urls": [
+        "https://ecos.fws.gov/ecp/services",
+        "https://ipac.ecosphere.fws.gov/location/api"
+      ],
+      "inventory_state": "discovered",
+      "notes": "Species records, critical habitat, and consultation information require sensitivity review. Public species data may be generalized or withheld; absence from a service is not evidence of absence."
+    },
+    {
+      "id": "noaa-fisheries-southeast",
+      "name": "NOAA Fisheries — Southeast Region",
+      "authority_level": "federal_regional",
+      "jurisdiction": "NOAA Fisheries Southeast Region includes Florida marine and anadromous fisheries responsibilities; program and habitat-specific scope applies.",
+      "programs": [
+        "Essential Fish Habitat",
+        "marine fisheries and protected resources",
+        "published fisheries geospatial datasets"
+      ],
+      "evidence_urls": [
+        "https://www.fisheries.noaa.gov/region/southeast",
+        "https://www.habitat.noaa.gov/apps/efhmapper/"
+      ],
+      "inventory_state": "discovered",
+      "notes": "EFH layers are consultation and screening context, not permit determinations or a substitute for current consultation. Dataset vintage, species coverage, and update schedule must be retained."
+    },
+    {
+      "id": "fema-region-4",
+      "name": "Federal Emergency Management Agency — Region 4",
+      "authority_level": "federal_regional",
+      "jurisdiction": "FEMA Region 4 includes Florida; NFIP map panels and effective map dates are jurisdiction-specific.",
+      "programs": [
+        "National Flood Insurance Program",
+        "effective flood hazard mapping",
+        "preliminary and revised flood map products"
+      ],
+      "evidence_urls": [
+        "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer",
+        "https://www.fema.gov/flood-maps"
+      ],
+      "inventory_state": "discovered",
+      "notes": "NFHL is the effective regulatory flood-hazard layer. Preserve panel identifiers, effective dates, LOMR status, and preliminary/effective distinction. It is not a parcel survey or site-specific drainage analysis."
     }
   ],
   "source_systems": [
