@@ -936,7 +936,6 @@ Additional inspection of the separate [Permits/Permits service layer inventory](
 
 The matrix now records these distinctions and outstanding child-layer checks. No feature records were retrieved. All SWFWMD source-rights decisions remain blocked.
 
-
 ## 19. Florida ERP coverage and authority-routing model — 2026-12-15
 
 ### Do not treat the shared portal as a complete permit universe
