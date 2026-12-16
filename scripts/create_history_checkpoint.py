@@ -24,9 +24,11 @@ except ImportError:  # pragma: no cover
     Ed25519PrivateKey = None
 
 try:
-    from scripts.release_history import canonical_json, load_entries
+    from scripts.release_history import canonical_json
+    from scripts.verify_release_history_trust import verify_release_history
 except ModuleNotFoundError:
-    from release_history import canonical_json, load_entries
+    from release_history import canonical_json
+    from verify_release_history_trust import verify_release_history
 
 CHECKPOINT_TYPE = "zqm_observatory_history_checkpoint"
 
@@ -38,6 +40,8 @@ def create_checkpoint(
     *,
     history_id: str,
     issuer: str,
+    attestation_dir: Path,
+    trust_registry_path: Path,
     issued_at: datetime | None = None,
 ) -> list[str]:
     """Write a new checkpoint without overwriting an existing checkpoint file."""
@@ -49,11 +53,15 @@ def create_checkpoint(
         return ["issuer must be a non-empty signer identity"]
     if output_path.exists() or output_path.is_symlink():
         return ["output already exists; refusing to overwrite a checkpoint"]
-    entries, errors = load_entries(history_path)
-    if errors:
-        return ["history is invalid; checkpoint not created", *errors]
-    if not entries:
-        return ["empty history cannot be checkpointed"]
+    errors, history_summary = verify_release_history(
+        history_path, attestation_dir, trust_registry_path,
+        expected_history_id=history_id,
+    )
+    if errors or not history_summary.get("complete"):
+        return ["complete trusted history verification failed; checkpoint not created", *errors]
+    entry_hashes = history_summary.get("entry_hashes")
+    if not isinstance(entry_hashes, list) or not entry_hashes:
+        return ["complete trusted history verifier returned no verified entries"]
     try:
         key_data = private_key_path.read_bytes()
         private_key = serialization.load_pem_private_key(key_data, password=None)
@@ -74,8 +82,8 @@ def create_checkpoint(
         "schema_version": 1,
         "checkpoint_type": CHECKPOINT_TYPE,
         "history_id": history_id,
-        "sequence": len(entries),
-        "entry_sha256": entries[-1]["entry_sha256"],
+        "sequence": history_summary["sequence"],
+        "entry_sha256": history_summary["entry_sha256"],
         "issued_at": timestamp.astimezone(timezone.utc).isoformat().replace("+00:00", "Z"),
         "issuer": issuer,
         "algorithm": "Ed25519",
@@ -124,10 +132,13 @@ def main() -> int:
     parser.add_argument("--output", required=True, type=Path, help="new checkpoint path; existing files are never overwritten")
     parser.add_argument("--history-id", required=True, help="stable configured history identifier")
     parser.add_argument("--issuer", required=True, help="stable identity of the checkpoint signer")
+    parser.add_argument("--attestation-dir", required=True, type=Path, help="directory containing attestation, manifest and evidence files")
+    parser.add_argument("--trust-registry", required=True, type=Path, help="out-of-band trusted-attester registry JSON")
     args = parser.parse_args()
     errors = create_checkpoint(
         args.history, args.private_key, args.output,
         history_id=args.history_id, issuer=args.issuer,
+        attestation_dir=args.attestation_dir, trust_registry_path=args.trust_registry,
     )
     if errors:
         print("CHECKPOINT CREATION BLOCKED", file=sys.stderr)
