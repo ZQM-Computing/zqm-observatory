@@ -374,6 +374,34 @@ collection without separate explicit approval.
 - **Recorded:** this entry only. No branch was created and neither PR was
   modified by this decision.
 
+### Review 11 — PR #118 content approved directionally, sources remain blocked (Packet C)
+
+- **Decision:** approve PR #118's inventory and connector-phasing content
+  **directionally**. Verified on the branch head (`a0e472c`, direct JSON
+  reads 2026-12-16): 58 evidence-matrix rows, 72 catalog entries, 84
+  source-rights records; all 58 matrix rows `rights_status =
+  blocked_pending_review`, all 72 catalog entries `approval_status =
+  unapproved`. Directional approval grants **no** discovery-to-collection
+  rights: every source remains blocked pending operation-specific review,
+  consistent with Packet A. Landing still requires exact-head CI and the
+  Review 10 combined reconciliation branch.
+- **Current CI state (corrects earlier "queued" summaries):**
+  `product-structure` **failed** on this head (308 tests, 3 failures);
+  link-check and markdownlint still pending. Failures are data-completeness
+  validator errors, not rights leaks:
+  - `sources[54].discovery_status must distinguish official discovery from
+    user-supplied candidates` (catalog validator);
+  - `sources[49].known_exclusions must explicitly record coverage
+    limitations` (matrix validator, incl. `usgs-water-samples-api` row).
+  Author fixes these fields; the directional approval does not waive them.
+- **Consequences:** the six-family phasing and expanded inventory can proceed
+  to author remediation without re-litigating scope, while the blocked
+  posture prevents any accidental inference of collection/display rights
+  from catalog inclusion. Cost: #118 stays draft until validators pass and
+  Review 10's reconciliation branch is approved.
+- **Recorded:** this entry only. PR #118 (`a0e472c`) is unchanged — no data,
+  rights records, or code were modified by this decision.
+
 ### Lint remediation (this session)
 
 - Fixed all 16 markdownlint errors in PR #134's three files (MD022/MD032/MD012) on
