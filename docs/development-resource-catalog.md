@@ -1155,7 +1155,7 @@ The USGS Water Data API is now registered as a discovery-only source in the Flor
 ## 26. USGS migration schedule correction and cryptographic trust-domain findings — 2026-12-15
 
 - [USGS decommissioning schedule update](https://waterdata.usgs.gov/blog/wdfn-waterservices-degradation/): final WaterServices decommissioning is scheduled for 2027-02-22; service degradation began 2026-11-16. Further delays and temporary redirects are scheduled before shutdown. Treat published dates as current operational guidance and recheck before any migration release.
-- [USGS API migration guide](https://api.waterdata.usgs.gov/docs/ogcapi/migration/): maps latest continuous, historical continuous, daily values and field measurements to modern OGC API collections. Use the modern \`waterdata\` Python module or \`read_waterdata()\` R functions.
+- [USGS API migration guide](https://api.waterdata.usgs.gov/docs/ogcapi/migration/): maps latest continuous, historical continuous, daily values and field measurements to modern OGC API collections. Use the modern `waterdata` Python module or `read_waterdata()` R functions.
 - [Rekor specification](https://github.com/sigstore/architecture-docs/blob/main/rekor-spec.md): transparency services are witnesses, not trusted storage. Trust log keys out of band; verify inclusion and consistency proofs; monitor split views with independent witnesses. The log's own public-key endpoint is informational.
 - [RFC 8785 JCS](https://www.rfc-editor.org/rfc/rfc8785.html): requires I-JSON-compatible input and ECMAScript-compatible serialization; the existing Observatory serializer is not conformant and must remain version-frozen.
 - [TUF specification](https://theupdateframework.github.io/specification/latest/): software update trust metadata with threshold roles, root rotation, rollback checks and expiry. Complementary to, not a replacement for, evidence attestation and transparency.
@@ -1215,22 +1215,22 @@ Official index: [CO-OPS GIS Data Portal](https://tidesandcurrents.noaa.gov/gis-d
 - The Stations, Products and OFS GIS services state their raw data have not undergone NOS quality assurance/quality control and are preliminary; they must not be labelled verified/official observations.
 - These services are not time-enabled. They are GIS layers/coverage products, not complete station time series.
 - The Stations and Products services are updated on weekdays; the job runs around 14:45 UTC and completes around 15:00 UTC. NOAA suggests 15:15 UTC as a safe freshness bound. OFS coverage is described as updated once daily.
-- Each service reports \`MaxRecordCount: 2000\`; actual pagination and query behavior require an approved, bounded metadata test before any feature retrieval.
-- The Products service documents \`-99999.99\` as a missing/null sentinel. Preserve the raw value and a normalized null-reason mapping; never treat it as a numeric measurement.
+- Each service reports `MaxRecordCount: 2000`; actual pagination and query behavior require an approved, bounded metadata test before any feature retrieval.
+- The Products service documents `-99999.99` as a missing/null sentinel. Preserve the raw value and a normalized null-reason mapping; never treat it as a numeric measurement.
 - Native service spatial reference is EPSG:4326. Preserve native geometry/CRS and source attribution.
-- Required attribution: \`NOAA / NOS / CO-OPS\`.
+- Required attribution: `NOAA / NOS / CO-OPS`.
 
 ### Other CO-OPS GIS distribution surfaces
 
-- **High Tide Flooding hosted layers:** Annual Flood Days (item \`084f254b14ba449ca5f3f936911917f2\`); Annual High Tide Flooding Outlook (\`c6ae4c6718e44e549cfe8093b168bcfc\`); Projected High Tide Flood Days through 2100 (\`0accb694ceae4e49a2accfcf349e4467\`); Monthly Max Flood Likelihood (\`8815455ac165426a9f0e0ce8270a4562\`); Daily Flood Likelihood (\`fc1e0ff3e05b42178f939a37f72496fd\`). Individual item metadata, schemas, vintages and rights remain unreviewed.
+- **High Tide Flooding hosted layers:** Annual Flood Days (item `084f254b14ba449ca5f3f936911917f2`); Annual High Tide Flooding Outlook (`c6ae4c6718e44e549cfe8093b168bcfc`); Projected High Tide Flood Days through 2100 (`0accb694ceae4e49a2accfcf349e4467`); Monthly Max Flood Likelihood (`8815455ac165426a9f0e0ce8270a4562`); Daily Flood Likelihood (`fc1e0ff3e05b42178f939a37f72496fd`). Individual item metadata, schemas, vintages and rights remain unreviewed.
 - **Latest water-level observations in ERMA:** NOAA describes underlying observations delivered every six minutes, while the ERMA map layer refreshes every 15 minutes (:00, :15, :30, :45). The WMS is a display surface, not a substitute for station-level verified observations.
-- **PORTS:** portal lists PORTS Stations and PORTS Locations data. The page reports 43 active facilities and 361 active stations in a September 2026 snapshot; counts are dated metadata, not current invariants. The station shapefile link is \`https://tidesandcurrents.noaa.gov/gis-data-portal/data/portsstation.zip\`.
-- **NWLON coverage and gaps:** official shapefiles are \`https://tidesandcurrents.noaa.gov/gis-data-portal/data/NWLON_coverage.zip\` and \`https://tidesandcurrents.noaa.gov/gis-data-portal/data/NWLON_gaps.zip\`. Portal vintage is June 2023; treat as potentially stale.
-- **CO-OPS tidal zoning:** \`https://tidesandcurrents.noaa.gov/gis-data-portal/data/CO-OPS_Regional_Zoning.zip\`; discrete polygons use tidal datum and station-derived time/range correctors. Portal vintage is March 2025; not a parcel flood boundary or survey control.
+- **PORTS:** portal lists PORTS Stations and PORTS Locations data. The page reports 43 active facilities and 361 active stations in a September 2026 snapshot; counts are dated metadata, not current invariants. The station shapefile link is `https://tidesandcurrents.noaa.gov/gis-data-portal/data/portsstation.zip`.
+- **NWLON coverage and gaps:** official shapefiles are `https://tidesandcurrents.noaa.gov/gis-data-portal/data/NWLON_coverage.zip` and `https://tidesandcurrents.noaa.gov/gis-data-portal/data/NWLON_gaps.zip`. Portal vintage is June 2023; treat as potentially stale.
+- **CO-OPS tidal zoning:** `https://tidesandcurrents.noaa.gov/gis-data-portal/data/CO-OPS_Regional_Zoning.zip`; discrete polygons use tidal datum and station-derived time/range correctors. Portal vintage is March 2025; not a parcel flood boundary or survey control.
 - **OFS model data:** NOAA separately documents THREDDS/OPeNDAP access to NetCDF model data and subsets. Keep model grids and forecast cycles separate from the GIS model-coverage polygons.
 
 ### Rights, access and integration status
 
 NOAA's portal states government-server information is public domain unless specifically annotated, says content must not be modified and then presented as official government material, and disclaims warranties. The linked GIS services request attribution. These statements are recorded as source evidence, not a blanket approval of Observatory capture, retention, transformation, display or redistribution. Item-level terms and third-party annotations still require review.
 
-PR #118 now registers nine distinct NOAA GIS/model source families in the catalog, rights register and Florida evidence matrix. Each has its own \`BLOCKED_PENDING_REVIEW\` rights record. No ArcGIS query, WMS request, hosted-layer query, shapefile download, THREDDS browse or NetCDF retrieval was performed.
+PR #118 now registers nine distinct NOAA GIS/model source families in the catalog, rights register and Florida evidence matrix. Each has its own `BLOCKED_PENDING_REVIEW` rights record. No ArcGIS query, WMS request, hosted-layer query, shapefile download, THREDDS browse or NetCDF retrieval was performed.
