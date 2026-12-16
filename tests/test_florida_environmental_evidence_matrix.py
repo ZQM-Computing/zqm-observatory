@@ -28,6 +28,15 @@ class FloridaEnvironmentalEvidenceMatrixTests(unittest.TestCase):
             self.assertTrue(source["known_exclusions"], source["id"])
             self.assertTrue(source["next_validation"], source["id"])
 
+    def test_schema_field_types_are_consistent(self):
+        for source in MATRIX["sources"]:
+            self.assertIsInstance(source["privacy_flags"], list, source["id"])
+            self.assertTrue(source["privacy_flags"], source["id"])
+            self.assertIsInstance(source["qa_status"], str, source["id"])
+            self.assertTrue(source["qa_status"].strip(), source["id"])
+            self.assertIsInstance(source["next_validation"], list, source["id"])
+            self.assertTrue(source["next_validation"], source["id"])
+
     def test_duplicate_source_ids_are_rejected(self):
         matrix = copy.deepcopy(MATRIX)
         matrix["sources"].append(copy.deepcopy(matrix["sources"][0]))
