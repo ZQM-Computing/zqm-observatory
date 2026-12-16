@@ -343,6 +343,37 @@ collection without separate explicit approval.
   performed beyond this session's evidence reads, and PR #133 (`8c9bdc4`)
   is unchanged.
 
+### Review 10 — Reconciliation: parallel tracks, deliberate combined branch (Packet B/C)
+
+- **Decision:** parallel tracks with a deliberate merge at the checkpoint
+  scripts. Neither PR #118 nor PR #133 lands first by default; the author
+  prepares a combined reconciliation branch, and the human approves that
+  branch **before either PR merges**. Verified overlap (2026-12-16):
+  `scripts/release_history.py`, `scripts/create_history_checkpoint.py`,
+  `scripts/verify_history_checkpoint.py`, their two test files, and
+  `docs/roadmap.md`. The issue-#119 fix commit `94ba810` is an ancestor of
+  PR #118's head (`a0e472c`) and is **not** in PR #133 (`8c9bdc4`) — so the
+  reconciliation must preserve #119's fail-closed attestation guarantees as
+  tests/behaviour inside #133's complete-history verifier, not by blind
+  cherry-pick (which would conflict with #133's rewire of the same scripts).
+- **Requirements for the reconciliation branch:**
+  - exact-head CI green on the combined branch (including the 3 drifted
+    assertion fixes from Review 4) before the human is asked to approve;
+  - #119 regression cases (missing/swapped/symlinked/out-of-tree/
+    hash-mismatched attestation; acceptance behind a valid chain) shown
+    passing against the combined verifier;
+  - Reviews 4–9 amendments reflected or explicitly scheduled as gated
+    follow-ups (revocation semantics, anchor registry, filesystem
+    hardening as pre-merge gate, threshold custody design);
+  - no production keys, registries, checkpoints, or provisioning created.
+- **Consequences:** avoids a rushed either/or landing order and the silent
+  loss of #119 guarantees inside #133's superseding design — at the cost of
+  one more author branch and review cycle, during which both PRs stay draft.
+  Issue #119 remains open until the combined branch is approved and merged,
+  then closes with the reconciliation evidence.
+- **Recorded:** this entry only. No branch was created and neither PR was
+  modified by this decision.
+
 ### Lint remediation (this session)
 
 - Fixed all 16 markdownlint errors in PR #134's three files (MD022/MD032/MD012) on
