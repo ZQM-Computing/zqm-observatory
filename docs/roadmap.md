@@ -150,7 +150,7 @@ Current inventory after the merged PR #117 baseline plus this branch's additions
 ### Exact-head implementation checkpoint — 2026-12-16
 
 - PR #117 is merged to main at `b5a6547aff20b278aa73c6fccbc6c82b65a02824`.
-- PR #118 is synchronized with main and remains draft/open/unmerged. Latest recorded head: `f2ef5deea8755cca2abd75cff4fae424b4b26511`; GitHub reports it mergeable.
+- PR #118 is synchronized with main and remains draft/open/unmerged; GitHub reports it mergeable. Consult the live PR for the current head SHA and exact-head check state.
 - Exact-head Prose run `49713105333` and Product validation run `49713105386` are queued. Product validation runs `python -m unittest discover -s tests -v` plus source-rights and registry validators. No pass is claimed until completed.
 - PR #118 branch inventory: 40 matrix rows, 54 catalog entries, 66 rights records, 27 authorities. Cross-register reference inspection found zero missing links; all 40 matrix rows remain blocked.
 - P0 crypto remains open under Issue #119: history-wide attestation, manifest and trusted-key verification must be integrated before checkpoint issuance or acceptance.
