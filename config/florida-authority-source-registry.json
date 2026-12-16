@@ -392,6 +392,76 @@
       ],
       "inventory_state": "discovered",
       "notes": "C-CAP products are regional screening datasets, not jurisdictional or litigation products. Preserve vintage, resolution, classification, and accuracy metadata. Sea-level-rise viewer layers are planning/screening context, not regulatory flood maps."
+    },
+    {
+      "id": "fwc",
+      "name": "Florida Fish and Wildlife Conservation Commission",
+      "authority_level": "state",
+      "jurisdiction": "Florida statewide; species, wildlife, fisheries, and managed-area responsibilities are program-specific.",
+      "programs": [
+        "wildlife_and_fisheries_management",
+        "species_and_critical_habitat_data",
+        "wildlife_management_areas",
+        "published_environmental_geospatial_data"
+      ],
+      "evidence_urls": [
+        "https://myfwc.com/",
+        "https://geodata.myfwc.com/"
+      ],
+      "inventory_state": "inventory_incomplete",
+      "notes": "State agency identity and official geospatial portal are documented. Source datasets, sensitive-species handling, coverage, and redistribution rights require item-level review."
+    },
+    {
+      "id": "fdacs",
+      "name": "Florida Department of Agriculture and Consumer Services",
+      "authority_level": "state",
+      "jurisdiction": "Florida statewide; program-specific agricultural, forestry, aquaculture, and consumer-protection responsibilities apply.",
+      "programs": [
+        "agriculture_and_forestry_programs",
+        "aquaculture_and_agricultural_land_context",
+        "pesticide_and_consumer_services_context",
+        "published_geospatial_data"
+      ],
+      "evidence_urls": [
+        "https://www.fdacs.gov/",
+        "https://geodata.fdacs.gov/"
+      ],
+      "inventory_state": "inventory_incomplete",
+      "notes": "State agency identity and official geospatial portal are documented. Portal datasets are context sources, not a complete regulatory permit register; item-level semantics and rights remain unresolved."
+    },
+    {
+      "id": "volusia-county",
+      "name": "Volusia County Government",
+      "authority_level": "county",
+      "jurisdiction": "Volusia County, Florida; county-administered permitting, zoning, development review, inspections, and compliance functions only.",
+      "programs": [
+        "county_building_and_zoning_permits",
+        "development_review_and_compliance",
+        "countywide_zoning_and_land_use_context"
+      ],
+      "evidence_urls": [
+        "https://www.volusia.org/services/growth-and-resource-management/building-and-zoning/permit-and-zoning-center/",
+        "https://www.volusia.org/"
+      ],
+      "inventory_state": "inventory_incomplete",
+      "notes": "County authority and public Connect Live discovery portal are documented. County records do not substitute for municipal permits or state/federal environmental authorizations; public search and authenticated transaction functions must remain separate."
+    },
+    {
+      "id": "new-smyrna-beach",
+      "name": "City of New Smyrna Beach",
+      "authority_level": "municipal",
+      "jurisdiction": "City of New Smyrna Beach, Florida; municipal permitting, parcel inquiry, and development activity within city jurisdiction.",
+      "programs": [
+        "municipal_building_permits_and_inspections",
+        "municipal_parcel_inquiry",
+        "municipal_development_activity_context"
+      ],
+      "evidence_urls": [
+        "https://www.cityofnsb.com/598/Online-Permitting",
+        "https://www.cityofnsb.com/"
+      ],
+      "inventory_state": "inventory_incomplete",
+      "notes": "Municipal authority and public permit/parcel inquiry entry point are documented. The public inquiry surface is distinct from authenticated applications and contractor workflows; municipal records do not establish county, state, or federal environmental authorization."
     }
   ],
   "source_systems": [
