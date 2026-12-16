@@ -935,3 +935,43 @@ Additional metadata inspection of SWFWMD's [RegulationLayers service](https://ww
 Additional inspection of the separate [Permits/Permits service layer inventory](https://www25.swfwmd.state.fl.us/arcgis10/rest/services/Permits/Permits/MapServer/layers) confirmed Well Construction Permits (point), Self Certification Permits (polygon), and Exemptions (polygon) among seven top-level categories. Self-certification attributes include applicant/permittee, address, application number and environmental screening flags (wetlands, flood zone, OFW, hydric soils, impaired waterbodies, WUP/WCP indicators). The root maximum is 1,000; child-layer maxima differ. This service is not interchangeable with RegulationLayers or OpenData/Regulatory.
 
 The matrix now records these distinctions and outstanding child-layer checks. No feature records were retrieved. All SWFWMD source-rights decisions remain blocked.
+
+
+## 19. Florida ERP coverage and authority-routing model — 2026-12-15
+
+### Do not treat the shared portal as a complete permit universe
+
+DEP's current permit-discovery guidance describes several distinct discovery surfaces with different scopes:
+
+- **Florida Water Permitting Portal (FWPP):** shared DEP/WMD search for ERP and Consumptive Use/Water Use permits. DEP states the portal data date back to 2007 and exclude projects exempt from permitting requirements. The DEP-specific ERP MapServer is a point layer shared into FWPP; its service description says the portal is maintained by SJRWMD and DEP layer updates must be provided to SJRWMD. Producer and portal operator must therefore be represented separately.
+- **DEP Map Direct:** DEP describes a deeper GIS search for department-issued permits and verified exemptions/self-certifications, with document links to EDMS/Nexus. Do not transfer FWPP's 2007 cutoff or exempt-project exclusion to Map Direct without its own coverage test.
+- **DEP PA search:** applications currently under DEP review, selected by DEP processing office and receipt-date range. It is not an issued-permit history.
+- **Nexus/EDMS:** documentary archive for permits and public records. It is a document-discovery layer, not automatically a structured permit register.
+- **PASS:** notification subscription for future DEP applications matching geographic/program criteria. Notifications are observations, not the authoritative case record.
+
+A negative result in any one portal is not evidence that no permit, exempt activity, older authorization, or record held by another agency exists. Preserve portal/source scope and search method in every result.
+
+### Authority routing is multidimensional
+
+DEP states ERP processing is shared by six DEP district offices, five WMDs, and delegated local programs. Current operating agreements allocate activities between DEP and WMDs; DEP generally handles specified categories such as waste facilities, mining, power/utility lines, certain docks/dredging and seaward-of-CCCL systems, while WMDs handle other ERP applications. Local delegated programs identified in the 2024 Applicant's Handbook include Broward County and the Environmental Protection Commission of Hillsborough County.
+
+The system must not route by county-to-WMD polygon alone. Keep separate, effective-dated dimensions for:
+
+1. WMD geographic boundary;
+2. DEP district-office boundary;
+3. local delegated program boundary;
+4. activity/program category and operating-agreement allocation;
+5. retained DEP/WMD jurisdiction and agreement exceptions;
+6. responsible agency and source system for the specific record.
+
+DEP states its district-office boundaries changed effective November 1, 2026. This is a DEP administrative geography update, not evidence that WMD boundaries or ERP operating agreements changed. Version and date each geography and agreement separately.
+
+### Delegated local records gap
+
+The Hillsborough EPC Public Data Portal supports search by owner/project/business name, complaint/project ID, address/location, folio and data source. EPC warns that not all electronic records are online; some are paper-only or held by other government agencies. Its public-record process includes exemption review and may charge for extensive staff time/reproduction. The portal is therefore registered as a general local records-discovery source, not as a verified complete ERP register. No API, bulk export, or automated-access authorization was established.
+
+Broward County is represented as a delegated ERP authority, but a current permit-search dataset endpoint was not validated in this review. DEP's 2016 Broward delegation polygon layer is not a substitute for the current agreement or retained-jurisdiction exceptions.
+
+### Current inventory interpretation
+
+The catalog now contains 41 sources, 24 authority records, 53 rights records and 27 Florida environmental matrix rows. These counts describe the current documented inventory only; they do not demonstrate statewide completeness, source currency, or record-level coverage. The newly added Hillsborough EPC source and all previously tracked sources remain blocked for collection and publication pending operation-specific rights review.
