@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "matrix_id": "florida-environmental-evidence",
-  "reviewed_on": "2026-12-15",
+  "reviewed_on": "2026-12-16",
   "status": "research_inventory_not_source_validation",
   "scope": {
     "geography": "Florida statewide; environmental and water-management proving ground",
@@ -1526,6 +1526,68 @@
         "Determine whether official documented API, export or bulk access exists; otherwise use the county public-records process.",
         "Verify current executed Broward ERP agreement, amendments, exclusions and retained DEP/SFWMD responsibilities.",
         "Obtain source-specific terms/privacy/copyright/attachment/retention/redistribution review before any record access."
+      ]
+    },
+    {
+      "id": "usgs-water-data-apis",
+      "authority_id": "usgs",
+      "system": "USGS modern Water Data APIs",
+      "source_url": "https://api.waterdata.usgs.gov/docs/",
+      "source_family": "hydrologic_and_water_quality_api",
+      "source_catalog_id": "usgs-water-data-apis",
+      "rights_register_source_id": "usgs-water-data-apis",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_api_not_runtime_tested",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "Continuous sensor values",
+        "Daily summarized values",
+        "Monitoring-location metadata",
+        "Time-series metadata",
+        "Discrete water-quality samples",
+        "Water Quality Portal contributed observations"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "United States including Florida; actual station and contributing-provider coverage must be inventoried by API and parameter.",
+      "date_coverage": "Endpoint- and station-specific; verify earliest/latest observations and legacy migration history per time series.",
+      "update_cadence": "Continuous and daily services are distinct; API-specific publication lag and revision behavior not yet measured.",
+      "native_identifiers": [
+        "USGS monitoring location identifier",
+        "Time-series identifier",
+        "Parameter code",
+        "Agency/provider identifier",
+        "Sample identifier where supplied"
+      ],
+      "native_crs": "Geographic location metadata; inspect native API geometry/CRS and preserve original coordinate representation.",
+      "interface_constraints": [
+        "USGS modern APIs publish continuous values, daily values, monitoring locations and time-series metadata; the documentation also lists OGC APIs, STAC, water-quality samples and Water Quality Portal APIs.",
+        "USGS states legacy WaterServices APIs will be decommissioned in Q1 2027; do not build new adapters against waterservices.usgs.gov or legacy NWIS interfaces.",
+        "USGS says API keys can provide higher rate limits; exact rate limits and key requirements must be verified for each endpoint.",
+        "Water Quality Portal includes observations from USGS, EPA and 400+ other agencies; preserve provider attribution and dataset-level provenance."
+      ],
+      "known_exclusions": [
+        "Monitoring-location inventory does not prove continuous operation or complete parameter/time coverage.",
+        "Continuous sensor values, daily statistics and discrete samples are different observation types and must not be merged without explicit semantics.",
+        "Water Quality Portal contributor data are not all authored, collected or quality-controlled by USGS.",
+        "API documentation does not establish a license or permission for automated collection, retention, transformation, display or redistribution."
+      ],
+      "privacy_flags": [
+        "Review station coordinates and any sensitive ecological or infrastructure context before fine-scale joins.",
+        "Preserve provider, method, QA qualifier, detection limit and approval status to avoid misrepresenting observations."
+      ],
+      "lineage_requirements": [
+        "Preserve publisher, authority, source URL, native IDs, source vintage, acquisition/publication time, retrieval method, query/download parameters, native CRS, quality metadata, and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Dedicated source-rights record remains BLOCKED_PENDING_REVIEW; no collection, transformation, display, or redistribution authorized.",
+      "qa_status": "Official USGS API documentation and January 2026 modernization/decommission notice reviewed; no endpoint runtime or record-level coverage tested.",
+      "next_validation": [
+        "Map the exact modern API endpoint catalog and OGC conformance classes to typed adapter operations.",
+        "Inventory Florida station and time-series coverage using metadata-only or otherwise authorized queries after rights review.",
+        "Build a migration plan and synthetic contract tests for WaterServices-to-modern-API transition before Q1 2027.",
+        "Validate units, time zones, parameter codes, qualifiers, methods, revisions and Water Quality Portal contributor lineage."
       ]
     }
   ]
