@@ -233,6 +233,7 @@ EPA's official service index documents multiple distinct GET/query-only REST-lik
 Do not build one generic "EPA facility" connector that merges all these program semantics. Bind each adapter to its documented service, underlying EPA system, program, native facility/permit/case identifiers, query parameters and source refresh behavior. EPA directs large-volume access to official ECHO Data Downloads; use those instead of repeated API calls where appropriate.
 
 Interpretation controls:
+
 - All Media Programs search is a broad discovery service, not a complete register of all state-delegated permits.
 - ICIS-NPDES DMR values are permittee-reported measurements; calculated exceedance is not automatically a final agency violation.
 - Enforcement case records, noncompliance reports, compliance screener outputs and final agency actions are distinct.

@@ -78,7 +78,6 @@ Current inventory after the merged PR #117 baseline plus this branch's additions
 - [Cryptographic trust and transparency review](cryptographic-trust-and-transparency-review.md): Ed25519 checkpoint tooling, history-validation gaps, canonicalization versioning, and external transparency options.
 - [External resource connector contract](external-resource-connector-contract.md): typed protocol adapters, rights gates, network controls, provenance and connector acceptance tests.
 
-
 ## Additional roadmap workstreams — 2026-12-15
 
 ### Cryptographic trust and transparency
@@ -100,7 +99,6 @@ Current inventory after the merged PR #117 baseline plus this branch's additions
 
 - Open-ended research and evidence synthesis remains a proposed capability contract, not a verified production orchestrator or Q&A service.
 - Next gate: claim/evidence data model, retrieval adapter integration, citation verification, contradiction review, and evaluation corpus including conflicting and unanswerable questions.
-
 
 ### Updated critical path — 2026-12-15
 
