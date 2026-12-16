@@ -10,7 +10,7 @@
     "unlinked_identifier_enumeration_allowed": false,
     "bulk_download_preferred_when_officially_provided": true
   },
-  "source_count": 63,
+  "source_count": 68,
   "sources": [
     {
       "id": "usace-saj-public-notices",
@@ -1910,6 +1910,181 @@
       "max_record_count_claim": null,
       "supports_pagination_claim": null,
       "claims_verification_status": "verified_official_metadata"
+    },
+    {
+      "id": "usgs-water-samples-api",
+      "authority_id": "usgs",
+      "name": "USGS Water Samples API",
+      "source_url": "https://api.waterdata.usgs.gov/samples-data/docs",
+      "source_kind": "rest_api_documentation",
+      "data_classes": "usgs_discrete_water_quality_sample_results",
+      "access_model": "documented_public_rest_api; API_key_may_increase_rate_limits; source_specific_rights_blocked",
+      "discovery_status": "official_endpoint_confirmed",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
+      "notes": [
+        "USGS identifies the Samples API as direct API access to USGS discrete water-quality observations; keep it distinct from continuous sensors and daily values.",
+        "Discrete samples are field/lab events, not continuous sensor time series. Preserve sample/activity ID, station ID, parameter/characteristic, sample medium/fraction, units, analytical method, detection limits, result qualifier and approval/revision metadata where available.",
+        "USGS API key documentation states keys enable higher request rates; exact endpoint-specific default and keyed quotas were not established in this review.",
+        "No API request, schema query, sample retrieval or Florida sample inventory performed."
+      ],
+      "rights_register_source_id": "usgs-water-samples-api",
+      "collection_authorized": false,
+      "approval_status": "unapproved",
+      "host_group": "api.waterdata.usgs.gov",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "narrow_provider_station_parameter_and_date_windows; bounded_page_or_item_limits",
+        "availability_window": null
+      },
+      "claims_verification_status": "verified_official_metadata",
+      "layer_ids_claim": null,
+      "layer_names_claim": null,
+      "native_srid_claim": null,
+      "max_record_count_claim": null,
+      "supports_pagination_claim": null
+    },
+    {
+      "id": "water-quality-portal-wqx3-api",
+      "authority_id": "usgs",
+      "name": "Water Quality Portal WQX 3.0 Web Services",
+      "source_url": "https://www.waterqualitydata.us/beta/webservices_documentation/",
+      "source_kind": "multi_provider_rest_api_documentation",
+      "data_classes": "multi_agency_discrete_water_quality_sites_and_sample_results",
+      "access_model": "documented_public_rest_api; API_key_may_increase_rate_limits; source_specific_rights_blocked",
+      "discovery_status": "official_endpoint_confirmed",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
+      "notes": [
+        "WQP web services use HTTPS REST and expose WQX3 Station/search and Result/search endpoints; query filters include geography, HUC, site/provider, sample media, characteristic, parameter and date range.",
+        "WQP combines USGS NWIS and EPA WQX records; WQX includes states, tribes, watershed groups, other federal agencies, volunteer groups, universities and other contributors. The WQP page states 400+ contributing organizations.",
+        "NWIS and WQX source Site IDs are not harmonized; preserve provider/organization ID plus native Site ID and WQP MonitoringLocationIdentifier. Do not merge on Site ID alone.",
+        "WQP FAQ states NWIS refreshes every 24 hours and WQX weekly on Thursday evening. The WQX 3.0 interface is explicitly marked beta and may experience performance issues.",
+        "WQP OGC WMS/WFS services support site mapping and the documentation says requests can cover up to 250,000 sites; this is not a recommendation for large unbounded queries. Use narrow date/provider/geography filters.",
+        "WQP records carry contributor-level lineage; public portal availability does not grant uniform rights for every contributing dataset. Review each provider/dataset and its attribution/reuse terms separately.",
+        "No WQP query, sample download, OGC request or provider inventory performed."
+      ],
+      "rights_register_source_id": "water-quality-portal-wqx3-api",
+      "collection_authorized": false,
+      "approval_status": "unapproved",
+      "host_group": "waterqualitydata.us",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "narrow_provider_station_parameter_and_date_windows; bounded_page_or_item_limits",
+        "availability_window": null
+      },
+      "claims_verification_status": "verified_official_metadata",
+      "layer_ids_claim": null,
+      "layer_names_claim": null,
+      "native_srid_claim": null,
+      "max_record_count_claim": null,
+      "supports_pagination_claim": null
+    },
+    {
+      "id": "usgs-water-data-statistics-api",
+      "authority_id": "usgs",
+      "name": "USGS Water Data Statistics API",
+      "source_url": "https://api.waterdata.usgs.gov/statistics/v0/docs",
+      "source_kind": "beta_rest_api_documentation",
+      "data_classes": "derived_historical_hydrologic_statistics_from_approved_daily_values",
+      "access_model": "documented_public_rest_api; API_key_may_increase_rate_limits; source_specific_rights_blocked",
+      "discovery_status": "official_endpoint_confirmed",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
+      "notes": [
+        "USGS describes this API as access to historical water-condition computations; current API docs identify it as beta.",
+        "Statistics are computed from approved daily values; provisional observations are not included. Preserve approved-data status, parameter/statistic codes, period-of-record, calculation type, sample_count and revision time.",
+        "USGS documentation says there is no minimum period-of-record requirement; sample_count indicates how many observations support each statistic.",
+        "The documented method does not check incorrect, missing or negative values. Tidal-influenced negative flows, regulated/unregulated transitions and watershed changes can skew results.",
+        "The UI may use daily means for some statistics while API endpoints can return multiple daily value types. Do not mix statistic definitions or infer that a mean represents all daily measures.",
+        "No statistics request or Florida station/parameter coverage inventory performed."
+      ],
+      "rights_register_source_id": "usgs-water-data-statistics-api",
+      "collection_authorized": false,
+      "approval_status": "unapproved",
+      "host_group": "api.waterdata.usgs.gov",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "narrow_provider_station_parameter_and_date_windows; bounded_page_or_item_limits",
+        "availability_window": null
+      },
+      "claims_verification_status": "verified_official_metadata",
+      "layer_ids_claim": null,
+      "layer_names_claim": null,
+      "native_srid_claim": null,
+      "max_record_count_claim": null,
+      "supports_pagination_claim": null
+    },
+    {
+      "id": "usgs-real-time-flood-impacts-api",
+      "authority_id": "usgs",
+      "name": "USGS Real-Time Flood Impacts API",
+      "source_url": "https://api.waterdata.usgs.gov/rtfi-api/docs",
+      "source_kind": "rest_api_documentation",
+      "data_classes": "surveyed_flood_impact_reference_points_associated_with_nearby_usgs_streamgages",
+      "access_model": "documented_public_rest_api; API_key_may_increase_rate_limits; source_specific_rights_blocked",
+      "discovery_status": "official_endpoint_confirmed",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
+      "notes": [
+        "USGS describes Flood Impact Locations as surveyed heights of infrastructure or safety features potentially vulnerable to flooding, including embankments, roads, bridges, pedestrian paths and buildings.",
+        "Reference points are associated with a nearby USGS real-time streamgage; status compares gage height with surveyed impact height. Some points are deliberately measured below actual flood level as early warning thresholds.",
+        "Documented endpoints include /referencepoints, /referencepoints/flooding, /referencepoints/inactive, GeoJSON variants, state/county lookups and NWS-USGS crosswalks.",
+        "USGS provisional-data statement says information is preliminary, not finally approved and subject to revision; do not use alone for public safety, business or operational decisions.",
+        "Treat precise infrastructure coordinates, surveyed thresholds and cross-system joins as sensitive. Require source-level privacy/security review and restrict map precision/display; public availability is not automatic approval for republication or asset-level aggregation.",
+        "A Flood Impact Location is a surveyed threshold reference, not a parcel flood boundary, inundation polygon, damage report or agency violation/finding.",
+        "No API request, location inventory, Florida coverage assessment or feature download performed."
+      ],
+      "rights_register_source_id": "usgs-real-time-flood-impacts-api",
+      "collection_authorized": false,
+      "approval_status": "unapproved",
+      "host_group": "api.waterdata.usgs.gov",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "narrow_provider_station_parameter_and_date_windows; bounded_page_or_item_limits",
+        "availability_window": null
+      },
+      "claims_verification_status": "verified_official_metadata",
+      "layer_ids_claim": null,
+      "layer_names_claim": null,
+      "native_srid_claim": null,
+      "max_record_count_claim": null,
+      "supports_pagination_claim": null
+    },
+    {
+      "id": "usgs-nims-imagery-api",
+      "authority_id": "usgs",
+      "name": "USGS National Imagery Management System (NIMS) API",
+      "source_url": "https://api.waterdata.usgs.gov/docs/nims",
+      "source_kind": "rest_api_camera_metadata_and_image_catalog",
+      "data_classes": "usgs_gaging_station_camera_metadata_image_file_catalog_and_timelapse_references",
+      "access_model": "documented_public_rest_api; API_key_may_increase_rate_limits; source_specific_rights_blocked",
+      "discovery_status": "official_endpoint_confirmed",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
+      "notes": [
+        "NIMS provides camera metadata and image filename listings for USGS gaging stations; image URLs are assembled from returned camera base paths and filenames.",
+        "Documented v0 endpoints include /cameras and /listFiles. The guide says v0 is fully supported but legacy; future v1+ endpoints are expected to follow REST conventions.",
+        "/listFiles defaults to 1000 items and allows up to 50000; use bounded time windows and small limits. API keys provide higher hourly rate limits and 429 responses indicate throttling.",
+        "The service also exposes thumbnail/720px/full-size image paths and a per-camera time-lapse reference. Do not mirror entire camera archives by default.",
+        "Images may incidentally capture identifiable people, vehicles, homes, sensitive facilities or ecological/cultural locations. Apply privacy, sensitive-location and retention review before image retrieval, display or derived computer-vision analysis.",
+        "No camera query, image URL fetch, image download, or Florida camera inventory performed."
+      ],
+      "rights_register_source_id": "usgs-nims-imagery-api",
+      "collection_authorized": false,
+      "approval_status": "unapproved",
+      "host_group": "api.waterdata.usgs.gov",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "narrow_provider_station_parameter_and_date_windows; bounded_page_or_item_limits",
+        "availability_window": null
+      },
+      "claims_verification_status": "verified_official_metadata",
+      "layer_ids_claim": null,
+      "layer_names_claim": null,
+      "native_srid_claim": null,
+      "max_record_count_claim": null,
+      "supports_pagination_claim": null
     }
   ]
 }
