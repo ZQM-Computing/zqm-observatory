@@ -176,8 +176,11 @@ def verify_checkpoint(
         return errors
     verified_hashes = history_summary.get("entry_hashes")
     verified_sequence = history_summary.get("sequence")
-    if not isinstance(verified_hashes, list) or type(verified_sequence) is not int:
+    signer_key_ids = history_summary.get("trusted_signer_key_ids")
+    if not isinstance(verified_hashes, list) or type(verified_sequence) is not int or not isinstance(signer_key_ids, list):
         return ["complete trusted history verifier returned an invalid summary"]
+    if "ed25519-sha256:" + fingerprint in signer_key_ids:
+        return ["checkpoint signing key must be separate from release-attestation signing keys"]
     if type(sequence) is int and sequence > verified_sequence:
         errors.append("checkpoint is ahead of fully verified local history; restore or reconcile history")
     elif type(sequence) is int and sequence >= 1 and sequence <= len(verified_hashes):
