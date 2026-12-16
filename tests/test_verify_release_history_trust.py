@@ -141,6 +141,15 @@ class CompleteHistoryTrustTests(unittest.TestCase):
         self.assertEqual(copy_errors, [])
         self.assertEqual(snapshot.read_bytes(), self.manifest.read_bytes())
 
+    def test_evidence_snapshot_enforces_per_file_size_limit(self):
+        destination = self.root / "oversized-copy.json"
+        errors = _copy_at(
+            self.bundle, "manifest.json", destination, "manifest",
+            max_bytes=1,
+        )
+        self.assertTrue(any("snapshot limit" in item for item in errors), errors)
+        self.assertFalse(destination.exists())
+
     def test_portable_path_handle_rejects_symlinked_files(self):
         target = self.root / "external-file.json"
         target.write_text('{"external":true}', encoding="utf-8")
