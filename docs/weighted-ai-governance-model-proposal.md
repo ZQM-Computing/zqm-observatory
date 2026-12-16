@@ -77,6 +77,8 @@ The existing Three-Chief contract already defines CoI → CoS evidence acceptanc
 
 ## 5. Initial AI-agent inventory from GitHub
 
+A separate [preliminary cross-estate fleet inventory](fleet-agent-inventory.md) records the current repository-level evidence, source blob identifiers, candidate participant sets, infrastructure-versus-agent distinctions, and unresolved reconciliation work. The expanded reconnaissance identifies a further ZQM-AI-Council candidate set described as four councils × eight specialized agent slots in `zqm-multiagent`; GitHub repository metadata currently marks that repository archived while its README says active. This discrepancy and its 32 described slots are not resolved, and must not be treated as 32 approved or active voters. The detailed inventory is provisional, not an authoritative registry, and its counts are not additive.
+
 This is an inventory of configured profiles found in the inspected repositories, not proof that every profile is currently running or available.
 
 ### 5.1 Chief-local agent profiles
