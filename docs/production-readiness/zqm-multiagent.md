@@ -342,3 +342,14 @@ The independent review identified that API authentication accepted any non-empty
 - A workflow-run lookup for this exact head returned no runs at the time of this update. **No test or scan pass is claimed for this new head.** The preceding head's 52-test CI and Gitleaks passes do not transfer to this candidate.
 
 This is a minimum-length control, not a proof of entropy. Production secret generation, storage, access policy, rotation, and revocation remain deployment gates. The API service still defaults to loopback; no exposure or deployment was performed.
+
+
+### Candidate-head workflow update — 2026-12-16
+
+A fresh Actions lookup has now returned runs for multiagent candidate `7cabfe4c93244434a58a2d997b2bc8754045f76f`, superseding the earlier no-runs observation:
+
+- Gitleaks Security Scan: **PASS** (run `49736430555`).
+- CI run `49736430554`: detect and documentation jobs **PASS**; Python install/test job **IN PROGRESS** at last read. Node and Go jobs were skipped because those project manifests are absent.
+- Supply Chain Security Scan `49736430686`: audit job **IN PROGRESS** at last read.
+- The 32-byte API key configuration check, new weak-key tests, and documentation are present in the candidate commit. Their test result remains pending until the Python job completes.
+- Do not treat the earlier 52-test result on `c83369b` as validation of this new head.
