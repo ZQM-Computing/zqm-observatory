@@ -1517,7 +1517,8 @@
         "Resolve the portal landing page to exact source datasets and stable native record identifiers.",
         "Review source-specific terms, public-record exemptions, copyright, privacy, retention, and all intended operations.",
         "Confirm access model, published rate limits, update cadence, and official bulk-download alternatives.",
-        "Verify record coverage, historical depth, field semantics, and completeness limitations."
+        "Verify record coverage, historical depth, field semantics, and completeness limitations.",
+        "Map each selected ECHO service to its documented endpoint, program, underlying EPA system, response schema, update cadence and stable identifiers; do not treat All Media Programs search as complete regulatory coverage."
       ],
       "metadata_review_only": true,
       "rights_assessment": {
@@ -1584,7 +1585,7 @@
           "minimum_interval_seconds": 0.5,
           "honor_retry_after": true,
           "stop_on_sustained_latency": true,
-          "notes": "Select program-specific services and bulk-download products; confirm Florida state-delegated permit scope."
+          "notes": "Official ECHO web-services page documents GET/query-only REST-like services in XML, JSON or JSONP. EPA directs large-volume requests to ECHO Data Downloads. Use program-specific endpoints; no general crawl or broad facility enumeration. Host group is echo.epa.gov. No live query was performed."
         },
         "provenance": {
           "source_record_id_required": true,
