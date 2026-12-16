@@ -8,6 +8,11 @@ per-operation clearance decisions are recorded. Registry state verified
 on PR #118 branch (`a0e472c`): every source below is `unapproved`;
 matrix rows `blocked_pending_review`.
 
+Verdicts assess rights evidence, not interface capability. A public
+portal, API operation, or downloadable file does not by itself authorize
+querying, reuse, or redistribution; without terms that support an
+operation, its verdict remains `unknown`.
+
 ## A. Discharge / compliance theme
 
 ### A1. `fdep-npdes-permit-lists` + `fdep-erp-permit-search` (FDEP portals)
@@ -21,7 +26,7 @@ translation disclaimer only).
 
 | Operation | Verdict | Basis |
 | --- | --- | --- |
-| query | conditional | public portal discovery; one-day populate lag noted |
+| query | unknown | portal availability and its one-day populate lag do not establish query rights |
 | download | unknown | no download terms fetched |
 | retain / transform | unknown | no terms found |
 | spatial join | unknown | no terms found |
@@ -41,10 +46,10 @@ Operations: Export Map, Identify, Query; MaxRecordCount 2000.
 
 | Operation | Verdict | Basis |
 | --- | --- | --- |
-| query | conditional | public REST Query advertised; paginate at 2000 |
-| download | conditional | Query/Export advertised |
+| query | unknown | REST Query availability and pagination limit do not establish query rights |
+| download | unknown | Query/Export availability does not establish download or reuse rights |
 | retain / transform / spatial join | unknown | no terms on service page |
-| display | conditional | map export advertised; no attribution text given to carry |
+| display | unknown | map export availability is not a display license |
 | redistribute / commercial | unknown | no terms found |
 
 Open: SJRWMD data-use policy (district GIS portal returned HTTP 403 to
@@ -104,21 +109,23 @@ wetlands data downloadable **by HUC8 watershed or by state** (GeoPackage/
 FileGeodatabase/Shapefile), refreshed biannually in October and May;
 page directs users to read the **Disclaimer, Data Limitations,
 Exclusions, and Precautions, and the Wetlands Geodatabase User Caution**
-before use. Explicit public-domain/redistribution wording was not on
-the fetched page itself (terms live on the linked Disclaimer page).
+before use. See the [official download page](https://www.fws.gov/program/national-wetlands-inventory/data-download)
+and [linked disclaimer](https://www.fws.gov/page/wetlands-geodatabase-disclaimer).
+Explicit reuse or redistribution wording was not found on either page.
 
 | Operation | Verdict | Basis |
 | --- | --- | --- |
-| query | conditional | HUC8/state downloads designed for GIS analysis; use Mapper/WMS notions per page |
-| download | conditional | published download path (HUC8 fits Review 19 basins directly); heed Oct/May refresh + metadata dates |
-| retain | conditional | retain with metadata/disclaimer cautions attached |
-| transform | conditional | GIS analysis is the stated download purpose; carry limitations into derivatives |
-| display | conditional | must carry preliminary-data limitations; not a jurisdictional determination |
+| query | unknown | public download and map interfaces do not establish query rights |
+| download | unknown | a published download path does not itself grant download or reuse rights |
+| retain | unknown | no reuse terms fetched |
+| transform | unknown | GIS purpose and data limitations do not grant transformation rights |
+| display | unknown | disclaimer conditions describe data fitness, not display permission |
 | redistribute | unknown | confirm on Disclaimer page before clearance |
 | commercial use | unknown | same |
 
-Open: NWI Disclaimer + Data Limitations pages (jurisdictional-use
-prohibition scope); metadata vintage per HUC8 fetch at clearance time.
+Open: determine whether a separate NWI reuse policy governs
+redistribution or commercial use; record metadata vintage per HUC8 at
+clearance time.
 
 ## C. Corroboration theme
 
@@ -141,20 +148,20 @@ Explicit reuse/license wording was not on the fetched dev page.
 | redistribute | unknown | same |
 | commercial use | unknown | same |
 
-Open: CO-OPS/NOAA data-policy page (federal public-domain norms likely
-but must be evidenced, not assumed); derived-product vs raw distinctions;
-station coverage for Volusia-adjacent gauges at clearance time.
+Open: confirm whether terms vary between raw and derived products and
+whether endpoint-specific exceptions apply; verify station coverage for
+Volusia-adjacent gauges at clearance time.
 
 ### C2. STAC catalogs (no single catalog source in registry)
 
 Evidence: the #118 catalog carries **no standalone STAC source row** —
 STAC appears only as an interface pattern (USGS Water Data OGC API
 family) and in the roadmap. Pass-1 fetch of the STAC spec repo failed
-(HTTP 404 on the guessed URL); spec-level licensing mechanics
-(item/collection `license` field, SPDX identifiers, asset-level rights)
-therefore remain **unverified in this pass**. Governing principle from
-Packet A stands regardless: a STAC catalog grants no rights by itself;
-each item/collection and asset needs its own license check.
+(HTTP 404 on the guessed URL). The [canonical STAC site](https://stacspec.org/en/about/stac-spec/)
+links to the [Collection](https://github.com/radiantearth/stac-spec/blob/master/collection-spec/collection-spec.md),
+[Item](https://github.com/radiantearth/stac-spec/blob/master/item-spec/item-spec.md),
+and [Asset](https://github.com/radiantearth/stac-spec/blob/master/commons/assets.md)
+specifications.
 
 | Operation | Verdict | Basis |
 | --- | --- | --- |
@@ -162,16 +169,17 @@ each item/collection and asset needs its own license check.
 | download / retain / transform / display (assets) | unknown | per-item license review required; no catalog selected |
 | redistribute / commercial | unknown | same |
 
-Open: nominate specific STAC catalogs/collections relevant to Volusia
-land-pressure/water themes; verify spec licensing mechanics from the
-canonical STAC site; per-asset license extraction tooling.
+Open: nominate a specific STAC catalog/collection relevant to Volusia
+themes, then inspect its license links, item metadata, applicable
+extensions, and asset-level terms. No per-asset tooling is justified
+until a candidate catalog is selected.
 
-## Extension summary
+## Pass-1 extension summary (historical snapshot)
 
-- **No theme produced a `clearable` verdict.** Strongest conditionals:
-  SJRWMD EPermit_ERP Query/Export (A2), USFWS NWI HUC8 downloads (B3,
-  disclaimer-conditioned), NOAA CO-OPS documented API (C1,
-  limits/throttling-conditioned).
+- No theme produced a `clearable` verdict in pass 1. The pass-1
+  conditionals for SJRWMD, USFWS NWI, and NOAA CO-OPS described
+  interface availability or data-use cautions rather than rights terms;
+  they are corrected above or superseded by the pass-3 evidence below.
 - **Weakest evidence:** SJRWMD portals (403), Volusia County (no API or
   terms), FDEP portal-level sources (terms page unfetched), STAC (no
   catalog nominated yet).
@@ -185,6 +193,8 @@ canonical STAC site; per-asset license extraction tooling.
 ## Pass 2 addendum (2026-12-16)
 
 Research-only fetches; no data queries. Review 22 holds all clearances.
+The verdicts below record the pass-2 state and are superseded where
+pass 3 or pass 3b adds evidence.
 
 - **SJRWMD (A2/B1):** district GIS portal still returns HTTP 403 to the
   fetcher; data-use policy remains unobtained. Verdicts unchanged —
@@ -195,10 +205,12 @@ Research-only fetches; no data queries. Review 22 holds all clearances.
   portal's own terms page is the pass-3 target.
 - **USFWS NWI (B3):** guessed Disclaimer URL 404'd; the download page's
   linked Disclaimer/Data-Limitations pages remain unfetched. Verdicts
-  unchanged (conditional set stands; redistribute/commercial unknown).
+  at that point still reflected the pass-1 conditional set; pass 3 later
+  reassessed all rights operations as `unknown`.
 - **NOAA CO-OPS (C1):** guessed about/policy URL 404'd; no federal
-  reuse statement yet evidenced from CO-OPS' own pages. Verdicts
-  unchanged (query/download conditional on documented limits/throttling).
+  reuse statement yet evidenced from CO-OPS' own pages. At that point,
+  query/download remained conditional on documented limits/throttling;
+  pass 3 later added the data-policy evidence.
 - **STAC (C2):** unchanged — no catalog nominated; spec mechanics still
   unverified from canonical sources.
 
@@ -208,8 +220,11 @@ Followed actual linked targets resolved from fetched pages.
 
 ### B3 USFWS NWI — disclaimer fetched (upgrades)
 
-The download page's actual disclaimer link
-(`/page/wetlands-geodatabase-disclaimer`) was fetched. Key text:
+The download page's actual [disclaimer link](https://www.fws.gov/page/wetlands-geodatabase-disclaimer)
+was fetched. The official [download page](https://www.fws.gov/program/national-wetlands-inventory/data-download)
+directs GIS analysis users to downloads by HUC-8 or state and directs
+users to read the disclaimer and data-limitations pages. Key disclaimer
+text:
 NWI data use a biological definition and *"may not be consistent with
 wetland boundaries established according to the federal regulatory
 definition of wetlands under the Clean Water Act"*; mapping does not
@@ -218,16 +233,19 @@ interpreted as representing the presence, absence, or extent of
 wetlands that may be covered under one or more federal, state, Tribal,
 or local laws"*; users are directed to USACE for compliance.
 
-**Updated verdicts:** query/download/retain/transform/display remain
-`conditional`, now with the disclaimer conditions evidenced;
-**redistribute/commercial remain `unknown`** (the disclaimer contains
-no redistribution sentence). Brief display must carry the
-preliminary/non-jurisdictional limitation verbatim in substance.
+The disclaimer establishes data-fitness and jurisdictional-use
+limitations, not permission to use or redistribute the data. The
+download page establishes interface availability, not rights.
+**Updated rights verdicts:** query, download, retain, transform, display,
+redistribute, and commercial use remain `unknown` pending explicit
+reuse terms. Any later authorized display must carry the
+preliminary/non-jurisdictional limitation in substance.
 
 ### C1 NOAA CO-OPS — data policy closed (major upgrade)
 
-The CO-OPS Disclaimers page (linked from the site header, fetched
-2026-12-16) states under "Use of Data and Products":
+The [CO-OPS Disclaimers page](https://tidesandcurrents.noaa.gov/disclaimers.html)
+(linked from the site header and fetched 2026-12-16) states under "Use
+of Data and Products":
 
 > *"The information on government servers are in the public domain,
 > unless specifically annotated otherwise, and may be used freely by
@@ -239,14 +257,34 @@ use as preliminary data to be used only with appropriate caution,"*
 and that modified content must not be presented as official material;
 data provided "as is" with warranty/liability disclaimers.
 
-**Updated verdicts:** query `conditional` (documented length limits +
-throttling guidance from pass 1); download/retain/transform/display/
-redistribute `clearable` (public-domain statement + attribution
-request); commercial use `clearable-pending` (no commercial restriction
-stated; "used freely by the public" — confirm at clearance). Raw-data
-caution condition applies to preliminary products.
+**Updated verdicts:** query `conditional` (public-domain statement,
+subject to documented length limits and throttling guidance);
+download/retain/transform/display/redistribute `clearable`
+(public-domain statement + attribution request); commercial use
+`conditional` (the statement says material may be used freely by the
+public, but commercial scope and endpoint-specific exceptions must be
+confirmed at clearance). Raw-data caution applies to preliminary
+products.
 Per Review 22, **no clearance is recorded yet** — this upgrades the
 evidence position only.
+
+## Status after pass 3 (before pass 3b)
+
+- **FDEP permit portals, SJRWMD services, Volusia County, and the
+  SJRWMD/FDEP land-pressure portals:** rights verdicts remain `unknown`
+  for every operation. Public access and advertised service functions
+  are not reuse terms.
+- **USFWS NWI:** rights verdicts remain `unknown` for every operation.
+  The fetched disclaimer supplies data-fitness limits, not reuse rights.
+- **NOAA CO-OPS:** query is `conditional`; download, retain, transform,
+  display, and redistribute are `clearable` based on the public-domain
+  statement and attribution request; commercial use is `conditional`
+  pending confirmation at clearance.
+- **STAC:** rights verdicts remain `unknown`; no relevant catalog or
+  asset has been selected.
+- No operation has been cleared. The source pages and retrieval records
+  must be linked or retained so reviewers can independently verify the
+  cited terms before any clearance decision.
 
 ## Pass 3b addendum (2026-12-16) — SJRWMD alternate access
 
@@ -259,3 +297,52 @@ evidence position only.
   work): district public-records/data request, or terms obtained
   through a human browser session and recorded with provenance.
 - Verdicts unchanged across A2/B1.
+
+## Status after pass 3b (before pass 3c)
+
+- **FDEP permit portals, SJRWMD services, Volusia County, and the
+  SJRWMD/FDEP land-pressure portals:** all operation rights verdicts
+  remain `unknown`; service availability is not permission.
+- **USFWS NWI:** all operation rights verdicts remain `unknown`; the
+  disclaimer states data-fitness limits, not reuse rights.
+- **NOAA CO-OPS:** query is `conditional`; download, retain, transform,
+  display, and redistribute are `clearable`; commercial use is
+  `conditional` pending exact-scope confirmation.
+- **STAC:** all operation rights verdicts remain `unknown`; no relevant
+  catalog or asset has been selected.
+- No operation has been cleared. Link or retain the exact source pages
+  and retrieval records before presenting any operation for clearance.
+
+## Pass 3c addendum (2026-12-16) — STAC license mechanics
+
+Research-only specification review; no catalog or asset was queried.
+The [canonical STAC specification overview](https://stacspec.org/en/about/stac-spec/)
+links to the current Collection, Item, and Asset specifications.
+
+- A STAC Collection requires a `license` field. It may use an SPDX
+  identifier or expression, or `other`; the spec says that `other`
+  without a linked license text grants no explicit rights and treats the
+  Collection as private. Collection licensing is the preferred place
+  for rights applying to a Collection and its children.
+- Core STAC Items link to their Collection for collection-level context;
+  the core Item and Asset field definitions do not provide a required
+  asset-specific license field. Providers may add fields or extensions,
+  which must be reviewed when present.
+- These are metadata conventions, not a license for any third-party
+  catalog or asset. No Volusia-relevant catalog has been nominated;
+  every STAC operation remains `unknown` and blocked.
+
+## Current status after pass 3c
+
+- **STAC:** core license mechanics are verified from the official
+  specification, but no relevant catalog or asset has been selected;
+  all operation rights verdicts remain `unknown`.
+- **NWI and NOAA CO-OPS:** the [NWI download/disclaimer pages](https://www.fws.gov/program/national-wetlands-inventory/data-download)
+  and [CO-OPS data-use disclaimer](https://tidesandcurrents.noaa.gov/disclaimers.html)
+  are now directly linked above. Their existing per-operation verdicts
+  are unchanged; no clearance is recorded.
+- FDEP permit portals, SJRWMD services, Volusia County, and the
+  SJRWMD/FDEP land-pressure portals remain `unknown` pending terms.
+- No source operation is cleared. Source-specific terms and retrieval
+  evidence must still be reviewed before any operation is presented for
+  clearance.

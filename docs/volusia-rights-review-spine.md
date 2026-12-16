@@ -16,32 +16,37 @@ inventory, which Review 11 approved directionally.
 
 **Verdict key:** `clearable` = official terms on record support the
 operation pending the standard clearance decision; `conditional` =
-supported only within stated limits (keys, rate limits, attribution);
-`unknown` = no explicit term found yet — must resolve before clearance;
-`blocked` = explicit prohibition found (none found in pass 1).
+official terms support it only within stated limits (keys, rate limits,
+attribution); `unknown` = no explicit term found yet — must resolve
+before clearance; `blocked` = explicit prohibition found (none found in
+pass 1). Public access or an advertised API operation is not, by itself,
+rights evidence.
 
-## 1. `usgs-water-data-apis` (api.waterdata.usgs.gov, OGC API)
+## 1. `usgs-water-data-apis` (api.waterdata.usgs.gov, OGC API v1)
 
-Evidence: service landing page (fetched 2026-12-16) states *"Data
-provided by this service is US Government work in the public domain.
-If you use our data in a publication, please cite your usage"* and that
-an API key is required *"to access higher rate limits and make more
-calls per hour"* (key signup linked; anonymous lower limits implied,
-not stated — see open items).
+Evidence: the [current OGC API v1 landing page](https://api.waterdata.usgs.gov/ogcapi/v1/)
+(fetched 2026-12-16) states *"Data provided by this service is US
+Government work in the public domain. If you use our data in a
+publication, please cite your usage"* and that an API key is required
+*"to access higher rate limits and make more calls per hour"*.
 
 | Operation | Verdict | Basis |
 | --- | --- | --- |
 | query | conditional | public-domain statement; obtain API key for sustained/bulk use |
 | download | clearable | same |
-| retain | clearable | same; keep provenance + citation metadata |
+| retain raw | clearable | same; keep provenance + citation metadata |
 | transform | clearable | same |
+| spatial join / derive facts | clearable | same; preserve the distinction between source facts and analysis |
 | display | clearable | same, with citation |
-| redistribute | clearable | same, with citation |
-| commercial use | clearable-pending | public-domain statement covers it; confirm no endpoint-specific rider during clearance |
+| redistribute raw | clearable | same, with citation |
+| redistribute derived | clearable | cite the source and identify transformed content as derived |
+| commercial use | clearable | current API v1 page links CC0; confirm the selected record has no contrary source-specific annotation |
 
-Open items: (a) exact anonymous vs keyed rate limits; (b) citation
-template URL target (linked, not fetched); (c) legacy NWIS services
-vs modern API coverage differences for pre-2021 context data.
+Open item: legacy NWIS services vs modern API coverage differences for
+pre-2021 context data. The citation-template page and current API
+version were verified in pass 3c; rate limits are observable through
+the response headers described in pass 3b, with no static per-endpoint
+values published.
 
 ## 2. `usgs-water-samples-api` (api.waterdata.usgs.gov/samples-data)
 
@@ -51,7 +56,7 @@ USGS platform family as §1.
 
 | Operation | Verdict | Basis |
 | --- | --- | --- |
-| query/download/retain/transform/display/redistribute | conditional | inherits §1 analysis only if the samples service carries the same public-domain statement — **must verify on its own docs page before clearance** |
+| query/download/retain/transform/display/redistribute | unknown | shared platform does not establish service-specific terms; verify the Samples API terms before clearance |
 
 Open items: fetch samples-data landing/docs; confirm public-domain +
 key/rate terms identical to §1.
@@ -68,11 +73,11 @@ providers), so rights may vary by provider record.
 
 | Operation | Verdict | Basis |
 | --- | --- | --- |
-| query | conditional | public web services documented; respect status-page health + fair use |
+| query | unknown | public web services establish access capability, not query rights; no reuse terms found |
 | download | unknown | per-provider terms not yet extracted |
 | retain | unknown | same |
 | transform | unknown | same |
-| display | unknown | same; attribution fields exist in payloads — confirm display attribution rule |
+| display | unknown | attribution fields and a portal-citation instruction do not establish display rights; provider terms remain unresolved |
 | redistribute | unknown | same; bulk redistribution of federated records needs provider-term check |
 | commercial use | unknown | same |
 
@@ -93,11 +98,11 @@ license/disclaimer text was present on the fetched service page.**
 
 | Operation | Verdict | Basis |
 | --- | --- | --- |
-| query | conditional | public REST service, Query operation advertised; respect MaxRecordCount/pagination |
-| download | conditional | Query/Export advertised; record-level bulk needs pagination discipline |
+| query | unknown | public REST service and advertised Query operation establish capability, not query rights |
+| download | unknown | Query/Export availability does not establish download or reuse rights |
 | retain | unknown | no retention terms on page |
 | transform | unknown | same |
-| display | conditional | map export advertised; attribution "FDEP, DEAR, WMS" should be carried |
+| display | unknown | map export and copyright text do not establish display permission |
 | redistribute | unknown | no redistribution statement found |
 | commercial use | unknown | same |
 
@@ -115,8 +120,8 @@ were **not** present on the fetched page (help URL 404 in pass 1).
 
 | Operation | Verdict | Basis |
 | --- | --- | --- |
-| query | conditional | public services documented; confirm key/rate terms from service docs |
-| download | conditional | bulk via ECHO Data Downloads per page guidance — confirm terms |
+| query | unknown | public services establish access capability, not query rights; service terms unextracted |
+| download | unknown | bulk-download guidance identifies a channel, not reuse permission |
 | retain | unknown | no retention terms fetched |
 | transform | unknown | same |
 | display | unknown | same |
@@ -174,7 +179,7 @@ until these items close.
   Water Quality Services section. The guessed `samples-data/` URL
   404'd; the service's own landing/docs (and its public-domain/key
   statement) must be fetched via the hub link in pass 3.
-- **Verdict unchanged:** `conditional` for all operations pending its
+- **Verdict unchanged:** `unknown` for all operations pending its
   own terms page.
 
 ### WQP / WQX 3.0 (§3)
@@ -184,11 +189,11 @@ until these items close.
   currency caveat: **WQX 2.2 profiles do not contain USGS data added
   after 2024-03-11; newer USGS data lives in WQX 3.0 profiles** — endpoint
   choice affects evidence completeness for the 2021–2026 window.
-- **Updated verdicts:** query `conditional` (unchanged); display moves
-  `unknown → conditional-on-attribution` (cite WQP + contributing org
-  per record); download/retain/transform/redistribute/commercial remain
-  `unknown` (per-provider variation for 400+ contributing organizations
-  still unextracted).
+- **Updated verdicts:** query and display remain `unknown`. The guide's
+  citation instruction is an attribution requirement, not evidence of
+  reuse permission; download/retain/transform/redistribute/commercial
+  also remain `unknown` (per-provider variation for 400+ contributing
+  organizations still unextracted).
 
 ### ECHO (§5)
 
@@ -204,7 +209,7 @@ Followed actual linked targets from fetched pages (no guessed URLs).
   `api.waterdata.usgs.gov/samples-data/docs`, which is a Swagger UI
   shell — no terms text extractable from it. The service's OpenAPI
   definition/info block is the remaining pass-3b target.
-  **Verdict unchanged:** conditional, pending its own terms evidence.
+  **Verdict unchanged:** unknown, pending its own terms evidence.
 - **USGS citation/limits (§1):** the OGC page's outgoing links did not
   surface a citation-template or numeric-limits page via extraction;
   items (a)/(b) remain **open**. Review 22 hold therefore still binds
@@ -242,22 +247,54 @@ linked `service-desc` documents) and the linked API-keys doc.
   no securitySchemes**; description confirms read-only historical
   access via WQX-standard profiles and defers interpretation guidance
   to the WQP User Guide. Terms inheritance from §1 remains
-  unverified → all operations stay `conditional` pending its own
+  unverified → all operations stay `unknown` pending its own
   terms evidence.
 - **ECHO (§5):** the facility-search-water page body is script-rendered;
   static extraction yields navigation/footer only ("Getting Started"
   content absent from HTML). Terms remain unextracted; pass 3c needs a
   rendered fetch. Verdicts unchanged.
 
-**Review 22 status:** hold stands. The only named blockers now are
-(b) USGS citation-template text and the Samples/ECHO/SJRWMD evidence
-gaps. When (b) closes, the USGS clearance decision can be re-presented
-(item (a) having closed mechanistically in pass 3b).
+**Review 22 status at pass 3b:** the hold stood while the citation
+template and Samples/ECHO/SJRWMD evidence gaps remained open. Pass 3c
+below closes the citation-template retrieval only; the recorded hold
+does not itself authorize a query or other operation.
 
 ### FDEP WMS monitoring (§4)
 
 - FDEP GIS program page (fetched 2026-12-16) advertises an Open Data
   Portal to *"search, analyze and download publicly available DEP GIS
-  data"* and MapDirect public mapping — supportive of query/download/
-  display **conditionals** already recorded, but **no reuse/redistribution
-  terms text was present** on the fetched page. Verdicts unchanged.
+  data"* and MapDirect public mapping. These are service capabilities,
+  not terms granting query, download, or display rights. No
+  reuse/redistribution terms text was present on the fetched page;
+  verdicts remain `unknown`.
+
+### Pass 3c addendum (2026-12-16) — USGS citation template located
+
+Research-only documentation fetches; no data queries.
+
+- The current [USGS OGC API v1 landing page](https://api.waterdata.usgs.gov/ogcapi/v1/)
+  links to [citation templates](https://waterdata.usgs.gov/citation/)
+  and the [API-key instructions](https://api.waterdata.usgs.gov/docs/ogcapi/keys/).
+  The page states that the service data are U.S. Government work in the
+  public domain, links to CC0, and recommends citation for publications.
+  The API-key page says keys raise request limits, documents `429`
+  responses, and exposes current limits in `X-RateLimit-Limit` and
+  `X-RateLimit-Remaining` response headers.
+- The citation page was rendered in a browser. It provides general
+  Water Data for the Nation, specific-site, and API-service examples;
+  it directs users to update the publication and access dates. The
+  specific API example uses DOI `10.5066/F7P55KJN` and links to
+the [current v1 OpenAPI documentation](https://api.waterdata.usgs.gov/ogcapi/v1/openapi).
+- The citation-template retrieval item is closed. This completes the
+  evidence package Review 22 said could be re-presented for a USGS
+  Water Data per-operation decision. It does **not** make a clearance:
+  no query or collection is authorized until a separate human decision
+  is recorded. The Samples API, WQP, ECHO, and SJRWMD items remain open.
+
+**Prepared for human disposition (not adopted):** the evidence supports
+the operation verdicts in §1 for records covered by the USGS API's
+public-domain statement, subject to API-key/rate-limit conditions and
+the citation guidance above. Check publisher/agency metadata and any
+record-specific rights annotation before applying this assessment to
+individual records. Until a human decision is recorded in the canonical
+rights register, all operations remain blocked and unapproved.

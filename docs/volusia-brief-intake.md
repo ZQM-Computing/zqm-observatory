@@ -83,12 +83,17 @@ the longer intake (Reviews 17, 12). Queueing for review grants nothing:
 each operation clears individually, and intake advances per cleared
 operation, never per source.
 
+For every candidate, review query, download, raw retention,
+transformation/derivation, spatial join where applicable, display,
+redistribution of raw and derived material, and commercial use. Public
+endpoint availability does not establish permission for any operation.
+
 | Theme | Candidate sources (catalog IDs) | Operations to review per source |
 | --- | --- | --- |
-| Impairment / water quality | `usgs-water-data-apis`, `water-quality-portal-wqx3-api`, `fdep-wms-monitoring`, `usgs-water-samples-api` | query, download, retain, transform, display |
-| Discharge / compliance | `epa-echo-web-services`, `fdep-npdes-permit-lists`, FDEP/SJRWMD ERP permit layers, `volusia-connect-live-permits` | query, download, retain, spatial join, display |
-| Land pressure | `sjrwmd-hydrology`, `sjrwmd-gis-data`, `fdep-gis-open-data`, `usfws-nwi` | query, download, transform, display |
-| Corroboration | `noaa-coops-data-api`, `noaa-coops-metadata-api`, `noaa-coops-derived-product-api`, STAC catalogs | query; STAC item-level license review before any asset use |
+| Impairment / water quality | `usgs-water-data-apis`, `water-quality-portal-wqx3-api`, `fdep-wms-monitoring`, `usgs-water-samples-api` | query, download, retain raw, transform/derive, display, redistribute raw/derived, commercial use |
+| Discharge / compliance | `epa-echo-web-services`, `fdep-npdes-permit-lists`, FDEP/SJRWMD ERP permit layers, `volusia-connect-live-permits` | query, download, retain raw, transform/derive, spatial join, display, redistribute raw/derived, commercial use |
+| Land pressure | `sjrwmd-hydrology`, `sjrwmd-gis-data`, `fdep-gis-open-data`, `usfws-nwi` | query, download, retain raw, transform/derive, display, redistribute raw/derived, commercial use |
+| Corroboration | `noaa-coops-data-api`, `noaa-coops-metadata-api`, `noaa-coops-derived-product-api`, STAC catalogs | query, download, retain raw, transform/derive, display, redistribute raw/derived, commercial use; STAC review includes item/collection/asset licenses |
 
 Rules carried forward: relevance admits a source (Review 17); syndicated
 copies never count as independent corroboration; every added source
@@ -122,6 +127,9 @@ after the relevant open items close.
 
 ## Still to fix in intake
 
+- Reconcile the 154-site narrative with the HUC-8 row sum of 145; identify
+  the nine unmatched sites and preserve the exact NWIS query/snapshot
+  before using either count.
 - Stamped publication date at evidence freeze.
 - Named watershed set confirmation at HUC-12 granularity if sub-basin
   comparisons need finer units than HUC-8.

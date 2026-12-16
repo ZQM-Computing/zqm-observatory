@@ -740,6 +740,27 @@ collection without separate explicit approval.
   `704fae1` with all three checks pending (single-runner queue); no merge
   was performed by this entry.
 
+### Reviews 19–22 — Volusia scope and rights-review hold
+
+- **Reviews 19–20:** the intake records an all-Volusia-watersheds
+  comparative design using HUC-8 units and five complete water years
+  (2021-10-01 through 2026-09-30). These replace the earlier single-
+  watershed and rolling-window descriptions.
+- **Review 21:** rights review proceeds across all themes in parallel,
+  per source and per operation. The complete operation set includes
+  query, download, raw retention, transformation/derivation, spatial
+  joins where applicable, display, raw/derived redistribution, and
+  commercial use.
+- **Review 22:** all clearances remain on hold pending the evidence
+  pulls recorded in the intake and rights-review documents. Evidence
+  updates do not themselves approve collection or any other operation.
+- **Current record:** see [Volusia brief intake](volusia-brief-intake.md),
+  [rights-review spine](volusia-rights-review-spine.md), and
+  [rights-review themes](volusia-rights-review-themes.md). All sources
+  remain `BLOCKED_PENDING_REVIEW` / `unapproved`. The intake's mismatch
+  between 154 claimed sites and 145 tabulated sites remains unresolved;
+  neither count should be used as settled until reconciled.
+
 ### Lint remediation (this session)
 
 - Fixed all 16 markdownlint errors in PR #134's three files (MD022/MD032/MD012) on
