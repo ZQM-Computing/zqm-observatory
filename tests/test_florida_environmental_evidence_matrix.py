@@ -33,6 +33,12 @@ class FloridaEnvironmentalEvidenceMatrixTests(unittest.TestCase):
         matrix["sources"].append(copy.deepcopy(matrix["sources"][0]))
         self.assertTrue(any("unique" in error for error in validate_matrix(matrix, AUTHORITIES, CATALOG, RIGHTS)))
 
+    def test_catalog_authority_mismatch_is_rejected(self):
+        matrix = copy.deepcopy(MATRIX)
+        source = matrix["sources"][0]
+        source["authority_id"] = "sjrwmd"
+        self.assertTrue(any("does not match its source-catalog authority" in error for error in validate_matrix(matrix, AUTHORITIES, CATALOG, RIGHTS)))
+
     def test_unknown_rights_reference_is_rejected(self):
         matrix = copy.deepcopy(MATRIX)
         matrix["sources"][0]["rights_register_source_id"] = "not-a-real-rights-record"
