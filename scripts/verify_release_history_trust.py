@@ -42,6 +42,9 @@ KEY_FIELDS = {
 }
 ALLOWED_STATUSES = {"active", "retired", "revoked"}
 ATTESTATION_TYPE = "zqm_observatory_release_evidence_signature"
+MAX_ARTIFACT_COUNT = 32
+MAX_ARTIFACT_BYTES = 512 * 1024 * 1024
+MAX_TOTAL_ARTIFACT_BYTES = 1024 * 1024 * 1024
 
 
 def _safe_basename(value: object) -> bool:
@@ -164,7 +167,7 @@ def _read_at(directory_fd: int | Path, filename: object, label: str, *, max_byte
         return None, [f"{label} cannot be read safely: {exc}"]
 
 
-def _copy_at(directory_fd: int | Path, filename: object, destination: Path, label: str) -> list[str]:
+def _copy_at(directory_fd: int | Path, filename: object, destination: Path, label: str, *, max_bytes: int = MAX_ARTIFACT_BYTES) -> list[str]:
     """Copy a potentially large evidence artifact from a checked file descriptor."""
     if not _safe_basename(filename):
         return [f"{label} filename is unsafe"]
@@ -174,6 +177,8 @@ def _copy_at(directory_fd: int | Path, filename: object, destination: Path, labe
             before = os.fstat(fd)
             if not stat.S_ISREG(before.st_mode):
                 return [f"{label} must be a regular file"]
+            if before.st_size > max_bytes:
+                return [f"{label} exceeds the {max_bytes}-byte snapshot limit"]
             with os.fdopen(fd, "rb", closefd=False) as source, destination.open("xb") as target:
                 shutil.copyfileobj(source, target, length=1024 * 1024)
                 target.flush()
@@ -438,6 +443,9 @@ def verify_release_history(
                 if not isinstance(artifacts, dict):
                     errors.append(f"entry {sequence}: manifest artifacts must be an object")
                     continue
+                if not artifacts or len(artifacts) > MAX_ARTIFACT_COUNT:
+                    errors.append(f"entry {sequence}: manifest artifact count is outside the allowed bound")
+                    continue
 
                 snapshot_dir = snapshot / f"entry-{sequence}"
                 snapshot_dir.mkdir()
@@ -445,6 +453,7 @@ def verify_release_history(
                 (snapshot_dir / manifest_name).write_bytes(manifest_bytes)
                 artifact_names: set[str] = set()
                 artifact_read_failed = False
+                total_artifact_bytes = 0
                 for role, item in artifacts.items():
                     if not isinstance(item, dict):
                         errors.append(f"entry {sequence}: artifact {role} record is invalid")
@@ -468,6 +477,12 @@ def verify_release_history(
                     if artifact_errors:
                         artifact_read_failed = True
                         continue
+                    total_artifact_bytes += (snapshot_dir / filename).stat().st_size
+                    if total_artifact_bytes > MAX_TOTAL_ARTIFACT_BYTES:
+                        (snapshot_dir / filename).unlink(missing_ok=True)
+                        errors.append(f"entry {sequence}: evidence bundle exceeds the total {MAX_TOTAL_ARTIFACT_BYTES}-byte snapshot limit")
+                        artifact_read_failed = True
+                        break
                 if artifact_read_failed:
                     continue
                 public_key_path = snapshot_dir / "trusted-public-key.pem"
