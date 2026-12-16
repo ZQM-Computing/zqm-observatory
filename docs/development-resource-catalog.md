@@ -48,6 +48,14 @@ These district resources are valuable because the Florida permitting and environ
 
 **Use:** Build one district adapter contract, then keep five district-specific source profiles. Do not assume the five districts expose the same schema, service protocol, permit classes, update cadence, completeness, or reuse terms. Add a source-coverage matrix with separate states for discovered, metadata-reviewed, rights-reviewed, technically accessible, collected, reconciled, and publishable.
 
+**Operational hydrology sources now verified for two districts:**
+
+- **SJRWMD hydrologic program:** [Hydrologic conditions and data search](https://www.sjrwmd.com/data/hydrologic/). The district reports nearly 1,300 surface-water, groundwater, and precipitation stations plus approximately 200 additional partner-operated sites, with more than 14 million measurements processed annually. Its newer public search platform supports near-real-time conditions and hourly station updates. The district warns that observations are aggregated from multiple contributing agencies. Preserve the actual measurement provider, station owner/operator, validation status, and original source rather than attributing every observation to SJRWMD. This is a particularly relevant observation network for east-central Florida, but station count is not a completeness measure for any watershed.
+- **SWFWMD Environmental Data Portal (EDP):** [EDP](https://www.swfwmd.state.fl.us/resources/data-maps/environmental-data-portal) offers advanced metadata retrieval, multi-station time-series retrieval, discrete water-quality retrieval, and a URL generator for reproducible queries. [Hydrologic Data](https://www.swfwmd.state.fl.us/resources/data-maps/hydrologic-data) identifies EDP as the district's official database for groundwater/surface-water levels, flows, water quality, rainfall, wind, temperature, station locations, and well construction details. Treat generated URLs and downloadable query results as source-specific interfaces; record query parameters, station/time-series identifiers, and retrieval timestamps.
+- **SFWMD DBHYDRO Insights:** [DBHYDRO](https://www.sfwmd.gov/science-data/dbhydro) contains historical and current surface-water, groundwater, meteorological, hydrogeological, and water-quality information across the district's 16-county region. DBHYDRO Insights replaced the legacy DBHYDRO Browser in 2025 and provides map-driven discovery, downloadable tables/graphs, and provisional water-quality values. Keep provisional and quality-reviewed values distinguishable; do not treat the retired browser as the current interface.
+
+**Implementation note:** A district portal's public UI, an official download, a documented API, and a web map service are different access methods. Do not reverse-engineer undocumented browser calls merely because a public UI can display the data. Prefer published API/user-guide contracts and request permission where the interface or terms are unclear.
+
 ### 1.3 Florida DEP permitting and records
 
 **Finding an ERP Permit on the DEP Internet Site**  
@@ -73,17 +81,31 @@ DEP describes EDMS as a public records portal organized by DEP program and facil
 
 **Use:** Preserve the agency's native identifiers and official document route. If records are not discoverable in the portals, use the agency's published public-records process rather than sequential ID guessing or unlinked document enumeration. Record request dates, responses, denials, fees, and known gaps.
 
+**DEP ERP GIS service — additional record classes and query constraints**  
+[OpenData/ERP MapServer](https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer)
+
+The public service describes separate layers for ERP standard/general permits (2007 onward), historic ERPs, State Programmatic General Permits (2012 onward), ERP permitting applications (ERPpa), and compliance/enforcement (ERPce). It supports JSON, GeoJSON, and PBF query formats and advertises a maximum of 1,000 records per response. The service's native spatial reference is WKID 102967 (Florida DEP Albers / meters). Do not assume the service's listed layer families have identical attributes, time coverage, or geometry semantics. Inspect every layer's fields, object-ID support, definition query, spatial reference, last-edit metadata, and pagination behavior before writing an adapter. Do not silently transform native coordinates or infer legal project boundaries from display geometry.
+
+DEP's Water Permitting Portal also states that it excludes projects exempt from permitting requirements and dates only to 2007. Map Direct may expose verified exemptions/self-certifications and PA records beyond what the shared portal shows. Therefore, do not use one portal as a universal permit inventory; record system, permit class, issuing authority, lifecycle stage, and known exclusion for every result.
+
+**Storage Tank and Petroleum Contamination / Cleanup Monitoring (STCM)**  
+[DEP Storage Tank and Petroleum Contamination/Cleanup page](https://floridadep.gov/waste/permitting-compliance-assistance/content/storage-tank-and-petroleum-contaminationcleanup)
+
+DEP publishes facility/tank searches, discharge and cleanup status reports, county/district spreadsheets, and public-record routes. The page warns that the older Compliance & Enforcement Activity Summary should be used only for periods before 2006-06-30 because tracking transitioned to the FIRST application; older results are explicitly incomplete for part of FY 2005/2006. It also states that certain facility information was removed from public reports and must be requested through the records process. Some spreadsheets are periodically refreshed by staff rather than on a guaranteed schedule.
+
+**Use:** Add STCM as a distinct contaminated-site / petroleum-release source family, not as an ERP permit layer. Join facility and discharge/task tables only on their documented facility and discharge IDs. Preserve cleanup status, discharge ID, program, reporting vintage, and the source's own status codes. Do not infer that a facility with a tank is contaminated, that a reported discharge is a confirmed plume, or that a cleanup status establishes current exposure. Do not attempt to reconstruct information DEP intentionally removed from public reports.
+
 ### 1.4 Federal regulatory and water-quality resources
 
 **USACE Regulatory and Section 408 Publicly Available Data**  
 <https://permits.ops.usace.army.mil/orm-public/>
 
-The USACE public interface exposes multiple categories, including final/pending Individual Permits, NEPA Environmental Assessments/Environmental Impact Statements, approved jurisdictional determinations, Section 408, and other program data. The page reported its content current as of 2026-12-13 during this review.
+The USACE public interface exposes multiple categories, including final/pending Individual Permits, NEPA Environmental Assessments/Environmental Impact Statements, approved jurisdictional determinations, Section 408, and other program data. The page reported its content current as of 2026-12-13 during this review. The public site also separates final and pending individual permits, emergency permits, NEPA reviews, approved jurisdictional determinations (AJDs), Section 408 permissions, and certain Deepwater Horizon and funding-agreement records. The site describes pending individual permits as applications determined federally complete but not yet authorized. NEPA records distinguish EAs from EISs and include milestone dates; AJD records include a project location and basis documents/maps. The interface is a JavaScript application; a documented, stable public API or bulk export was not established in this review.
 
 **USACE Regulatory Request System — Public Notices**  
 <https://rrs.usace.army.mil/rrs/public-notices>
 
-Supports public-notice discovery by ORM/DA number, district, keyword, project/applicant, and map/location. A public notice is a stage-specific regulatory artifact, not proof of permit issuance or final project approval. USACE's publicly available records are not a substitute for a complete inventory of all district case systems, authorizations, and historical files.
+Supports public-notice discovery by ORM/DA number, district, keyword, project/applicant, and map/location. A public notice is a stage-specific regulatory artifact, not proof of permit issuance or final project approval. USACE's publicly available records are not a substitute for a complete inventory of all district case systems, authorizations, and historical files. Model DA number, district, permit instrument, action/status, federal-completeness state, notice/publication dates, NEPA review type/milestones, AJD basis, and document availability as separate attributes. A pending federally complete application is not an authorization; an AJD is not a permit; a public notice is not a final decision. Do not scrape the interactive site or infer undocumented data endpoints. Use official RRS public notices and district contact/public-records processes for records not exposed in the public interface.
 
 #### EPA ECHO web services and downloads
 
@@ -92,7 +114,7 @@ Supports public-notice discovery by ORM/DA number, district, keyword, project/ap
 
 ECHO provides query-oriented REST-like services and separate large-volume downloads. Relevant resources include Facility Registry Service, NPDES facility/permit data, Discharge Monitoring Report data, facility spatial association data, compliance screening, noncompliance reports, and enforcement information. Data refresh schedules differ by dataset; the downloads page reports weekly refreshes for recent DMR datasets and less frequent refreshes for older vintages.
 
-**Use:** Use query endpoints for bounded lookups and official bulk downloads for larger scoped analysis. Keep facility, permit, discharge measurement, noncompliance, and enforcement records as distinct concepts. A compliance indicator is not automatically an adjudicated violation or a finding about a nearby project.
+**Use:** Use query endpoints for bounded lookups and official bulk downloads for larger scoped analysis. Keep facility, permit, discharge measurement, noncompliance, and enforcement records as distinct concepts. A compliance indicator is not automatically an adjudicated violation or a finding about a nearby project. EPA's [ICIS-NPDES DMR summary](https://echo.epa.gov/tools/data-downloads/icis-npdes-dmr-summary) describes DMR rows as permit conditions/limits and actual pollutant values reported by the permittee, including whether reported values exceed limits. The downloadable annual CSVs are large; the ECHO downloads page currently lists FY2009 onward and says FY2023-present datasets are refreshed weekly, FY2010–2022 monthly, and FY2009 and earlier quarterly. ECHO also warns that data quality before November 2000 has not been assessed. DMR values are permittee-submitted monitoring data; they are not necessarily independently sampled or validated by EPA. Preserve reporting period, submission/revision status, pollutant/parameter code, units, limit basis, qualifiers, and data vintage. Distinguish a reported exceedance from an agency-confirmed violation or enforcement action.
 
 #### EPA ATTAINS
 
@@ -102,7 +124,7 @@ ECHO provides query-oriented REST-like services and separate large-volume downlo
 
 ATTAINS provides state/tribal assessment information, impaired waters, TMDLs, plans, actions, and assessment-unit information through REST-style JSON web services and geospatial services. The 2026 access guide documents an API-key process for public service access; verify current key requirements and limits when an adapter is built. Assessment records reflect agency submissions and assessment cycles; they are not continuous sensor feeds.
 
-**Use:** High-priority evidence for the water-quality and restoration context of the Florida proving ground. Keep assessment unit, use, parameter, assessment cycle, impairment, TMDL, plan, and action semantics intact.
+**Use:** High-priority evidence for the water-quality and restoration context of the Florida proving ground. Keep assessment unit, use, parameter, assessment cycle, impairment, TMDL, plan, and action semantics intact. EPA states that ATTAINS geospatial data are updated twice per state assessment cycle: once when a state submits its assessment and again after EPA takes final action. Its geospatial exports include state-submitted waterbody geometries and associations to NHDPlus catchments generated by EPA's Catchment Indexing Process. Keep the state-submitted geometry and EPA catchment association as distinct objects, including the georeferencing method and NHDPlus version. Do not interpret catchment indexing as a field-verified waterbody boundary. The ATTAINS archive has been retired; use current web services, geospatial services, Expert Query, or How's My Waterway rather than stale legacy ATTAINS endpoints.
 
 ## 2. National hydrology, water, coastal, and Earth-observation sources
 
@@ -153,6 +175,11 @@ C-CAP's regional 30 m time series lists data through 2021 and five-year updates.
 
 **Use:** Combine coastal water-level/tide observations and elevation/land-cover context only after checking station datum, observation interval, quality flags, sensor gaps, acquisition dates, and dataset vintage. A land-cover product several years old is not a current construction observation.
 
+**NOAA C-CAP Land Cover Atlas**  
+https://coast.noaa.gov/digitalcoast/tools/lca.html
+
+The Atlas provides coastal land-cover and land-cover-change summaries by county or watershed, with maps and downloadable/shareable reports. It is a useful discovery and communication layer for broad forest loss, development, and other land-cover transitions. It is not a parcel-level land-use permit history or proof that a particular project caused a change. Before quantitative use, inspect the underlying C-CAP product vintage, classification schema, change interval, spatial resolution, and accuracy assessment rather than relying on the Atlas display alone.
+
 ### 2.4 National Wetlands Inventory
 
 - [NWI data downloads](https://www.fws.gov/program/national-wetlands-inventory/data-download)
@@ -161,6 +188,10 @@ C-CAP's regional 30 m time series lists data through 2021 and five-year updates.
 USFWS offers download and OGC-compatible web-map access. Its NWI data pages describe continuing improvement and biannual data updates (May and October).
 
 **Use:** A strong wetlands-context layer and source for discovery/visualization. Preserve map-unit codes and metadata; show the published date and update vintage. NWI is not a jurisdictional wetland delineation, a field determination, or a substitute for agency-specific wetland data.
+
+**Operational update and legal-use boundary:** FWS says NWI data are continuously improved and new data are added biannually, with updates reflected in the Wetlands Mapper and downloads in May and October. Download packages can include wetland polygons, project metadata with imagery dates, historic map information, and riparian polygons/metadata where available. FWS directs web display/query use to its Web Map Services and GIS analysis users to state- or HUC8-based downloads. The FGDC wetland classification standard is for inventory mapping; FWS explicitly says NWI products do not support legal, regulatory, or jurisdictional analyses and do not define the limits of any agency's jurisdiction.
+
+**Integration recommendation:** Capture the NWI project metadata and imagery dates alongside polygons; do not only retain the geometry. Store Cowardin class, mapping project, source imagery date, publication/update date, and any historic/riparian layer lineage. A mapped wetland polygon is screening evidence, not a jurisdictional determination, field delineation, or substitute for a USACE/DEP permit decision. Absence of a polygon is not proof of absence of wetlands, particularly where mapping is old, incomplete, or unsuitable at site scale.
 
 ### 2.5 Copernicus Sentinel STAC
 
@@ -171,6 +202,17 @@ USFWS offers download and OGC-compatible web-map access. Its NWI data pages desc
 The documented STAC endpoint is based on STAC 1.1.0 and exposes Sentinel-1, Sentinel-2, Sentinel-3, and other collections. The documentation says the legacy endpoint catalogue.dataspace.copernicus.eu/stac has been deprecated since 2025-11-17. The catalog currently has a limited collection set and may continue to evolve.
 
 **Use:** Query items by AOI/time and collection; store catalog, collection, item, asset, acquisition time, processing baseline, cloud/quality properties, CRS, license, and checksums. Verify asset access and per-asset license before download, processing, retention, or redistribution. Do not treat nominal revisit as proof of usable imagery.
+
+### 2.7 Landsat Dynamic Surface Water Extent (DSWE)
+
+**USGS Landsat Collection 2 Level-3 DSWE**  
+https://www.usgs.gov/landsat-missions/landsat-collection-2-level-3-dynamic-surface-water-extent-science-product
+
+DSWE provides six acquisition-based raster products describing surface-water presence/condition at Landsat pixel scale. Collection 2 covers Landsat 4–9 sensor periods (1982 onward, with mission-specific gaps) and uses Collection 2 Analysis Ready Data surface reflectance and QA_PIXEL cloud/cloud-shadow/snow information. The product is 30 m, Albers Equal Area, tiled to 5 km squares. Its outputs include diagnostic tests, interpreted water classes, masked interpretations, cloud/shadow/snow/terrain/land-cover masks, hillshade, and XML metadata. USGS identifies uses in hydrologic modeling, wetland science, flood mitigation/recovery, drought monitoring, and reservoir monitoring.
+
+**Important caveats:** DSWE is an acquisition-based classification, not a continuous daily water record or a legal wetland/flood boundary. The USGS page identifies a known risk of erroneous non-water classification in some Landsat 8 Collection 2 surface-reflectance conditions near clouds or bright targets. It also applies terrain and land-cover masks to selected outputs. Do not treat masked/no-data pixels as dry land. Preserve sensor, acquisition date, product layer (DIAG/INTR/INTSM/INWAM/MASK/SHADE), QA flags, processing collection, and XML metadata. For change detection, compare compatible sensors/products and account for acquisition timing, cloud masks, vegetation, tide, rainfall, and seasonal hydrology.
+
+**Integration recommendation:** Use DSWE as one retrospective surface-water observation stream to complement gauges, radar, FEMA effective maps, NOAA coastal scenarios, and local flood reports. Generate candidate change/anomaly polygons only after multi-date quality screening and human review. Do not label a single DSWE observation as a flood event or infer causality from co-occurrence with nearby construction.
 
 ### 2.6 FEMA National Risk Index — aggregated contextual layer
 
@@ -658,6 +700,72 @@ Do not add a hosted vector database, workflow SaaS, document SaaS, paid LLM API,
 ---
 
 This catalog remains a discovery and design input. All newly identified sources remain unapproved unless an exact source/version/operation has a reviewed decision in the machine-readable source-rights register. Nothing in this addendum enables live requests or data acquisition.
+
+
+
+## 11. Additional research expansion — 2026-12-15
+
+### 11.1 Florida ERP and exemption visibility is a multi-system problem
+
+The DEP ERP MapServer, shared Water Permitting Portal, Map Direct, DEP PA system, Nexus/EDMS, WMD-specific permit systems, and USACE ORM public site are not one unified permit register. Each covers different authorities, permit classes, lifecycle states, date ranges, and records. The shared DEP/WMD portal itself says its records begin in 2007 and exclude exempt projects. DEP's public ERP GIS service exposes distinct current, historic, PA, and compliance/enforcement layer families; its query limit is 1,000 records per response and its native CRS is WKID 102967. USACE's public interface separately exposes federally complete pending Individual Permits, final decisions, NEPA reviews, AJDs, Section 408, and other program records.
+
+**Architecture consequence:** Represent a regulatory authorization as a case with one or more native source records and events, not as a single universal "permit" row. The source registry needs a per-system inclusion/exclusion matrix for authority, permit class, geography, date coverage, exempt/verified-exempt status, application/authorization/compliance stage, attachment access, and last observed refresh. A query result is a source observation; a cross-system case match requires explicit identifiers or reviewed evidence. Never infer a missing permit from absence in one system.
+
+### 11.2 Water-quality evidence is a chain, not one score
+
+A defensible watershed narrative can combine:
+1. Station/sample observations (WIN/STORET, WQP, WMD portals, USGS).
+2. State and federal assessment records (DEP Biennial Assessment, EPA ATTAINS).
+3. Regulatory and restoration instruments (TMDLs, BMAPs, NPDES permits, discharge monitoring, enforcement).
+4. Hydrologic context (rainfall, flow, groundwater, tide, water-control operations).
+5. Spatial/remote-sensing context (land cover, DSWE, wetlands inventory, elevation).
+
+These layers answer different questions. A DMR value is generally reported by a permittee; a water-quality sample may be collected by a public agency, regulated entity, or partner; an impairment is a state assessment; a TMDL is a regulatory load allocation; a BMAP is an implementation plan. A change in one does not automatically establish a change in the others. The research answer should expose the chain and identify missing links rather than generate one opaque "water quality score."
+
+### 11.3 Surface-water observations and wetland inventory need temporal QA
+
+For retrospective flood/wetland analysis, combine satellite observations and field/agency sources without conflating them:
+- Landsat DSWE: acquisition-based 30 m surface-water classification with masks and sensor/processing caveats.
+- Sentinel-1 SAR: useful under cloud cover, but sensitive to acquisition geometry, vegetation, roughness, and urban scattering; classify candidates, not certain inundation.
+- NWI: wetland inventory with project/imagery dates, biannual refresh, and explicit non-jurisdictional status.
+- C-CAP: broad coastal land-cover change summaries; inspect product accuracy and epoch before quantitative trend analysis.
+- Gauge and rain observations: preserve sample interval, provisional/approved state, and provider.
+- FEMA NFHL and NOAA SLR: separate regulatory effective hazard and scenario/planning context.
+
+**Minimum temporal evidence bundle:** image/acquisition timestamp, sensor, product/version, processing baseline, QA mask, tide stage where coastal, antecedent rainfall, gauge reference, land-cover context, positional accuracy, and analyst review. A water-like pixel, NWI polygon, or low-elevation area alone is not proof of a flood, wetland jurisdiction, drainage alteration, or permit violation.
+
+### 11.4 Contamination and cleanup sources add a separate environmental pathway
+
+DEP STCM reports and Petroleum Restoration Program downloads provide facility, storage-tank, discharge, cleanup-task, and program-status context. They are distinct from ERP and water-quality sources. The DEP page documents a historical transition in compliance/enforcement tracking around 2006 and states that some facility information was removed from public online reports. This makes STCM useful for historical environmental screening but unsuitable as a complete current contamination inventory without source-specific reconciliation and records requests.
+
+**Minimum handling:** preserve facility ID and discharge ID separately; do not assume every tank facility has a release; do not interpret a discharge record as a mapped plume; distinguish cleanup program status from regulatory closure; do not reverse-engineer or reconstruct withheld facility information. Any public location display should be screened for protected information, positional accuracy, and potential harm.
+
+### 11.5 Research synthesis must preserve evidence class and contradiction
+
+When answering open-ended environmental questions, every claim should carry:
+- Claim type: source fact, measurement, regulatory status, model output, spatial inference, analyst interpretation, or recommendation.
+- Evidence class and native record identifiers.
+- Source and capture timestamps, publication/vintage, and version.
+- Geographic footprint and scale.
+- Method, uncertainty, limitations, and rights status.
+- Support/contradiction links to other claims.
+- Review status and the exact citation/passage supporting it.
+
+Contradictions are not automatically errors. They may arise from different time windows, definitions, data providers, station locations, assessment cycles, or model assumptions. The system should retain both assertions, explain the difference, and only resolve them when evidence supports resolution. An answer may conclude "not enough evidence" for causality even where it can establish spatial/temporal co-occurrence.
+
+### 11.6 New priority sequence
+
+| Priority | Work item | Acceptance evidence |
+| --- | --- | --- |
+| P0 | Build source-specific coverage matrix for DEP/WMD/USACE permitting | Explicit authority, class, lifecycle stage, historic range, exemption handling, documents, update date, and known gaps per system. |
+| P0 | Validate DEP ERP MapServer layer schemas and pagination using read-only test fixtures | Captured layer metadata, field dictionaries, CRS tests, object-ID pagination, record-count reconciliation, and no live write operations. |
+| P1 | Add SJRWMD, SWFWMD EDP, and SFWMD DBHYDRO station/time-series source profiles | Published query routes, station metadata, parameter/unit dictionaries, update semantics, provisional flags, and provider lineage. |
+| P1 | Add USACE regulatory source profile and manual discovery workflow | Record types and lifecycle distinctions documented; no undocumented API or automated UI scraping. |
+| P1 | Add EPA DMR and ATTAINS assessment versions | DMR self-reported/limit semantics, refresh schedule, pre-2000 data-quality caveat, ATTAINS state-submission/final-action versions. |
+| P1 | Add NWI project metadata and DSWE retrospective water-observation adapters | Imagery/acquisition vintage, QA masks, spatial resolution, class semantics, and non-jurisdictional limitations retained. |
+| P1 | Add DEP STCM contamination/cleanup source profile | Facility/discharge ID relationships, 2006 transition, withheld-field policy, and cleanup-status dictionary. |
+| P2 | Add C-CAP change summary as broad regional context | Underlying product vintage, classification, spatial resolution, change epoch, and accuracy metadata reviewed. |
+
 
 ## Source review notes
 
