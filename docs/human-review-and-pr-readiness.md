@@ -431,6 +431,37 @@ collection without separate explicit approval.
 - **Recorded:** this entry only. No connector was built or enabled and no
   source rights changed; PR #118 (`a0e472c`) is unchanged.
 
+### Review 13 — Volusia brief questions: one brief, three linked themes (Packet D)
+
+- **Decision:** the first deliverable remains **one** bounded brief, now
+  structured as a primary question with two linked supporting themes —
+  not three competing briefs:
+  1. **Primary:** surface-water quality and impairments affecting Volusia
+     waters (USGS water data + EPA/FDEP regulatory signals).
+  2. **Regulatory context:** permitted discharges and compliance signals
+     in Volusia (EPA ECHO + FDEP/SJRWMD permit evidence), used to explain
+     or qualify impairment signals — never as proof of causation on
+     their own.
+  3. **Land-pressure context:** wetland/floodplain development pressure
+     in Volusia (SJRWMD/FDEP geospatial evidence), used to situate
+     changing stress on the same waters.
+  Drinking-water systems were offered and **not** selected for this first
+  brief; it may become a later bounded product.
+- **Still to define in product intake (next decisions):** the single
+  bounded geography (watershed/sub-basin vs county-wide), observation and
+  publication time window, audience, exact source set, and acceptance
+  criteria. The brief must still pass the first-product release gate,
+  methods standard, source-specific rights checks, privacy review,
+  independent factual/method review, and exact-head validation.
+- **Consequences:** the brief can triangulate impairment → discharge/
+  compliance → land-pressure context within one evidence chain (Review 12's
+  EPA/USGS-first track supplies themes 1–2), at the cost of tighter scoping
+  discipline: every claim must stay tied to its theme's evidence, and
+  contradictions/uncertainty remain visible rather than smoothed over.
+- **Recorded:** direction only. No source was approved for collection,
+  query, or publication by this decision; all sources remain blocked
+  pending operation-specific rights review (Review 11).
+
 ### Lint remediation (this session)
 
 - Fixed all 16 markdownlint errors in PR #134's three files (MD022/MD032/MD012) on
