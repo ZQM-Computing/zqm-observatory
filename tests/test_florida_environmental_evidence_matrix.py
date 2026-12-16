@@ -1,0 +1,49 @@
+import copy
+import json
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from validate_florida_environmental_evidence_matrix import validate_matrix
+
+MATRIX = json.loads((ROOT / "config/florida-environmental-evidence-matrix.json").read_text(encoding="utf-8"))
+AUTHORITIES = json.loads((ROOT / "config/florida-authority-source-registry.json").read_text(encoding="utf-8"))
+CATALOG = json.loads((ROOT / "config/authority-source-catalog.json").read_text(encoding="utf-8"))
+RIGHTS = json.loads((ROOT / "config/source-rights.json").read_text(encoding="utf-8"))
+
+
+class FloridaEnvironmentalEvidenceMatrixTests(unittest.TestCase):
+    def test_matrix_resolves_to_authority_catalog_and_rights_registers(self):
+        self.assertEqual(validate_matrix(MATRIX, AUTHORITIES, CATALOG, RIGHTS), [])
+
+    def test_matrix_is_discovery_only_and_fails_closed(self):
+        self.assertFalse(MATRIX["policy"]["collection_authorized"])
+        self.assertFalse(MATRIX["policy"]["publication_authorized"])
+        self.assertTrue(MATRIX["policy"]["unknown_or_unregistered_rights_block_operations"])
+
+    def test_every_source_has_explicit_exclusions_and_next_validation(self):
+        for source in MATRIX["sources"]:
+            self.assertTrue(source["known_exclusions"], source["id"])
+            self.assertTrue(source["next_validation"], source["id"])
+
+    def test_duplicate_source_ids_are_rejected(self):
+        matrix = copy.deepcopy(MATRIX)
+        matrix["sources"].append(copy.deepcopy(matrix["sources"][0]))
+        self.assertTrue(any("unique" in error for error in validate_matrix(matrix, AUTHORITIES, CATALOG, RIGHTS)))
+
+    def test_unknown_rights_reference_is_rejected(self):
+        matrix = copy.deepcopy(MATRIX)
+        matrix["sources"][0]["rights_register_source_id"] = "not-a-real-rights-record"
+        self.assertTrue(any("does not resolve" in error for error in validate_matrix(matrix, AUTHORITIES, CATALOG, RIGHTS)))
+
+    def test_unregistered_source_remains_blocked(self):
+        matrix = copy.deepcopy(MATRIX)
+        source = next(item for item in matrix["sources"] if item["rights_register_source_id"] is None)
+        source["rights_status"] = "blocked_pending_review"
+        self.assertTrue(any("not_registered_blocked" in error for error in validate_matrix(matrix, AUTHORITIES, CATALOG, RIGHTS)))
+
+
+if __name__ == "__main__":
+    unittest.main()
