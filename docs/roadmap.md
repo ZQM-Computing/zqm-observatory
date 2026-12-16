@@ -187,3 +187,16 @@ Current inventory after the merged PR #117 baseline plus this branch's additions
 
 - PR #133 (draft/open) implements the complete-history verifier, trusted-attester registry and checkpoint integration. Latest inspected head: c1811ddfdd6e06e38ffd7ff2db3cf31a11691a9b. Exact-head Product validation run 49720817968 and Prose run 49720817873 are queued; no test pass is claimed. No test pass is claimed.
 - PR #133 remains separate from this source-inventory PR. Production key custody, external checkpoint anchoring, restore/rotation exercises and human security review remain uncompleted.
+
+
+
+### External-resource connector standards and status — 2026-12-15
+
+- Pinned OGC API - Records Part 1 Core 1.0.0; Parts 2 and 3 remain drafts.
+- Pinned OGC API - Features Parts 1/2 corrigenda 1.0.1 and Part 3 Filtering 1.0.0. CRS and filtering are separate conformance classes; do not assume all services implement them.
+- Pinned STAC API Community Standard 1.0.0 and STAC Catalog/Item 1.1.0. Preserve unknown extensions and identify unsupported conformance explicitly.
+- Added OGC API - Environmental Data Retrieval (EDR) Part 1 Core 1.2, published 2026-09-08, as a candidate environmental-query protocol.
+- SCITT RFC 9943 is the published architecture, but SCRAPI draft-11 remains an Internet-Draft in RFC Editor final review and expires 2026-12-28. Treat provider APIs as experimental until the reference API is published and provider trust policy is audited.
+- PR #118 head: f7d5267a111e24c259568f13528e1eb5db3243d5 (94 ahead, 0 behind). Exact-head Product validation run 49721655753 and Prose run 49721655666 are queued; no pass claimed.
+- Inventory: 58 Florida evidence rows, 72 catalog sources, 84 rights records, 27 authorities. All 58 rows remain blocked; all 72 catalog entries remain collection-disabled. No live source requests or data retrieval.
+
