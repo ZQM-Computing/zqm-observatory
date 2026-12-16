@@ -1660,6 +1660,71 @@
         "Confirm rights, attribution and exact access limits before any live data query.",
         "Do not derive flood determinations or causal claims from tide-gauge observations alone."
       ]
+    },
+    {
+      "id": "noaa-coops-metadata-api",
+      "authority_id": "noaa-nos-coops",
+      "system": "NOAA CO-OPS Metadata API",
+      "source_url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/",
+      "source_family": "coastal_station_metadata_and_vertical_reference",
+      "source_catalog_id": "noaa-coops-metadata-api",
+      "rights_register_source_id": "noaa-coops-metadata-api",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_service",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "Station collections by station/product type",
+        "Station details and lifecycle dates",
+        "Water-level datums and superseded datums",
+        "Sensor inventory and station notices",
+        "Benchmarks and vertical reference context",
+        "Flood thresholds and station alerts",
+        "Current-meter bins and deployment intervals",
+        "Tide/current prediction offsets"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "National CO-OPS network; Florida station coverage varies by station and product and requires inventory.",
+      "date_coverage": "Station-specific; API includes active and historic station classes and removed dates where available. No Florida station inventory or complete historical coverage assessment performed.",
+      "update_cadence": "Metadata resource-specific; refresh cadence and revision semantics not established.",
+      "native_identifiers": [
+        "CO-OPS station ID",
+        "Station type",
+        "Resource type (datums, sensors, benchmarks, floodlevels, bins, deployments, etc.)",
+        "Station lifecycle dates"
+      ],
+      "native_crs": "Station latitude/longitude in decimal degrees; coordinate reference details and survey accuracy must be verified from the station metadata before transformation or parcel-level use.",
+      "interface_constraints": [
+        "Metadata API supports single-station and multi-station collections and JSON/XML output.",
+        "Station collection types distinguish waterlevels, historicwl, met, tidepredictions, currents, historiccurrents, currentpredictions and other sensor/product classes.",
+        "Station resources include details, sensors, datums, superseded datums, benchmarks, notices, disclaimers, flood thresholds, tide/current prediction offsets, bins and deployments depending on station type.",
+        "Metadata API is separate from Data Retrieval API; the Data API's datums product is no longer available and NOAA directs users to Metadata API.",
+        "Station metadata availability does not establish data-product availability, period of record, continuous operation or observation quality.",
+        "No runtime request or Florida station inventory performed. Observatory's 10-second interval is an internal conservative default, not an NOAA quota."
+      ],
+      "known_exclusions": [
+        "Station presence does not mean all sensors/products are installed or available for the full station lifetime.",
+        "Historic station inventory and removed dates do not prove continuous observation or gap-free series.",
+        "Benchmarks, station coordinates and datum metadata are not parcel survey control or a substitute for a licensed survey.",
+        "Flood thresholds are station-specific reference values, not parcel flood determinations or official property-level risk findings."
+      ],
+      "privacy_flags": [
+        "Review station coordinates, benchmark descriptions and infrastructure adjacency before exposing fine-scale joins or sensitive facility relationships."
+      ],
+      "lineage_requirements": [
+        "Preserve station ID, station type, resource type, station lifecycle dates, metadata response hash, retrieval timestamp, source URL, units and datum epoch where supplied."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Dedicated source-rights record remains BLOCKED_PENDING_REVIEW; no collection, transformation, display, or redistribution authorized.",
+      "qa_status": "Official CO-OPS Metadata API documentation reviewed; resource types, station categories and distinction from Data API documented. No live request or Florida station inventory.",
+      "next_validation": [
+        "Review station list and datum resource schemas using local synthetic fixtures before any authorized metadata query.",
+        "Inventory Florida active/historic stations, station types, lifecycle dates, datums and sensor deployments only after source-specific approval.",
+        "Validate datum epochs and benchmark semantics; do not use as parcel survey control.",
+        "Define response size, expansion depth, station-count and request-rate controls.",
+        "Keep metadata station coverage separate from observed data coverage and forecast coverage."
+      ]
     }
   ]
 }
