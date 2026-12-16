@@ -68,7 +68,7 @@ These are named configured definitions, not proof of 22 currently running or ind
 
 [ZQM-Computing/zqm-multiagent](https://github.com/ZQM-Computing/zqm-multiagent) describes four councils (USA, CHN, EU, GLOBAL) with eight specialized agents each: **32 configured agent slots** according to its README. It describes parallel Ollama-backed deliberations and persistent board summaries.
 
-Important conflict: GitHub repository metadata returned `archived=true`, while the README calls the project active/private. This discrepancy must be resolved against current repository state and deployment evidence before treating any of its agent slots as active fleet participants. The README does not enumerate all 32 names or establish distinct ownership/authentication. These slots are therefore an unresolved candidate set, not 32 approved identities or votes.
+The repository was subsequently unarchived by the user and GitHub metadata was verified as `archived=false`. The repository has since been confirmed unarchived by the user; GitHub metadata now returns `archived=false`. The earlier archive-metadata/README discrepancy is resolved. The README and `run_council.ps1`/`council_engine.py` describe 32 role slots (`council-01` through `council-32`), but these are orchestration role labels, not proof of 32 distinct, independently authenticated agents. They remain an unresolved candidate set, not 32 approved identities or votes.
 
 ### 2.4 Wally — Muse.ai
 
