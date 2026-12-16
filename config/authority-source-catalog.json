@@ -1145,6 +1145,33 @@
         "No feature queries or records retrieved; rights/privacy review remains required.",
         "Endpoint metadata verified against official service root (see claims_verification_status=official_metadata_verified); endpoint itself not runtime-tested."
       ]
+    },
+    {
+      "id": "hillsborough-epc-public-data-portal",
+      "authority_id": "hillsborough-epc-delegated-program",
+      "name": "Hillsborough EPC Public Data Portal",
+      "source_url": "https://portal.epchc.org/search",
+      "source_kind": "public_records_search_portal",
+      "data_classes": "environmental_protection_commission_electronic_public_records_multiple_programs",
+      "access_model": "public_web_search",
+      "discovery_status": "official_source_documented",
+      "endpoint_status": "portal_landing_page",
+      "rights_register_source_id": "hillsborough-epc-public-data-portal",
+      "collection_authorized": false,
+      "notes": [
+        "Official EPC portal supports advanced search by owner/project/business name, complaint/project ID, address/location, folio and data source.",
+        "EPC warns not all electronic records are accessible in the portal; some records are paper-only or managed by other government agencies.",
+        "Portal is general EPC records discovery; this review does not establish that it contains all delegated ERP applications, permits, exemptions or enforcement records.",
+        "EPC public-record request process may involve staff time and fees for extensive requests; use official process where online records are incomplete."
+      ],
+      "approval_status": "unapproved",
+      "host_group": "portal.epchc.org",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "manual_or_documented_portal_search_only_until_terms_review",
+        "availability_window": null
+      }
     }
   ]
 }
