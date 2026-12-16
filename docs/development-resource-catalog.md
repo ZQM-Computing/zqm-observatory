@@ -848,6 +848,9 @@ Validation is implemented in [validate_florida_environmental_evidence_matrix.py]
 
 **P0 next work:** verify DEP ERP layer metadata and pagination; resolve and validate the four district permit endpoint candidates; then add station-level hydrology source profiles and tests for provider, units, timestamps, and provisional/approved quality flags. All 18 matrix sources now have blocked rights records; metadata review must precede any authorized record retrieval.
 
+**P1 matrix expansion:** onboard the separately researched DEP STCM contamination system, EPA DMR and ATTAINS, USFWS National Wetlands Inventory, Landsat Collection 2 Dynamic Surface Water Extent, NOAA C-CAP land-cover products, and NOAA sea-level-rise planning layers. Each needs its own source-catalog entry, rights record, authority mapping, vintage/update profile, and semantic limitations before it enters this matrix. In particular: DMR values are permittee-reported measurements, not automatic agency violation findings; ATTAINS assessment cycles and catchment indexing must remain distinct; NWI is not a jurisdictional determination; DSWE is acquisition-based 30 m observation, not a continuous flood record; C-CAP is regional land-cover context, not parcel-level causal evidence; and NOAA SLR products are planning/screening layers, not regulatory flood maps.
+
+
 ## Source review notes
 
 This document is a dated research index, not a completeness claim. Resource pages, APIs, terms, and data vintages change. Re-check the underlying source and its current metadata when onboarding or running a collection. The strongest sources in the document are official state, district, federal, standards-body, and publisher documentation; academic papers and open-source project documents are used for design/evaluation references, not as authority for source access rights.
