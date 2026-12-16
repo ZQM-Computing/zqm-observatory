@@ -157,6 +157,40 @@ collection without separate explicit approval.
   mechanism activated; the §9 unresolved items (Wally identity, external
   assistants in scope, low-risk AI-recommendation scope) remain open.
 
+### Review 4 — PR #133 architecture and revocation semantics (Packet B)
+
+- **Decision:** approve the PR #133 architecture to proceed to author test-fixes
+  and independent security review, **with amended revocation semantics**. The
+  current `8c9bdc4` behaviour — every `revoked` key rejected for all entries,
+  including signatures issued before `revoked_at` — is superseded:
+  - **Routine revocation (non-compromised):** signatures issued at or before
+    `revoked_at` remain valid; signatures issued after `revoked_at` are rejected.
+    This mirrors `retired` within-validity behaviour, with `revoked_at` as the
+    effective end of issuability.
+  - **Compromise revocation:** still immediate and total — a compromised key is
+    rejected regardless of overlap or issuance time, per Review 2. The registry
+    must therefore distinguish *why* a key was revoked (routine vs compromised);
+    the current `status`/`revoked_at` fields alone cannot express this, so the
+    schema needs an explicit revocation-reason/compromise marker (fail closed if
+    absent or ambiguous for revoked keys).
+  - All other Packet B findings stand for the author/security review: fix the 3
+    drifted error-string test assertions, close the anchor/release key-separation
+    scope gap (currently only keys that signed the verified history are checked),
+    harden the residual checkpoint/key/rollback-state filesystem boundary, and
+    specify the human-authorized registry custodian procedure. No merge and no
+    production provisioning until those gates pass and are separately approved.
+- **Consequences:** routine rotation/revocation no longer destroys history
+  verifiability, matching controlled overlap; the cost is a schema change plus a
+  trust-critical classification — mislabelling a compromised key as routine
+  would wrongly preserve its signatures, so the compromise marker needs
+  human-authorized registry control (Review 1/3), adversarial tests for both
+  paths, and security-review sign-off. `test_revoked_signer_fails_closed` must be
+  split into routine (pre-revocation valid, post-revocation rejected) and
+  compromised (all rejected) cases.
+- **Recorded:** this entry only. PR #133 code/schema/tests are unchanged by this
+  decision (`8c9bdc4`, product-structure still failing on the 3 known assertions);
+  implementation is an author follow-up under security review.
+
 ### Lint remediation (this session)
 
 - Fixed all 16 markdownlint errors in PR #134's three files (MD022/MD032/MD012) on
