@@ -320,6 +320,250 @@ Unknown values stay unknown. A source remains blocked for operations not express
 - [Florida authority and regulatory model](florida-authority-registry-and-regulatory-model.md) — authority inventory and regulatory semantics.
 - [Roadmap](roadmap.md) — stage gates and product sequence.
 
+
+
+## 9. Deeper source and standards review — 2026-12-15
+
+This addendum records source-specific interfaces and interpretation traps identified in a second research pass. It is more specific than a portal list: it identifies where API versions, historical coverage, data semantics, and update vintages can produce false completeness or false conclusions.
+
+### 9.1 Florida DEP water-quality observation history
+
+**DEP Watershed Information Network (WIN)**  
+https://floridadep.gov/dear/watershed-information-network
+
+**WIN data standards and documentation**  
+https://floridadep.gov/dear/watershed-information-network/content/win-information
+
+**Florida STORET Public Access**  
+https://prodapps.dep.state.fl.us/
+
+DEP describes WIN as its centralized system for non-regulatory discrete water-quality data. WIN replaced Florida STORET in 2017; STORET remains as a legacy system. DEP identifies WIN Reports and STORET Public Access as the corresponding browse/download paths. WIN data are also reported to EPA's Water Quality Exchange (WQX).
+
+The WIN data model and quality controls are useful semantic references:
+- Projects, surface-water and groundwater monitoring locations, activities, and results are distinct data classes.
+- Published WIN records must pass minimum data-quality standards.
+- Monitoring locations are visually verified in WIN when initially established.
+- DEP publishes data-quality standards, example files, user instructions, and extraction guidance, including its WIN Advanced View and Extraction System.
+
+**Integration recommendation:** Register WIN and Florida STORET as separate source profiles and preserve the 2017 system boundary. Do not treat WIN as a permit database: DEP characterizes it as non-regulatory discrete monitoring data. Preserve organization, project, station, activity, sample/result, parameter, analytical method, units, qualifiers, collection time, and QA status. A sample result, an assessment/impairment, a TMDL, a BMAP action, and a permit condition are different evidence types.
+
+### 9.2 EPA Water Quality Portal profile/version trap
+
+**WQP Web Services Guide**  
+https://waterqualitydata.epa.gov/webservices_documentation/
+
+**WQX 3.0 profile**  
+https://waterqualitydata.us/beta/
+
+The WQP provides programmatic access to Water Quality Exchange (WQX) and USGS water-quality information. Its documentation warns that the legacy WQX 2.2 interface does not contain USGS data added after 2024-03-11; the WQX 3.0 beta profile is identified as the path for more recent USGS data.
+
+**Integration recommendation:** Record the WQP profile/API version and retrieval route in every capture. Test a common location/date query against WQX 2.2 and WQX 3.0 before deciding which profile is sufficiently complete. Avoid blindly unioning both profiles; deduplicate by source-native identifiers and preserve which profile returned each observation. A successful response from the older interface must not be presented as a complete water-quality inventory.
+
+### 9.3 DEP BMAP, TMDL, springs, and restoration evidence
+
+**DEP Basin Management Action Plans**  
+https://floridadep.gov/dear/water-quality-restoration/content/basin-management-action-plans-bmaps
+
+**DEP statewide BMAP ArcGIS service — layer directory**  
+https://cadev.dep.state.fl.us/arcgis/rest/services/OpenData/STATEWIDE_BMAP/MapServer/layers
+
+BMAPs combine pollutant-reduction strategies associated with TMDLs. DEP says BMAPs are adopted by Secretarial Order and legally enforceable, use adaptive management, and track implementation through projects and water-quality analysis. DEP publishes BMAP documents, meeting materials, maps of adopted and in-progress BMAPs, and restoration resources.
+
+The ArcGIS layer directory includes:
+- Statewide BMAP General Areas (polygon layer 0).
+- Springs Priority Focus Areas (polygon layer 1), which DEP describes as areas delineated for impaired Outstanding Florida Springs based on groundwater travel time, hydrogeology, nutrient loads, and other factors. DEP states that these priority focus areas become effective when incorporated into a BMAP.
+
+**Integration recommendation:** Model BMAPs, TMDLs, assessment units, implementation projects, progress reports, monitoring results, and priority focus areas as distinct linked objects with effective dates. A BMAP polygon is not a parcel boundary, permit boundary, or proof that an activity caused a water-quality condition. A project shown as planned, funded, or implemented must retain the source's actual status and date. The layer directory reports a 2,000-record maximum for feature queries; use pagination/object IDs and record-level reconciliation rather than assuming one response is complete. Review each layer's terms and rights independently.
+
+### 9.4 Florida habitat and land-cover context
+
+**FWC / FNAI Florida Cooperative Land Cover (CLC) v4.0**  
+https://myfwc.com/research/gis/wildlife/cooperative-land-cover/
+
+CLC v4.0 was published in November 2025 and is available as a statewide File Geodatabase feature class (about 1.4 GB) or 10 m raster (about 400 MB). FWC leads maintenance, with FNAI providing natural-community classification guidance. The dataset uses the Florida Land Cover Classification System and integrates multiple mapping inputs and expert review.
+
+**Material limitation:** FWC says the map is for general informational and planning purposes, not legal, regulatory, or cadastral use. Because imagery and mapping resources are not temporally consistent statewide, the authors explicitly do not recommend comparing successive CLC versions to infer temporal land-cover change.
+
+**Integration recommendation:** Use CLC v4.0 as land-cover/habitat context with its release, input vintages, classification definitions, and scale stated. Do not create a land-change time series by differencing successive CLC versions. Use sensor-consistent imagery/classification workflows for change detection and label CLC as contextual evidence, not a wetland delineation or regulatory land-use decision.
+
+### 9.5 Florida Water Management Inventory — household infrastructure context
+
+**Florida Department of Health FLWMI project**  
+https://www.floridahealth.gov/community-environmental-public-health/environmental-public-health/water-quality/drinking-water/flwmi/
+
+**Public ArcGIS service directory**  
+https://maps.floridahealth.gov/server/rest/services/FLWMI/FLWMI_Wastewater/MapServer
+
+The Department of Health describes FLWMI as a statewide synthesis of drinking-water source and household wastewater disposal method. Its public documentation says the inventory includes parcel polygons and service-address points with parcel IDs, physical addresses, wastewater method, drinking-water source, and related facility IDs. The public ArcGIS layer describes classifications as Known, Likely, and Somewhat Likely, based on evidence strength.
+
+DOH states that the project does not collect personal information and strips it when received from partners. That statement does not remove the need to handle household infrastructure attributes carefully: parcel-level septic/sewer and private/public-well classification is granular residential infrastructure information.
+
+**Integration recommendation:** Treat this as a restricted-use candidate, not automatic public enrichment. Before querying or retaining it, assess source terms, purpose, and privacy/security implications. Do not join the parcel layer to owner names, mailing addresses, or natural-person profiles. Do not expose parcel-level household well/septic classification in public Observatory views. Prefer watershed, census geography, or sufficiently large aggregation for public context, with small-cell suppression and clear uncertainty labels. Keep Known/Likely/Somewhat Likely as source confidence categories; do not rewrite them as verified fact.
+
+### 9.6 Effective flood maps and Florida elevation inventory
+
+**FEMA National Flood Hazard Layer (NFHL)**  
+https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer
+
+**FEMA Flood Map Service Center**  
+https://msc.fema.gov/portal/home
+
+**FEMA NFHL overview**  
+https://www.fema.gov/flood-maps/national-flood-hazard-layer
+
+NFHL is FEMA's current-effective flood-hazard geospatial database supporting the National Flood Insurance Program. FEMA describes effective data as continuously updated as effective maps and Letters of Map Change are delivered by communities; its published service description states coverage exceeds 90% of the U.S. population, not that it covers every location. Some map layers are scale-dependent. Effective layers are not a substitute for preliminary, pending, or locally adopted drainage information.
+
+**Integration recommendation:** Store FIRM panel identifier, community, effective date, map revision/LOMC reference, flood-zone designation, BFE where present, source service version, and retrieval date. Reconcile relevant LOMAs/LOMRs and FIRM products for the defined geography before presenting a result. Show source coverage gaps and effective dates. A mapped flood zone is regulatory map context, not a parcel-specific insurance determination, guaranteed flood boundary, or complete estimate of actual flood risk.
+
+**Florida Division of Emergency Management (FDEM) LiDAR and elevation resource page**  
+https://www.floridadisaster.org/gis/lidar
+
+FDEM directs users to the U.S. Interagency Elevation Inventory (USIEI), NOAA Digital Coast, and USGS EarthExplorer for the most current inventory of elevation data. The page documents a 2018–2019 statewide LiDAR project and older 2007–2009 coastal LiDAR distribution routes. It also identifies district data, including SWFWMD 5-foot DEMs, LAS, breaklines, and contours for much of its area and products for Pinellas, Hillsborough, Manatee, and Sarasota counties.
+
+**US Interagency Elevation Inventory (USIEI)**  
+https://www.coast.noaa.gov/digitalcoast/data/inventory.html
+
+USIEI is an inventory, not the elevation dataset itself. NOAA says it covers public-domain topographic and bathymetric data from 1996 to present, is updated semiannually, and includes collection dates, point spacing, and vertical accuracy. It omits most private elevation datasets and provides discovery/access links.
+
+**Integration recommendation:** Build an AOI-based elevation inventory before choosing a DEM. Record acquisition date, provider, point density/spacing, quality level, vertical accuracy, horizontal accuracy, bare-earth/first-return class, vertical datum/geoid, units, resolution, processing lineage, and coverage. Never mosaic DEMs with incompatible vertical datums or resolutions without explicit transformation and seam QA. A 5-foot DEM and a high-resolution lidar-derived surface do not have interchangeable accuracy. Surface elevations and ground elevations must be distinguished.
+
+### 9.7 Rainfall, weather alerts, and historical storm events
+
+**NOAA Atlas 15**  
+https://water.noaa.gov/about/atlas15
+
+NOAA describes Atlas 15 as the in-development national precipitation-frequency atlas intended to include nonstationary statistical methods and future trends. The current NOAA timeline page lists preliminary CONUS estimates for peer review no earlier than September 2026 and published CONUS estimates no earlier than September 2027. NOAA states that Atlas 14 remains the existing national standard and authoritative source today until Atlas 15 is published. Atlas 15 Volume 1 is a current-climate estimate accounting for historical temporal changes; Volume 2 applies future climate-model adjustments.
+
+**Integration recommendation:** Store Atlas 14 as the currently published standard where applicable. If Atlas 15 preliminary CONUS data are consumed, label them preliminary/peer-review and keep Volume 1 and Volume 2 scenarios distinct. Do not present a future-adjusted design rainfall estimate as an observed storm or a currently adopted local design criterion. Re-check NOAA's publication status before any engineering-facing use.
+
+**NASA Global Precipitation Measurement (GPM) IMERG V07B**  
+https://gpm.nasa.gov/data/directory
+
+NASA's current directory lists IMERG V07B with global 0.1-degree (approximately 10 km) half-hourly precipitation estimates, data coverage back to January 1998, and minimum latency of about four hours for the Early product. Late and Final products incorporate additional data, with the Final run using monthly gauge information.
+
+**Use:** Regional rainfall coverage and gap-filling context when local gauges are sparse or incomplete. Keep Early/Late/Final product type and processing version. A roughly 10 km satellite-grid estimate is not a substitute for a local gauge, radar-derived storm field, or calibrated basin rainfall analysis.
+
+**National Weather Service API**  
+https://www.weather.gov/documentation/services-web-api
+
+The NWS API exposes forecasts, alerts, observations, and related weather data as open data. It is cache-oriented, expects an identifying User-Agent, and applies rate limits that are not publicly specified. The alerts service documentation recommends no more than one request every 30 seconds.
+
+**Use:** Current weather warnings, forecasts, and station observations in situational-awareness workflows. Preserve issue/effective/expiration times and update/cancellation state. Alerts are official warning products, forecasts are predictions, and station observations are measurements; keep them separate. Respect cache headers and request pacing.
+
+**NOAA NCEI Storm Events Database**  
+https://www.ncei.noaa.gov/access/storm-events-database/
+
+NCEI provides historical NWS Storm Data and bulk data access. The database page currently reports records from January 1950 through June 2026 and recommends bulk CSV or public cloud downloads for large queries.
+
+**Use:** Historical storm-event discovery and contextual timelines, not a complete census of every local flood or rainfall event. Preserve event type, time interval, location method, narrative, damage estimates, source reporting, and publication vintage. Reporting thresholds, event categorization, location precision, and reporting latency can vary; absence from the database is not proof that an event did not occur.
+
+### 9.8 USGS hydrologic network and API migration details
+
+**NLDI Core API**  
+https://api.water.usgs.gov/docs/nldi/
+
+**USGS Water API migration guide**  
+https://api.waterdata.usgs.gov/docs/ogcapi/migration/
+
+NLDI links streamgages, water-quality stations, watershed outlets, and other registered feature sources to the NHDPlusV2 hydrologic network. It supports upstream/downstream navigation, basin delineation, feature discovery, and hydrolocation. Its documentation requires explicit distance parameters on navigation requests to avoid unconstrained resource-intensive queries.
+
+**Important model boundary:** NLDI is indexed to NHDPlusV2. The newer 3DHP program is a separate evolving data product with Elevation-Derived Hydrography replacing legacy NHD data where available. Do not imply that NLDI's current network has automatically migrated to 3DHP or mix their network IDs without a documented crosswalk.
+
+The modern Water Data API v1 migration has additional schema implications:
+- v1 uses a date field for time where earlier versions returned date-time values.
+- If the month/day of a field measurement is unknown, v1 uses placeholder values in the date and preserves null month/day fields; retain those precision flags rather than interpreting the placeholder as an observed calendar day.
+- Use the time_of_day field where observation time is available.
+- USGS says an API key is needed when making more than a few queries per hour.
+- The migration guide maps legacy site, continuous, daily, peak, groundwater-level, and measurement requests to new collections. Some legacy data fields or visit-period information are not yet available through the replacement endpoints.
+
+**Integration recommendation:** Before implementing a collector, write a migration fixture for each endpoint/collection family used. Test date precision, UTC handling, parameter codes, unit conversion, qualifier flags, geometry CRS, pagination, API-key behavior, and period-of-record differences. Keep source-observation time, retrieval time, and processing time distinct. Use NLDI's explicit upstream/downstream distance and basin parameters; capture network version with each result.
+
+### 9.9 3D Hydrography Program version and coverage boundary
+
+**USGS 3DHP products**  
+https://www.usgs.gov/3d-hydrography-program/access-3dhp-data-products
+
+USGS says new Elevation-Derived Hydrography (EDH) features/attributes are added to 3DHP web services quarterly, while downloadable products are updated early each fiscal year and remain citable by DOI. Where EDH has not yet been collected, 3DHP is supplemented with legacy NHD hydrography; EDH will replace those areas as collection continues.
+
+**Integration recommendation:** Preserve 3DHP product vintage, EDH-versus-NHD source lineage, collection date, network version, and coverage state. Do not label all nationwide features as uniformly elevation-derived. Do not use 3DHP as a site-specific regulatory determination. For hydrologic network analysis, distinguish the NLDI/NHDPlusV2 network from the evolving 3DHP product until a source-supported network migration/crosswalk is available.
+
+### 9.10 Sensor and observation interoperability update
+
+**OGC SensorThings API 2.0**  
+https://www.ogc.org/standards/sensorthings/
+
+OGC announced SensorThings API 2.0 on 2026-11-30. SensorThings provides a geospatially enabled model for heterogeneous IoT sensing devices, systems, and observations, using concepts aligned with Observations, Measurements and Samples (OMS / ISO 19156:2023). It complements OGC API – Features/Records and is relevant to future water-level, water-quality, weather, tide, and other station-based telemetry.
+
+**Integration recommendation:** Use SensorThings/OMS as a semantic mapping reference for Thing, Sensor, ObservedProperty, Datastream, Observation, FeatureOfInterest, and unit/time semantics. Do not build a standalone SensorThings server until an actual producer/consumer integration justifies it. Existing source APIs may not implement SensorThings; normalize their observations into the canonical typed observation model and expose SensorThings only where it solves a real interoperability need.
+
+### 9.11 Catalog interoperability update
+
+**DCAT-US v3.0 implementation guide (version 1.1, September 9, 2026)**  
+https://resources.data.gov/resources/dcat-us-3-implementation/
+
+DCAT-US v3.0 adds structured support for dataset series and data services, in addition to catalogs, datasets, and distributions. The 2026 implementation guide supports federal data inventory and Data.gov metadata submissions. It specifically cautions that DCAT-US is a high-level discovery catalog and is not a replacement for detailed native ISO 19115-1/FGDC geospatial metadata. The guide is implementation guidance, not a new legal license or a grant of access.
+
+**Integration recommendation:** Make the internal Source catalog compatible with DCAT-US concepts at the discovery boundary, especially source owner/publisher, contact, identifiers, landing page, distributions/services, spatial and temporal extent, update dates, version/series, and access/rights statements. Link to native full geospatial metadata rather than flattening CRS, lineage, quality, and acquisition detail into a few catalog fields. Keep accessRights, license, and useRestriction distinct; a catalog entry must be able to describe a restricted or withheld asset without making it public.
+
+## 10. Additional engineering and evaluation recommendations
+
+### 10.1 Build the source graph before broad collection
+
+The repository already separates Authority, Source, Case, Record, Event, and evidence-weighted relationships. Use those entities as the durable source model. Add a distinct Observation type or typed Record subclasses for:
+- discrete sample/result;
+- continuous time-series observation;
+- forecast or warning;
+- remotely sensed acquisition/derived observation;
+- land-cover classification;
+- elevation surface/point-cloud product;
+- hydrologic network feature;
+- regulatory action or case event.
+
+Do not coerce all of these into a generic permit or feature record. A source-native fact, a normalized observation, a model output, and an analyst claim must remain distinguishable.
+
+### 10.2 Prioritize semantic source completeness over endpoint count
+
+For each source, define the denominator before claiming coverage: authorities, programs, record classes, date windows, geographies, attachments, and update cycles. Track not-discovered, discovered, metadata-reviewed, rights-blocked, authorized-for-query, captured, reconciled, partial, stale, inaccessible, and publishable states independently. Do not collapse source availability into one percentage.
+
+### 10.3 Use quality-specific tests for environmental data
+
+- Time-series: UTC/local timezone, DST, temporal precision, interval, sample time, QC/approval status, units, parameter codes, qualifiers, censored values, method, and missingness.
+- Hydrology: network version, flow direction, catchment mapping, basin area, snapping method/distance, diversions, and downstream connectivity.
+- Flood/elevation: effective map date, LOMC, terrain source/date, vertical datum, vertical accuracy, resolution, and depth/velocity/extent model provenance.
+- Wetlands/habitat: classification system, map vintage, source imagery, positional accuracy, survey/field basis, and non-jurisdictional status.
+- Permits/BMAP: issuing authority, native case ID, legal instrument/program, lifecycle event, effective date, compliance status, and direct source citation.
+
+### 10.4 Avoid a new component unless a concrete test justifies it
+
+The current Python/TypeScript, PostGIS, DuckDB Spatial, GDAL, QGIS, and Cloudflare-oriented direction already supports most proposed workflows. Prefer:
+- existing PostGIS and DuckDB Spatial for spatial joins, evidence-linked analytical queries, and QA;
+- STAC clients for imagery catalog access;
+- GeoParquet/COG for portable analytical artifacts;
+- OGC-compatible metadata/API boundaries where a consumer needs them;
+- local document processing only for source classes whose rights explicitly permit processing.
+
+Do not add a hosted vector database, workflow SaaS, document SaaS, paid LLM API, or new persistent infrastructure merely because a paper or vendor demonstrates it. Benchmark against synthetic/rights-cleared fixtures and measure maintenance, memory/CPU, storage, and quality before selecting a new dependency.
+
+### 10.5 Priority re-ranking after the deeper review
+
+| Priority | Work item | Reason |
+| --- | --- | --- |
+| P0 | Inventory/migrate legacy USGS WaterServices and any v0 client to Water Data API v1 | Early-2027 decommission window; v1 field and time precision changes can corrupt timestamps if ignored. |
+| P0 | Test WQP 2.2 versus WQX 3.0 for recent USGS samples | The legacy profile omits USGS records added after 2024-03-11. |
+| P1 | Add WIN + legacy STORET, BMAP/TMDL and springs context to the water-quality evidence matrix | DEP has separate monitoring, restoration, and regulatory records; each has distinct semantics. |
+| P1 | Add FEMA NFHL, FDEM/USIEI elevation inventory, and lidar-vintage assessment | Supports flood context, but effective date, LOMC, terrain vintage, and vertical datum must be visible. |
+| P1 | Add NOAA Atlas 14 now and track Atlas 15 preliminary/publication separately | Atlas 14 remains current standard; Atlas 15 CONUS peer review and final publication have separate dates/status. |
+| P1 | Add WMD/DEP/USGS station and network observations using a typed observation model | Avoids generic record semantics and preserves source-native time/quality fields. |
+| P1 | Add FWC CLC v4 and DOH FLWMI only as reviewed context layers | CLC isn't a temporal comparison product; FLWMI is household infrastructure data at parcel granularity. |
+| P1 | Add SensorThings 2.0 as a standards mapping reference | Current OGC standard for sensor/observation interoperability, without requiring a new service now. |
+| P2 | Add NASA IMERG and NCEI Storm Events as complementary rainfall/history evidence | Useful where station coverage is sparse, with spatial/temporal resolution and reporting caveats. |
+| P2 | Map Source metadata to DCAT-US v3 and native ISO 19115-1/FGDC metadata references | Improves long-term catalog interoperability and lineage without replacing native metadata. |
+
+---
+
+This catalog remains a discovery and design input. All newly identified sources remain unapproved unless an exact source/version/operation has a reviewed decision in the machine-readable source-rights register. Nothing in this addendum enables live requests or data acquisition.
+
+
 ## Source review notes
 
 This document is a dated research index, not a completeness claim. Resource pages, APIs, terms, and data vintages change. Re-check the underlying source and its current metadata when onboarding or running a collection. The strongest sources in the document are official state, district, federal, standards-body, and publisher documentation; academic papers and open-source project documents are used for design/evaluation references, not as authority for source access rights.
