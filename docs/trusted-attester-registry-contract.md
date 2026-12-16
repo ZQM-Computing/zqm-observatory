@@ -44,7 +44,7 @@ Unknown fields, duplicate key IDs, unsafe key filenames, symlinks, malformed tim
 3. Reads every attestation by its history basename without following symlinks and checks its recorded SHA-256.
 4. Resolves the exact registered signer, issuer, attestation type, history scope and key-validity interval.
 5. Reads the manifest and every artifact by safe basename from the configured evidence directory; rejects symlinks/reparse points, path traversal, non-regular files and filename collisions.
-6. Copies the captured bytes into a private temporary snapshot and invokes the existing version-1 Ed25519 attestation and evidence-manifest verifier against that snapshot.
+6. Copies the captured bytes into a private temporary snapshot and invokes the existing version-1 Ed25519 attestation and evidence-manifest verifier against that snapshot. History is capped at 128 MiB, registry at 4 MiB, each attestation at 4 MiB, each manifest at 16 MiB, each evidence artifact at 512 MiB, artifact count at 32 per manifest, and total evidence bytes at 1 GiB.
 7. Returns the complete verified sequence and per-entry hashes for checkpoint binding. Any missing, malformed, untrusted or unverifiable entry blocks completion.
 
 The configured attestation/evidence directory must contain the history-referenced attestation files, each attestation's manifest, and the manifest's artifact files. All manifest artifact references are basenames. This explicit layout prevents arbitrary path traversal and keeps the verifier's filesystem boundary reviewable.
