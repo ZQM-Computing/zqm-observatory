@@ -519,13 +519,13 @@
       ]
     },
     {
-      "id": "sfwmd-dbHydro",
+      "id": "sfwmd-dbhydro",
       "authority_id": "sfwmd",
       "system": "SFWMD DBHYDRO / DBHYDRO Insights",
       "source_url": "https://www.sfwmd.gov/science-data/dbhydro",
       "source_family": "hydrologic_observations",
-      "source_catalog_id": "sfwmd-dbHydro",
-      "rights_register_source_id": "sfwmd-dbHydro",
+      "source_catalog_id": "sfwmd-dbhydro",
+      "rights_register_source_id": "sfwmd-dbhydro",
       "discovery_status": "official_source_documented",
       "interface_status": "public_portal",
       "technical_validation": "not_runtime_tested",
