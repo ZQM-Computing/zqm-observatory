@@ -145,6 +145,28 @@ class HistoryCheckpointTests(unittest.TestCase):
             )
         self.assertTrue(any("must be separate" in error for error in errors), errors)
 
+    def test_checkpoint_behind_verified_history_fails_closed(self):
+        second = self.root / "attestation-2.json"
+        second.write_text('{"synthetic":2}\\n', encoding="utf-8")
+        self.assertEqual(append_entry(self.history, second), [])
+        with patch("scripts.verify_history_checkpoint.verify_release_history", return_value=(
+            [],
+            {
+                "complete": True,
+                "sequence": 2,
+                "entry_sha256": load_entries(self.history)[0][-1]["entry_sha256"],
+                "entry_hashes": [entry["entry_sha256"] for entry in load_entries(self.history)[0]],
+                "trusted_signer_key_ids": ["ed25519-sha256:" + "a" * 64],
+            },
+        )):
+            errors = _verify_checkpoint(
+                self.history, self.checkpoint_path, self.public_path,
+                now=self.now, expected_history_id="test-history-01",
+                attestation_dir=self.root,
+                trust_registry_path=self.root / "trust-registry.json",
+            )
+        self.assertTrue(any("behind fully verified local history" in error for error in errors), errors)
+
     def test_modified_payload_fails_signature(self):
         envelope = json.loads(self.checkpoint_path.read_text(encoding="utf-8"))
         envelope["payload"]["issuer"] = "attacker"
