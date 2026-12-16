@@ -1044,10 +1044,10 @@ Official references:
 
 ### Inventory update
 
-The Florida evidence matrix now has 30 source rows, the source catalog 44 entries, the rights register 56 records and the authority registry 25 authorities. Both Pinellas sources remain `BLOCKED_PENDING_REVIEW`. Counts describe documented source discovery, not completeness or operational authorization.
+The Florida evidence matrix now has 31 source rows, the source catalog 45 entries, the rights register 57 records and the authority registry 25 authorities. Both Pinellas sources remain `BLOCKED_PENDING_REVIEW`. Counts describe documented source discovery, not completeness or operational authorization.
 
 
-### DEP district-office boundaries: effective-dated administrative geography
+## 22. DEP district-office boundaries: effective-dated administrative geography
 
 DEP's current district page states that district-office boundaries changed effective **November 1, 2026**. Its current county assignment table places **Pinellas County in the Southwest District** and **Volusia County in the Central District**. The six district offices perform permit review, facility inspections, environmental-damage response, compliance assistance and enforcement.
 
