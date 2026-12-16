@@ -255,3 +255,36 @@ NOAA's official service overview identifies three distinct CO-OPS interfaces:
 These must remain separate source IDs, rights records and connector adapters. The Derived Product API is not an alternate route to raw observations: preserve the derived/statistical/modelled semantics, event and station identifiers, datum, units, trend type, flood threshold and scenario metadata. NOAA's general service page describes interval-based request limits but this review did not establish a DPAPI-specific quota. The Observatory's internal throttle is not an NOAA quota.
 
 The CO-OPS GIS Data Portal is another separately documented distribution surface; its service/layer inventory, source lineage and reuse rights remain unreviewed. No live API calls or GIS downloads were performed.
+
+## 16. NOAA CO-OPS GIS and model-resource connector boundaries
+
+The [official CO-OPS GIS Portal](https://tidesandcurrents.noaa.gov/gis-data-portal/) is not one interchangeable source. PR #118 registers separate source IDs and rights records for:
+
+1. Stations FeatureServer (10 station layers).
+2. Products FeatureServer (8 datum/benchmark/trend/extreme/prediction layers).
+3. OFS model-coverage FeatureServer (coverage polygons only).
+4. Five hosted high-tide-flooding ArcGIS layers.
+5. ERMA latest-water-level WMS.
+6. PORTS station/facility geospatial datasets.
+7. NWLON coverage/gaps shapefiles.
+8. CO-OPS tidal-zoning shapefile.
+9. OFS THREDDS/OPeNDAP model-data landing service.
+
+### Adapter semantics
+
+- **Station FeatureServer:** locations and station classes are not observations or proof of sensor uptime. Preserve layer IDs 0–9 and station-native IDs.
+- **Products FeatureServer:** derived products and station locations are not raw time-series measurements. Preserve datum/benchmark, trend, extreme, constituent and prediction types.
+- **OFS coverage:** coverage geometry is not a forecast. Forecast data are a separate NetCDF/OPeNDAP resource with model, issue-cycle and valid-time semantics.
+- **High-tide-flooding hosted layers:** keep annual observations, outlooks, monthly/daily likelihood and projections as distinct product classes. Record the individual ArcGIS item ID and item-level metadata. Scenario projections are not parcel determinations.
+- **ERMA WMS:** map layer refresh is 15 minutes, although the underlying observations are delivered every six minutes. Never advertise WMS refresh as six-minute data.
+- **PORTS:** station/facility locations do not substitute for PORTS observations. Portal counts are dated snapshots.
+- **NWLON coverage/gaps:** the listed shapefile vintage is June 2023; freshness is a material limitation.
+- **Tidal zoning:** discrete zones are constructed relative to tidal datum using time/range correctors. They are not property boundaries or parcel flood zones.
+
+### Service quality and request controls
+
+The linked Stations, Products and OFS ArcGIS service metadata explicitly says the raw GIS service data are preliminary and have not undergone NOS QA/QC. They are not time-enabled. The Stations and Products services report weekday updates around 15:00 UTC and \`MaxRecordCount=2000\`; the OFS coverage service reports daily updates. Products service value \`-99999.99\` denotes missing/null and must be normalized only with a retained raw value and explicit sentinel mapping. Preserve NOAA/NOS/CO-OPS attribution.
+
+Use metadata-only discovery first. No feature requests, WMS GetCapabilities, hosted item query, shapefile download or THREDDS/OPeNDAP retrieval is authorized by source discovery. If separately approved, enforce concurrency 1, bounded pagination, response-size caps, cache validators, Retry-After, freshness checks and a stop condition for errors/latency. The 10-second Observatory interval is an internal conservative default, not an NOAA-published quota.
+
+NOAA's portal states government-server content is public domain unless specifically annotated, prohibits modifying content and presenting it as official government material, and disclaims warranties. Record these terms as evidence; do not infer permission for every operation or ignore third-party item annotations. All nine NOAA GIS/model records remain \`BLOCKED_PENDING_REVIEW\`.
