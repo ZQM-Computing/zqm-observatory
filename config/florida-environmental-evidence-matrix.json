@@ -1481,7 +1481,7 @@
       "source_catalog_id": "broward-enviros-public-search",
       "rights_register_source_id": "broward-enviros-public-search",
       "discovery_status": "official_source_documented",
-      "interface_status": "public_search_portal",
+      "interface_status": "public_portal",
       "technical_validation": "metadata_reviewed",
       "record_classes": [
         "Environmental permits and licenses (activity-specific search categories)",
