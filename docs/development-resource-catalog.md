@@ -831,12 +831,12 @@ DEP's [OpenData/WMS MapServer](https://ags.dep.state.fl.us/arcgis/rest/services/
 | P1 | Review DEP WMS well-related layers | Private household well points excluded by default; agency monitoring networks reviewed separately. |
 | P1 | Verify rehearing and Supreme Court proceedings from primary dockets | Court orders and docket events retained with filing dates and exact procedural status. |
 
-
 ## 13. Florida Environmental Evidence Matrix — initial source coverage baseline
 
 The machine-readable [Florida Environmental Evidence Matrix](../config/florida-environmental-evidence-matrix.json) converts the source research into 11 explicit source-system records across DEP, SJRWMD, NWFWMD, SRWMD, SWFWMD, and SFWMD. It records authority, source family, native identifiers and CRS status, record classes, lifecycle semantics, known exclusions, privacy flags, provenance requirements, rights-register linkage, QA state, and next validation.
 
 The matrix intentionally distinguishes:
+
 - DEP ERP OpenData MapServer from the FWPP DEP feature layer and Map Direct/PA discovery;
 - district regulatory permitting systems from district hydrologic observation portals;
 - official documented services from candidate endpoints that have not been runtime validated;
