@@ -918,3 +918,10 @@ A second SFWMD ERP service, [RegulationFloridaPermitsERP](https://geoweb.sfwmd.g
 ### Access and rights boundary
 
 All endpoint verification was limited to official service-root and child-layer metadata. Pagination support and MaxRecordCount values are advertised capabilities, not evidence that a production collection process has been tested or authorized. Applicant names, owners, addresses, permit IDs, staff/reviewer identifiers, project descriptions, and document links require source-specific privacy and rights review. No collection, transformation, publication, or redistribution is authorized by these findings. The new SWFWMD combined service has its own blocked rights record; the four district matrix rows remain blocked as well.
+
+
+## 17. SFWMD ERP portal source registered — 2026-12-15
+
+The separate SFWMD [RegulationFloridaPermitsERP MapServer](https://geoweb.sfwmd.gov/agsext1/rest/services/RegulationApplicationPermitsApp/RegulationFloridaPermitsERP/MapServer) is now represented independently in the authority source catalog, rights register, and Florida environmental evidence matrix. It exposes a group layer with Pending and Currently Permitted polygon feature layers (IDs 1 and 2), EPSG:3857, MaxRecordCount 2,000, and advertised pagination. Its service description states that source data refresh daily beginning at 18:30. The child fields include application/permit number, project name, permittee, issue date, status, rule type and document link. Refresh completion/timezone, geometry lineage, historical coverage and overlap with other WMD services remain unverified. The rights record is blocked pending review.
+
+The current evidence inventory now contains 26 Florida environmental matrix rows, 40 catalog sources, 52 rights records and 22 authority records. These are inventory counts, not completeness claims. Every matrix row remains blocked for source operations until the linked rights review approves the specific operation.
