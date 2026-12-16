@@ -206,3 +206,12 @@ The USGS overview directs Python package users to the modern \`waterdata\` modul
 - Public append-only submission is irreversible. Do not submit raw Observatory data, case references, private repo names or sensitive source identifiers. Digest-only is not automatically private; equality and timing correlation remain possible.
 - TUF can protect software and connector update metadata with threshold roles, versioning and expiry, but it does not replace the Observatory evidence graph or source-rights system.
 - Keep the external log integration optional and separate from source connectors. A log outage or verification failure must not cause a silent downgrade to local-only release trust.
+
+
+## 13. NOAA CO-OPS connector-specific semantics
+
+Before implementation, the adapter must treat the CO-OPS request tuple as a typed key: station, product, begin/end or range, datum (mandatory for water-level products except Air Gap), units, timezone, interval, bin and format. Store this exact tuple with each response hash.
+
+Respect product-specific request windows (1-minute: 4 days; 6-minute: 1 month; hourly/high-low: 1 year; daily means/max/min: 10 years; monthly means: 200 years). Current predictions and current bins have additional constraints. Use conservative request spacing; NOAA recommends sleeping between calls and may throttle heavy customers. Observatory's 10-second minimum interval is an internal default, not an asserted NOAA limit.
+
+Do not combine preliminary and verified observations, observations and predictions, or observations and OFS model guidance into one undifferentiated series. Preserve datum, units, timezone semantics, verification status, station deployment/bins, and revision/correction context. No live station or observation query is authorized by this discovery record.
