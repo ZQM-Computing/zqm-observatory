@@ -1045,3 +1045,16 @@ Official references:
 ### Inventory update
 
 The Florida evidence matrix now has 30 source rows, the source catalog 44 entries, the rights register 56 records and the authority registry 25 authorities. Both Pinellas sources remain `BLOCKED_PENDING_REVIEW`. Counts describe documented source discovery, not completeness or operational authorization.
+
+
+### DEP district-office boundaries: effective-dated administrative geography
+
+DEP's current district page states that district-office boundaries changed effective **November 1, 2026**. Its current county assignment table places **Pinellas County in the Southwest District** and **Volusia County in the Central District**. The six district offices perform permit review, facility inspections, environmental-damage response, compliance assistance and enforcement.
+
+This source is now registered separately as an administrative jurisdiction reference. Its map/page does not itself establish WMD jurisdiction, local delegated ERP boundaries, or which agency processes every ERP application. DEP's separate ERP operating agreements allocate activity classes between DEP and WMDs; the page says DEP generally reviews listed special categories and WMDs review other ERP applications. Routing therefore needs effective-dated DEP district assignment plus activity type, WMD geography, delegated-local scope and retained jurisdiction.
+
+No downloadable district geometry, API, historical boundary series or machine-readable stable district IDs were established in this review. Do not digitize the embedded map as authoritative legal geometry without source and rights review.
+
+Official references:
+- [DEP District Offices and current county assignments](https://floridadep.gov/comm/comm/content/districts)
+- [DEP ERP coordination and operating agreements](https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/environmental-resource-permitting)
