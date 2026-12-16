@@ -2990,6 +2990,259 @@
         "For WQP, reconcile contributing organization, source database, native Site ID and WQP MonitoringLocationIdentifier; review rights per provider/dataset.",
         "For RTFI/NIMS, complete sensitive-infrastructure and imagery privacy review before any data retrieval or public display."
       ]
+    },
+    {
+      "id": "fdep-mapdirect-boundaries-mapserver",
+      "authority_id": "fdep",
+      "system": "FDEP MapDirect Boundaries ArcGIS MapServer",
+      "source_url": "https://ca.dep.state.fl.us/arcgis/rest/services/Map_Direct/Boundaries/MapServer",
+      "source_family": "administrative_and_cadastral_boundaries",
+      "source_catalog_id": "fdep-mapdirect-boundaries-mapserver",
+      "rights_register_source_id": "fdep-mapdirect-boundaries-mapserver",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_arcgis_mapserver",
+      "technical_validation": "metadata_reviewed",
+      "record_classes": [
+        "TIGER 2020 Counties",
+        "TIGER 2010 Places",
+        "Zip Code Areas",
+        "PLSS 2006",
+        "Water Management Districts",
+        "Florida legislative districts",
+        "Cadastral 2023 Property Appraiser Parcels - Public View",
+        "Aerial imagery flight-date grids 2004-2015"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "Florida statewide service; individual layer extents, authority and upstream source vary.",
+      "date_coverage": "Mixed layer vintages; no uniform period. Record layer-specific source vintage before use.",
+      "update_cadence": "Not established uniformly; service content may change without notice. Measure per child layer/provider.",
+      "native_identifiers": [
+        "MapServer service ID",
+        "Child layer ID",
+        "Underlying ArcGIS Online item ID where present",
+        "Provider-native feature ID"
+      ],
+      "native_crs": "Service WKID 102967/latestWkid 6439; inspect each child layer sourceSpatialReference and preserve original CRS separately.",
+      "interface_constraints": [
+        "Official ArcGIS MapServer lists boundary, cadastral and flight-date layer groups. Service metadata declares WKID 102967/latestWkid 6439 and MaxRecordCount 1000.",
+        "The parcel layer is explicitly titled Cadastral 2023 Property Appraiser Parcels - Public View; it is a dated public-view parcel dataset, not a current survey/legal boundary or guaranteed parcel register.",
+        "TIGER county layer vintage is 2020; places layer is 2010; PLSS layer is 2006; flight-date layers are mostly 2004-2015. Preserve layer-level vintages and do not imply currentness.",
+        "MapDirect documentation says source links may resolve to external agencies and separate ArcGIS Online item pages. Resolve original provider and metadata for each layer before any integration.",
+        "Service description says content may change without notice. No layer query, parcel download or feature retrieval performed."
+      ],
+      "known_exclusions": [
+        "MapDirect is a discovery/aggregation layer; child layer labels and service copyright text do not establish original provider, rights or data currency.",
+        "Cadastral 2023 public-view parcels and TIGER/PLSS/aerial-flight layers have distinct vintages and are not current legal survey boundaries."
+      ],
+      "privacy_flags": [
+        "Parcel/administrative boundaries are dated reference data, not survey/legal boundaries."
+      ],
+      "lineage_requirements": [
+        "Preserve MapDirect service URL, child layer ID, upstream provider URL, ArcGIS item ID, layer name alias, source vintage, native CRS, copyright/attribution, query parameters and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Dedicated rights record remains BLOCKED_PENDING_REVIEW; no collection, transformation, display or redistribution authorized.",
+      "qa_status": "Official MapServer root metadata and layer listings reviewed; no feature query or data retrieval.",
+      "next_validation": [
+        "Resolve upstream source links for each child layer and register the original provider endpoint where available.",
+        "Inspect layer-level fields, CRS, MaxRecordCount, pagination, date/vintage, update cadence and metadata.",
+        "Exclude layers marked removed and preserve their removal status as catalog metadata.",
+        "Assess source-specific rights, protected-person exemptions, ecological sensitivity and third-party provider licenses before any data retrieval.",
+        "Only after approval, perform bounded metadata/feature tests with count reconciliation and source stop conditions."
+      ]
+    },
+    {
+      "id": "fdep-mapdirect-environment-mapserver",
+      "authority_id": "fdep",
+      "system": "FDEP MapDirect Environment ArcGIS MapServer",
+      "source_url": "https://ca.dep.state.fl.us/arcgis/rest/services/Map_Direct/Environment/MapServer",
+      "source_family": "environmental_sites_erp_and_state_land_context",
+      "source_catalog_id": "fdep-mapdirect-environment-mapserver",
+      "rights_register_source_id": "fdep-mapdirect-environment-mapserver",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_arcgis_mapserver",
+      "technical_validation": "metadata_reviewed",
+      "record_classes": [
+        "DEP Cleanup Sites - Contamination Locator Map",
+        "Storage Tank Contamination Monitoring (STCM)",
+        "Existing ERP Permits",
+        "Existing ERP Permits Rip Rap",
+        "Existing ERP Permits NGP",
+        "State Land Records",
+        "State-owned facilities/lands",
+        "NHD SP feature groups",
+        "CLEAR Florida Conservation Lands",
+        "ICR Sites Verify",
+        "Crediting Locations",
+        "RPDP Nearby Projects"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "Florida statewide service; individual layer extents, authority and upstream source vary.",
+      "date_coverage": "Mixed layer vintages; no uniform period. Record layer-specific source vintage before use.",
+      "update_cadence": "Not established uniformly; service content may change without notice. Measure per child layer/provider.",
+      "native_identifiers": [
+        "MapServer service ID",
+        "Child layer ID",
+        "Underlying ArcGIS Online item ID where present",
+        "Provider-native feature ID"
+      ],
+      "native_crs": "Service WKID 102967/latestWkid 6439; inspect each child layer sourceSpatialReference and preserve original CRS separately.",
+      "interface_constraints": [
+        "Official ArcGIS MapServer includes DEP cleanup/STCM, existing ERP permit, state lands, NHD, conservation and program-support layers. Service declares WKID 102967/latestWkid 6439 and MaxRecordCount 1000.",
+        "The MapDirect layer catalog includes multiple record classes: cleanup sites, storage-tank monitoring, ERP permit mapping, state land, hydrography, conservation lands and project locations. Do not flatten them into one permit dataset.",
+        "Some child-layer metadata exposes site names, address/ZIP/city, status and location fields; screen protected-person and business-sensitive data before any use.",
+        "MapDirect documentation states layer detail pages link to underlying ArcGIS REST endpoints and ArcGIS Online items; many layers originate from other agencies. Provider, item ID and source vintage must be resolved layer-by-layer.",
+        "Service description says content may change without notice. No layer query, permit/cleanup-site retrieval or feature download performed."
+      ],
+      "known_exclusions": [
+        "MapDirect is a discovery/aggregation layer; child layer labels and service copyright text do not establish original provider, rights or data currency."
+      ],
+      "privacy_flags": [
+        "Some child layers expose address/site/status fields; protected-person screening and data minimization required."
+      ],
+      "lineage_requirements": [
+        "Preserve MapDirect service URL, child layer ID, upstream provider URL, ArcGIS item ID, layer name alias, source vintage, native CRS, copyright/attribution, query parameters and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Dedicated rights record remains BLOCKED_PENDING_REVIEW; no collection, transformation, display or redistribution authorized.",
+      "qa_status": "Official MapServer root metadata and layer listings reviewed; no feature query or data retrieval.",
+      "next_validation": [
+        "Resolve upstream source links for each child layer and register the original provider endpoint where available.",
+        "Inspect layer-level fields, CRS, MaxRecordCount, pagination, date/vintage, update cadence and metadata.",
+        "Exclude layers marked removed and preserve their removal status as catalog metadata.",
+        "Assess source-specific rights, protected-person exemptions, ecological sensitivity and third-party provider licenses before any data retrieval.",
+        "Only after approval, perform bounded metadata/feature tests with count reconciliation and source stop conditions."
+      ]
+    },
+    {
+      "id": "fdep-mapdirect-essa-support-mapserver",
+      "authority_id": "fdep",
+      "system": "FDEP MapDirect ESSA Support ArcGIS MapServer",
+      "source_url": "https://ca.dep.state.fl.us/arcgis/rest/services/Map_Direct/ESSA_Support/MapServer",
+      "source_family": "environmental_species_habitat_exclusion_and_protected_area_context",
+      "source_catalog_id": "fdep-mapdirect-essa-support-mapserver",
+      "rights_register_source_id": "fdep-mapdirect-essa-support-mapserver",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_arcgis_mapserver",
+      "technical_validation": "metadata_reviewed",
+      "record_classes": [
+        "Critical habitat and range layers for mussels, sturgeon, piping plover, Acropora, beach mice, crocodile, panther, turtles, right whale",
+        "Smalltooth sawfish and sturgeon exclusion zones",
+        "Seagrass range and manatee protection zones",
+        "Federal channels and shipping fairways",
+        "Water management district boundaries"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "Florida statewide service; individual layer extents, authority and upstream source vary.",
+      "date_coverage": "Mixed layer vintages; no uniform period. Record layer-specific source vintage before use.",
+      "update_cadence": "Not established uniformly; service content may change without notice. Measure per child layer/provider.",
+      "native_identifiers": [
+        "MapServer service ID",
+        "Child layer ID",
+        "Underlying ArcGIS Online item ID where present",
+        "Provider-native feature ID"
+      ],
+      "native_crs": "Service WKID 102967/latestWkid 6439; inspect each child layer sourceSpatialReference and preserve original CRS separately.",
+      "interface_constraints": [
+        "Official ArcGIS MapServer lists species critical habitat, range, exclusion zones, seagrass, manatee protection zones, federal channels and shipping lanes.",
+        "Service metadata declares WKID 102967/latestWkid 6439 and MaxRecordCount 2000; copyright text FDEP. MapDirect source-layer links may identify upstream federal or other agency owners.",
+        "Sensitive ecological location and critical-habitat mosaic risks require review. Do not expose precise nesting/critical habitat locations or sensitive species sites at unrestricted detail without ecological/privacy review.",
+        "Some layers are explicitly marked removed (e.g. older sawfish and federal navigation channel layers); do not ingest removed layers as current.",
+        "No layer query or data retrieval performed."
+      ],
+      "known_exclusions": [
+        "MapDirect is a discovery/aggregation layer; child layer labels and service copyright text do not establish original provider, rights or data currency."
+      ],
+      "privacy_flags": [
+        "Sensitive ecological and critical habitat layer detail requires review; no unrestricted precision publication."
+      ],
+      "lineage_requirements": [
+        "Preserve MapDirect service URL, child layer ID, upstream provider URL, ArcGIS item ID, layer name alias, source vintage, native CRS, copyright/attribution, query parameters and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Dedicated rights record remains BLOCKED_PENDING_REVIEW; no collection, transformation, display or redistribution authorized.",
+      "qa_status": "Official MapServer root metadata and layer listings reviewed; no feature query or data retrieval.",
+      "next_validation": [
+        "Resolve upstream source links for each child layer and register the original provider endpoint where available.",
+        "Inspect layer-level fields, CRS, MaxRecordCount, pagination, date/vintage, update cadence and metadata.",
+        "Exclude layers marked removed and preserve their removal status as catalog metadata.",
+        "Assess source-specific rights, protected-person exemptions, ecological sensitivity and third-party provider licenses before any data retrieval.",
+        "Only after approval, perform bounded metadata/feature tests with count reconciliation and source stop conditions."
+      ]
+    },
+    {
+      "id": "fdep-mapdirect-program-support-mapserver",
+      "authority_id": "fdep",
+      "system": "FDEP MapDirect Program Support ArcGIS MapServer",
+      "source_url": "https://ca.dep.state.fl.us/arcgis/rest/services/Map_Direct/Program_Support/MapServer",
+      "source_family": "state_environmental_program_and_water_resource_context",
+      "source_catalog_id": "fdep-mapdirect-program-support-mapserver",
+      "rights_register_source_id": "fdep-mapdirect-program-support-mapserver",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_arcgis_mapserver",
+      "technical_validation": "metadata_reviewed",
+      "record_classes": [
+        "Florida SSURGO",
+        "Areas of Critical State Concern",
+        "National Wetlands Inventory",
+        "Florida Port Facilities",
+        "CERP Project Boundaries",
+        "Ecoregions",
+        "Potential Natural Areas",
+        "Woodstork/Eagle nesting buffer layers",
+        "ERP Conservation Easements points/areas",
+        "Managed Entities",
+        "Wastewater facilities and beach sampling locations",
+        "Retained Waters and Historic Commerce Waters",
+        "NOAA MHHW and composite shoreline",
+        "Federal project points/areas"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "Florida statewide service; individual layer extents, authority and upstream source vary.",
+      "date_coverage": "Mixed layer vintages; no uniform period. Record layer-specific source vintage before use.",
+      "update_cadence": "Not established uniformly; service content may change without notice. Measure per child layer/provider.",
+      "native_identifiers": [
+        "MapServer service ID",
+        "Child layer ID",
+        "Underlying ArcGIS Online item ID where present",
+        "Provider-native feature ID"
+      ],
+      "native_crs": "Service WKID 102967/latestWkid 6439; inspect each child layer sourceSpatialReference and preserve original CRS separately.",
+      "interface_constraints": [
+        "Official ArcGIS MapServer groups general, program and pending layers; service declares WKID 102967/latestWkid 6439 and MaxRecordCount 4000.",
+        "The layer list includes older items explicitly marked removed: FEMA DFIRM/Q3 layers removed 2018, NEEPP watersheds removed 2019, EPA permitted dams removed 2019, and other legacy entries. Do not treat removed layer names as active data.",
+        "Current listed items include NWI wetlands, SSURGO, CERP, retained waters, ERP conservation easements, wastewater and beach sampling facilities, port facilities, NOAA MHHW and shoreline products. Many have external agency origins and require item-level provenance.",
+        "Service copyright text FDEP does not establish ownership or redistribution rights for every embedded external layer. MapDirect guide directs users to each layer's source links.",
+        "Potential nesting-buffer and ecological layers require sensitivity review; service description says content may change without notice. No layer query or data retrieval performed."
+      ],
+      "known_exclusions": [
+        "MapDirect is a discovery/aggregation layer; child layer labels and service copyright text do not establish original provider, rights or data currency.",
+        "Several listed FEMA, NEEPP and EPA layers are explicitly marked removed; do not ingest them as active layers."
+      ],
+      "privacy_flags": [
+        "Nesting buffers, critical areas and infrastructure features require sensitivity review."
+      ],
+      "lineage_requirements": [
+        "Preserve MapDirect service URL, child layer ID, upstream provider URL, ArcGIS item ID, layer name alias, source vintage, native CRS, copyright/attribution, query parameters and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Dedicated rights record remains BLOCKED_PENDING_REVIEW; no collection, transformation, display or redistribution authorized.",
+      "qa_status": "Official MapServer root metadata and layer listings reviewed; no feature query or data retrieval.",
+      "next_validation": [
+        "Resolve upstream source links for each child layer and register the original provider endpoint where available.",
+        "Inspect layer-level fields, CRS, MaxRecordCount, pagination, date/vintage, update cadence and metadata.",
+        "Exclude layers marked removed and preserve their removal status as catalog metadata.",
+        "Assess source-specific rights, protected-person exemptions, ecological sensitivity and third-party provider licenses before any data retrieval.",
+        "Only after approval, perform bounded metadata/feature tests with count reconciliation and source stop conditions."
+      ]
     }
   ]
 }
