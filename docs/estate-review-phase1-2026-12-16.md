@@ -16,18 +16,18 @@ The repository and PR counts are confirmed. The recursive README census, all-rep
 
 GitHub branch-list API results for these ten repositories:
 
-| Repository | Branches | main protected flag |
+|Repository|Branches|main protected flag|
 |---|---:|---|
-| ZQM-Computing/zqm-observatory | 65 | false |
-| ZQM-Computing/zqm-multiagent | 4 | false |
-| ZQM-Computing/zqm-intel | 7 | false |
-| ZQM-Computing/zqm-chief-of-staff | 20 | false |
-| ZQM-Computing/zqm-chief-of-operations | 14 | false |
-| ZQM-Computing/zqm-chief-of-information | 11 | false |
-| ZQM-Computing/zqm-labs | 21 | false |
-| ZQM-Labs/zqmlabs-site | 13 | true |
-| ZQM-Labs/quest-player | 8 | true |
-| ZQM-Labs/quest-packs | 7 | true |
+|ZQM-Computing/zqm-observatory|65|false|
+|ZQM-Computing/zqm-multiagent|4|false|
+|ZQM-Computing/zqm-intel|7|false|
+|ZQM-Computing/zqm-chief-of-staff|20|false|
+|ZQM-Computing/zqm-chief-of-operations|14|false|
+|ZQM-Computing/zqm-chief-of-information|11|false|
+|ZQM-Computing/zqm-labs|21|false|
+|ZQM-Labs/zqmlabs-site|13|true|
+|ZQM-Labs/quest-player|8|true|
+|ZQM-Labs/quest-packs|7|true|
 
 The branch API's protected flag is not the same as a full inspection of every branch rule. For public Observatory, the repository rulesets endpoint returned an empty list. Detailed branch-protection reads were denied to the connected integration. Ruleset reads for private repositories returned GitHub's plan/feature restriction. The false protected flags on the seven critical repositories are a material governance concern; the effective organization-level controls remain unverified.
 
@@ -69,7 +69,7 @@ Branch-to-PR reconciliation is complete only for the ten repositories above. Man
 Read-only Cloudflare inventory returned one active zone, zqmlabs.com, and 22 Pages projects.
 
 - The canonical zqmlabs-site Pages project builds from ZQM-Computing/zqm-labs/zqmlabs-site. Production deployments are intentionally disabled. The latest main push was skipped for that reason.
-- The last successful canonical production deployment observed was ad hoc and marked commit_dirty=true, with commit hash b4ab44328c78bac8c6996f3b083447f36b5de4a0. That is not clean, reproducible source provenance. www.zqmlabs.com remains pending validation; zqmlabs.com is active.
+- The last successful canonical production deployment observed was ad hoc and marked commit_dirty=true, with commit hash b4ab44328c78bac8c6996f3b083447f36b5de4a0. That is not clean, reproducible source provenance. [www.zqmlabs.com](https://www.zqmlabs.com) remains pending validation; zqmlabs.com is active.
 - Five Pages projects had no Git source metadata in the returned project configuration: docs, mischief-portal, leaders, software and zoo. Mischief Portal has owner-only Access applications. The docs, leaders, software and zoo hostnames were not present in the Access application inventory and require explicit public/private classification.
 - Seven tunnels: zqm-node3-api and zqm-fulfillment healthy; geonode-tunnel, zqm-n8n and zqmlabs-local down; zqm-internal and zqm-services inactive.
 - D1 database zqm-waitlist has zero tables. No Workers KV namespaces were returned. R2 is not enabled. Therefore waitlist persistence and object-storage assumptions are not established.
@@ -108,10 +108,10 @@ Controlling sequence remains:
 
 No repository default branch, branch protection, credential, deployment, DNS record, payment link, webhook, database, or public data was changed during this review.
 
-
 ## 8. Complete branch census and root README pass
 
 A fresh branch-list API pass covered all 179 repositories. It returned **759 branches**. Across each repository's default branch (main, or master where applicable), GitHub's branch API returned:
+
 - **24 protected=true**
 - **155 protected=false**
 
@@ -143,6 +143,7 @@ That is **49 open PRs** in repositories whose documentation says archived but wh
 ### Unassociated critical branches
 
 The branch inventory identifies substantial unassociated work, especially in core repositories:
+
 - Observatory: 66 branches, 15 open PRs, 50 non-default branches not referenced by an open PR.
 - Chief of Staff: 20 branches, 1 open PR, 18 non-default branches without an open-PR association.
 - Chief of Operations: 14 branches, 1 open PR, 12 unassociated non-default branches.
@@ -151,6 +152,7 @@ The branch inventory identifies substantial unassociated work, especially in cor
 - Canonical site: 13 branches, 9 open PRs, 3 unassociated non-default branches.
 
 Some unassociated branches are stale or superseded; others contain potentially important work. Examples:
+
 - The publisher's feat/stripe-fulfillment-integration branch is 12 commits ahead and 802 behind current main. fix/fulfillment-route-contract-and-audit-coverage is 1 ahead and 794 behind and includes temporary .tmp-wf and .wrangler/cache files. fix/production-deploy-pins-and-release-gate is 1 ahead and 880 behind. Do not merge these stale branches.
 - fix/site-content-parity-2026-12-04 is 1 ahead and 24 behind; its parity checker is already present on main, so the remaining branch work appears superseded/documentary.
 - Mischief Portal's unassociated fix-sales-banner-paused branch is 3 ahead and 11 behind. It contains hard-coded paused-sales copy and a zero sales-to-date value, but current Stripe state shows four active links and one completed $0 session. This branch is not authoritative live sales state.
@@ -160,6 +162,7 @@ Some unassociated branches are stale or superseded; others contain potentially i
 ## 9. Observatory branch and data-rights review
 
 The current main branch has a conservative source-rights register and validator. A separate unassociated branch chain culminates in feat/florida-authority-registry-regulatory-model-2026-12-15:
+
 - Head c3220117e05ec93597534f6d949df704a749292f is 212 commits ahead and 16 behind current main.
 - It is 32 commits ahead of feat/source-rights-provenance-contract-2026-12-15 and contains a broader authority-registry/regulatory-model implementation.
 - Its source-rights register contains 31 candidate sources: 30 BLOCKED_PENDING_REVIEW and 1 REJECTED. No source has a terms URL or retained terms evidence; all six use permissions remain null.
@@ -167,6 +170,7 @@ The current main branch has a conservative source-rights register and validator.
 - Its only observed check on the exact head is product-structure success; CodeRabbit was skipped. No full test/security/release validation or independent human review was established.
 
 **Public-branch data exposure:** the following six publicly accessible Observatory branches contain the same real SJRWMD application-form fixture blob (SHA 628408e4153acd48df06bcffbd51cec476457dfd):
+
 - developing/permit-intelligence
 - feat/source-rights-provenance-contract-2026-12-15
 - feat/resumable-florida-permit-collector-2026-12-15
@@ -185,6 +189,7 @@ The separate feat/private-permit-intelligence-read-api branch is 40 commits ahea
 The current main branch contains a substantial fulfillment-service implementation, not merely a cookbook example. Its current main commit's CI run (2026-12-15) passed build, tests, fulfillment audit, dependency audit, Gitleaks, docs, links and syntax checks. The deployment job was skipped because production deployment is disabled. This is source-level evidence, not current origin acceptance.
 
 Fresh read-only Stripe checks show:
+
 - Five live Payment Links: four active, one inactive.
 - Active links are $49 Family Night, $199 Community License, $349 Office Team and $499 Office Event.
 - The active links carry an inactive_message saying purchases are paused, but their Stripe active flag is true. That message does not deactivate the links.
@@ -193,7 +198,7 @@ Fresh read-only Stripe checks show:
 - 145 Checkout Sessions: 144 expired/unpaid and one complete/paid at $0. No positive-value completed session was observed.
 - The one $0 event referenced in the historical runbook has aged out of Stripe's event-retention window; its current delivery/fulfillment outcome cannot be retrieved from that event record.
 
-The Cloudflare zqm-fulfillment tunnel is currently healthy and ingress points to http://127.0.0.1:18082. That proves the tunnel connector/configuration, not that the local fulfillment process is running, enabled, current, or able to send customer email. The current origin process state and production artifact realism remain unverified.
+The Cloudflare zqm-fulfillment tunnel is currently healthy and ingress points to `http://127.0.0.1:18082`. That proves the tunnel connector/configuration, not that the local fulfillment process is running, enabled, current, or able to send customer email. The current origin process state and production artifact realism remain unverified.
 
 The current public tiers/pricing pages advertise paid checkout as live. The unmerged draft [publisher PR #422](https://github.com/ZQM-Computing/zqm-labs/pull/422) adds a 2026-12-09 HOLD banner to the canonical Stripe runbook and tests, but its base is 18 commits behind main and its head is 3 commits ahead. It is not merged. Its HOLD is directionally correct; its statement that current link state is unknown has now been superseded by the fresh Stripe read showing four active links. Update the runbook's current-state block before merge.
 
