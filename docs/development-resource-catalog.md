@@ -925,3 +925,17 @@ All endpoint verification was limited to official service-root and child-layer m
 The separate SFWMD [RegulationFloridaPermitsERP MapServer](https://geoweb.sfwmd.gov/agsext1/rest/services/RegulationApplicationPermitsApp/RegulationFloridaPermitsERP/MapServer) is now represented independently in the authority source catalog, rights register, and Florida environmental evidence matrix. It exposes a group layer with Pending and Currently Permitted polygon feature layers (IDs 1 and 2), EPSG:3857, MaxRecordCount 2,000, and advertised pagination. Its service description states that source data refresh daily beginning at 18:30. The child fields include application/permit number, project name, permittee, issue date, status, rule type and document link. Refresh completion/timezone, geometry lineage, historical coverage and overlap with other WMD services remain unverified. The rights record is blocked pending review.
 
 The current evidence inventory now contains 26 Florida environmental matrix rows, 40 catalog sources, 52 rights records and 22 authority records. These are inventory counts, not completeness claims. Every matrix row remains blocked for source operations until the linked rights review approves the specific operation.
+
+
+## 18. SWFWMD layer-level semantic review
+
+Additional metadata inspection of SWFWMD's [RegulationLayers service](https://www25.swfwmd.state.fl.us/arcgis10/rest/services/Permits/RegulationLayers/MapServer) found important limitations beyond the root layer list:
+
+- **ERP Mitigation Areas (layer 2):** polygon coverage is explicitly an approximation, created by heads-up digitizing aerial imagery with construction plans. It excludes ERP-required conservation easements. Do not treat these polygons as legal conservation-easement boundaries or complete mitigation accounting.
+- **Well Construction Permits (layer 10):** point layer with permit/well identifiers, owner/contractor/license, well location address, coordinates, well depth/casing/static water level and update dates. Exact location and owner/contractor attributes require minimization and privacy review.
+- **Active Compliance (layer 11):** point layer with compliance number and type description. Its limited schema is not a complete enforcement case history and does not establish a violation or adjudicated outcome.
+- **Exemptions (layer 12):** polygon dataset can contain project activity areas, total land areas when project activity areas were unavailable, and exemptions. Polygon semantics vary by record; do not interpret every geometry as the same legal footprint.
+
+Additional inspection of the separate [Permits/Permits service layer inventory](https://www25.swfwmd.state.fl.us/arcgis10/rest/services/Permits/Permits/MapServer/layers) confirmed Well Construction Permits (point), Self Certification Permits (polygon), and Exemptions (polygon) among seven top-level categories. Self-certification attributes include applicant/permittee, address, application number and environmental screening flags (wetlands, flood zone, OFW, hydric soils, impaired waterbodies, WUP/WCP indicators). The root maximum is 1,000; child-layer maxima differ. This service is not interchangeable with RegulationLayers or OpenData/Regulatory.
+
+The matrix now records these distinctions and outstanding child-layer checks. No feature records were retrieved. All SWFWMD source-rights decisions remain blocked.
