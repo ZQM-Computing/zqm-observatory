@@ -65,6 +65,7 @@ def create_checkpoint(
         or not entry_hashes
         or history_summary.get("sequence") != len(entry_hashes)
         or history_summary.get("entry_sha256") != entry_hashes[-1]
+        or not isinstance(history_summary.get("trusted_signer_key_ids"), list)
     ):
         return ["complete trusted history verifier returned an inconsistent verified head"]
     try:
@@ -80,6 +81,8 @@ def create_checkpoint(
         serialization.PublicFormat.SubjectPublicKeyInfo,
     )
     fingerprint = hashlib.sha256(raw_public).hexdigest()
+    if "ed25519-sha256:" + fingerprint in history_summary["trusted_signer_key_ids"]:
+        return ["checkpoint signing key must be separate from all release-attestation signing keys"]
     timestamp = issued_at or datetime.now(timezone.utc)
     if timestamp.tzinfo is None or timestamp.utcoffset() is None:
         return ["issued_at must be timezone-aware"]
