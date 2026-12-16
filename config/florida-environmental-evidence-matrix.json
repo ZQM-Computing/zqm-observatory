@@ -1,0 +1,1532 @@
+{
+  "schema_version": 1,
+  "matrix_id": "florida-environmental-evidence",
+  "reviewed_on": "2026-12-15",
+  "status": "research_inventory_not_source_validation",
+  "scope": {
+    "geography": "Florida statewide; environmental and water-management proving ground",
+    "domains": [
+      "environmental_resource_permitting",
+      "water_quantity",
+      "water_quality",
+      "hydrology",
+      "wetlands",
+      "flooding",
+      "land_change"
+    ],
+    "completeness": "not_claimed",
+    "purpose": "Track authority, source systems, record classes, coverage, technical interface, lineage, rights, quality, and next validation."
+  },
+  "policy": {
+    "collection_authorized": false,
+    "publication_authorized": false,
+    "authenticated_automation_allowed": false,
+    "access_control_bypass_allowed": false,
+    "unlinked_identifier_enumeration_allowed": false,
+    "rights_register_is_authoritative": true,
+    "unknown_or_unregistered_rights_block_operations": true
+  },
+  "sources": [
+    {
+      "id": "fdep-erp-opendata-mapserver",
+      "authority_id": "fdep",
+      "system": "DEP OpenData ERP MapServer",
+      "source_url": "https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer",
+      "source_family": "regulatory_geospatial",
+      "source_catalog_id": "fdep-gis-open-data",
+      "rights_register_source_id": "fdep-open-data-erp-issued-permits-layer",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_service",
+      "technical_validation": "metadata_reviewed",
+      "record_classes": [
+        "0 SPGP: eligible ERP/Beaches projects; DEP and USACE status fields distinct",
+        "1 issued ERP 2007-present; excludes DE, EE, ME, FD-07",
+        "2 historic ERP; multipoint geometry; legacy applicant/site/phone/location attributes",
+        "3 PA ERP and Beaches and Coastal Systems program applications",
+        "4 ERP compliance/enforcement facilities subsetted from DEP COMET",
+        "5 regulatory conservation-easement event points; official description says use with ERP Conservation Easements (Areas) companion",
+        "6 ERP site inspection status: overdue, due within 14 days, pending later, completed within last six months",
+        "7 Broward County ERP delegation polygon; source description identifies exceptions and retained jurisdiction"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "Florida statewide; layer-specific extents and delegation boundaries apply.",
+      "date_coverage": "Source/layer-specific; not established as a uniform complete period.",
+      "update_cadence": "Not established uniformly; measure per source, layer, station, or parameter.",
+      "native_identifiers": [
+        "Native identifiers must be inventoried before integration."
+      ],
+      "native_crs": "MapServer service spatial reference WKID 102967 (latestWkid 6439); inspected child-layer sourceSpatialReference is WKID 3086 for layers 0, 1, and 3. Preserve service/output and layer source CRS separately; verify every child layer before transformation.",
+      "interface_constraints": [
+        "Metadata-only review of MapServer root and child layers 0, 1, and 3; no feature query or record retrieval performed.",
+        "Service and inspected child layers advertise maxRecordCount 1000 and advanced pagination support; actual object-ID paging and count reconciliation remain untested.",
+        "Root service lists eight child layers (IDs 0-7); child layer schemas and geometry differ.",
+        "Layer 0 SPGP is a subset for eligible projects; denied or ineligible SPGP work requires a separate USACE application. Keep DEP and Corps SPGP status fields separate.",
+        "Layer 1 current ERP service excludes DE, EE, ME, and FD-07; do not treat it as a complete PA or universal Florida permit register.",
+        "Layer 3 is limited to PA records for ERP and Beaches and Coastal Systems programs.",
+        "Supported query formats include JSON, GeoJSON, and PBF; no feature queries are authorized by this review.",
+        "Layer 2 fields include applicant name, agent, site name/address, phone, status date and coordinate components; multipoint geometry is not a surveyed boundary.",
+        "Layer 4 is a COMET subset; fields include facility/site identity, ownership type, address, waterbody/basin, appraisal, determination date, details and document/report links. It is not a complete COMET export.",
+        "Layer 5 is point coverage only and explicitly requires companion ERP Conservation Easements (Areas); the companion is not listed as a child layer in this service root.",
+        "Layer 6 is inspection workflow status, not a compliance violation or permit status. Categories include Overdue, Due, Pending, Completed; field schema includes processor user ID and site address.",
+        "Layer 7 description specifically discusses Broward County delegation and retained DEP/SFWMD areas; do not generalize it to all WMD delegation boundaries."
+      ],
+      "known_exclusions": [
+        "Issued ERP layer excludes DE, EE, ME, and FD-07.",
+        "SPGP includes eligible activities only; denied/ineligible activities require separate USACE application.",
+        "Historic layer uses multipoint geometry; do not interpret point or multipoint geometry as a legal project boundary.",
+        "Compliance, inspection, conservation-easement, and delegation layers are distinct record classes, not interchangeable permit lifecycle states.",
+        "Layer 4 is a subset of COMET and does not establish completeness of the underlying compliance/enforcement system.",
+        "Layer 5 point locations do not define conservation-easement legal boundaries; use the companion Areas layer where lawfully available.",
+        "Layer 6 due/overdue inspection scheduling status is not proof of noncompliance or a violation.",
+        "Layer 7 is a Broward County delegation representation compiled/published in 2016, not a statewide current delegation authority register."
+      ],
+      "privacy_flags": [
+        "Inspected child-layer schemas expose applicant/permittee names, site addresses, coordinate components, company fields, and document/report link fields in some layers.",
+        "Protected-person screening, data minimization, attachment rights, and public-display review are required before any use; metadata visibility does not authorize publication.",
+        "Layer 2 exposes phone and address fields; layer 4 exposes username, address, appraisal/details and report/document references; layer 6 exposes processor user ID and site address.",
+        "Layer 5 includes recorded-book/page and feature/event keys; treat as potentially identifying parcel/legal-record linkage data.",
+        "Layer 7 is an authority/jurisdiction boundary reference with 2016 compilation vintage; verify current operating agreement before legal routing."
+      ],
+      "lineage_requirements": [
+        "Preserve service URL, child layer ID, authority, native identifiers, source timestamps, retrieval method, query parameters, sourceSpatialReference, service/output spatial reference, provider, and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Linked source-rights record remains blocked pending operation-specific review.",
+      "qa_status": "Official root and all child-layer metadata reviewed (IDs 0–7). Layer 0–3, 4–7 record semantics, geometry, key fields, and exclusions documented. Metadata-only; no feature retrieval or attachments. Companion conservation-easement Areas layer not exposed as a child in this service.",
+      "next_validation": [
+        "Find and assess the official companion ERP Conservation Easements (Areas) layer and its separate rights record.",
+        "Inspect full metadata and CRS/sourceSpatialReference for each child layer, including whether layer 2 and 4–7 source CRS differ from service/output CRS.",
+        "Verify the current Broward operating agreement and retained-jurisdiction exceptions against the 2016 polygon description.",
+        "Keep inspection scheduling status separate from compliance/enforcement events and permit lifecycle.",
+        "Only after rights authorization, use approved bounded queries to test pagination, object-ID stability and count reconciliation."
+      ]
+    },
+    {
+      "id": "fdep-fwpp-feature-layer",
+      "authority_id": "fdep",
+      "system": "Florida Water Permitting Portal DEP ERP feature layer",
+      "source_url": "https://ca.dep.state.fl.us/arcgis/rest/services/External_Services/FDEP_ERP/MapServer",
+      "source_family": "regulatory_geospatial",
+      "source_catalog_id": "fdep-erp-permit-search",
+      "rights_register_source_id": "fdep-erp-permit-search",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_service",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "Pending DEP ERP",
+        "Currently permitted DEP ERP"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "Florida statewide DEP ERP records exposed through FWPP.",
+      "date_coverage": "DEP states the shared Water Permitting Portal data date back to 2007; excludes projects exempt from permitting requirements. This is portal coverage, not a complete ERP universe.",
+      "update_cadence": "Not established uniformly; measure per source, layer, station, or parameter.",
+      "native_identifiers": [
+        "Native identifiers must be inventoried before integration."
+      ],
+      "native_crs": "Preserve native CRS; verify per layer or dataset before transformation.",
+      "interface_constraints": [
+        "Metadata discovery is not runtime validation.",
+        "No unlinked identifier enumeration.",
+        "DEP's current permit-discovery guidance says FWPP includes WMD ERP and Consumptive Use/Water Use Permit searches; this DEP-specific feature service is a DEP ERP layer shared into FWPP, not all WMD permit content.",
+        "DEP guidance states FWPP data date back to 2007 and omit exempt projects; do not infer no activity from absence.",
+        "DEP's service layer is point geometry and lists application number, permit number, project name, permittee, issue date and document link if available.",
+        "The service description says FWPP is maintained by SJRWMD and DEP layer updates must be provided to SJRWMD; preserve producer (DEP) separately from portal operator (SJRWMD)."
+      ],
+      "known_exclusions": [
+        "Excludes DE, EE, ME, and FD-07.",
+        "Not a complete DEP PA export or universal Florida permit register.",
+        "FWPP portal history begins in 2007 according to DEP; older permit history and exempt projects are outside stated portal coverage.",
+        "DEP layer is not a statewide unified ERP dataset for all five WMDs, delegated local programs, or all permit classes."
+      ],
+      "privacy_flags": [
+        "Project, permittee, issue date and document link may be displayed; protected-person review required."
+      ],
+      "lineage_requirements": [
+        "Preserve source URL, authority, native IDs, source timestamps, retrieval method, query parameters, native CRS, provider, and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Linked source-rights record remains blocked pending operation-specific review.",
+      "qa_status": "Official DEP service root and currently permitted child metadata reviewed; point geometry, max record count 1,000, pagination advertised. DEP guidance documents portal's 2007 start and exempt-project omission. No feature queries performed.",
+      "next_validation": [
+        "Inspect pending child layer separately and compare field semantics with currently permitted layer.",
+        "Reconcile DEP-produced layer with the five WMD portal sources without duplicate counting.",
+        "Identify older/historic ERP and exempt-project sources separately; preserve source-native status and agency.",
+        "Verify source-specific refresh and update lag; no feature query until rights approval."
+      ]
+    },
+    {
+      "id": "fdep-mapdirect-pa",
+      "authority_id": "fdep",
+      "system": "DEP Map Direct / PA discovery",
+      "source_url": "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/finding-erp-permit-dep-internet",
+      "source_family": "regulatory_search",
+      "source_catalog_id": "fdep-erp-permit-search",
+      "rights_register_source_id": "fdep-mapdirect-pa-statewide-layer",
+      "discovery_status": "official_source_documented",
+      "interface_status": "public_portal",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "DEP PA applications",
+        "verified exemptions/self-certifications where exposed",
+        "ERP permit records"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "Statewide DEP programs; program and office boundaries apply.",
+      "date_coverage": "Source/layer/station/parameter-specific; no uniform complete period established.",
+      "update_cadence": "Not established uniformly; measure per source, layer, station, or parameter.",
+      "native_identifiers": [
+        "Native identifiers must be inventoried before integration."
+      ],
+      "native_crs": "Preserve native CRS; verify per layer or dataset before transformation.",
+      "interface_constraints": [
+        "Metadata discovery is not runtime validation.",
+        "No unlinked identifier enumeration.",
+        "DEP describes Map Direct as a more in-depth search of department-issued permits and verified exemptions/self-certifications; documents link onward to EDMS/Nexus. This is a distinct DEP search surface, not the shared FWPP layer.",
+        "DEP separately offers PA search for applications currently under DEP review; this is not the same as issued permit history."
+      ],
+      "known_exclusions": [
+        "FWPP's 2007 start and exempt-project omission do not establish Map Direct completeness.",
+        "Negative portal result is not proof of no permit or exempt activity.",
+        "FWPP 2007+ coverage and exempt-project omission apply to FWPP, not automatically to Map Direct, PA or EDMS; each must have separate coverage assessment."
+      ],
+      "privacy_flags": [
+        "Applicant, permittee and property data require protected-person review."
+      ],
+      "lineage_requirements": [
+        "Preserve source URL, authority, native IDs, source timestamps, retrieval method, query parameters, native CRS, provider, and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Linked source-rights record remains blocked pending operation-specific review.",
+      "qa_status": "Official discovery workflow documented; coverage and fields not measured.",
+      "next_validation": [
+        "Document search semantics and result classes.",
+        "Compare FWPP, Map Direct, PA and EDMS with known examples.",
+        "Record public-record request path and known gaps.",
+        "Resolve Map Direct, PA, Nexus/EDMS and PASS to exact source interfaces, program scopes, record identifiers and permitted uses."
+      ]
+    },
+    {
+      "id": "sjrwmd-erp",
+      "authority_id": "sjrwmd",
+      "system": "SJRWMD EPermit ERP feature service",
+      "source_url": "https://permitting.sjrwmd.com/arcgis02/rest/services/SJRWMD/EPermit_ERP/MapServer",
+      "source_family": "regulatory_geospatial",
+      "source_catalog_id": "sjrwmd-erp-mapserver",
+      "rights_register_source_id": "sjrwmd-erp-feature-layer",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_service",
+      "technical_validation": "metadata_reviewed",
+      "record_classes": [
+        "Group layer 0 ERP Boundaries",
+        "Layer 1 Pending ERP applications (polygon)",
+        "Layer 2 Currently Permitted ERP (polygon)"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "SJRWMD jurisdiction; ERP responsibilities follow current DEP/WMD operating agreements.",
+      "date_coverage": "Source/layer/station/parameter-specific; no uniform complete period established.",
+      "update_cadence": "Not established uniformly; measure per source, layer, station, or parameter.",
+      "native_identifiers": [
+        "Native identifiers must be inventoried before integration."
+      ],
+      "native_crs": "EPSG:3857 (WKID 102100) service and child layers inspected.",
+      "interface_constraints": [
+        "Root MaxRecordCount 2,000; child layers 1 and 2 each advertise MaxRecordCount 2,000 and pagination support.",
+        "Layer 0 is a non-queryable group layer; queryable feature children are 1 and 2.",
+        "Pending and Currently Permitted are distinct layer/state views; do not infer a full historical permit register.",
+        "Layer description says boundaries are applicant-supplied and map quality restrictions are limited; not survey-grade legal boundaries.",
+        "Layer descriptions include FDEP 10/2 self-certification permits since 2012; only those also processed through SJRWMD E-Reg are included, and described as nightly replaced from DEP FTP."
+      ],
+      "known_exclusions": [
+        "Applicant-supplied boundary maps may vary in scale/quality and are not legal survey boundaries.",
+        "10/2 subset is limited to records processed through SJRWMD E-Reg.",
+        "No complete historical date coverage established."
+      ],
+      "privacy_flags": [
+        "Applicant and owner names, site names, permit identifiers, reviewer/processor identifiers, receiving/impaired waterbody, and direct LINK fields appear in layer schema."
+      ],
+      "lineage_requirements": [
+        "Preserve source URL, authority, native IDs, source timestamps, retrieval method, query parameters, native CRS, provider, and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Linked source-rights record remains blocked pending operation-specific review.",
+      "qa_status": "Official ArcGIS REST root and child layers 1 and 2 inspected. Polygon geometry, EPSG:3857, 2,000 max records, pagination support and core fields documented; no features queried.",
+      "next_validation": [
+        "Confirm layer 2 fields and current layer descriptions against the service item metadata.",
+        "Establish actual coverage/vintage and 10/2 nightly replacement semantics from current operator documentation.",
+        "Rights/terms and privacy review before record access; do not use applicant polygons as survey-grade boundaries."
+      ]
+    },
+    {
+      "id": "nwfwmd-erp",
+      "authority_id": "nwfwmd",
+      "system": "NWFWMD EPermit ERP feature service",
+      "source_url": "https://permitting.sjrwmd.com/arcgis02/rest/services/NWFWMD/EPermit_ERP/MapServer",
+      "source_family": "regulatory_geospatial",
+      "source_catalog_id": "nwfwmd-erp-mapserver",
+      "rights_register_source_id": "nwfwmd-erp-mapserver",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_service",
+      "technical_validation": "metadata_reviewed",
+      "record_classes": [
+        "Group layer 2 Currently Permitted",
+        "Child layer 0 Currently Permitted ERP (point)"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "NWFWMD jurisdiction; program-specific delegation applies.",
+      "date_coverage": "Source/layer/station/parameter-specific; no uniform complete period established.",
+      "update_cadence": "Not established uniformly; measure per source, layer, station, or parameter.",
+      "native_identifiers": [
+        "Native identifiers must be inventoried before integration."
+      ],
+      "native_crs": "EPSG:3857 (WKID 102100) service and child layer inspected.",
+      "interface_constraints": [
+        "Root MaxRecordCount 2,000; child layer 0 advertises MaxRecordCount 2,000 and pagination support.",
+        "Root exposes one Currently Permitted group and one child feature layer; no separate Pending layer appears in the service root inventory.",
+        "Point geometry is a site locator, not a project boundary.",
+        "Fields include applicant, owner, site/project name, permit IDs, status, compliance status, FDEP ID, legacy permit number, link and edit date."
+      ],
+      "known_exclusions": [
+        "The root inventory exposes Currently Permitted only; no pending or historical layer is confirmed by this service metadata.",
+        "Point locations do not represent legal project boundaries."
+      ],
+      "privacy_flags": [
+        "Applicant and owner names, site/project names, permit IDs, edit metadata and direct links are present."
+      ],
+      "lineage_requirements": [
+        "Preserve source URL, authority, native IDs, source timestamps, retrieval method, query parameters, native CRS, provider, and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Linked source-rights record remains blocked pending operation-specific review.",
+      "qa_status": "Official ArcGIS REST root and child feature layer 0 inspected. Point geometry, EPSG:3857, MaxRecordCount 2,000, pagination support and fields documented; no features queried.",
+      "next_validation": [
+        "Determine whether NWFWMD exposes pending/historic records through another official source or portal; do not infer from this service.",
+        "Validate the scope and meaning of compliance/status fields with NWFWMD documentation.",
+        "Rights/terms/privacy review before any feature access."
+      ]
+    },
+    {
+      "id": "srwmd-erp",
+      "authority_id": "srwmd",
+      "system": "SRWMD EPermit ERP feature service",
+      "source_url": "https://permitting.sjrwmd.com/arcgis02/rest/services/SRWMD/EPermit_ERP/MapServer",
+      "source_family": "regulatory_geospatial",
+      "source_catalog_id": "srwmd-erp-mapserver",
+      "rights_register_source_id": "srwmd-erp-mapserver",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_service",
+      "technical_validation": "metadata_reviewed",
+      "record_classes": [
+        "Group layer 0 ERP Boundaries",
+        "Layer 1 Pending ERP applications (polygon)",
+        "Layer 2 Currently Permitted ERP (polygon)"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "SRWMD jurisdiction; program-specific delegation applies.",
+      "date_coverage": "Source/layer/station/parameter-specific; no uniform complete period established.",
+      "update_cadence": "Not established uniformly; measure per source, layer, station, or parameter.",
+      "native_identifiers": [
+        "Native identifiers must be inventoried before integration."
+      ],
+      "native_crs": "EPSG:3857 (WKID 102100) service and child layers inspected.",
+      "interface_constraints": [
+        "Root MaxRecordCount 2,000; child layers 1 and 2 advertise MaxRecordCount 2,000 and pagination support.",
+        "Layer 0 is a non-queryable group layer; feature children are 1 and 2.",
+        "Pending and Currently Permitted are separate states; this service does not establish complete historical coverage.",
+        "Applicant/owner, permit identifiers, status, receiving/impaired waterbody and links are in schema; layer 1 includes SRWMD_PERMIT_NO and DTL_APP_NO.",
+        "Polygon geometry is applicant-submitted location mapping, not survey-grade boundary."
+      ],
+      "known_exclusions": [
+        "No complete historic coverage established.",
+        "Applicant-supplied boundaries have variable map quality and are not legal survey boundaries."
+      ],
+      "privacy_flags": [
+        "Applicant/owner names, project names, permit identifiers, reviewers, processing durations, waterbody attributes and direct links are present."
+      ],
+      "lineage_requirements": [
+        "Preserve source URL, authority, native IDs, source timestamps, retrieval method, query parameters, native CRS, provider, and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Linked source-rights record remains blocked pending operation-specific review.",
+      "qa_status": "Official ArcGIS REST root and child layers 1 and 2 inspected. Polygon geometry, EPSG:3857, MaxRecordCount 2,000, pagination support and core fields documented; no features queried.",
+      "next_validation": [
+        "Verify current data dictionary and definitions for permit lifecycle and compliance fields.",
+        "Determine historic permit availability and any alternate official record search.",
+        "Rights/terms/privacy review before record-level use."
+      ]
+    },
+    {
+      "id": "swfwmd-regulatory",
+      "authority_id": "swfwmd",
+      "system": "SWFWMD regulatory permit GIS services",
+      "source_url": "https://www25.swfwmd.state.fl.us/arcgis10/rest/services/Permits/RegulationLayers/MapServer",
+      "source_family": "regulatory_geospatial",
+      "source_catalog_id": "swfwmd-regulation-mapserver",
+      "rights_register_source_id": "swfwmd-regulation-mapserver",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_service",
+      "technical_validation": "metadata_reviewed",
+      "record_classes": [
+        "Layer 1 Environmental Resource Permits (polygon)",
+        "Layer 2 ERP Mitigation Areas",
+        "Layers 4–9 Water Use permit withdrawal/irrigation/boundary views",
+        "Layer 10 Well Construction Permits",
+        "Layer 11 Active Compliance",
+        "Layer 12 Exemptions"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "SWFWMD jurisdiction; ERP, WUP and WCP are distinct programs.",
+      "date_coverage": "Source/layer/station/parameter-specific; no uniform complete period established.",
+      "update_cadence": "Not established uniformly; measure per source, layer, station, or parameter.",
+      "native_identifiers": [
+        "Native identifiers must be inventoried before integration."
+      ],
+      "native_crs": "EPSG:2882 (Florida West StatePlane feet; WKID 2882) at service and inspected ERP layer.",
+      "interface_constraints": [
+        "Root advertises MaxRecordCount 10,000 and JSON/GeoJSON/PBF; ERP layer 1 advertises MaxRecordCount 10,000 and pagination support.",
+        "Service explicitly states availability 06:00–22:00 daily; use the documented window and stop if unavailable.",
+        "ERP layer 1 is polygon geometry and fields include permittee, application/permit identifiers, status, activity description, received/issue/expiration dates, inspection/construction milestones and ERP_EXT_URL.",
+        "Service combines ERP, mitigation, WUP, WCP, active compliance and exemptions; maintain separate program semantics.",
+        "District disclaimer says data are as-is, intended for resource-management use, and not certified by a Florida-registered Surveyor and Mapper.",
+        "Layer 2 ERP Mitigation Areas is explicitly an approximation digitized from aerial imagery with construction plans; it excludes ERP-required conservation easements.",
+        "Layer 10 Well Construction Permits is point geometry and includes well/permit numbers, owner/contractor, address, well depth/casing/static water level, coordinates and update dates.",
+        "Layer 11 Active Compliance is point geometry with compliance number and type description; it is not a full case history or a violation adjudication dataset.",
+        "Layer 12 Exemptions contains ERP project activity areas, total land areas when project activity areas are unavailable, and exemptions; geometry meaning can vary by record.",
+        "SWFWMD states ERP applications, modifications and pre-application scheduling moved to its new Appian ePermitting system beginning 2026-07-07; well-construction and water-use permitting continue in legacy WMIS. Existing GIS services must not be assumed to represent the new application workflow or full current case universe."
+      ],
+      "known_exclusions": [
+        "Do not treat WUP, WCP, exemption, active compliance, ERP, and mitigation layers as interchangeable permit records.",
+        "Service is not available outside stated daily 06:00–22:00 window.",
+        "Spatial data are not surveyor/mapper-certified.",
+        "ERP Mitigation Areas layer is approximate, heads-up digitized from aerials/construction plans, and does not include ERP-required Conservation Easements.",
+        "Active Compliance layer schema is limited to compliance number and type description; it is not a complete enforcement case or adjudication record.",
+        "Exemption layer may represent project activity area or total land area when activity area unavailable; polygon semantics are not uniform.",
+        "The district's July 2026 Appian ERP transition means legacy GIS service freshness, lifecycle coverage, and links to the new application system require revalidation; GIS visibility is not proof of current workflow completeness."
+      ],
+      "privacy_flags": [
+        "ERP layer exposes permittee name, application/permit numbers, engineering/inspection staff names, project attributes, and external URLs.",
+        "Well Construction layer exposes owner, contractor, license number, well location address, coordinates, well depth and static water level.",
+        "Active Compliance layer exposes compliance number and type; do not infer a violation or enforcement outcome from presence alone.",
+        "Mitigation Areas includes project name, comments, application ID and WMIS link; source says polygons are approximate."
+      ],
+      "lineage_requirements": [
+        "Preserve source URL, authority, native IDs, source timestamps, retrieval method, query parameters, native CRS, provider, and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Linked source-rights record remains blocked pending operation-specific review.",
+      "qa_status": "Official root, ERP layer 1, mitigation layer 2, well construction layer 10, active compliance layer 11 and exemptions layer 12 inspected. Service/layer metadata confirm EPSG:2882, per-layer MaxRecordCount 10,000, advertised pagination, geometry, fields and documented non-surveyor-certified/as-is limits; no features queried. Official SWFWMD ERP page reviewed 2026-12-15: Appian transition effective 2026-07-07 confirmed; no Appian data endpoint or public API established.",
+      "next_validation": [
+        "Identify official public-facing Appian record-search/export capabilities and transition/cutover treatment for pre- and post-2026-07-07 ERP records; do not automate authenticated portal access.",
+        "Inspect remaining WUP withdrawal/irrigation/boundary child layers and compare permitted vs application views.",
+        "Inspect full field schemas for mitigation and exemption layers and determine how polygon representation is chosen.",
+        "Confirm whether conservation easements are represented by another official source; layer 2 explicitly excludes ERP-required conservation easements.",
+        "Review service-specific terms and non-interference limits before any feature-level requests."
+      ]
+    },
+    {
+      "id": "fdep-wms-monitoring",
+      "authority_id": "fdep",
+      "system": "DEP Watershed Monitoring Section GIS MapServer",
+      "source_url": "https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/WMS/MapServer",
+      "source_family": "environmental_monitoring_geospatial",
+      "source_catalog_id": "fdep-wms-monitoring",
+      "rights_register_source_id": "fdep-wms-monitoring",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_service",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "Status Network Locations",
+        "private well locations",
+        "flowing waters",
+        "lakes",
+        "temporal variability stations",
+        "VISA project wells"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "Florida; layer-specific coverage.",
+      "date_coverage": "Source/layer/station/parameter-specific; no uniform complete period established.",
+      "update_cadence": "Not established uniformly; measure per source, layer, station, or parameter.",
+      "native_identifiers": [
+        "Native identifiers must be inventoried before integration."
+      ],
+      "native_crs": "Preserve native CRS; verify per layer or dataset before transformation.",
+      "interface_constraints": [
+        "Metadata discovery is not runtime validation.",
+        "No unlinked identifier enumeration."
+      ],
+      "known_exclusions": [
+        "Private household well points excluded from default parcel-level enrichment pending privacy review."
+      ],
+      "privacy_flags": [
+        "Private well location and parcel linkage create privacy/mosaic risks."
+      ],
+      "lineage_requirements": [
+        "Preserve source URL, authority, native IDs, source timestamps, retrieval method, query parameters, native CRS, provider, and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Linked source-rights record is BLOCKED_PENDING_REVIEW; no operation is approved.",
+      "qa_status": "Service discovered; layer metadata, rights and privacy assessment incomplete.",
+      "next_validation": [
+        "Inventory layer metadata only.",
+        "Separate agency monitoring stations from private wells.",
+        "Create rights entry and privacy review before collection."
+      ]
+    },
+    {
+      "id": "sjrwmd-hydrology",
+      "authority_id": "sjrwmd",
+      "system": "SJRWMD hydrologic conditions and data search",
+      "source_url": "https://www.sjrwmd.com/data/hydrologic/",
+      "source_family": "hydrologic_observations",
+      "source_catalog_id": "sjrwmd-hydrology",
+      "rights_register_source_id": "sjrwmd-hydrology",
+      "discovery_status": "official_source_documented",
+      "interface_status": "public_portal",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "Surface-water levels",
+        "groundwater levels",
+        "precipitation",
+        "partner station observations"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "SJRWMD region and partner networks; station distribution is not watershed completeness.",
+      "date_coverage": "Source/layer/station/parameter-specific; no uniform complete period established.",
+      "update_cadence": "Not established uniformly; measure per source, layer, station, or parameter.",
+      "native_identifiers": [
+        "Native identifiers must be inventoried before integration."
+      ],
+      "native_crs": "Preserve native CRS; verify per layer or dataset before transformation.",
+      "interface_constraints": [
+        "Metadata discovery is not runtime validation.",
+        "No unlinked identifier enumeration."
+      ],
+      "known_exclusions": [
+        "Partner measurements are not district-collected; no observation is not no activity."
+      ],
+      "privacy_flags": [
+        "Review sensitive ecological locations and station precision."
+      ],
+      "lineage_requirements": [
+        "Preserve source URL, authority, native IDs, source timestamps, retrieval method, query parameters, native CRS, provider, and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Linked source-rights record is BLOCKED_PENDING_REVIEW; no operation is approved.",
+      "qa_status": "Official portal documentation reviewed; API semantics and QA flags not runtime validated.",
+      "next_validation": [
+        "Document station metadata and query interface.",
+        "Verify units, parameter dictionaries, time zones, provisional/approved flags and revisions.",
+        "Measure station freshness by provider."
+      ]
+    },
+    {
+      "id": "swfwmd-edp",
+      "authority_id": "swfwmd",
+      "system": "SWFWMD Environmental Data Portal",
+      "source_url": "https://www.swfwmd.state.fl.us/resources/data-maps/environmental-data-portal",
+      "source_family": "hydrologic_observations",
+      "source_catalog_id": "swfwmd-edp",
+      "rights_register_source_id": "swfwmd-edp",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_service",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "Groundwater/surface-water levels",
+        "flows",
+        "discrete water-quality samples",
+        "rainfall",
+        "wind",
+        "temperature",
+        "station metadata",
+        "well construction metadata"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "SWFWMD jurisdiction; station and partner coverage varies.",
+      "date_coverage": "Source/layer/station/parameter-specific; no uniform complete period established.",
+      "update_cadence": "Not established uniformly; measure per source, layer, station, or parameter.",
+      "native_identifiers": [
+        "Native identifiers must be inventoried before integration."
+      ],
+      "native_crs": "Preserve native CRS; verify per layer or dataset before transformation.",
+      "interface_constraints": [
+        "Metadata discovery is not runtime validation.",
+        "No unlinked identifier enumeration."
+      ],
+      "known_exclusions": [
+        "EDP is distinct from permit GIS and does not establish authorization or compliance."
+      ],
+      "privacy_flags": [
+        "Well construction and location need review before parcel joins."
+      ],
+      "lineage_requirements": [
+        "Preserve source URL, authority, native IDs, source timestamps, retrieval method, query parameters, native CRS, provider, and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Linked source-rights record is BLOCKED_PENDING_REVIEW; no operation is approved.",
+      "qa_status": "Official portal documented; generated URLs and response schema not runtime validated.",
+      "next_validation": [
+        "Capture documented URL examples and response schemas.",
+        "Verify units, qualifiers, time zones, sample methods and provisional flags.",
+        "Validate metadata and time-series queries only after rights review."
+      ]
+    },
+    {
+      "id": "sfwmd-dbhydro",
+      "authority_id": "sfwmd",
+      "system": "SFWMD DBHYDRO / DBHYDRO Insights",
+      "source_url": "https://www.sfwmd.gov/science-data/dbhydro",
+      "source_family": "hydrologic_observations",
+      "source_catalog_id": "sfwmd-dbhydro",
+      "rights_register_source_id": "sfwmd-dbhydro",
+      "discovery_status": "official_source_documented",
+      "interface_status": "public_portal",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "Surface-water levels",
+        "groundwater levels",
+        "meteorological data",
+        "hydrogeological data",
+        "water quality",
+        "water-control structure status"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "SFWMD 16-county region.",
+      "date_coverage": "Source/layer/station/parameter-specific; no uniform complete period established.",
+      "update_cadence": "Not established uniformly; measure per source, layer, station, or parameter.",
+      "native_identifiers": [
+        "Native identifiers must be inventoried before integration."
+      ],
+      "native_crs": "Preserve native CRS; verify per layer or dataset before transformation.",
+      "interface_constraints": [
+        "Metadata discovery is not runtime validation.",
+        "No unlinked identifier enumeration."
+      ],
+      "known_exclusions": [
+        "Not a permit registry; control-structure state and water observations are distinct."
+      ],
+      "privacy_flags": [
+        "Review well/facility location precision and personal data."
+      ],
+      "lineage_requirements": [
+        "Preserve source URL, authority, native IDs, source timestamps, retrieval method, query parameters, native CRS, provider, and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Linked source-rights record is BLOCKED_PENDING_REVIEW; no operation is approved.",
+      "qa_status": "Official portal reviewed; API/export semantics not runtime validated.",
+      "next_validation": [
+        "Identify documented API/export and terms.",
+        "Verify DBKEY, parameter dictionaries, units and provisional flags.",
+        "Establish station history and update cadence."
+      ]
+    },
+    {
+      "id": "usace-saj-public-notices",
+      "authority_id": "usace-jacksonville-district",
+      "system": "USACE Jacksonville District regulatory public notices",
+      "source_url": "https://www.saj.usace.army.mil/Missions/Regulatory/Public-Notices/",
+      "source_family": "regulatory_public_notices",
+      "source_catalog_id": "usace-saj-public-notices",
+      "rights_register_source_id": "usace-saj-public-notices",
+      "discovery_status": "official_source_documented",
+      "interface_status": "public_portal",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "Standard permit public notices",
+        "Administrative penalty notices"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "USACE Jacksonville District jurisdiction includes Florida, Puerto Rico and U.S. Virgin Islands; only Florida-relevant records in Observatory scope.",
+      "date_coverage": "Portal/source-specific; complete historical coverage not established.",
+      "update_cadence": "Not established; verify from the authority's published source documentation.",
+      "native_identifiers": [
+        "Native identifiers and lifecycle semantics require source-specific inventory."
+      ],
+      "native_crs": "Not applicable to a notice/list portal unless a source dataset provides geometry; preserve native CRS when present.",
+      "interface_constraints": [
+        "Landing-page discovery only; no stable machine-readable bulk/API interface verified.",
+        "No unlinked identifier enumeration."
+      ],
+      "known_exclusions": [
+        "Public notices are not a complete permit-record API or comprehensive inventory of all federal authorizations.",
+        "Pending Individual Permit means federally complete application, not authorization; AJD is not a permit."
+      ],
+      "privacy_flags": [
+        "Applicant and project details may be present; protected-person and sensitive-location review required."
+      ],
+      "lineage_requirements": [
+        "Preserve authority, source URL, native record identifier, publication/effective dates, retrieval method, query parameters, and capture timestamp."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Linked source-rights record is BLOCKED_PENDING_REVIEW; no collection, transformation, spatial join, display, or redistribution authorized.",
+      "qa_status": "Official public-notice page discovered; no machine-readable bulk interface verified.",
+      "next_validation": [
+        "Resolve source page to exact stable notice identifiers and source datasets.",
+        "Document public notice lifecycle and publication timing.",
+        "Reconcile with DEP ERP/State 404 records using explicit cross-references, not spatial overlap alone."
+      ]
+    },
+    {
+      "id": "fdep-npdes-permit-lists",
+      "authority_id": "fdep",
+      "system": "FDEP NPDES stormwater permit lists",
+      "source_url": "https://floridadep.gov/water/stormwater/content/find-permit",
+      "source_family": "stormwater_regulatory_lists",
+      "source_catalog_id": "fdep-npdes-permit-lists",
+      "rights_register_source_id": "fdep-npdes-permit-lists",
+      "discovery_status": "official_source_documented",
+      "interface_status": "public_portal",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "NPDES construction stormwater",
+        "Industrial stormwater",
+        "Municipal separate storm sewer system (MS4)"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "Florida statewide; delegated program responsibilities and permit categories must be preserved.",
+      "date_coverage": "Portal/source-specific; complete historical coverage not established.",
+      "update_cadence": "Not established; verify from the authority's published source documentation.",
+      "native_identifiers": [
+        "Native identifiers and lifecycle semantics require source-specific inventory."
+      ],
+      "native_crs": "Not applicable to a notice/list portal unless a source dataset provides geometry; preserve native CRS when present.",
+      "interface_constraints": [
+        "Landing-page discovery only; no stable machine-readable bulk/API interface verified.",
+        "No unlinked identifier enumeration."
+      ],
+      "known_exclusions": [
+        "Permit list landing page is not itself a complete permit/case API.",
+        "Construction, industrial and MS4 authorizations are distinct program classes."
+      ],
+      "privacy_flags": [
+        "Permittee, facility and location attributes require privacy and critical-infrastructure review."
+      ],
+      "lineage_requirements": [
+        "Preserve authority, source URL, native record identifier, publication/effective dates, retrieval method, query parameters, and capture timestamp."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Linked source-rights record is BLOCKED_PENDING_REVIEW; no collection, transformation, spatial join, display, or redistribution authorized.",
+      "qa_status": "Official portal identified; linked dataset formats, update cadence and publication delay not validated.",
+      "next_validation": [
+        "Inventory exact linked lists, formats, record identifiers and vintage.",
+        "Determine whether source provides facility, permit, NOI, and MS4 records separately.",
+        "Review source-specific terms and public-record exclusions."
+      ]
+    },
+    {
+      "id": "epa-echo-web-services",
+      "authority_id": "epa-region-4",
+      "system": "EPA ECHO public web services",
+      "source_url": "https://echo.epa.gov/tools/web-services",
+      "source_family": "federal_compliance_and_permit_observations",
+      "source_catalog_id": "epa-echo-web-services",
+      "rights_register_source_id": "epa-echo-web-services",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_service",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "Facility registry and identifiers",
+        "NPDES permit and discharge monitoring context",
+        "inspection and enforcement records",
+        "compliance status observations"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "EPA Region 4 / Florida facilities; delegated state programs create split authority and source coverage.",
+      "date_coverage": "Dataset- and service-specific; no single complete Florida historical period established.",
+      "update_cadence": "Not established uniformly; capture source vintage and verify publisher refresh schedule.",
+      "native_identifiers": [
+        "Native dataset, feature, permit, facility, or consultation identifiers require layer-specific inventory."
+      ],
+      "native_crs": "Preserve service-native CRS and datum; confirm per layer before any transformation.",
+      "interface_constraints": [
+        "Official source discovery documented; endpoint behavior and query limits not runtime tested.",
+        "No unlinked identifier enumeration; use published query/download interfaces only."
+      ],
+      "known_exclusions": [
+        "ECHO aggregates federal and state-submitted data; it is not a complete DEP permit/case register.",
+        "Permittee-reported DMR values and EPA compliance flags must not be equated with final agency violation determinations."
+      ],
+      "privacy_flags": [
+        "Facility and enforcement details require privacy, protected-person, and reputational-harm controls."
+      ],
+      "lineage_requirements": [
+        "Retain authority, source catalog ID, native record ID, layer/service version, vintage, source timestamp, retrieval method, query parameters, CRS, and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Dedicated source-rights record remains BLOCKED_PENDING_REVIEW; no collection, transformation, display, or redistribution authorized.",
+      "qa_status": "Official API documentation found; program-specific endpoint coverage and refresh not runtime tested.",
+      "next_validation": [
+        "Choose program-specific services and official bulk downloads.",
+        "Validate facility/permit crosswalks and refresh cadence.",
+        "Distinguish reported values, calculated exceedances, inspections, enforcement actions, and final findings."
+      ]
+    },
+    {
+      "id": "usfws-ipac-location-api",
+      "authority_id": "usfws-florida-ecological-services",
+      "system": "USFWS IPaC Location API",
+      "source_url": "https://ipac.ecosphere.fws.gov/location/api",
+      "source_family": "species_and_consultation_screening",
+      "source_catalog_id": "usfws-ipac-location-api",
+      "rights_register_source_id": "usfws-ipac-location-api",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_service",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "Project location screening",
+        "listed species and critical habitat consultation context"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "Florida; species and project-screening coverage varies by dataset and consultation scope.",
+      "date_coverage": "Dataset- and service-specific; no single complete Florida historical period established.",
+      "update_cadence": "Not established uniformly; capture source vintage and verify publisher refresh schedule.",
+      "native_identifiers": [
+        "Native dataset, feature, permit, facility, or consultation identifiers require layer-specific inventory."
+      ],
+      "native_crs": "Preserve service-native CRS and datum; confirm per layer before any transformation.",
+      "interface_constraints": [
+        "Official source discovery documented; endpoint behavior and query limits not runtime tested.",
+        "No unlinked identifier enumeration; use published query/download interfaces only."
+      ],
+      "known_exclusions": [
+        "IPaC screening output is not a permit, biological opinion, or final agency determination.",
+        "API key policy and terms may change; no production calls until verified."
+      ],
+      "privacy_flags": [
+        "Sensitive species and location data require generalization and ecological sensitivity review."
+      ],
+      "lineage_requirements": [
+        "Retain authority, source catalog ID, native record ID, layer/service version, vintage, source timestamp, retrieval method, query parameters, CRS, and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Dedicated source-rights record remains BLOCKED_PENDING_REVIEW; no collection, transformation, display, or redistribution authorized.",
+      "qa_status": "Official API documentation discovered; API-key policy and runtime behavior not tested.",
+      "next_validation": [
+        "Verify current API-key requirements and terms.",
+        "Document input geometry/area limits and returned product semantics.",
+        "Review sensitive-species output handling and source freshness."
+      ]
+    },
+    {
+      "id": "usfws-ecosphere-data-services",
+      "authority_id": "usfws-florida-ecological-services",
+      "system": "USFWS ECOSphere data services",
+      "source_url": "https://ecos.fws.gov/ecp/services",
+      "source_family": "species_and_critical_habitat",
+      "source_catalog_id": "usfws-ecosphere-data-services",
+      "rights_register_source_id": "usfws-ecosphere-data-services",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_service",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "Listed species",
+        "critical habitat",
+        "consultation and species status information"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "Florida; species, habitat and consultation data have dataset-specific extents.",
+      "date_coverage": "Dataset- and service-specific; no single complete Florida historical period established.",
+      "update_cadence": "Not established uniformly; capture source vintage and verify publisher refresh schedule.",
+      "native_identifiers": [
+        "Native dataset, feature, permit, facility, or consultation identifiers require layer-specific inventory."
+      ],
+      "native_crs": "Preserve service-native CRS and datum; confirm per layer before any transformation.",
+      "interface_constraints": [
+        "Official source discovery documented; endpoint behavior and query limits not runtime tested.",
+        "No unlinked identifier enumeration; use published query/download interfaces only."
+      ],
+      "known_exclusions": [
+        "ECOSphere is not a complete permit register or substitute for formal consultation.",
+        "Absence from a public service does not establish absence of a species or habitat."
+      ],
+      "privacy_flags": [
+        "Sensitive ecological locations and protected species data require access and generalization controls."
+      ],
+      "lineage_requirements": [
+        "Retain authority, source catalog ID, native record ID, layer/service version, vintage, source timestamp, retrieval method, query parameters, CRS, and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Dedicated source-rights record remains BLOCKED_PENDING_REVIEW; no collection, transformation, display, or redistribution authorized.",
+      "qa_status": "Official service documentation discovered; individual endpoint schemas and update cadence not runtime tested.",
+      "next_validation": [
+        "Inventory service endpoints and data dictionaries.",
+        "Confirm source vintage, update cadence, precision, and suppression rules.",
+        "Implement sensitive-location policy before any spatial enrichment."
+      ]
+    },
+    {
+      "id": "noaa-efh-mapper",
+      "authority_id": "noaa-fisheries-southeast",
+      "system": "NOAA Fisheries Essential Fish Habitat Mapper",
+      "source_url": "https://www.habitat.noaa.gov/apps/efhmapper/",
+      "source_family": "marine_habitat_screening",
+      "source_catalog_id": "noaa-efh-mapper",
+      "rights_register_source_id": "noaa-efh-mapper",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_service",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "Essential Fish Habitat designations",
+        "species/habitat screening layers"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "Florida coastal and marine waters; layer-specific extents.",
+      "date_coverage": "Dataset- and service-specific; no single complete Florida historical period established.",
+      "update_cadence": "Not established uniformly; capture source vintage and verify publisher refresh schedule.",
+      "native_identifiers": [
+        "Native dataset, feature, permit, facility, or consultation identifiers require layer-specific inventory."
+      ],
+      "native_crs": "Preserve service-native CRS and datum; confirm per layer before any transformation.",
+      "interface_constraints": [
+        "Official source discovery documented; endpoint behavior and query limits not runtime tested.",
+        "No unlinked identifier enumeration; use published query/download interfaces only."
+      ],
+      "known_exclusions": [
+        "EFH is consultation/screening context, not a permit or final project impact determination.",
+        "Layer vintage and species coverage vary."
+      ],
+      "privacy_flags": [
+        "Sensitive habitat and species location precision requires ecological sensitivity review."
+      ],
+      "lineage_requirements": [
+        "Retain authority, source catalog ID, native record ID, layer/service version, vintage, source timestamp, retrieval method, query parameters, CRS, and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Dedicated source-rights record remains BLOCKED_PENDING_REVIEW; no collection, transformation, display, or redistribution authorized.",
+      "qa_status": "Official mapper discovered; service layer schema and refresh schedule not runtime tested.",
+      "next_validation": [
+        "Inventory EFH layers, species, life stages, and vintage.",
+        "Verify service endpoints, query limits, CRS, and attribution.",
+        "Keep screening results distinct from consultation and agency determinations."
+      ]
+    },
+    {
+      "id": "fema-nfhl-map-service",
+      "authority_id": "fema-region-4",
+      "system": "FEMA National Flood Hazard Layer Map Service",
+      "source_url": "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer",
+      "source_family": "effective_flood_hazard",
+      "source_catalog_id": "fema-nfhl-map-service",
+      "rights_register_source_id": "fema-nfhl-map-service",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_service",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "Effective flood hazard zones",
+        "floodway",
+        "FIRM panel and map status context",
+        "Letter of Map Change references where exposed"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "Florida statewide; effective panel coverage and map revisions vary.",
+      "date_coverage": "Dataset- and service-specific; no single complete Florida historical period established.",
+      "update_cadence": "Not established uniformly; capture source vintage and verify publisher refresh schedule.",
+      "native_identifiers": [
+        "Native dataset, feature, permit, facility, or consultation identifiers require layer-specific inventory."
+      ],
+      "native_crs": "Preserve service-native CRS and datum; confirm per layer before any transformation.",
+      "interface_constraints": [
+        "Official source discovery documented; endpoint behavior and query limits not runtime tested.",
+        "No unlinked identifier enumeration; use published query/download interfaces only."
+      ],
+      "known_exclusions": [
+        "NFHL effective mapping is distinct from preliminary maps, USGS gauge inundation libraries, NOAA SLR planning layers, and local stormwater models.",
+        "Not a parcel survey, drainage analysis, or site-specific engineering conclusion."
+      ],
+      "privacy_flags": [
+        "Property/facility joins may create sensitive risk inferences; restrict exposure to necessary fields."
+      ],
+      "lineage_requirements": [
+        "Retain authority, source catalog ID, native record ID, layer/service version, vintage, source timestamp, retrieval method, query parameters, CRS, and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Dedicated source-rights record remains BLOCKED_PENDING_REVIEW; no collection, transformation, display, or redistribution authorized.",
+      "qa_status": "Official MapServer documented in catalog; layer metadata, query limits, and update cadence not runtime tested.",
+      "next_validation": [
+        "Inventory layer IDs, fields, map effective dates, LOMR status and panel IDs.",
+        "Validate current-effective versus preliminary/revised products.",
+        "Preserve map vintage and disclaimer in every derived result."
+      ]
+    },
+    {
+      "id": "fdep-stcm",
+      "authority_id": "fdep",
+      "system": "FDEP Storage Tank and Petroleum Contamination/Cleanup Monitoring (STCM)",
+      "source_url": "https://floridadep.gov/waste/permitting-compliance-assistance/content/storage-tank-and-petroleum-contaminationcleanup",
+      "source_family": "contamination_and_cleanup_regulatory_records",
+      "source_catalog_id": "fdep-stcm",
+      "rights_register_source_id": "fdep-stcm",
+      "discovery_status": "official_source_documented",
+      "interface_status": "public_portal",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "Storage tank facilities",
+        "tank registration",
+        "reported discharges",
+        "contaminated sites",
+        "cleanup status",
+        "compliance/enforcement reports"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "Florida statewide; facility and discharge reporting classes have separate coverage.",
+      "date_coverage": "Facility records and reports vary; historical compliance query covers only pre-2006-06-30 and is complete through FY2004/05 with partial FY2005/06.",
+      "update_cadence": "Current portal report cadence not established; report-specific publication and revision times must be captured.",
+      "native_identifiers": [
+        "Facility identification number",
+        "discharge identification number",
+        "report-specific IDs"
+      ],
+      "native_crs": "Portal/report-specific; no single native CRS for all queries.",
+      "interface_constraints": [
+        "Official web query and report links; no stable public API established.",
+        "Use official report/query interfaces only; no unlinked ID enumeration."
+      ],
+      "known_exclusions": [
+        "Compliance tracking transitioned to FIRST around 2006-06-30; pre-transition report coverage is incomplete for FY2005/06.",
+        "Some facility information is removed from public online reports.",
+        "Facility IDs and discharge IDs are distinct; do not collapse them."
+      ],
+      "privacy_flags": [
+        "Facility name/address and contamination details may be sensitive; apply privacy and protected-person screening."
+      ],
+      "lineage_requirements": [
+        "Preserve publisher, authority, source URL, native IDs, source vintage, acquisition/publication time, retrieval method, query/download parameters, native CRS, quality metadata, and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Dedicated source-rights record remains BLOCKED_PENDING_REVIEW; no collection, transformation, display, or redistribution authorized.",
+      "qa_status": "Official DEP source page and query classes documented; data schemas and report-level coverage not runtime validated.",
+      "next_validation": [
+        "Inventory exact report fields and code lists.",
+        "Test facility/discharge ID semantics using known official examples.",
+        "Record historical gaps and FIRST transition boundary."
+      ]
+    },
+    {
+      "id": "epa-icis-npdes-dmr",
+      "authority_id": "epa-region-4",
+      "system": "EPA ICIS-NPDES Discharge Monitoring Report (DMR) datasets",
+      "source_url": "https://echo.epa.gov/tools/data-downloads/icis-npdes-dmr-summary",
+      "source_family": "water_quality_permittee_reported_observations",
+      "source_catalog_id": "epa-icis-npdes-dmr",
+      "rights_register_source_id": "epa-icis-npdes-dmr",
+      "discovery_status": "official_source_documented",
+      "interface_status": "bulk_download",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "Permit limits",
+        "permittee-reported discharge measurements",
+        "monitoring locations",
+        "pollutant parameters and units"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "National dataset with Florida jurisdiction downloads; delegated program reporting sources vary.",
+      "date_coverage": "Annual fiscal-year files from FY2009 onward; separate pre-FY2009 archive exists.",
+      "update_cadence": "FY2023-present refreshed weekly; FY2010-2022 monthly; FY2009 and earlier quarterly (verify live cadence before operational use).",
+      "native_identifiers": [
+        "ICIS-NPDES permit ID",
+        "facility ID",
+        "monitoring location",
+        "parameter code",
+        "DMR form/period identifiers"
+      ],
+      "native_crs": "Tabular source; geospatial joins require separate facility coordinates and lineage.",
+      "interface_constraints": [
+        "Bulk CSV/ZIP files and jurisdiction downloads; large national datasets are split.",
+        "No inference of missing values as zero discharge."
+      ],
+      "known_exclusions": [
+        "Permittee-reported values compared with permit limits are not automatically agency-confirmed violations.",
+        "Pre-November 2000 data quality is not assessed; older data require caveats."
+      ],
+      "privacy_flags": [
+        "Facility-level compliance exposure and small-site joins require careful context and review."
+      ],
+      "lineage_requirements": [
+        "Preserve publisher, authority, source URL, native IDs, source vintage, acquisition/publication time, retrieval method, query/download parameters, native CRS, quality metadata, and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Dedicated source-rights record remains BLOCKED_PENDING_REVIEW; no collection, transformation, display, or redistribution authorized.",
+      "qa_status": "Official EPA DMR summary and downloads documented; exact schema, FY refresh and Florida subset not runtime tested.",
+      "next_validation": [
+        "Validate FY file dictionary and status/qualifier semantics.",
+        "Reconcile Florida jurisdiction file against ICIS/ECHO facility metadata.",
+        "Separate reported value, calculated exceedance, inspection, enforcement and final finding."
+      ]
+    },
+    {
+      "id": "epa-attains-geospatial",
+      "authority_id": "epa-region-4",
+      "system": "EPA ATTAINS assessment and geospatial data",
+      "source_url": "https://www.epa.gov/waterdata/get-data-access-public-attains-data",
+      "source_family": "waterbody_assessment_and_impairment",
+      "source_catalog_id": "epa-attains-geospatial",
+      "rights_register_source_id": "epa-attains-geospatial",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_service",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "Waterbody assessments",
+        "impairment causes",
+        "TMDL status",
+        "state-submitted waterbody geometry",
+        "NHDPlus catchment associations"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "National data with Florida assessment cycles and state-submitted waterbody records.",
+      "date_coverage": "Assessment-cycle and waterbody-specific; current service and exports supersede retired legacy archive.",
+      "update_cadence": "Geospatial data refresh twice per state assessment cycle: state submission and EPA final action; service/export refresh periodically.",
+      "native_identifiers": [
+        "Assessment unit ID",
+        "waterbody ID",
+        "TMDL ID",
+        "NHDPlus catchment ID"
+      ],
+      "native_crs": "Native waterbody geometry and NHDPlus catchment indexing are distinct geospatial references.",
+      "interface_constraints": [
+        "Current ATTAINS geospatial service and national export; legacy archive retired.",
+        "Do not assume a waterbody polygon and its catchment are interchangeable."
+      ],
+      "known_exclusions": [
+        "Assessment status is not a permit or direct water-quality measurement; state and EPA action stages must remain separate."
+      ],
+      "privacy_flags": [
+        "Public geospatial assessment data; no household-level personal data expected in the core product. Confirm layer attributes and any sensitive site details before display."
+      ],
+      "lineage_requirements": [
+        "Preserve publisher, authority, source URL, native IDs, source vintage, acquisition/publication time, retrieval method, query/download parameters, native CRS, quality metadata, and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Dedicated source-rights record remains BLOCKED_PENDING_REVIEW; no collection, transformation, display, or redistribution authorized.",
+      "qa_status": "Official EPA access and refresh documentation reviewed; current service schema, query limits, and crosswalk behavior not runtime tested.",
+      "next_validation": [
+        "Inspect current ATTAINS geospatial service layers, fields, identifiers, and query limits.",
+        "Capture state submission date, EPA final-action date, assessment cycle, and source vintage for representative Florida records.",
+        "Validate waterbody-to-NHDPlus catchment associations as derived relationships; do not treat the two geometries as interchangeable."
+      ]
+    },
+    {
+      "id": "usfws-nwi",
+      "authority_id": "usfws-florida-ecological-services",
+      "system": "USFWS National Wetlands Inventory (NWI) data downloads and services",
+      "source_url": "https://www.fws.gov/program/national-wetlands-inventory/data-download",
+      "source_family": "wetland_mapping_and_habitat_screening",
+      "source_catalog_id": "usfws-nwi",
+      "rights_register_source_id": "usfws-nwi",
+      "discovery_status": "official_source_documented",
+      "interface_status": "bulk_download",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "Wetland polygons",
+        "riparian polygons where available",
+        "wetlands project metadata and imagery dates",
+        "historical map information"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "National coverage; Florida state and HUC8 watershed download options.",
+      "date_coverage": "Project-specific mapping vintages; consult each layer's metadata and imagery dates.",
+      "update_cadence": "Mapper and download products updated biannually, typically May and October.",
+      "native_identifiers": [
+        "NWI wetland code",
+        "project ID",
+        "feature IDs where provided",
+        "HUC8 ID"
+      ],
+      "native_crs": "State/watershed downloads in Albers equal-area projection on NAD83; verify dataset-specific metadata.",
+      "interface_constraints": [
+        "Web map services for query/display; state/HUC8 downloads for analysis.",
+        "Use published metadata, project mapper and imagery dates to determine local vintage."
+      ],
+      "known_exclusions": [
+        "NWI is not a jurisdictional determination, field delineation, or legal wetland boundary.",
+        "Not all wetlands are wet throughout the year; seasonal imagery can miss hydrologic expression."
+      ],
+      "privacy_flags": [
+        "Sensitive ecological/cultural locations require review before public display at fine precision."
+      ],
+      "lineage_requirements": [
+        "Preserve publisher, authority, source URL, native IDs, source vintage, acquisition/publication time, retrieval method, query/download parameters, native CRS, quality metadata, and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Dedicated source-rights record remains BLOCKED_PENDING_REVIEW; no collection, transformation, display, or redistribution authorized.",
+      "qa_status": "Official download and FAQ pages document biannual updates, contents, and limitations; Florida coverage and product vintage not inventoried.",
+      "next_validation": [
+        "Inventory Florida project metadata and imagery dates.",
+        "Verify Cowardin codes and local source vintage.",
+        "Add explicit warning against legal/jurisdictional conclusions."
+      ]
+    },
+    {
+      "id": "usgs-landsat-c2-dswe",
+      "authority_id": "usgs",
+      "system": "USGS Landsat Collection 2 Level-3 Dynamic Surface Water Extent (DSWE)",
+      "source_url": "https://www.usgs.gov/landsat-missions/landsat-collection-2-level-3-dynamic-surface-water-extent-science-product",
+      "source_family": "satellite_surface_water_observations",
+      "source_catalog_id": "usgs-landsat-c2-dswe",
+      "rights_register_source_id": "usgs-landsat-c2-dswe",
+      "discovery_status": "official_source_documented",
+      "interface_status": "bulk_download",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "DIAG diagnostic raster",
+        "INTR interpreted raster",
+        "INTSM masked interpreted raster",
+        "INWAM fully masked interpreted raster",
+        "QA_PIXEL quality mask",
+        "XML product metadata"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "CONUS including Florida; fixed ARD tile coverage.",
+      "date_coverage": "Landsat sensor-specific: Landsat 4-5, 7, 8-9 have different operating periods; acquisition dates only.",
+      "update_cadence": "Acquisition-based scene products; product catalog append/update behavior must be verified.",
+      "native_identifiers": [
+        "Landsat scene ID",
+        "ARD tile ID",
+        "sensor ID",
+        "acquisition timestamp"
+      ],
+      "native_crs": "30 m Albers Equal Area grid using WGS84 datum; preserve native tile grid and metadata.",
+      "interface_constraints": [
+        "EarthExplorer and documented bulk data access; six raster products per acquisition.",
+        "Apply QA_PIXEL cloud, shadow and snow masks; preserve all product classes and confidence/diagnostic information."
+      ],
+      "known_exclusions": [
+        "Not a continuous daily record, flood forecast, legal wetland boundary, or proof of water between acquisitions.",
+        "Scene availability, cloud cover, geometry and quality affect observation coverage."
+      ],
+      "privacy_flags": [
+        "Review sensitive species/habitat locations before fine-scale public joins."
+      ],
+      "lineage_requirements": [
+        "Preserve publisher, authority, source URL, native IDs, source vintage, acquisition/publication time, retrieval method, query/download parameters, native CRS, quality metadata, and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Dedicated source-rights record remains BLOCKED_PENDING_REVIEW; no collection, transformation, display, or redistribution authorized.",
+      "qa_status": "USGS product page documents resolution, projection, sensor periods, masks, and six products; no Florida-specific completeness assessment.",
+      "next_validation": [
+        "Build scene availability and usable-observation index for Florida tiles.",
+        "Validate QA_PIXEL and each DSWE layer's class semantics.",
+        "Test tide, season, clouds, shadows, and sensor changes before change claims."
+      ]
+    },
+    {
+      "id": "noaa-ccap-regional-land-cover",
+      "authority_id": "noaa-office-coastal-management",
+      "system": "NOAA C-CAP Regional Land Cover",
+      "source_url": "https://www.coast.noaa.gov/digitalcoast/data/ccapregional.html",
+      "source_family": "coastal_land_cover_change",
+      "source_catalog_id": "noaa-ccap-regional-land-cover",
+      "rights_register_source_id": "noaa-ccap-regional-land-cover",
+      "discovery_status": "official_source_documented",
+      "interface_status": "bulk_download",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "Regional land-cover classification",
+        "land-cover change time series",
+        "county/watershed summary statistics"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "U.S. coastal regions including Florida where product coverage exists.",
+      "date_coverage": "Published products include 1975-2021; exact Florida coverage and per-layer vintages require metadata inventory.",
+      "update_cadence": "Regional products updated on a five-year cycle; verify current release date per dataset.",
+      "native_identifiers": [
+        "Raster product ID",
+        "classification code",
+        "county/watershed identifiers"
+      ],
+      "native_crs": "30 m regional products; preserve native raster CRS, grid, and classification metadata.",
+      "interface_constraints": [
+        "Bulk download and Land Cover Atlas; not a parcel-level permit history.",
+        "Small/local changes require higher-resolution verification."
+      ],
+      "known_exclusions": [
+        "NOAA says C-CAP is not jurisdictional or intended for litigation; use as regional screening context only.",
+        "Land-cover change does not establish cause or prove permit violation."
+      ],
+      "privacy_flags": [
+        "Sensitive habitat and infrastructure overlays require separate disclosure review."
+      ],
+      "lineage_requirements": [
+        "Preserve publisher, authority, source URL, native IDs, source vintage, acquisition/publication time, retrieval method, query/download parameters, native CRS, quality metadata, and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Dedicated source-rights record remains BLOCKED_PENDING_REVIEW; no collection, transformation, display, or redistribution authorized.",
+      "qa_status": "Official NOAA page documents 30 m resolution, 1975-2021 vintage range, five-year updates, and screening-only limitations.",
+      "next_validation": [
+        "Inventory Florida county/watershed coverage and product vintages.",
+        "Validate class dictionary and accuracy metadata.",
+        "Use with independent hydrology, permits and higher-resolution imagery; do not infer causation."
+      ]
+    },
+    {
+      "id": "swfwmd-permits-combined",
+      "authority_id": "swfwmd",
+      "system": "SWFWMD Permits combined GIS MapServer",
+      "source_url": "https://www25.swfwmd.state.fl.us/arcgis10/rest/services/Permits/Permits/MapServer",
+      "source_family": "regulatory_geospatial",
+      "source_catalog_id": "swfwmd-permits-mapserver",
+      "rights_register_source_id": "swfwmd-permits-mapserver",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_service",
+      "technical_validation": "metadata_reviewed",
+      "record_classes": [
+        "Layer 0 Well Construction Permits",
+        "Layer 1 Self Certification Permits",
+        "Layer 2 Exemptions",
+        "Layer 3 Environmental Resource Permits",
+        "Layer 4 Water Use Permit Applications",
+        "Layer 5 Water Use Permits Issued",
+        "Layer 6 Conservation Easements"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "SWFWMD jurisdiction; ERP, WUP and WCP are distinct programs.",
+      "date_coverage": "Source/layer/station/parameter-specific; no uniform complete period established.",
+      "update_cadence": "Not established uniformly; measure per source, layer, station, or parameter.",
+      "native_identifiers": [
+        "Native identifiers must be inventoried before integration."
+      ],
+      "native_crs": "EPSG:3857 (WKID 102100) at service root.",
+      "interface_constraints": [
+        "Root metadata advertises MaxRecordCount 1,000 and JSON/GeoJSON/PBF.",
+        "Service is explicitly available 06:00–22:00 daily.",
+        "Public use is allowed only if it does not hinder district business requirements; district reserves right to block use or remove service without notice.",
+        "District describes data as-is and not certified by a Florida-registered Surveyor and Mapper.",
+        "ERP, WUP applications, WUP issued, well construction, self-certification, exemptions and conservation easements are separate record classes.",
+        "The separate Permits/Permits service child inventory confirms layer 0 Well Construction Permits (point), layer 1 Self Certification Permits (polygon), and layer 2 Exemptions (polygon); root lists ERP, WUP applications, WUP issued, and conservation easements as separate categories.",
+        "The root MaxRecordCount is 1,000; layer-specific limits and query support must be checked independently.",
+        "Self-certification polygons include applicant/permittee, address, application number, ERP/WETLANDS/WCP/WUP/flood-zone/OFW/hydric-soil/impaired-waterbody indicators, boundary-represents flag, FDEP hyperlink and GIS update date.",
+        "Well construction points expose owner/contractor/license, location address, coordinates, well depth/casing/static water level and permit/update dates."
+      ],
+      "known_exclusions": [
+        "No guarantee of uninterrupted availability; district may block or remove service without notice.",
+        "Spatial records are not surveyor/mapper-certified.",
+        "No completeness, refresh cadence or historic coverage established."
+      ],
+      "privacy_flags": [
+        "Permit records may include permittee/applicant and property attributes; child-layer schemas not yet inspected.",
+        "Conservation-easement geometry and attributes may create parcel/legal-record linkage risk; review before use.",
+        "Self-certification fields expose permittee, address, project name and multiple environmental screening flags.",
+        "Well-construction fields expose owner/contractor/license, exact location and water-well attributes."
+      ],
+      "lineage_requirements": [
+        "Preserve source URL, authority, native IDs, source timestamps, retrieval method, query parameters, native CRS, provider, and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Linked source-rights record remains blocked pending operation-specific review.",
+      "qa_status": "Official root and complete layer inventory inspected; child metadata for layers 0–2 confirms WCP points, self-certification polygons and exemption polygons. Root max 1,000; layer-specific limits differ. No features queried; other layer schemas and rights remain unreviewed.",
+      "next_validation": [
+        "Inspect child schemas for ERP, WUP applications, WUP issued and conservation easements.",
+        "Compare overlapping ERP/self-certification/exemption layers with RegulationLayers and OpenData/Regulatory without assuming records are identical.",
+        "Verify per-layer limits, refresh/vintage, IDs, and service operating window.",
+        "Rights, privacy and non-interference review before record-level access."
+      ]
+    },
+    {
+      "id": "sfwmd-erp-permitting-portal",
+      "authority_id": "sfwmd",
+      "system": "SFWMD Regulation Florida Permits ERP MapServer",
+      "source_url": "https://geoweb.sfwmd.gov/agsext1/rest/services/RegulationApplicationPermitsApp/RegulationFloridaPermitsERP/MapServer",
+      "source_family": "regulatory_geospatial",
+      "source_catalog_id": "sfwmd-erp-permitting-portal-mapserver",
+      "rights_register_source_id": "sfwmd-erp-permitting-portal-mapserver",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_service",
+      "technical_validation": "metadata_reviewed",
+      "record_classes": [
+        "Group layer 0 ERP Boundaries",
+        "Layer 1 Pending ERP applications (polygon)",
+        "Layer 2 Currently Permitted ERP (polygon)"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "SFWMD jurisdiction; activity-specific ERP responsibilities follow current operating agreements.",
+      "date_coverage": "Source/layer/station/parameter-specific; no uniform complete period established.",
+      "update_cadence": "Not established uniformly; measure per source, layer, station, or parameter.",
+      "native_identifiers": [
+        "Native identifiers must be inventoried before integration."
+      ],
+      "native_crs": "EPSG:3857 (WKID 102100) service and inspected feature layers.",
+      "interface_constraints": [
+        "Root lists ERP Boundaries group with Pending and Currently Permitted children; group layer itself is not a feature dataset.",
+        "Feature layers 1 and 2 advertise MaxRecordCount 2,000 and pagination support.",
+        "Service metadata states source data refresh daily beginning at 18:30; actual completion and timezone semantics have not been independently observed.",
+        "Child fields include APP_NO, PERMIT_NO, PROJECT_NAME, PERMITTEE, ISSUE_DATE, STATUS, RULE_, DOCUMENTS; permittee and document links require privacy/rights review."
+      ],
+      "known_exclusions": [
+        "No complete historic coverage or deletion semantics established.",
+        "The root is limited to ERP pending/current views and is not the full SFWMD regulatory universe."
+      ],
+      "privacy_flags": [
+        "Permittee/applicant name, application/permit identifiers, project name, status and document URLs are present."
+      ],
+      "lineage_requirements": [
+        "Preserve source URL, authority, native IDs, source timestamps, retrieval method, query parameters, native CRS, provider, and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Linked source-rights record remains blocked pending operation-specific review.",
+      "qa_status": "Official SFWMD REST root and child layers 1 and 2 inspected. EPSG:3857, polygon geometry, MaxRecordCount 2,000, pagination, stated daily refresh and key fields documented; no features queried.",
+      "next_validation": [
+        "Verify source refresh timing, timezone, and whether it completes or begins at 18:30.",
+        "Review field meanings and source geometry lineage; do not assume applicant polygon is agency-surveyed.",
+        "Compare with SWFWMD and FWPP services for duplication and district/state attribution.",
+        "Rights, privacy and document-link review before any record-level use."
+      ]
+    },
+    {
+      "id": "hillsborough-epc-public-data-portal",
+      "authority_id": "hillsborough-epc-delegated-program",
+      "system": "Hillsborough EPC Public Data Portal",
+      "source_url": "https://portal.epchc.org/search",
+      "source_family": "delegated_local_regulatory_search",
+      "source_catalog_id": "hillsborough-epc-public-data-portal",
+      "rights_register_source_id": "hillsborough-epc-public-data-portal",
+      "discovery_status": "official_source_documented",
+      "interface_status": "public_portal",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "EPC electronic public records across multiple programs; ERP-specific scope not confirmed"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "Hillsborough County; delegated program scope and retained DEP/WMD jurisdiction require current agreement review.",
+      "date_coverage": "Portal record vintages and coverage not established; EPC warns not all records are online.",
+      "update_cadence": "Not established.",
+      "native_identifiers": [
+        "Project/complaint IDs and data-source-specific identifiers; native ERP identifiers not yet inventoried."
+      ],
+      "native_crs": "Not established; portal supports address, folio and location search but no GIS service verified.",
+      "interface_constraints": [
+        "Portal search fields include owner/project/business name, complaint/project ID, address/location, folio and data source.",
+        "EPC warns not all electronic records are accessible online; some are paper-only or managed by other government agencies.",
+        "Public records request process includes exemption review; extensive requests may incur labor/reproduction costs.",
+        "No API, bulk download, stable paging contract or automated access permission established."
+      ],
+      "known_exclusions": [
+        "Not proven to be a complete ERP application/permit register.",
+        "Does not contain all paper records or records maintained by other agencies.",
+        "No statewide coverage."
+      ],
+      "privacy_flags": [
+        "Search fields include owner and business names, address and folio; protect personal/residential and exempt data.",
+        "Documents may include third-party plans, reports, photos and other copyrighted attachments."
+      ],
+      "lineage_requirements": [
+        "Preserve portal source, authority, native case ID, data source, capture time, query parameters, record vintage and official custodian."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Linked rights record blocks all collection, transformation, display and redistribution pending review.",
+      "qa_status": "Official portal and public-record request guidance reviewed; search UI scope documented; no records queried.",
+      "next_validation": [
+        "Confirm delegated ERP record classes and portal data-source options with official documentation.",
+        "Identify a documented API or bulk export if one exists; otherwise use manual public-record process.",
+        "Determine records custodian and cross-agency referral rules.",
+        "Rights, privacy, retention and attachment review before any record retrieval."
+      ]
+    },
+    {
+      "id": "broward-enviros-public-search",
+      "authority_id": "broward-county-erp-delegated-program",
+      "system": "Broward County ENVIROS public search",
+      "source_url": "https://dpep.broward.org/Enviros/Default.aspx",
+      "source_family": "regulatory_public_records",
+      "source_catalog_id": "broward-enviros-public-search",
+      "rights_register_source_id": "broward-enviros-public-search",
+      "discovery_status": "official_source_documented",
+      "interface_status": "public_portal",
+      "technical_validation": "metadata_reviewed",
+      "record_classes": [
+        "Environmental permits and licenses (activity-specific search categories)",
+        "Regulatory enforcement inquiry records (coverage and lifecycle not established)"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "Broward County; delegated ERP scope subject to agreement boundaries, excluded special districts/areas, and retained DEP/SFWMD jurisdiction.",
+      "date_coverage": "Not established; portal explicitly warns results may not include all available information. Environmental complaint/emergency notification inquiries received after 2019-03-31 are directed to county call center rather than this search portal.",
+      "update_cadence": "Not published or established.",
+      "native_identifiers": [
+        "Project/complaint IDs and data-source-specific identifiers; native ERP identifiers not yet inventoried."
+      ],
+      "native_crs": "Not established; portal supports address, folio and location search but no GIS service verified.",
+      "interface_constraints": [
+        "Official portal is a public interactive search page; JavaScript and session cookies are required.",
+        "Portal states its information is limited and query results may not constitute all available data.",
+        "Search criteria vary by activity; optional or absent fields can cause otherwise relevant records to be omitted. Multiple appropriate search criteria may be needed.",
+        "Post-2019-03-31 environmental complaint/emergency-notification inquiries are directed to the Broward County Call Center.",
+        "DEP lists Broward ERP delegation as adopted effective 2001-07-19; agreement scope includes geographic exclusions and retained DEP/SFWMD jurisdiction.",
+        "No documented API or bulk export was established in this review; do not automate browser/session behavior without a separately approved access and terms review."
+      ],
+      "known_exclusions": [
+        "ENVIROS is not a complete ERP/permit/license/enforcement register; the portal itself warns of limited coverage.",
+        "Search results depend on activity-specific field requirements; missing optional fields can prevent a record from appearing.",
+        "Post-2019-03-31 environmental complaint/emergency notification information is directed to a separate county contact channel.",
+        "Broward delegated ERP authority does not cover all county geography or every activity; special districts, water control districts, tribal lands, water conservation areas and retained DEP/SFWMD functions are excluded or separately regulated under the agreement."
+      ],
+      "privacy_flags": [
+        "Searchable records may contain business, facility, location, contact, complaint or enforcement details; assess protected-person information and sensitive locations before retention or display.",
+        "Public search visibility does not authorize automated collection, document mirroring, or redistribution."
+      ],
+      "lineage_requirements": [
+        "Preserve portal source, authority, native case ID, data source, capture time, query parameters, record vintage and official custodian."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Linked rights record blocks all collection, transformation, display and redistribution pending review.",
+      "qa_status": "Official ENVIROS landing page and DEP delegation index reviewed. Portal limitations and search-field caveats documented; no record-level searches, feature retrieval, or attachments accessed.",
+      "next_validation": [
+        "Inventory activity-specific search categories and exact field requirements using published portal help only.",
+        "Determine whether official documented API, export or bulk access exists; otherwise use the county public-records process.",
+        "Verify current executed Broward ERP agreement, amendments, exclusions and retained DEP/SFWMD responsibilities.",
+        "Obtain source-specific terms/privacy/copyright/attachment/retention/redistribution review before any record access."
+      ]
+    }
+  ]
+}

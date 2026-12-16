@@ -101,10 +101,12 @@
       "evidence_urls": [
         "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/environmental-resource-permitting",
         "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/finding-erp-permit-dep-internet",
-        "https://floridadep.gov/central/central/content/public-records"
+        "https://floridadep.gov/central/central/content/public-records",
+        "https://floridadep.gov/comm/comm/content/districts",
+        "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/environmental-resource-permitting"
       ],
       "inventory_state": "verified",
-      "notes": "DEP administers statewide programs and coordinates ERP responsibilities with five WMDs and delegated local governments. Six DEP district offices process activities assigned under current operating agreements. For OSTDS, DEP's current FAQ enumerates 17 counties (the 16 Panhandle counties plus Marion), although the FAQ text calls this 16; the DOH statewide summary still lists only the 16 Panhandle counties, while the Marion County DOH page confirms that DEP now manages Marion permitting. DEP's transition report records Marion coming online in July 2025. Treat Marion as transferred to DEP, retain the published count inconsistency as a source-quality issue, and do not infer historical record migration."
+      "notes": "DEP administers statewide programs and coordinates ERP responsibilities with five WMDs and delegated local governments. Six DEP district offices process activities assigned under current operating agreements. For OSTDS, DEP's current FAQ enumerates 17 counties (the 16 Panhandle counties plus Marion), although the FAQ text calls this 16; the DOH statewide summary still lists only the 16 Panhandle counties, while the Marion County DOH page confirms that DEP now manages Marion permitting. DEP's transition report records Marion coming online in July 2025. Treat Marion as transferred to DEP, retain the published count inconsistency as a source-quality issue, and do not infer historical record migration. ERP responsibility is not assigned by WMD polygon alone: DEP/WMD operating agreements allocate activity types; two delegated local programs are identified in the 2024 Applicant's Handbook (Broward County and Hillsborough EPC). DEP district-office boundaries are a separate administrative geography; DEP states those boundaries changed effective 2026-11-01. Never substitute DEP district office geography for WMD boundaries or ERP operating-agreement responsibility."
     },
     {
       "id": "nwfwmd",
@@ -291,6 +293,211 @@
       ],
       "inventory_state": "inventory_incomplete",
       "notes": "This is a discovery placeholder, not one agency or an exhaustive list. Local stormwater/floodplain/land-development permits and delegated ERP are distinct authorities; enumerate county and municipal programs and source systems individually."
+    },
+    {
+      "id": "epa-region-4",
+      "name": "U.S. Environmental Protection Agency — Region 4",
+      "authority_level": "federal_regional",
+      "jurisdiction": "EPA Region 4 includes Florida; program and delegated-state boundaries vary by statute and program.",
+      "programs": [
+        "NPDES oversight and delegated program oversight",
+        "ECHO facility and compliance data",
+        "Clean Water Act water-quality and enforcement information"
+      ],
+      "evidence_urls": [
+        "https://echo.epa.gov/tools/web-services",
+        "https://www.epa.gov/npdes"
+      ],
+      "inventory_state": "discovered",
+      "notes": "EPA ECHO aggregates facility, permit, inspection, and compliance information. It is not a substitute for Florida DEP program records; program scope, delegated authority, refresh timing, and facility/permit identity must be reconciled."
+    },
+    {
+      "id": "usfws-florida-ecological-services",
+      "name": "U.S. Fish and Wildlife Service — Florida Ecological Services Field Office",
+      "authority_level": "federal",
+      "jurisdiction": "Federal Endangered Species Act and related fish/wildlife responsibilities affecting Florida; program-specific jurisdiction applies.",
+      "programs": [
+        "listed species and critical habitat information",
+        "IPaC project screening and consultation resources",
+        "species consultation records"
+      ],
+      "evidence_urls": [
+        "https://ecos.fws.gov/ecp/services",
+        "https://ipac.ecosphere.fws.gov/location/api"
+      ],
+      "inventory_state": "discovered",
+      "notes": "Species records, critical habitat, and consultation information require sensitivity review. Public species data may be generalized or withheld; absence from a service is not evidence of absence."
+    },
+    {
+      "id": "noaa-fisheries-southeast",
+      "name": "NOAA Fisheries — Southeast Region",
+      "authority_level": "federal_regional",
+      "jurisdiction": "NOAA Fisheries Southeast Region includes Florida marine and anadromous fisheries responsibilities; program and habitat-specific scope applies.",
+      "programs": [
+        "Essential Fish Habitat",
+        "marine fisheries and protected resources",
+        "published fisheries geospatial datasets"
+      ],
+      "evidence_urls": [
+        "https://www.fisheries.noaa.gov/region/southeast",
+        "https://www.habitat.noaa.gov/apps/efhmapper/"
+      ],
+      "inventory_state": "discovered",
+      "notes": "EFH layers are consultation and screening context, not permit determinations or a substitute for current consultation. Dataset vintage, species coverage, and update schedule must be retained."
+    },
+    {
+      "id": "fema-region-4",
+      "name": "Federal Emergency Management Agency — Region 4",
+      "authority_level": "federal_regional",
+      "jurisdiction": "FEMA Region 4 includes Florida; NFIP map panels and effective map dates are jurisdiction-specific.",
+      "programs": [
+        "National Flood Insurance Program",
+        "effective flood hazard mapping",
+        "preliminary and revised flood map products"
+      ],
+      "evidence_urls": [
+        "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer",
+        "https://www.fema.gov/flood-maps"
+      ],
+      "inventory_state": "discovered",
+      "notes": "NFHL is the effective regulatory flood-hazard layer. Preserve panel identifiers, effective dates, LOMR status, and preliminary/effective distinction. It is not a parcel survey or site-specific drainage analysis."
+    },
+    {
+      "id": "usgs",
+      "name": "U.S. Geological Survey",
+      "authority_level": "federal",
+      "jurisdiction": "Federal science agency; hydrologic and Earth-observation datasets cover Florida and broader national extents.",
+      "programs": [
+        "Landsat Earth observation",
+        "surface-water and flood-inundation science",
+        "hydrologic observations and data services"
+      ],
+      "evidence_urls": [
+        "https://www.usgs.gov/landsat-missions/landsat-collection-2-level-3-dynamic-surface-water-extent-science-product"
+      ],
+      "inventory_state": "discovered",
+      "notes": "USGS observations and science products are not regulatory determinations. Preserve acquisition time, product version, quality masks, native grid/CRS, and uncertainty."
+    },
+    {
+      "id": "noaa-office-coastal-management",
+      "name": "NOAA Office for Coastal Management",
+      "authority_level": "federal",
+      "jurisdiction": "National coastal data programs; C-CAP and sea-level-rise planning products cover coastal Florida where product coverage exists.",
+      "programs": [
+        "Coastal Change Analysis Program land cover",
+        "coastal land-cover change",
+        "sea-level-rise planning and screening"
+      ],
+      "evidence_urls": [
+        "https://www.coast.noaa.gov/digitalcoast/data/ccapregional.html",
+        "https://coast.noaa.gov/slr/"
+      ],
+      "inventory_state": "discovered",
+      "notes": "C-CAP products are regional screening datasets, not jurisdictional or litigation products. Preserve vintage, resolution, classification, and accuracy metadata. Sea-level-rise viewer layers are planning/screening context, not regulatory flood maps."
+    },
+    {
+      "id": "fwc",
+      "name": "Florida Fish and Wildlife Conservation Commission",
+      "authority_level": "state",
+      "jurisdiction": "Florida statewide; species, wildlife, fisheries, and managed-area responsibilities are program-specific.",
+      "programs": [
+        "wildlife_and_fisheries_management",
+        "species_and_critical_habitat_data",
+        "wildlife_management_areas",
+        "published_environmental_geospatial_data"
+      ],
+      "evidence_urls": [
+        "https://myfwc.com/",
+        "https://geodata.myfwc.com/"
+      ],
+      "inventory_state": "inventory_incomplete",
+      "notes": "State agency identity and official geospatial portal are documented. Source datasets, sensitive-species handling, coverage, and redistribution rights require item-level review."
+    },
+    {
+      "id": "fdacs",
+      "name": "Florida Department of Agriculture and Consumer Services",
+      "authority_level": "state",
+      "jurisdiction": "Florida statewide; program-specific agricultural, forestry, aquaculture, and consumer-protection responsibilities apply.",
+      "programs": [
+        "agriculture_and_forestry_programs",
+        "aquaculture_and_agricultural_land_context",
+        "pesticide_and_consumer_services_context",
+        "published_geospatial_data"
+      ],
+      "evidence_urls": [
+        "https://www.fdacs.gov/",
+        "https://geodata.fdacs.gov/"
+      ],
+      "inventory_state": "inventory_incomplete",
+      "notes": "State agency identity and official geospatial portal are documented. Portal datasets are context sources, not a complete regulatory permit register; item-level semantics and rights remain unresolved."
+    },
+    {
+      "id": "volusia-county",
+      "name": "Volusia County Government",
+      "authority_level": "county",
+      "jurisdiction": "Volusia County, Florida; county-administered permitting, zoning, development review, inspections, and compliance functions only.",
+      "programs": [
+        "county_building_and_zoning_permits",
+        "development_review_and_compliance",
+        "countywide_zoning_and_land_use_context"
+      ],
+      "evidence_urls": [
+        "https://www.volusia.org/services/growth-and-resource-management/building-and-zoning/permit-and-zoning-center/",
+        "https://www.volusia.org/"
+      ],
+      "inventory_state": "inventory_incomplete",
+      "notes": "County authority and public Connect Live discovery portal are documented. County records do not substitute for municipal permits or state/federal environmental authorizations; public search and authenticated transaction functions must remain separate."
+    },
+    {
+      "id": "new-smyrna-beach",
+      "name": "City of New Smyrna Beach",
+      "authority_level": "municipal",
+      "jurisdiction": "City of New Smyrna Beach, Florida; municipal permitting, parcel inquiry, and development activity within city jurisdiction.",
+      "programs": [
+        "municipal_building_permits_and_inspections",
+        "municipal_parcel_inquiry",
+        "municipal_development_activity_context"
+      ],
+      "evidence_urls": [
+        "https://www.cityofnsb.com/598/Online-Permitting",
+        "https://www.cityofnsb.com/"
+      ],
+      "inventory_state": "inventory_incomplete",
+      "notes": "Municipal authority and public permit/parcel inquiry entry point are documented. The public inquiry surface is distinct from authenticated applications and contractor workflows; municipal records do not establish county, state, or federal environmental authorization."
+    },
+    {
+      "id": "broward-county-erp-delegated-program",
+      "name": "Broward County delegated ERP program",
+      "authority_level": "delegated_local_government",
+      "jurisdiction": "Broward County; exact retained DEP/SFWMD jurisdiction and activity exceptions require current operating/delegation agreement review.",
+      "programs": [
+        "environmental_resource_permitting",
+        "permit_compliance_and_enforcement"
+      ],
+      "evidence_urls": [
+        "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/environmental-resource-permitting",
+        "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/erp-local-program-delegation"
+      ],
+      "inventory_state": "discovered",
+      "notes": "DEP's ERP page and 2024 Applicant's Handbook identify Broward County as a delegated local ERP program. The DEP ERP service layer 7 describes a Broward delegation-area representation compiled/published in 2016; this is not sufficient to establish current boundaries or all retained DEP/SFWMD exceptions. No current Broward permit dataset endpoint validated in this review. Inventory state uses schema value discovered (authored as partially_verified): program identified in DEP sources but current dataset/boundaries not fully verified."
+    },
+    {
+      "id": "hillsborough-epc-delegated-program",
+      "name": "Environmental Protection Commission of Hillsborough County",
+      "authority_level": "delegated_local_government",
+      "jurisdiction": "Hillsborough County; program scope and retained DEP/WMD jurisdiction require current delegation agreement review.",
+      "programs": [
+        "environmental_resource_permitting",
+        "permit_compliance_and_enforcement",
+        "environmental_public_records"
+      ],
+      "evidence_urls": [
+        "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/environmental-resource-permitting",
+        "https://portal.epchc.org/search",
+        "https://www.epchc.org/I-Want-To/Request-a-Public-Record"
+      ],
+      "inventory_state": "discovered",
+      "notes": "Identified by DEP and the 2024 Applicant's Handbook as a delegated local ERP program. EPC public portal provides general electronic records search but warns that not all records are accessible online and some are held by other agencies or only on paper. Portal is not yet proven to be a complete ERP-specific register. Inventory state uses schema value discovered (authored as partially_verified): program identified in DEP sources but current dataset/boundaries not fully verified."
     }
   ],
   "source_systems": [

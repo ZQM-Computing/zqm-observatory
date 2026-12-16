@@ -111,7 +111,7 @@ def validate_documents(catalog: object, authorities: object, rights: object) -> 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--catalog", default="config/authority-source-catalog.json")
-    parser.add_argument("--authorities", default="config/authority-registry.json")
+    parser.add_argument("--authorities", default="config/florida-authority-source-registry.json")
     parser.add_argument("--rights", default="config/source-rights.json")
     args = parser.parse_args()
     try:

@@ -71,6 +71,10 @@ source-rights, privacy, factual review, security, and release gates still apply.
 No production deployment, public data publication, or ZQM Labs integration is
 included.
 
+## Florida environmental evidence inventory
+
+The [Florida environmental evidence matrix](config/florida-environmental-evidence-matrix.json) is the machine-readable Florida coverage inventory for DEP, the five water management districts, USACE, EPA, USFWS, NOAA Fisheries, NOAA Office for Coastal Management, FEMA, and USGS, including source exclusions, native identifiers/CRS, provenance requirements, rights status, QA state, and next validation. Its [JSON Schema](schemas/florida-environmental-evidence-matrix.schema.json) and [validator](scripts/validate_florida_environmental_evidence_matrix.py) check register references and fail-closed controls. It is a research inventory, not source validation or permission to collect or publish.
+
 ## Mission and focus
 
 **Volusia County, Florida is the proving ground, not the boundary.** Alongside
@@ -124,6 +128,7 @@ The governance checks run locally without connecting to a data source or collect
 ```sh
 python -m unittest discover -s tests -v
 python scripts/validate_source_rights.py
+python scripts/validate_florida_environmental_evidence_matrix.py
 python scripts/validate_products.py
 ```
 
@@ -176,6 +181,7 @@ Every question travels the same cycle: **Direction → Collection → Processing
 
 - [Scope](docs/scope.md) — mission, intended users, and explicit boundaries.
 - [Methods](docs/methods.md) — evidence, repeatability, field verification, privacy, and corrections.
+- [Development resource catalog](docs/development-resource-catalog.md) — researched Florida and federal data sources, hydrology/imagery services, document processing, interoperability standards, and evaluation references; discovery only, not source approval.
 - [Open-ended research and evidence synthesis](docs/open-ended-research-synthesis.md) — question planning, retrieval, evidence ledger, claim support, contradiction handling, answer contract, and evaluation gates; proposed, not implemented.
 - [First-product release gate](docs/first-product-release-gate.md) — operational checklist from question selection through independent review and publication decision.
 - [Release-history concurrency and external-anchor contract](docs/release-history-anchor-contract.md) — required writer locking, per-node trust roots, independent checkpoints, freshness/rollback handling, and fail-closed release behavior.

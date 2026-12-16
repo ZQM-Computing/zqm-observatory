@@ -19,6 +19,7 @@ checked on every change.
 
 Gate: the docs describe a standard a product can actually be judged
 against, and the repository contains no claim it cannot support.
+The [development resource catalog](development-resource-catalog.md) provides a dated, researched index of candidate data systems, technical standards, document tools, and evaluation references. Listing a source is not permission to collect or publish it; source onboarding remains governed by the source-rights register.
 The proposed [open-ended research and evidence synthesis contract](open-ended-research-synthesis.md) extends this standard to multi-source questions: planning, claim-level evidence, contradiction handling, calibrated uncertainty, and evaluation. It remains a specification until a separately tested implementation passes its gates.
 
 ## Stage 2: first data product
@@ -57,9 +58,20 @@ retrieval date, and method. If a proposed product cannot meet the
 standard, the roadmap does not bend for it; the proposal waits or is
 declined. See [Contributing](../CONTRIBUTING.md).
 
+## Current stage tracking — 2026-12-15
+
+- **Stage 0 — repository and direction:** complete as documented.
+- **Stage 1 — documentation and standards:** in progress. The source inventory and evidence matrix are expanding, but the verification standard, source-rights reviews, and research contract implementation/evaluation gates are not all complete. Exact-head Prose and Product validation checks for PR #116 are queued; do not mark this stage complete until they pass and the documentation gate is reviewed.
+- **Stage 2 — first data product:** not started. No source has been approved for collection/publication and no first dated product has passed the release gate.
+- **Stage 3 — recurring products:** not started; depends on a verified Stage 2 product.
+
+Current inventory is a discovery register only. The 28 matrix rows do not imply complete statewide source or record coverage. All source operations remain blocked pending operation-specific rights decisions.
+
 ## Related documents
 
 - [Scope](scope.md): what the Observatory covers, and where it starts.
 - [Methods](methods.md): the verification standard.
+- [Florida environmental evidence matrix](../config/florida-environmental-evidence-matrix.json): machine-readable Florida source coverage, exclusions, lineage, rights state, QA status, and next validation; see its [schema](../schemas/florida-environmental-evidence-matrix.schema.json) and [validator](../scripts/validate_florida_environmental_evidence_matrix.py).
+- [Development resource catalog](development-resource-catalog.md): dated source, standards, research, and document-processing references; discovery only, not source authorization.
 - [Open-ended research and evidence synthesis](open-ended-research-synthesis.md): proposed question-planning, evidence, synthesis, and evaluation contract.
 - [Data sources](data-sources.md): the public source categories.

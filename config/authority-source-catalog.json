@@ -10,11 +10,11 @@
     "unlinked_identifier_enumeration_allowed": false,
     "bulk_download_preferred_when_officially_provided": true
   },
-  "source_count": 28,
+  "source_count": 42,
   "sources": [
     {
       "id": "usace-saj-public-notices",
-      "authority_id": "usace-saj",
+      "authority_id": "usace-jacksonville-district",
       "name": "USACE Jacksonville District regulatory public notices",
       "source_url": "https://www.saj.usace.army.mil/Missions/Regulatory/Public-Notices/",
       "source_kind": "public_notice_web_page",
@@ -314,7 +314,7 @@
     },
     {
       "id": "fdoh-wastewater-gis-layer",
-      "authority_id": "fdoh",
+      "authority_id": "florida-department-of-health-county-health-departments",
       "name": "Florida Department of Health wastewater GIS layer",
       "source_url": "https://maps.floridahealth.gov/server/rest/services/FLWMI/FLWMI_Wastewater/MapServer/0",
       "source_kind": "arcgis_map_layer",
@@ -517,16 +517,20 @@
       "authority_id": "sjrwmd",
       "name": "SJRWMD EPermit ERP ArcGIS MapServer candidate",
       "source_url": "https://permitting.sjrwmd.com/arcgis02/rest/services/SJRWMD/EPermit_ERP/MapServer",
-      "source_kind": "arcgis_mapserver_candidate",
+      "source_kind": "arcgis_mapserver",
       "data_classes": "environmental_resource_permits",
-      "access_model": "public_rest_candidate_unverified",
-      "discovery_status": "user_supplied_candidate_not_verified",
-      "endpoint_status": "user_supplied_candidate_not_verified",
+      "access_model": "public_rest_metadata_documented",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
       "rights_register_source_id": "sjrwmd-erp-mapserver",
       "collection_authorized": false,
       "host_group": "permitting.sjrwmd.com",
       "native_srid_claim": 3857,
-      "layer_ids_claim": null,
+      "layer_ids_claim": [
+        0,
+        1,
+        2
+      ],
       "operational_constraints": {
         "max_requests_per_second": 1,
         "concurrency": 1,
@@ -535,31 +539,39 @@
       },
       "approval_status": "unapproved",
       "notes": [
-        "User-supplied candidate endpoint; not independently runtime-verified in this change.",
-        "Native CRS and layer IDs must be confirmed from service/layer metadata before adapter configuration.",
-        "No request has been made; source remains blocked pending rights, privacy, terms and access review."
+        "Official REST root and child feature layers 1 and 2 inspected; pending/currently permitted ERP polygon layers.",
+        "Applicant-supplied location maps can vary in scale and quality; polygons are not survey-grade legal boundaries.",
+        "10/2 FDEP self-certification subset is included only when processed through SJRWMD E-Reg; source description says nightly replacement from DEP FTP.",
+        "No feature queries or records retrieved; rights/privacy review remains required.",
+        "Endpoint metadata verified against official service root (see claims_verification_status=official_metadata_verified); endpoint itself not runtime-tested."
       ],
       "layer_names_claim": [
         "Pending",
         "Currently Permitted"
       ],
-      "claims_verification_status": "unverified_user_supplied"
+      "claims_verification_status": "official_metadata_verified",
+      "supports_pagination_claim": true,
+      "max_record_count_claim": 2000
     },
     {
       "id": "srwmd-erp-mapserver",
       "authority_id": "srwmd",
       "name": "SRWMD EPermit ERP ArcGIS MapServer candidate",
       "source_url": "https://permitting.sjrwmd.com/arcgis02/rest/services/SRWMD/EPermit_ERP/MapServer",
-      "source_kind": "arcgis_mapserver_candidate",
+      "source_kind": "arcgis_mapserver",
       "data_classes": "environmental_resource_permits",
-      "access_model": "public_rest_candidate_unverified",
-      "discovery_status": "user_supplied_candidate_not_verified",
-      "endpoint_status": "user_supplied_candidate_not_verified",
+      "access_model": "public_rest_metadata_documented",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
       "rights_register_source_id": "srwmd-erp-mapserver",
       "collection_authorized": false,
       "host_group": "permitting.sjrwmd.com",
       "native_srid_claim": 3857,
-      "layer_ids_claim": null,
+      "layer_ids_claim": [
+        0,
+        1,
+        2
+      ],
       "operational_constraints": {
         "max_requests_per_second": 1,
         "concurrency": 1,
@@ -568,32 +580,39 @@
       },
       "approval_status": "unapproved",
       "notes": [
-        "User-supplied candidate endpoint; shared host claim is unverified here.",
-        "Do not infer that service folders or layer schemas are interchangeable across districts.",
-        "No request has been made; source remains blocked pending rights, privacy, terms and access review."
+        "Official REST root and child feature layers 1 and 2 inspected; pending/currently permitted ERP polygon layers.",
+        "Fields include district permit ID, FDEP ID, applicant/owner, status and waterbody attributes.",
+        "Applicant-supplied polygons are not survey-grade legal boundaries.",
+        "No feature queries or records retrieved; rights/privacy review remains required.",
+        "Endpoint metadata verified against official service root (see claims_verification_status=official_metadata_verified); endpoint itself not runtime-tested."
       ],
       "layer_names_claim": [
         "ERP Boundaries",
         "Pending",
         "Currently Permitted"
       ],
-      "claims_verification_status": "unverified_user_supplied"
+      "claims_verification_status": "official_metadata_verified",
+      "supports_pagination_claim": true,
+      "max_record_count_claim": 2000
     },
     {
       "id": "nwfwmd-erp-mapserver",
       "authority_id": "nwfwmd",
       "name": "NWFWMD EPermit ERP ArcGIS MapServer candidate",
       "source_url": "https://permitting.sjrwmd.com/arcgis02/rest/services/NWFWMD/EPermit_ERP/MapServer",
-      "source_kind": "arcgis_mapserver_candidate",
+      "source_kind": "arcgis_mapserver",
       "data_classes": "environmental_resource_permits",
-      "access_model": "public_rest_candidate_unverified",
-      "discovery_status": "user_supplied_candidate_not_verified",
-      "endpoint_status": "user_supplied_candidate_not_verified",
+      "access_model": "public_rest_metadata_documented",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
       "rights_register_source_id": "nwfwmd-erp-mapserver",
       "collection_authorized": false,
       "host_group": "permitting.sjrwmd.com",
       "native_srid_claim": 3857,
-      "layer_ids_claim": null,
+      "layer_ids_claim": [
+        2,
+        0
+      ],
       "operational_constraints": {
         "max_requests_per_second": 1,
         "concurrency": 1,
@@ -602,21 +621,26 @@
       },
       "approval_status": "unapproved",
       "notes": [
-        "User-supplied candidate endpoint; shared host claim is unverified here.",
-        "No request has been made; source remains blocked pending rights, privacy, terms and access review."
+        "Official REST root and child feature layer 0 inspected; root exposes only Currently Permitted group/point layer in its layer inventory.",
+        "Applicant/owner and permit status fields exist; point geometry is a locator, not a project boundary.",
+        "No pending or historical layer was identified in this service root; alternate official records may exist elsewhere.",
+        "No feature queries or records retrieved; rights/privacy review remains required.",
+        "Endpoint metadata verified against official service root (see claims_verification_status=official_metadata_verified); endpoint itself not runtime-tested."
       ],
-      "claims_verification_status": "unverified_user_supplied"
+      "claims_verification_status": "official_metadata_verified",
+      "supports_pagination_claim": true,
+      "max_record_count_claim": 2000
     },
     {
       "id": "swfwmd-regulation-mapserver",
       "authority_id": "swfwmd",
       "name": "SWFWMD Regulation Layers ArcGIS MapServer candidate",
       "source_url": "https://www25.swfwmd.state.fl.us/arcgis10/rest/services/Permits/RegulationLayers/MapServer",
-      "source_kind": "arcgis_mapserver_candidate",
+      "source_kind": "arcgis_mapserver",
       "data_classes": "environmental_resource_permits_wup_well_compliance_exemptions",
-      "access_model": "public_rest_candidate_unverified",
-      "discovery_status": "user_supplied_candidate_not_verified",
-      "endpoint_status": "user_supplied_candidate_not_verified",
+      "access_model": "public_rest_metadata_documented",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
       "rights_register_source_id": "swfwmd-regulation-mapserver",
       "collection_authorized": false,
       "host_group": "www25.swfwmd.state.fl.us",
@@ -625,7 +649,11 @@
         1,
         2,
         4,
+        5,
+        6,
+        7,
         8,
+        9,
         10,
         11,
         12
@@ -633,22 +661,26 @@
       "operational_constraints": {
         "max_requests_per_second": 1,
         "concurrency": 1,
-        "pagination_strategy": "metadata_first_determine_supported_query_mode",
+        "pagination_strategy": "metadata_first_then_source_specific_review",
         "availability_window": {
           "value": "06:00-22:00",
           "timezone": "America/New_York",
-          "verification_status": "unverified_user_supplied"
+          "verification_status": "official_service_metadata"
         }
       },
       "approval_status": "unapproved",
       "notes": [
-        "User-supplied candidate; operating-hours claim, layer IDs, CRS, maxRecordCount and pagination support are not verified.",
-        "The stated availability window is a scheduling hint only and must not be enforced until confirmed from current official metadata or operator documentation.",
-        "No request has been made; source remains blocked pending rights, privacy, terms and access review."
+        "Official service root and ERP layer 1 inspected; root identifies ERP, mitigation, WUP, WCP, active compliance and exemption layers.",
+        "Service metadata states daily availability 06:00–22:00 and disclaims surveyor/mapper certification; data are as-is and intended for resource-management use.",
+        "ERP layer 1 is polygon geometry, MaxRecordCount 10,000, with pagination advertised.",
+        "A separate Permits/Permits service and OpenData/Regulatory service also exist; keep these source records distinct until overlap and lineage are evaluated.",
+        "No feature queries or records retrieved; rights/privacy review remains required.",
+        "Endpoint metadata verified against official service root (see claims_verification_status=official_metadata_verified); endpoint itself not runtime-tested.",
+        "SWFWMD's official ERP page states new ERP applications, modifications and pre-application scheduling moved to Appian beginning 2026-07-07; WMIS remains for well construction and water use. Existing GIS layer currency and lifecycle coverage after cutover require independent verification."
       ],
-      "supports_pagination_claim": false,
-      "max_record_count_claim": 1000,
-      "claims_verification_status": "unverified_user_supplied"
+      "supports_pagination_claim": true,
+      "max_record_count_claim": 10000,
+      "claims_verification_status": "official_metadata_verified"
     },
     {
       "id": "fdep-ogc-api-records",
@@ -765,6 +797,413 @@
         "Underlying hosted layer item IDs, fields, sharing settings, edit history and rights must be independently resolved.",
         "No hidden/sequential item or record ID enumeration; no request has been made."
       ]
+    },
+    {
+      "id": "fdep-wms-monitoring",
+      "authority_id": "fdep",
+      "name": "FDEP Watershed Monitoring Section GIS MapServer",
+      "source_url": "https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/WMS/MapServer",
+      "source_kind": "arcgis_rest_mapserver",
+      "data_classes": "water_quality_monitoring_stations_private_wells_surface_water",
+      "access_model": "public_get_api",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
+      "rights_register_source_id": "fdep-wms-monitoring",
+      "collection_authorized": false,
+      "notes": [
+        "Official DEP MapServer discovered; layer IDs and metadata require separate review.",
+        "Private household well locations are excluded from default parcel-level enrichment pending privacy review.",
+        "No collection or publication is authorized."
+      ],
+      "approval_status": "unapproved",
+      "host_group": "unresolved-host",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "metadata_first_then_source_specific_review",
+        "availability_window": null
+      }
+    },
+    {
+      "id": "sjrwmd-hydrology",
+      "authority_id": "sjrwmd",
+      "name": "SJRWMD Hydrologic Conditions and Data Search",
+      "source_url": "https://www.sjrwmd.com/data/hydrologic/",
+      "source_kind": "hydrologic_observations_portal",
+      "data_classes": "surface_water_groundwater_precipitation_partner_observations",
+      "access_model": "public_hydrologic_portal",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "landing_page_only",
+      "rights_register_source_id": "sjrwmd-hydrology",
+      "collection_authorized": false,
+      "notes": [
+        "Official hydrologic conditions portal; station and provider coverage must be measured.",
+        "Preserve contributing measurement provider and station operator; partner records are not necessarily SJRWMD-collected.",
+        "No collection or publication is authorized."
+      ],
+      "approval_status": "unapproved",
+      "host_group": "unresolved-host",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "metadata_first_then_source_specific_review",
+        "availability_window": null
+      }
+    },
+    {
+      "id": "swfwmd-edp",
+      "authority_id": "swfwmd",
+      "name": "SWFWMD Environmental Data Portal",
+      "source_url": "https://www.swfwmd.state.fl.us/resources/data-maps/environmental-data-portal",
+      "source_kind": "hydrologic_data_portal",
+      "data_classes": "hydrology_atmospheric_water_quality_station_metadata",
+      "access_model": "public_documented_retrieval_portal",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
+      "rights_register_source_id": "swfwmd-edp",
+      "collection_authorized": false,
+      "notes": [
+        "Official EDP documents advanced metadata, multi-station time-series, discrete water-quality retrieval, and a URL generator.",
+        "Verify request semantics, terms, units, qualifiers, timestamps, and provisional flags before integration.",
+        "No collection or publication is authorized."
+      ],
+      "approval_status": "unapproved",
+      "host_group": "unresolved-host",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "metadata_first_then_source_specific_review",
+        "availability_window": null
+      }
+    },
+    {
+      "id": "sfwmd-dbhydro",
+      "authority_id": "sfwmd",
+      "name": "SFWMD DBHYDRO / DBHYDRO Insights",
+      "source_url": "https://www.sfwmd.gov/science-data/dbhydro",
+      "source_kind": "hydrologic_data_portal",
+      "data_classes": "surface_water_groundwater_meteorology_hydrogeology_water_quality",
+      "access_model": "public_portal",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "landing_page_only",
+      "rights_register_source_id": "sfwmd-dbhydro",
+      "collection_authorized": false,
+      "notes": [
+        "DBHYDRO Insights replaced DBHYDRO Browser in 2025.",
+        "Stable API/export contract and dataset-level terms are not established in this inventory.",
+        "No collection or publication is authorized."
+      ],
+      "approval_status": "unapproved",
+      "host_group": "unresolved-host",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "metadata_first_then_source_specific_review",
+        "availability_window": null
+      }
+    },
+    {
+      "id": "fdep-stcm",
+      "authority_id": "fdep",
+      "name": "FDEP Storage Tank and Petroleum Contamination/Cleanup Monitoring (STCM)",
+      "source_url": "https://floridadep.gov/waste/permitting-compliance-assistance/content/storage-tank-and-petroleum-contaminationcleanup",
+      "source_kind": "public_records_search_portal",
+      "data_classes": "storage_tank_facility_discharge_contamination_cleanup",
+      "access_model": "public_search_portal",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "landing_page_only",
+      "notes": [
+        "Official DEP page links facility, tank, discharge and cleanup queries/reports.",
+        "Compliance/enforcement historical query is limited to pre-2006-06-30 and is partial through FY2005/06 due to transition to FIRST.",
+        "Facility IDs and discharge IDs are separate; some facility information is absent from public online reports."
+      ],
+      "rights_register_source_id": "fdep-stcm",
+      "collection_authorized": false,
+      "approval_status": "unapproved",
+      "host_group": "unresolved-host",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "metadata_first_then_source_specific_review",
+        "availability_window": null
+      }
+    },
+    {
+      "id": "epa-icis-npdes-dmr",
+      "authority_id": "epa-region-4",
+      "name": "EPA ICIS-NPDES Discharge Monitoring Report (DMR) datasets",
+      "source_url": "https://echo.epa.gov/tools/data-downloads/icis-npdes-dmr-summary",
+      "source_kind": "annual_bulk_data_download",
+      "data_classes": "permit_limits_permittee_reported_discharge_measurements",
+      "access_model": "public_bulk_download",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
+      "notes": [
+        "Annual CSV/ZIP datasets are available by fiscal year, with jurisdiction-level downloads.",
+        "FY2023-present datasets refreshed weekly; FY2010-2022 monthly; FY2009 and earlier quarterly, subject to current page confirmation.",
+        "DMR actual values are permittee-identified reports compared with permit limits; exceedance is not itself an agency-confirmed violation.",
+        "Catalog endpoint_status normalized to documented_or_visible_endpoint_not_runtime_tested; underlying interface type: bulk-download interface (documented, not runtime tested)."
+      ],
+      "rights_register_source_id": "epa-icis-npdes-dmr",
+      "collection_authorized": false,
+      "approval_status": "unapproved",
+      "host_group": "unresolved-host",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "metadata_first_then_source_specific_review",
+        "availability_window": null
+      }
+    },
+    {
+      "id": "epa-attains-geospatial",
+      "authority_id": "epa-region-4",
+      "name": "EPA ATTAINS assessment and geospatial data",
+      "source_url": "https://www.epa.gov/waterdata/get-data-access-public-attains-data",
+      "source_kind": "geospatial_service_and_national_export",
+      "data_classes": "waterbody_assessments_impairments_tmdl_geospatial_catchment_index",
+      "access_model": "public_geospatial_service_and_download",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
+      "notes": [
+        "Geospatial data refresh twice per state assessment cycle: state submission and EPA final action.",
+        "State-submitted waterbody geometry and EPA NHDPlus catchment associations are separate data elements.",
+        "Legacy ATTAINS archive retired; use current services and exports.",
+        "Catalog endpoint_status normalized to documented_or_visible_endpoint_not_runtime_tested; underlying interface type: web service interface (documented, not runtime tested)."
+      ],
+      "rights_register_source_id": "epa-attains-geospatial",
+      "collection_authorized": false,
+      "approval_status": "unapproved",
+      "host_group": "unresolved-host",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "metadata_first_then_source_specific_review",
+        "availability_window": null
+      }
+    },
+    {
+      "id": "usfws-nwi",
+      "authority_id": "usfws-florida-ecological-services",
+      "name": "USFWS National Wetlands Inventory (NWI) data downloads and services",
+      "source_url": "https://www.fws.gov/program/national-wetlands-inventory/data-download",
+      "source_kind": "geospatial_service_and_bulk_download",
+      "data_classes": "wetlands_riparian_historic_map_project_metadata",
+      "access_model": "public_web_services_and_bulk_download",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
+      "notes": [
+        "Mapper and download products are updated biannually, typically May and October.",
+        "State/HUC8 downloads may include wetlands polygons, project metadata/imagery dates, historical map information and riparian layers where available.",
+        "NWI mapping is not a jurisdictional determination, wetland delineation, or field verification.",
+        "Catalog endpoint_status normalized to documented_or_visible_endpoint_not_runtime_tested; underlying interface type: web service and bulk download interfaces (documented, not runtime tested)."
+      ],
+      "rights_register_source_id": "usfws-nwi",
+      "collection_authorized": false,
+      "approval_status": "unapproved",
+      "host_group": "unresolved-host",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "metadata_first_then_source_specific_review",
+        "availability_window": null
+      }
+    },
+    {
+      "id": "usgs-landsat-c2-dswe",
+      "authority_id": "usgs",
+      "name": "USGS Landsat Collection 2 Level-3 Dynamic Surface Water Extent (DSWE)",
+      "source_url": "https://www.usgs.gov/landsat-missions/landsat-collection-2-level-3-dynamic-surface-water-extent-science-product",
+      "source_kind": "earth_observation_raster_product",
+      "data_classes": "acquisition_based_surface_water_extent_quality_masks",
+      "access_model": "public_download",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
+      "notes": [
+        "Six acquisition-based raster products; 30 m Albers Equal Area/WGS84 ARD grid; use QA_PIXEL cloud, shadow and snow masks.",
+        "Available for Landsat 4-9 over CONUS and other listed regions; sensor-specific date coverage differs.",
+        "An acquisition-based observation is not a continuous daily record, flood forecast, legal wetland boundary or proof of inundation between scenes.",
+        "Catalog endpoint_status normalized to documented_or_visible_endpoint_not_runtime_tested; underlying interface type: bulk download interface (documented, not runtime tested)."
+      ],
+      "rights_register_source_id": "usgs-landsat-c2-dswe",
+      "collection_authorized": false,
+      "approval_status": "unapproved",
+      "host_group": "unresolved-host",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "metadata_first_then_source_specific_review",
+        "availability_window": null
+      }
+    },
+    {
+      "id": "noaa-ccap-regional-land-cover",
+      "authority_id": "noaa-office-coastal-management",
+      "name": "NOAA C-CAP Regional Land Cover",
+      "source_url": "https://www.coast.noaa.gov/digitalcoast/data/ccapregional.html",
+      "source_kind": "coastal_raster_bulk_download",
+      "data_classes": "coastal_land_cover_and_change",
+      "access_model": "public_bulk_download",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
+      "notes": [
+        "Regional land-cover time series includes 30 m products with reported vintages 1975-2021 and updates on a five-year cycle.",
+        "Nationally consistent coastal screening context; not parcel-scale permit history or causal evidence.",
+        "NOAA says products are not jurisdictional or intended for litigation; verify small/local changes with higher-resolution data.",
+        "Catalog endpoint_status normalized to documented_or_visible_endpoint_not_runtime_tested; underlying interface type: bulk download interface (documented, not runtime tested)."
+      ],
+      "rights_register_source_id": "noaa-ccap-regional-land-cover",
+      "collection_authorized": false,
+      "approval_status": "unapproved",
+      "host_group": "unresolved-host",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "metadata_first_then_source_specific_review",
+        "availability_window": null
+      }
+    },
+    {
+      "id": "swfwmd-permits-mapserver",
+      "authority_id": "swfwmd",
+      "name": "SWFWMD Permits combined MapServer",
+      "source_url": "https://www25.swfwmd.state.fl.us/arcgis10/rest/services/Permits/Permits/MapServer",
+      "source_kind": "arcgis_mapserver",
+      "data_classes": "well_construction_self_certification_exemptions_erp_wup_applications_wup_issued_conservation_easements",
+      "access_model": "public_rest_metadata_documented",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
+      "rights_register_source_id": "swfwmd-permits-mapserver",
+      "collection_authorized": false,
+      "host_group": "www25.swfwmd.state.fl.us",
+      "native_srid_claim": 2882,
+      "layer_ids_claim": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "metadata_first_then_source_specific_review",
+        "availability_window": {
+          "value": "06:00-22:00",
+          "timezone": "America/New_York",
+          "verification_status": "official_service_metadata"
+        }
+      },
+      "approval_status": "unapproved",
+      "notes": [
+        "Official SWFWMD REST root describes a combined map service containing major permit types: well construction, self-certification, exemptions, ERP, WUP applications, WUP issued, conservation easements.",
+        "Public use is allowed only insofar as it does not hinder district business requirements; district reserves right to block use/remove service without notice.",
+        "Service is available daily 06:00–22:00; data are as-is and not certified by Florida-registered Surveyor and Mapper.",
+        "This is distinct from RegulationLayers and OpenData/Regulatory services; compare coverage and lineage before deduplication.",
+        "No feature queries or records retrieved; rights/privacy review remains required.",
+        "Endpoint metadata verified against official service root (see claims_verification_status=official_metadata_verified); endpoint itself not runtime-tested.",
+        "SWFWMD's official ERP page states new ERP applications, modifications and pre-application scheduling moved to Appian beginning 2026-07-07; existing GIS services must not be treated as the new application system or a complete post-cutover register."
+      ],
+      "supports_pagination_claim": true,
+      "max_record_count_claim": 1000,
+      "claims_verification_status": "official_metadata_verified"
+    },
+    {
+      "id": "sfwmd-erp-permitting-portal-mapserver",
+      "authority_id": "sfwmd",
+      "name": "SFWMD Regulation Florida Permits ERP MapServer",
+      "source_url": "https://geoweb.sfwmd.gov/agsext1/rest/services/RegulationApplicationPermitsApp/RegulationFloridaPermitsERP/MapServer",
+      "source_kind": "arcgis_mapserver",
+      "data_classes": "environmental_resource_permits_pending_and_currently_permitted",
+      "access_model": "public_rest_metadata_documented",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
+      "rights_register_source_id": "sfwmd-erp-permitting-portal-mapserver",
+      "collection_authorized": false,
+      "host_group": "geoweb.sfwmd.gov",
+      "native_srid_claim": 3857,
+      "layer_ids_claim": [
+        0,
+        1,
+        2
+      ],
+      "supports_pagination_claim": true,
+      "max_record_count_claim": 2000,
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "metadata_first_then_source_specific_review",
+        "availability_window": null
+      },
+      "approval_status": "unapproved",
+      "claims_verification_status": "official_metadata_verified",
+      "notes": [
+        "Official SFWMD ERP service for the Florida Water Management Districts permitting portal; root lists ERP Boundaries group with Pending and Currently Permitted child layers.",
+        "Service root and children 1 and 2 use EPSG:3857; child features are polygons and advertise MaxRecordCount 2,000 with pagination support.",
+        "Service metadata states source data refresh daily beginning at 18:30; verify observed refresh and field date semantics before operational scheduling.",
+        "Child fields include application/permit number, project name, permittee, issue date, status, rule type and document link.",
+        "No feature queries or records retrieved; rights/privacy review remains required.",
+        "Endpoint metadata verified against official service root (see claims_verification_status=official_metadata_verified); endpoint itself not runtime-tested."
+      ]
+    },
+    {
+      "id": "hillsborough-epc-public-data-portal",
+      "authority_id": "hillsborough-epc-delegated-program",
+      "name": "Hillsborough EPC Public Data Portal",
+      "source_url": "https://portal.epchc.org/search",
+      "source_kind": "public_records_search_portal",
+      "data_classes": "environmental_protection_commission_electronic_public_records_multiple_programs",
+      "access_model": "public_web_search",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "landing_page_only",
+      "rights_register_source_id": "hillsborough-epc-public-data-portal",
+      "collection_authorized": false,
+      "notes": [
+        "Official EPC portal supports advanced search by owner/project/business name, complaint/project ID, address/location, folio and data source.",
+        "EPC warns not all electronic records are accessible in the portal; some records are paper-only or managed by other government agencies.",
+        "Portal is general EPC records discovery; this review does not establish that it contains all delegated ERP applications, permits, exemptions or enforcement records.",
+        "EPC public-record request process may involve staff time and fees for extensive requests; use official process where online records are incomplete.",
+        "Discovery status uses schema value official_source_page_found; endpoint is a portal landing/search page only (portal_landing_page as authored), not a documented data endpoint."
+      ],
+      "approval_status": "unapproved",
+      "host_group": "portal.epchc.org",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "manual_or_documented_portal_search_only_until_terms_review",
+        "availability_window": null
+      }
+    },
+    {
+      "id": "broward-enviros-public-search",
+      "authority_id": "broward-county-erp-delegated-program",
+      "name": "Broward County ENVIROS public search",
+      "source_url": "https://dpep.broward.org/Enviros/Default.aspx",
+      "source_kind": "public_records_search_portal",
+      "data_classes": "environmental_permits_licenses_and_regulatory_enforcement_search",
+      "access_model": "public_web_search",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "landing_page_only",
+      "rights_register_source_id": "broward-enviros-public-search",
+      "collection_authorized": false,
+      "notes": [
+        "Official Broward County ENVIROS page identifies environmental permits, licenses and regulatory enforcement as searchable subject areas.",
+        "The portal expressly says its information is limited and query results may not include all information available; search criteria vary by record type and missing optional fields can suppress results.",
+        "The portal directs post-2019-03-31 environmental complaint/emergency-notification inquiries to the county call center; these are not represented as searchable online records.",
+        "DEP identifies Broward County as a delegated ERP program with an agreement effective 2001-07-19. The delegation agreement has geographic carve-outs and retained DEP/SFWMD jurisdiction; do not route by county boundary alone.",
+        "Portal is a limited discovery surface, not a complete ERP, permit, license, complaint, or enforcement register. No documented API or bulk export was established.",
+        "Endpoint status uses schema value landing_page_only (authored as portal_landing_page): public search portal only; no documented API or bulk export established."
+      ],
+      "approval_status": "unapproved",
+      "host_group": "dpep.broward.org",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "manual_or_documented_portal_search_only_until_terms_review",
+        "availability_window": null
+      }
     }
   ]
 }
