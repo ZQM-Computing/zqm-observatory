@@ -15,8 +15,48 @@ except ImportError:
     serialization = None
     Ed25519PrivateKey = None
 
+from unittest.mock import patch
+
 from scripts.release_history import append_entry, load_entries, canonical_json
-from scripts.verify_history_checkpoint import verify_checkpoint, verify_and_update_state
+from scripts.verify_history_checkpoint import (
+    verify_checkpoint as _verify_checkpoint,
+    verify_and_update_state as _verify_and_update_state,
+)
+
+
+def _mock_history_result(history_path):
+    entries, errors = load_entries(history_path)
+    hashes = [entry["entry_sha256"] for entry in entries]
+    if not entries and not errors:
+        errors = ["history is empty; complete-history verification requires at least one entry"]
+    return errors, {
+        "complete": not errors and bool(entries),
+        "sequence": len(entries),
+        "entry_sha256": hashes[-1] if hashes else None,
+        "entry_hashes": hashes,
+    }
+
+
+def verify_checkpoint(history_path, checkpoint_path, trusted_public_key_path, **kwargs):
+    errors, summary = _mock_history_result(history_path)
+    with patch("scripts.verify_history_checkpoint.verify_release_history", return_value=(errors, summary)):
+        return _verify_checkpoint(
+            history_path, checkpoint_path, trusted_public_key_path,
+            attestation_dir=history_path.parent,
+            trust_registry_path=history_path.parent / "synthetic-trust-registry.json",
+            **kwargs,
+        )
+
+
+def verify_and_update_state(history_path, checkpoint_path, trusted_public_key_path, state_path, **kwargs):
+    errors, summary = _mock_history_result(history_path)
+    with patch("scripts.verify_history_checkpoint.verify_release_history", return_value=(errors, summary)):
+        return _verify_and_update_state(
+            history_path, checkpoint_path, trusted_public_key_path, state_path,
+            attestation_dir=history_path.parent,
+            trust_registry_path=history_path.parent / "synthetic-trust-registry.json",
+            **kwargs,
+        )
 
 
 @unittest.skipIf(Ed25519PrivateKey is None, "optional cryptography dependency is not installed")
