@@ -1234,3 +1234,32 @@ Official index: [CO-OPS GIS Data Portal](https://tidesandcurrents.noaa.gov/gis-d
 NOAA's portal states government-server information is public domain unless specifically annotated, says content must not be modified and then presented as official government material, and disclaims warranties. The linked GIS services request attribution. These statements are recorded as source evidence, not a blanket approval of Observatory capture, retention, transformation, display or redistribution. Item-level terms and third-party annotations still require review.
 
 PR #118 now registers nine distinct NOAA GIS/model source families in the catalog, rights register and Florida evidence matrix. Each has its own `BLOCKED_PENDING_REVIEW` rights record. No ArcGIS query, WMS request, hosted-layer query, shapefile download, THREDDS browse or NetCDF retrieval was performed.
+
+## 32. USGS Water Data API families — discrete samples, statistics, flood impacts and imagery — 2026-12-16
+
+Official API index: [USGS Water Data APIs](https://api.waterdata.usgs.gov/). The current OGC API root is version 1: [OGC API v1](https://api.waterdata.usgs.gov/ogcapi/v1/). USGS says API keys increase request-rate limits; the service documentation states its water data are US Government work in the public domain and provides citation templates. No key was requested and no API query was made.
+
+### Modern OGC Water Data API v1
+
+The v1 collections catalog includes latest/continuous values, latest/daily values, latest/field measurements, field measurements, channel measurements, combined/field/time-series metadata, monitoring locations, annual peaks, time-series revisions and time-series methods. Reference lists define parameter/statistic/agency/site/method/coordinate codes and datums. Keep raw continuous observations, daily summaries, field visits, peaks and metadata distinct. Preserve approval status, time zone, units, parameter/statistic code, method intervals, revisions and coordinate accuracy.
+
+USGS continuous observations may be delayed depending on station telemetry. Daily values can be statistical summaries of continuous data. Time-series methods can change over a record; revisions can alter approved historical data. A missing latest value is not evidence of no water condition or no station activity.
+
+### New separately registered services
+
+- **USGS Samples API:** direct API access to USGS discrete water-quality observations. Keep manual sample/laboratory results distinct from continuous sensors and daily values; preserve sample/activity ID, station, medium/fraction, characteristic/parameter, analytical method, units, detection limit, result qualifier and approval metadata.
+- **Water Quality Portal WQX 3.0:** HTTPS REST services expose /wqx3/Station/search and /wqx3/Result/search, plus WMS/WFS site mapping. WQP aggregates USGS NWIS and EPA WQX, with data contributed by states, tribes, watershed groups, other federal agencies, volunteer groups, universities and 400+ organizations. The WQX 3.0 interface is beta. WQP FAQ says NWIS refreshes every 24 hours and WQX weekly on Thursday evening. Provider Site IDs are not harmonized; preserve provider ID, native Site ID and the unique WQP MonitoringLocationIdentifier. Evaluate rights at contributor/dataset level, not just portal level.
+- **USGS Water Data Statistics API:** beta service for historical day-of-year, month-of-year, monthly and annual statistics. It uses approved daily values; provisional observations are excluded. Preserve statistic definition, period-of-record, sample_count and recalculation vintage. USGS warns that the calculations do not check incorrect, missing or negative values; tidal influence, regulated flows and watershed changes can skew results.
+- **USGS Real-Time Flood Impacts API:** surveyed impact locations for roads, bridges, embankments, buildings and other features, associated with nearby streamgages. Endpoints expose active, inactive and currently flooding reference points, GeoJSON, county/state lookup and NWS-USGS crosswalks. The service explicitly labels the data preliminary/provisional and subject to revision. A surveyed impact height compared with gage height is not a parcel flood boundary or final safety determination. Treat precise infrastructure locations and thresholds as sensitive.
+- **USGS NIMS API:** camera metadata and image-file listings for USGS gaging stations. Documented v0 endpoints include /cameras and /listFiles; v0 is supported but described as legacy. /listFiles defaults to 1,000 items and allows up to 50,000; API keys increase hourly rate limits. Use small limits and bounded time windows. Images may capture people, private property, vehicles or sensitive infrastructure; do not mirror image archives or publish imagery without privacy and retention review.
+
+### Integration controls
+
+- Water Samples and Water Quality Portal results are discrete sampling events, not continuous time series.
+- WQP's provider/organization ID and source-native station identifier must be retained. A shared portal is not a uniform data license.
+- Statistics are derived outputs, not raw observations or guaranteed unbiased climatology.
+- RTFI reference points are infrastructure-specific surveyed thresholds and the source warns data are provisional; do not turn them into deterministic public asset-risk labels.
+- NIMS images are sensitive media artifacts; metadata-only discovery precedes any image retrieval.
+- USGS API keys are not created by this inventory. The proposed one-request-per-second, concurrency-one limit is an Observatory internal conservative control, not a published quota.
+
+PR #118 registers five additional USGS source families with separate blocked rights records. No API call, WQP query, sample/statistics download, RTFI location inventory, camera listing or image retrieval was performed.
