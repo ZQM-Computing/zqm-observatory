@@ -10,7 +10,7 @@
     "unlinked_identifier_enumeration_allowed": false,
     "bulk_download_preferred_when_officially_provided": true
   },
-  "source_count": 28,
+  "source_count": 32,
   "sources": [
     {
       "id": "usace-saj-public-notices",
@@ -765,6 +765,110 @@
         "Underlying hosted layer item IDs, fields, sharing settings, edit history and rights must be independently resolved.",
         "No hidden/sequential item or record ID enumeration; no request has been made."
       ]
+    },
+    {
+      "id": "fdep-wms-monitoring",
+      "authority_id": "fdep",
+      "name": "FDEP Watershed Monitoring Section GIS MapServer",
+      "source_url": "https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/WMS/MapServer",
+      "source_kind": "arcgis_rest_mapserver",
+      "data_classes": "water_quality_monitoring_stations_private_wells_surface_water",
+      "access_model": "public_get_api",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
+      "rights_register_source_id": "fdep-wms-monitoring",
+      "collection_authorized": false,
+      "notes": [
+        "Official DEP MapServer discovered; layer IDs and metadata require separate review.",
+        "Private household well locations are excluded from default parcel-level enrichment pending privacy review.",
+        "No collection or publication is authorized."
+      ],
+      "approval_status": "unapproved",
+      "host_group": "unresolved-host",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "metadata_first_then_source_specific_review",
+        "availability_window": null
+      }
+    },
+    {
+      "id": "sjrwmd-hydrology",
+      "authority_id": "sjrwmd",
+      "name": "SJRWMD Hydrologic Conditions and Data Search",
+      "source_url": "https://www.sjrwmd.com/data/hydrologic/",
+      "source_kind": "hydrologic_observations_portal",
+      "data_classes": "surface_water_groundwater_precipitation_partner_observations",
+      "access_model": "public_hydrologic_portal",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "landing_page_only",
+      "rights_register_source_id": "sjrwmd-hydrology",
+      "collection_authorized": false,
+      "notes": [
+        "Official hydrologic conditions portal; station and provider coverage must be measured.",
+        "Preserve contributing measurement provider and station operator; partner records are not necessarily SJRWMD-collected.",
+        "No collection or publication is authorized."
+      ],
+      "approval_status": "unapproved",
+      "host_group": "unresolved-host",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "metadata_first_then_source_specific_review",
+        "availability_window": null
+      }
+    },
+    {
+      "id": "swfwmd-edp",
+      "authority_id": "swfwmd",
+      "name": "SWFWMD Environmental Data Portal",
+      "source_url": "https://www.swfwmd.state.fl.us/resources/data-maps/environmental-data-portal",
+      "source_kind": "hydrologic_data_portal",
+      "data_classes": "hydrology_atmospheric_water_quality_station_metadata",
+      "access_model": "public_documented_retrieval_portal",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
+      "rights_register_source_id": "swfwmd-edp",
+      "collection_authorized": false,
+      "notes": [
+        "Official EDP documents advanced metadata, multi-station time-series, discrete water-quality retrieval, and a URL generator.",
+        "Verify request semantics, terms, units, qualifiers, timestamps, and provisional flags before integration.",
+        "No collection or publication is authorized."
+      ],
+      "approval_status": "unapproved",
+      "host_group": "unresolved-host",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "metadata_first_then_source_specific_review",
+        "availability_window": null
+      }
+    },
+    {
+      "id": "sfwmd-dbHydro",
+      "authority_id": "sfwmd",
+      "name": "SFWMD DBHYDRO / DBHYDRO Insights",
+      "source_url": "https://www.sfwmd.gov/science-data/dbhydro",
+      "source_kind": "hydrologic_data_portal",
+      "data_classes": "surface_water_groundwater_meteorology_hydrogeology_water_quality",
+      "access_model": "public_portal",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "landing_page_only",
+      "rights_register_source_id": "sfwmd-dbHydro",
+      "collection_authorized": false,
+      "notes": [
+        "DBHYDRO Insights replaced DBHYDRO Browser in 2025.",
+        "Stable API/export contract and dataset-level terms are not established in this inventory.",
+        "No collection or publication is authorized."
+      ],
+      "approval_status": "unapproved",
+      "host_group": "unresolved-host",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "metadata_first_then_source_specific_review",
+        "availability_window": null
+      }
     }
   ]
 }
