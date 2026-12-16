@@ -22,7 +22,7 @@ This is a resource-discovery layer. It does not imply that any source adapter, r
 ### 1.1 Statewide geospatial discovery
 
 **Florida Geospatial Open Data Portal**  
-https://geodata.floridagio.gov/
+<https://geodata.floridagio.gov/>
 
 - Central discovery portal for Florida agency and partner geospatial datasets.
 - Offers downloadable formats including CSV, KML, Shapefile, GeoJSON, and File Geodatabases.
@@ -50,9 +50,10 @@ These district resources are valuable because the Florida permitting and environ
 ### 1.3 Florida DEP permitting and records
 
 **Finding an ERP Permit on the DEP Internet Site**  
-https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/finding-erp-permit-dep-internet
+<https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/finding-erp-permit-dep-internet>
 
 The DEP page describes several distinct routes:
+
 - Water permitting portal for permit/application searches.
 - Map Direct for department-issued permit and verified exemption/self-certification geospatial records.
 - Permitting Application (PA) search for applications under review, filtered by DEP office and receipt date.
@@ -61,11 +62,11 @@ The DEP page describes several distinct routes:
 
 **Critical coverage limitation:** DEP states that the water permitting portal's data dates back only to 2007 and excludes projects exempt from permitting requirements. A negative search must not be presented as evidence that there was no historical or exempt activity.
 
-**PASS:** https://pass.dep.state.fl.us/  
+**PASS:** <https://pass.dep.state.fl.us/>  
 The described service is a user-configured email notification workflow, not a verified public machine API. Treat it as a potential human-operated monitoring aid until an official automation interface and its terms are documented. Do not automate account access or email collection without a separate authorization and privacy review.
 
 **DEP public records and EDMS**  
-https://floridadep.gov/central/central/content/public-records
+<https://floridadep.gov/central/central/content/public-records>
 
 DEP describes EDMS as a public records portal organized by DEP program and facility; searches may require a facility/site name or facility identifier. DEP states that public records may be readily available through its online resources and that staff time and other costs may apply to extensive requests. Its page identifies more than 30 minutes of staff time as extensive use for purposes of potential charges.
 
@@ -74,16 +75,17 @@ DEP describes EDMS as a public records portal organized by DEP program and facil
 ### 1.4 Federal regulatory and water-quality resources
 
 **USACE Regulatory and Section 408 Publicly Available Data**  
-https://permits.ops.usace.army.mil/orm-public/
+<https://permits.ops.usace.army.mil/orm-public/>
 
 The USACE public interface exposes multiple categories, including final/pending Individual Permits, NEPA Environmental Assessments/Environmental Impact Statements, approved jurisdictional determinations, Section 408, and other program data. The page reported its content current as of 2026-12-13 during this review.
 
 **USACE Regulatory Request System — Public Notices**  
-https://rrs.usace.army.mil/rrs/public-notices
+<https://rrs.usace.army.mil/rrs/public-notices>
 
 Supports public-notice discovery by ORM/DA number, district, keyword, project/applicant, and map/location. A public notice is a stage-specific regulatory artifact, not proof of permit issuance or final project approval. USACE's publicly available records are not a substitute for a complete inventory of all district case systems, authorizations, and historical files.
 
-**EPA ECHO web services and downloads**
+#### EPA ECHO web services and downloads
+
 - [Web services](https://echo.epa.gov/tools/web-services)
 - [Data downloads](https://echo.epa.gov/tools/data-downloads)
 
@@ -91,7 +93,8 @@ ECHO provides query-oriented REST-like services and separate large-volume downlo
 
 **Use:** Use query endpoints for bounded lookups and official bulk downloads for larger scoped analysis. Keep facility, permit, discharge measurement, noncompliance, and enforcement records as distinct concepts. A compliance indicator is not automatically an adjudicated violation or a finding about a nearby project.
 
-**EPA ATTAINS**
+#### EPA ATTAINS
+
 - [ATTAINS data access](https://www.epa.gov/waterdata/attains)
 - [Public-data access guide (version 2026-05-08)](https://www.epa.gov/system/files/documents/2026-05/attains_how_to_access_web_services_2026-05-08.pdf)
 - [How's My Waterway data overview](https://mywaterway.epa.gov/data)
@@ -112,6 +115,7 @@ ATTAINS provides state/tribal assessment information, impaired waters, TMDLs, pl
 - [Python and R dataRetrieval packages](https://www.usgs.gov/tools/usgs-water-data-apis)
 
 The modernized USGS APIs provide continuous values, daily values, monitoring-location metadata, time-series metadata, hydrologic network services, and water-quality access. Current documentation also describes:
+
 - NLDI network navigation, feature discovery, and basin delineation.
 - OGC API – Processes for geoprocessing such as raindrop trace and split catchments.
 - Hydrologic Fabric feature and tile services.
@@ -179,11 +183,11 @@ The 2025 documentation describes relative risk measures for 18 hazards at county
 
 ### 3.1 Scholarly metadata APIs
 
-**OpenAlex API** — https://help.openalex.org/api/
+**OpenAlex API** — <https://help.openalex.org/api/>
 
 A free-to-start REST API with no key required for basic use. It describes a connected dataset of works, authors, sources, institutions, topics, and related entities. Useful for searching literature, citation context, identifying research communities, and discovering related works.
 
-**Crossref REST API** — https://www.crossref.org/documentation/retrieve-metadata/rest-api/
+**Crossref REST API** — <https://www.crossref.org/documentation/retrieve-metadata/rest-api/>
 
 Provides bibliographic metadata deposited by publishers and trusted sources, including identifiers, funding, license metadata, updates, and abstracts where deposited. No signup is required for the public API; Crossref recommends using the polite pool with a mailto parameter.
 
@@ -217,16 +221,17 @@ Provides bibliographic metadata deposited by publishers and trusted sources, inc
 ### 5.1 Research architectures and benchmarks
 
 **OpenScholar — Nature, published 2026-02-04**  
-https://www.nature.com/articles/s41586-025-10072-4
+<https://www.nature.com/articles/s41586-025-10072-4>
 
 OpenScholar demonstrates literature retrieval at large scale using a domain-specific paper store, passage retrieval, reranking, citation-aware generation, and iterative retrieval/verification. The associated ScholarQABench comprises expert-written multi-domain research queries and long-form answers.
 
 **Use:** Architecture and evaluation reference for literature-heavy questions. Reuse the staged retrieval, reranking, exact passage citation, and iterative evidence-gap logic. Do not assume Observatory needs a 45-million-paper corpus or that its dataset, models, or licenses are suitable for direct reuse.
 
 **ReportLogic — ACL 2026**  
-https://aclanthology.org/2026.acl-long.384/
+<https://aclanthology.org/2026.acl-long.384/>
 
 ReportLogic evaluates report-level logical auditability through:
+
 - Macro-Logic: task alignment and a coherent analytical arc.
 - Expositional-Logic: necessary context and understandable progression.
 - Structural-Logic: explicit claim–support relationships.
@@ -291,6 +296,7 @@ NIST identifies confabulation as a material generative-AI risk, especially in op
 ## 7. Resource onboarding record
 
 Before adding any resource to the operational source catalog, capture:
+
 - responsible authority/publisher and source owner;
 - stable service/catalog URL and native identifiers;
 - data dictionary and schema/version;
