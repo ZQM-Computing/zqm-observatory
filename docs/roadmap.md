@@ -65,7 +65,7 @@ declined. See [Contributing](../CONTRIBUTING.md).
 - **Stage 2 — first data product:** not started. No source has been approved for collection/publication and no first dated product has passed the release gate.
 - **Stage 3 — recurring products:** not started; depends on a verified Stage 2 product.
 
-Current inventory is a discovery register only. The 28 matrix rows do not imply complete statewide source or record coverage. All source operations remain blocked pending operation-specific rights decisions.
+Current inventory is a discovery register only. The 36 matrix rows do not imply complete statewide source or record coverage. All source operations remain blocked pending operation-specific rights decisions.
 
 ## Related documents
 
@@ -80,9 +80,19 @@ Current inventory is a discovery register only. The 28 matrix rows do not imply 
 ## Research and roadmap checkpoint — 2026-12-15
 
 - PR #116 merged to main. Exact-head Product validation and Prose workflows succeeded. This confirms those CI workflows only; it does not establish that the Python test suite was executed or that source access is authorized.
-- Current discovery inventory: 31 Florida matrix rows, 45 source-catalog entries, 57 rights records, 25 authority records. The DEP district-office jurisdiction reference records the 2026-11-01 boundary change; Pinellas is assigned to Southwest District and Volusia to Central District. All matrix sources remain blocked pending operation-specific rights review.
-- Added Pinellas County as a distinct local authority, with separate Accela public permit/records discovery and Enterprise GIS Open Data source records.
+- Current discovery inventory as of 2026-12-16: 36 Florida matrix rows, 50 source-catalog entries, 62 rights records, 26 authority records. The DEP district-office jurisdiction reference records the 2026-11-01 boundary change; Pinellas is assigned to Southwest District and Volusia to Central District. All matrix sources remain blocked pending operation-specific rights review.
+- Added Pinellas County as a distinct local authority, with separate Accela public permit/records, Enterprise GIS, water-quality dashboard and watershed evidence sources. Added USF Water Institute as the presenter/operator authority for the multi-provider Tampa Bay Water Atlas.
+- Documented SWFWMD's 2026-07-07 Appian ERP cutover, continuing WMIS WUP/WCP workflows, legacy ERP search uncertainty, and DEP shared Water Permitting Portal's 2007 start and exempt-project omission.
 - Stage 0: complete.
-- Stage 1: in progress. Catalog and matrix are merged; remaining work includes source-specific rights decisions, full verification-standard review, research synthesis implementation/evaluation, Python test execution, and a measured coverage-gap inventory.
+- Stage 1: in progress. PR #117 extends the catalog and matrix but remains unmerged. Remaining work includes source-specific rights decisions, full verification-standard review, research synthesis implementation/evaluation, Python test execution, exact-head CI and measured coverage gaps.
 - Stage 2: not started. No source has been approved for collection/publication and no first dated product has passed the release gate.
 - Stage 3: not started; depends on Stage 2.
+
+
+## Research checkpoint — 2026-12-16
+
+- New source discovery documents the SWFWMD Appian ERP cutover and WMIS program split, DEP shared Water Permitting Portal's 2007 coverage start and exemption omission, Pinellas County's surface-water monitoring programs, and retirement of the standalone Pinellas Water Atlas in favor of the Tampa Bay Water Atlas.
+- Inventory at PR #117 branch head: 36 matrix rows, 50 source-catalog entries, 62 rights records, 26 authority records. This is discovery inventory, not complete coverage.
+- All 36 matrix source rows remain blocked pending operation-specific rights review.
+- Stage 0 complete; Stage 1 in progress; Stage 2 not started; Stage 3 not started.
+- No data collection, feature download, transformation, public publication or deployment authorized or performed.
