@@ -498,6 +498,48 @@
       ],
       "inventory_state": "discovered",
       "notes": "Identified by DEP and the 2024 Applicant's Handbook as a delegated local ERP program. EPC public portal provides general electronic records search but warns that not all records are accessible online and some are held by other agencies or only on paper. Portal is not yet proven to be a complete ERP-specific register. Inventory state uses schema value discovered (authored as partially_verified): program identified in DEP sources but current dataset/boundaries not fully verified."
+    },
+    {
+      "id": "pinellas-county",
+      "name": "Pinellas County Government",
+      "authority_level": "county_government",
+      "jurisdiction": "Pinellas County, Florida; municipal and state/federal authorities retain separate jurisdiction and records custody.",
+      "programs": [
+        "environmental_management",
+        "water_navigation_permits",
+        "stormwater_and_floodplain_management",
+        "npdes_ms4_cooperative_permit",
+        "public_records",
+        "enterprise_gis"
+      ],
+      "evidence_urls": [
+        "https://pinellas.gov/department/environmental-management/",
+        "https://pinellas.gov/regulatory-programs/",
+        "https://pinellas.gov/department/stormwater-vegetation/",
+        "https://pinellas.gov/public-records/",
+        "https://pinellas.gov/gis-applications/",
+        "https://new-pinellas-egis.opendata.arcgis.com/",
+        "https://aca-prod.accela.com/Pinellas/Default.aspx"
+      ],
+      "inventory_state": "discovered",
+      "notes": "Official county pages identify Environmental Management water/navigation permitting, water-quality and coastal programs; Stormwater & Vegetation manages watershed, surface-water quality and floodplain programs; County and 23 municipalities operate under one NPDES MS4 permit. Public GIS and Accela portals expose different subsets and are not complete regulatory case registers. Records held by separate agencies must be requested from those custodians."
+    },
+    {
+      "id": "usf-water-institute",
+      "name": "University of South Florida Water Institute",
+      "authority_level": "university_research_institute",
+      "jurisdiction": "Research and data portal operations; Tampa Bay Water Atlas includes contributions from multiple data-supplying organizations and is not a single-agency dataset.",
+      "programs": [
+        "water_atlas",
+        "environmental_data_portal",
+        "public_waterbody_information"
+      ],
+      "evidence_urls": [
+        "https://tampabay.wateratlas.usf.edu/",
+        "https://waterinstitute.usf.edu/"
+      ],
+      "inventory_state": "discovered",
+      "notes": "USF Water Institute presents the Tampa Bay Water Atlas. The portal states 120 organizations supply data to the Tampa Bay Estuary Atlas; source attribution, licensing, vintage and update cadence must be assessed at dataset/provider level. Pinellas County discontinued its standalone Pinellas Water Atlas on 2025-10-01 and directs users to the Tampa Bay Water Atlas."
     }
   ],
   "source_systems": [

@@ -6789,6 +6789,1025 @@
           "notes": "Limited public search discovery only; no automated collection, retention, processing, display or redistribution authorized."
         }
       }
+    },
+    {
+      "id": "pinellas-county-access-portal",
+      "title": "Pinellas County Access Portal",
+      "publisher": "Pinellas County Government",
+      "service_url": "https://aca-prod.accela.com/Pinellas/Default.aspx",
+      "layer_id": null,
+      "source_vintage": "Current official portal state observed 2026-12-15; record vintages and completeness are source/module-specific and not established.",
+      "intended_product": "Local environmental, water-navigation, dock/dredge/fill, habitat, development-review and related permit/application discovery",
+      "decision": "BLOCKED_PENDING_REVIEW",
+      "terms_url": "https://pinellas.gov/public-records/",
+      "terms_evidence": [
+        "Official Pinellas Access Portal lists public searches and requests for Environmental Service, Water/Nav, Dock/Dredge/Fill, Habitat and other record types; unregistered visitors have limited access and account-associated information requires login.",
+        "Development Review search instructions state results include records created within the past two years unless the start date is changed; this is specific to that module.",
+        "County public-records page explains records requests, exemptions and custodian routing, including records held by separate agencies."
+      ],
+      "reviewed_at": "2026-12-15",
+      "reviewer": "ZQM Observatory source discovery inventory",
+      "permitted_uses": {
+        "automated_capture": null,
+        "transformation": null,
+        "spatial_join": null,
+        "public_display": null,
+        "raw_redistribution": null,
+        "derived_redistribution": null
+      },
+      "required_attribution": null,
+      "unresolved_questions": [
+        "Confirm current module-specific terms, authentication requirements, rate limits, record retention and whether any documented API/export is supported.",
+        "Determine the full record classes, search filters, date limits, paging, historical coverage and completeness separately for Environmental Service, Water/Nav, Dock/Dredge/Fill and Habitat modules.",
+        "Review public-record exemptions, protected-person data, residential addresses, third-party plans/reports, attachments, copyright and commercial redistribution.",
+        "Determine which permit and complaint records are county-held versus held by municipal, state, WMD or federal custodians."
+      ],
+      "metadata_review_only": true,
+      "rights_assessment": {
+        "jurisdiction": {
+          "country": "US",
+          "state": "Florida",
+          "locality": "Pinellas County",
+          "level": "county"
+        },
+        "source_system": {
+          "type": "public_records_search_portal",
+          "authentication": "not_established",
+          "official_endpoint": "https://aca-prod.accela.com/Pinellas/Default.aspx"
+        },
+        "public_records": {
+          "status": "unknown",
+          "authority": [
+            "Florida Statutes Chapter 119; source-specific exemptions require review"
+          ],
+          "exemptions_reviewed": false
+        },
+        "copyright": {
+          "status": "unknown",
+          "rights_holder": null,
+          "upstream_license": null,
+          "third_party_content_possible": true,
+          "commercial_reuse_assessed": false,
+          "notes": "Public-record availability does not establish copyright ownership or redistribution permission."
+        },
+        "operations": {
+          "automated_capture": null,
+          "raw_storage": null,
+          "transformation": null,
+          "fact_extraction": null,
+          "public_display": null,
+          "raw_redistribution": null,
+          "derived_redistribution": null,
+          "commercial_use": null,
+          "spatial_join": null
+        },
+        "privacy": {
+          "classification": "unknown",
+          "protected_person_data": "unknown",
+          "sensitive_locations": "unknown",
+          "mosaic_risk_assessed": false,
+          "controls": []
+        },
+        "attachments": {
+          "availability": "unknown",
+          "classes": [
+            "unknown"
+          ],
+          "download_allowed": false,
+          "ephemeral_extraction_allowed": false,
+          "public_mirroring_allowed": false
+        },
+        "access": {
+          "captcha_present": null,
+          "authentication_required": null,
+          "explicit_block_or_objection": null,
+          "bypass_prohibited": true,
+          "unlinked_id_enumeration_prohibited": true,
+          "request_concurrency": 1,
+          "minimum_interval_seconds": 1,
+          "honor_retry_after": true,
+          "stop_on_sustained_latency": true
+        },
+        "provenance": {
+          "source_record_id_required": true,
+          "source_url_required": true,
+          "retrieved_at_required": true,
+          "content_hash_required": true,
+          "source_vintage_required": true,
+          "transformation_lineage_required": true
+        },
+        "legal_review": {
+          "status": "not_reviewed",
+          "scope": [
+            "access",
+            "public_records",
+            "exemptions",
+            "copyright",
+            "license",
+            "commercial_use",
+            "privacy",
+            "attachments",
+            "retention",
+            "redistribution",
+            "terms"
+          ],
+          "reviewer": null,
+          "reviewed_at": null,
+          "next_review_at": null,
+          "notes": "Official portal discovery only; no automated collection, retention, processing, display or redistribution authorized. Assess each module/dataset and operation separately."
+        }
+      }
+    },
+    {
+      "id": "pinellas-county-enterprise-gis-open-data",
+      "title": "Pinellas County Enterprise GIS Open Data",
+      "publisher": "Pinellas County Government",
+      "service_url": "https://new-pinellas-egis.opendata.arcgis.com/",
+      "layer_id": null,
+      "source_vintage": "Current official portal state observed 2026-12-15; record vintages and completeness are source/module-specific and not established.",
+      "intended_product": "Public GIS context for environmental, hydrology, stormwater, floodplain, infrastructure and planning analysis",
+      "decision": "BLOCKED_PENDING_REVIEW",
+      "terms_url": "https://pinellas.gov/public-records/",
+      "terms_evidence": [
+        "Official county GIS pages identify the Enterprise GIS/Open Data portal as a public self-service platform for exploring and downloading county-managed GIS data, including environmental and hydrology categories.",
+        "County describes near-real-time public access at the portal level; item-specific update cadence and metadata must be inspected before use."
+      ],
+      "reviewed_at": "2026-12-15",
+      "reviewer": "ZQM Observatory source discovery inventory",
+      "permitted_uses": {
+        "automated_capture": null,
+        "transformation": null,
+        "spatial_join": null,
+        "public_display": null,
+        "raw_redistribution": null,
+        "derived_redistribution": null
+      },
+      "required_attribution": null,
+      "unresolved_questions": [
+        "Inventory candidate environmental, hydrology, stormwater, floodplain and coastal datasets by item ID and owner.",
+        "Review item-level license, attribution, access, update cadence, vintage, CRS, geometry, scale, quality, lineage and restrictions before any download.",
+        "Screen sensitive ecological, infrastructure, household and protected-person attributes; do not assume every publicly visible layer is suitable for parcel-level publication.",
+        "Determine whether ArcGIS item APIs, feature services or downloads have documented access and reuse terms for each item."
+      ],
+      "metadata_review_only": true,
+      "rights_assessment": {
+        "jurisdiction": {
+          "country": "US",
+          "state": "Florida",
+          "locality": "Pinellas County",
+          "level": "county"
+        },
+        "source_system": {
+          "type": "public_records_search_portal",
+          "authentication": "not_established",
+          "official_endpoint": "https://new-pinellas-egis.opendata.arcgis.com/"
+        },
+        "public_records": {
+          "status": "unknown",
+          "authority": [
+            "Florida Statutes Chapter 119; source-specific exemptions require review"
+          ],
+          "exemptions_reviewed": false
+        },
+        "copyright": {
+          "status": "unknown",
+          "rights_holder": null,
+          "upstream_license": null,
+          "third_party_content_possible": true,
+          "commercial_reuse_assessed": false,
+          "notes": "Public-record availability does not establish copyright ownership or redistribution permission."
+        },
+        "operations": {
+          "automated_capture": null,
+          "raw_storage": null,
+          "transformation": null,
+          "fact_extraction": null,
+          "public_display": null,
+          "raw_redistribution": null,
+          "derived_redistribution": null,
+          "commercial_use": null,
+          "spatial_join": null
+        },
+        "privacy": {
+          "classification": "unknown",
+          "protected_person_data": "unknown",
+          "sensitive_locations": "unknown",
+          "mosaic_risk_assessed": false,
+          "controls": []
+        },
+        "attachments": {
+          "availability": "unknown",
+          "classes": [
+            "unknown"
+          ],
+          "download_allowed": false,
+          "ephemeral_extraction_allowed": false,
+          "public_mirroring_allowed": false
+        },
+        "access": {
+          "captcha_present": null,
+          "authentication_required": null,
+          "explicit_block_or_objection": null,
+          "bypass_prohibited": true,
+          "unlinked_id_enumeration_prohibited": true,
+          "request_concurrency": 1,
+          "minimum_interval_seconds": 1,
+          "honor_retry_after": true,
+          "stop_on_sustained_latency": true
+        },
+        "provenance": {
+          "source_record_id_required": true,
+          "source_url_required": true,
+          "retrieved_at_required": true,
+          "content_hash_required": true,
+          "source_vintage_required": true,
+          "transformation_lineage_required": true
+        },
+        "legal_review": {
+          "status": "not_reviewed",
+          "scope": [
+            "access",
+            "public_records",
+            "exemptions",
+            "copyright",
+            "license",
+            "commercial_use",
+            "privacy",
+            "attachments",
+            "retention",
+            "redistribution",
+            "terms"
+          ],
+          "reviewer": null,
+          "reviewed_at": null,
+          "next_review_at": null,
+          "notes": "Official portal discovery only; no automated collection, retention, processing, display or redistribution authorized. Assess each module/dataset and operation separately."
+        }
+      }
+    },
+    {
+      "id": "fdep-district-office-jurisdictions",
+      "title": "FDEP District Office Jurisdiction Map and County Assignments",
+      "publisher": "Florida Department of Environmental Protection",
+      "service_url": "https://floridadep.gov/comm/comm/content/districts",
+      "layer_id": null,
+      "source_vintage": "Current DEP county assignment table observed 2026-12-15; boundaries effective 2026-11-01.",
+      "intended_product": "Effective-dated DEP district-office service-area routing reference",
+      "decision": "BLOCKED_PENDING_REVIEW",
+      "terms_url": "https://pinellas.gov/public-records/",
+      "terms_evidence": [
+        "DEP official district page states boundaries changed effective 2026-11-01 and publishes county assignments for six district offices.",
+        "No downloadable district-boundary geometry, data license, or API was established in this review."
+      ],
+      "reviewed_at": "2026-12-15",
+      "reviewer": "ZQM Observatory source discovery inventory",
+      "permitted_uses": {
+        "automated_capture": null,
+        "transformation": null,
+        "spatial_join": null,
+        "public_display": null,
+        "raw_redistribution": null,
+        "derived_redistribution": null
+      },
+      "required_attribution": null,
+      "unresolved_questions": [
+        "Identify the official machine-readable district boundary dataset, geometry vintage and stable identifiers, if published.",
+        "Verify effective dates and historical boundary versions for temporal routing.",
+        "Review reuse, attribution, transformation, spatial-join and public-display rights for the map or any boundary geometry.",
+        "Keep district office assignment distinct from WMD, local delegated authority and operating-agreement activity routing."
+      ],
+      "metadata_review_only": true,
+      "rights_assessment": {
+        "jurisdiction": {
+          "country": "US",
+          "state": "Florida",
+          "locality": "Florida DEP district-office service areas",
+          "level": "state"
+        },
+        "source_system": {
+          "type": "administrative_jurisdiction_reference",
+          "authentication": "not_established",
+          "official_endpoint": "https://floridadep.gov/comm/comm/content/districts"
+        },
+        "public_records": {
+          "status": "unknown",
+          "authority": [
+            "Florida Statutes Chapter 119; source-specific exemptions require review"
+          ],
+          "exemptions_reviewed": false
+        },
+        "copyright": {
+          "status": "unknown",
+          "rights_holder": null,
+          "upstream_license": null,
+          "third_party_content_possible": true,
+          "commercial_reuse_assessed": false,
+          "notes": "Public-record availability does not establish copyright ownership or redistribution permission."
+        },
+        "operations": {
+          "automated_capture": null,
+          "raw_storage": null,
+          "transformation": null,
+          "fact_extraction": null,
+          "public_display": null,
+          "raw_redistribution": null,
+          "derived_redistribution": null,
+          "commercial_use": null,
+          "spatial_join": null
+        },
+        "privacy": {
+          "classification": "unknown",
+          "protected_person_data": "unknown",
+          "sensitive_locations": "unknown",
+          "mosaic_risk_assessed": false,
+          "controls": []
+        },
+        "attachments": {
+          "availability": "unknown",
+          "classes": [
+            "unknown"
+          ],
+          "download_allowed": false,
+          "ephemeral_extraction_allowed": false,
+          "public_mirroring_allowed": false
+        },
+        "access": {
+          "captcha_present": null,
+          "authentication_required": null,
+          "explicit_block_or_objection": null,
+          "bypass_prohibited": true,
+          "unlinked_id_enumeration_prohibited": true,
+          "request_concurrency": 1,
+          "minimum_interval_seconds": 1,
+          "honor_retry_after": true,
+          "stop_on_sustained_latency": true
+        },
+        "provenance": {
+          "source_record_id_required": true,
+          "source_url_required": true,
+          "retrieved_at_required": true,
+          "content_hash_required": true,
+          "source_vintage_required": true,
+          "transformation_lineage_required": true
+        },
+        "legal_review": {
+          "status": "not_reviewed",
+          "scope": [
+            "access",
+            "public_records",
+            "exemptions",
+            "copyright",
+            "license",
+            "commercial_use",
+            "privacy",
+            "attachments",
+            "retention",
+            "redistribution",
+            "terms"
+          ],
+          "reviewer": null,
+          "reviewed_at": null,
+          "next_review_at": null,
+          "notes": "Administrative routing reference only. No boundary extraction, collection, transformation, spatial join or redistribution authorized pending review."
+        }
+      }
+    },
+    {
+      "id": "swfwmd-appian-erp-epermitting",
+      "title": "SWFWMD Appian ERP ePermitting",
+      "publisher": "Southwest Florida Water Management District",
+      "service_url": "https://www.swfwmd.state.fl.us/business/epermitting/environmental-resource-permit",
+      "layer_id": null,
+      "source_vintage": "Official source documentation observed 2026-12-16; record-level vintages and completeness not established.",
+      "intended_product": "SWFWMD Appian ERP ePermitting",
+      "decision": "BLOCKED_PENDING_REVIEW",
+      "terms_url": "https://www.swfwmd.state.fl.us/business/epermitting",
+      "terms_evidence": [
+        "Official SWFWMD page states ERP application and modification workflow transitioned to Appian on 2026-07-07.",
+        "Landing page documents program transition but does not provide a verified public API license, bulk export terms or automated access terms."
+      ],
+      "reviewed_at": "2026-12-16",
+      "reviewer": "ZQM Observatory source discovery inventory",
+      "permitted_uses": {
+        "automated_capture": null,
+        "transformation": null,
+        "spatial_join": null,
+        "public_display": null,
+        "raw_redistribution": null,
+        "derived_redistribution": null
+      },
+      "required_attribution": null,
+      "unresolved_questions": [
+        "Identify exact public search URL and unauthenticated search capabilities; distinguish search from account-only application submission.",
+        "Establish ERP cutover handling for applications received before/after 2026-07-07, legacy permit amendments and records migrated to Appian.",
+        "Review terms, rate limits, access controls, attachments, privacy, retention and reuse for each operation.",
+        "Determine stable case IDs and how Appian records link to WMIS and SWFWMD GIS records."
+      ],
+      "metadata_review_only": true,
+      "rights_assessment": {
+        "jurisdiction": {
+          "country": "US",
+          "state": "Florida",
+          "locality": "SWFWMD jurisdiction",
+          "level": "state"
+        },
+        "source_system": {
+          "type": "public_records_search_portal",
+          "authentication": "not_established",
+          "official_endpoint": "https://www.swfwmd.state.fl.us/business/epermitting/environmental-resource-permit"
+        },
+        "public_records": {
+          "status": "unknown",
+          "authority": [
+            "Florida Statutes Chapter 119; source-specific exemptions require review"
+          ],
+          "exemptions_reviewed": false
+        },
+        "copyright": {
+          "status": "unknown",
+          "rights_holder": null,
+          "upstream_license": null,
+          "third_party_content_possible": true,
+          "commercial_reuse_assessed": false,
+          "notes": "Public-record availability does not establish copyright ownership or redistribution permission."
+        },
+        "operations": {
+          "automated_capture": null,
+          "raw_storage": null,
+          "transformation": null,
+          "fact_extraction": null,
+          "public_display": null,
+          "raw_redistribution": null,
+          "derived_redistribution": null,
+          "commercial_use": null,
+          "spatial_join": null
+        },
+        "privacy": {
+          "classification": "unknown",
+          "protected_person_data": "unknown",
+          "sensitive_locations": "unknown",
+          "mosaic_risk_assessed": false,
+          "controls": []
+        },
+        "attachments": {
+          "availability": "unknown",
+          "classes": [
+            "unknown"
+          ],
+          "download_allowed": false,
+          "ephemeral_extraction_allowed": false,
+          "public_mirroring_allowed": false
+        },
+        "access": {
+          "captcha_present": null,
+          "authentication_required": null,
+          "explicit_block_or_objection": null,
+          "bypass_prohibited": true,
+          "unlinked_id_enumeration_prohibited": true,
+          "request_concurrency": 1,
+          "minimum_interval_seconds": 1,
+          "honor_retry_after": true,
+          "stop_on_sustained_latency": true
+        },
+        "provenance": {
+          "source_record_id_required": true,
+          "source_url_required": true,
+          "retrieved_at_required": true,
+          "content_hash_required": true,
+          "source_vintage_required": true,
+          "transformation_lineage_required": true
+        },
+        "legal_review": {
+          "status": "not_reviewed",
+          "scope": [
+            "access",
+            "public_records",
+            "exemptions",
+            "copyright",
+            "license",
+            "commercial_use",
+            "privacy",
+            "attachments",
+            "retention",
+            "redistribution",
+            "terms"
+          ],
+          "reviewer": null,
+          "reviewed_at": null,
+          "next_review_at": null,
+          "notes": "Official discovery and documentation only. No collection, storage, transformation, spatial joining, display or redistribution authorized. Assess each record class, contributing dataset and operation separately."
+        }
+      }
+    },
+    {
+      "id": "swfwmd-wmis-legacy-permit-search",
+      "title": "SWFWMD Legacy WMIS Permit Search",
+      "publisher": "Southwest Florida Water Management District",
+      "service_url": "https://www18.swfwmd.state.fl.us/Erp/Erp/Search/ErpSearch.aspx",
+      "layer_id": null,
+      "source_vintage": "Official source documentation observed 2026-12-16; record-level vintages and completeness not established.",
+      "intended_product": "SWFWMD Legacy WMIS Permit Search",
+      "decision": "BLOCKED_PENDING_REVIEW",
+      "terms_url": "https://www.swfwmd.state.fl.us/business/epermitting",
+      "terms_evidence": [
+        "Official SWFWMD ePermitting page says WUP and WCP remain in WMIS while ERP migrated to Appian on 2026-07-07.",
+        "Legacy ERP search page is publicly reachable and exposes filters/download control; public reachability is not a reuse license or automation approval."
+      ],
+      "reviewed_at": "2026-12-16",
+      "reviewer": "ZQM Observatory source discovery inventory",
+      "permitted_uses": {
+        "automated_capture": null,
+        "transformation": null,
+        "spatial_join": null,
+        "public_display": null,
+        "raw_redistribution": null,
+        "derived_redistribution": null
+      },
+      "required_attribution": null,
+      "unresolved_questions": [
+        "Establish which ERP vintages and lifecycle events remain in WMIS after the Appian cutover.",
+        "Confirm whether WUP and WCP search paths share the same system or separate interfaces and terms.",
+        "Review export permissions, rate limits, records exemptions, personal/property data, third-party attachments and redistribution.",
+        "Define duplicate/cross-system matching with Appian and GIS sources without geometry-only identity resolution."
+      ],
+      "metadata_review_only": true,
+      "rights_assessment": {
+        "jurisdiction": {
+          "country": "US",
+          "state": "Florida",
+          "locality": "SWFWMD jurisdiction",
+          "level": "state"
+        },
+        "source_system": {
+          "type": "public_records_search_portal",
+          "authentication": "not_established",
+          "official_endpoint": "https://www18.swfwmd.state.fl.us/Erp/Erp/Search/ErpSearch.aspx"
+        },
+        "public_records": {
+          "status": "unknown",
+          "authority": [
+            "Florida Statutes Chapter 119; source-specific exemptions require review"
+          ],
+          "exemptions_reviewed": false
+        },
+        "copyright": {
+          "status": "unknown",
+          "rights_holder": null,
+          "upstream_license": null,
+          "third_party_content_possible": true,
+          "commercial_reuse_assessed": false,
+          "notes": "Public-record availability does not establish copyright ownership or redistribution permission."
+        },
+        "operations": {
+          "automated_capture": null,
+          "raw_storage": null,
+          "transformation": null,
+          "fact_extraction": null,
+          "public_display": null,
+          "raw_redistribution": null,
+          "derived_redistribution": null,
+          "commercial_use": null,
+          "spatial_join": null
+        },
+        "privacy": {
+          "classification": "unknown",
+          "protected_person_data": "unknown",
+          "sensitive_locations": "unknown",
+          "mosaic_risk_assessed": false,
+          "controls": []
+        },
+        "attachments": {
+          "availability": "unknown",
+          "classes": [
+            "unknown"
+          ],
+          "download_allowed": false,
+          "ephemeral_extraction_allowed": false,
+          "public_mirroring_allowed": false
+        },
+        "access": {
+          "captcha_present": null,
+          "authentication_required": null,
+          "explicit_block_or_objection": null,
+          "bypass_prohibited": true,
+          "unlinked_id_enumeration_prohibited": true,
+          "request_concurrency": 1,
+          "minimum_interval_seconds": 1,
+          "honor_retry_after": true,
+          "stop_on_sustained_latency": true
+        },
+        "provenance": {
+          "source_record_id_required": true,
+          "source_url_required": true,
+          "retrieved_at_required": true,
+          "content_hash_required": true,
+          "source_vintage_required": true,
+          "transformation_lineage_required": true
+        },
+        "legal_review": {
+          "status": "not_reviewed",
+          "scope": [
+            "access",
+            "public_records",
+            "exemptions",
+            "copyright",
+            "license",
+            "commercial_use",
+            "privacy",
+            "attachments",
+            "retention",
+            "redistribution",
+            "terms"
+          ],
+          "reviewer": null,
+          "reviewed_at": null,
+          "next_review_at": null,
+          "notes": "Official discovery and documentation only. No collection, storage, transformation, spatial joining, display or redistribution authorized. Assess each record class, contributing dataset and operation separately."
+        }
+      }
+    },
+    {
+      "id": "fdep-water-permitting-portal",
+      "title": "Florida Water Permitting Portal — shared WMD ERP/WUP search",
+      "publisher": "Florida Department of Environmental Protection and Florida's five Water Management Districts",
+      "service_url": "https://flwaterpermits.com/",
+      "layer_id": null,
+      "source_vintage": "Official source documentation observed 2026-12-16; record-level vintages and completeness not established.",
+      "intended_product": "Florida Water Permitting Portal — shared WMD ERP/WUP search",
+      "decision": "BLOCKED_PENDING_REVIEW",
+      "terms_url": "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/finding-erp-permit-dep-internet",
+      "terms_evidence": [
+        "DEP describes the shared portal as a discovery interface for WMD ERPs and water-use permits and states its data dates back to 2007, excluding exempt projects.",
+        "DEP's public guidance does not establish automated access rights, record completeness, export rights or a portal-wide reuse license."
+      ],
+      "reviewed_at": "2026-12-16",
+      "reviewer": "ZQM Observatory source discovery inventory",
+      "permitted_uses": {
+        "automated_capture": null,
+        "transformation": null,
+        "spatial_join": null,
+        "public_display": null,
+        "raw_redistribution": null,
+        "derived_redistribution": null
+      },
+      "required_attribution": null,
+      "unresolved_questions": [
+        "Identify source owners and source-native IDs for each WMD/program and validate the portal's 2007 cutoff at record level.",
+        "Determine how exemptions, DEP-issued permits, delegated local programs and pre-2007 records are represented or omitted.",
+        "Inspect query and export terms, API availability, rate limits, freshness, geometry provenance and third-party attachments.",
+        "Reconcile portal entries with WMD systems and DEP Map Direct/PA/EDMS without double counting."
+      ],
+      "metadata_review_only": true,
+      "rights_assessment": {
+        "jurisdiction": {
+          "country": "US",
+          "state": "Florida",
+          "locality": "Florida statewide / five WMDs",
+          "level": "state"
+        },
+        "source_system": {
+          "type": "public_records_search_portal",
+          "authentication": "not_established",
+          "official_endpoint": "https://flwaterpermits.com/"
+        },
+        "public_records": {
+          "status": "unknown",
+          "authority": [
+            "Florida Statutes Chapter 119; source-specific exemptions require review"
+          ],
+          "exemptions_reviewed": false
+        },
+        "copyright": {
+          "status": "unknown",
+          "rights_holder": null,
+          "upstream_license": null,
+          "third_party_content_possible": true,
+          "commercial_reuse_assessed": false,
+          "notes": "Public-record availability does not establish copyright ownership or redistribution permission."
+        },
+        "operations": {
+          "automated_capture": null,
+          "raw_storage": null,
+          "transformation": null,
+          "fact_extraction": null,
+          "public_display": null,
+          "raw_redistribution": null,
+          "derived_redistribution": null,
+          "commercial_use": null,
+          "spatial_join": null
+        },
+        "privacy": {
+          "classification": "unknown",
+          "protected_person_data": "unknown",
+          "sensitive_locations": "unknown",
+          "mosaic_risk_assessed": false,
+          "controls": []
+        },
+        "attachments": {
+          "availability": "unknown",
+          "classes": [
+            "unknown"
+          ],
+          "download_allowed": false,
+          "ephemeral_extraction_allowed": false,
+          "public_mirroring_allowed": false
+        },
+        "access": {
+          "captcha_present": null,
+          "authentication_required": null,
+          "explicit_block_or_objection": null,
+          "bypass_prohibited": true,
+          "unlinked_id_enumeration_prohibited": true,
+          "request_concurrency": 1,
+          "minimum_interval_seconds": 1,
+          "honor_retry_after": true,
+          "stop_on_sustained_latency": true
+        },
+        "provenance": {
+          "source_record_id_required": true,
+          "source_url_required": true,
+          "retrieved_at_required": true,
+          "content_hash_required": true,
+          "source_vintage_required": true,
+          "transformation_lineage_required": true
+        },
+        "legal_review": {
+          "status": "not_reviewed",
+          "scope": [
+            "access",
+            "public_records",
+            "exemptions",
+            "copyright",
+            "license",
+            "commercial_use",
+            "privacy",
+            "attachments",
+            "retention",
+            "redistribution",
+            "terms"
+          ],
+          "reviewer": null,
+          "reviewed_at": null,
+          "next_review_at": null,
+          "notes": "Official discovery and documentation only. No collection, storage, transformation, spatial joining, display or redistribution authorized. Assess each record class, contributing dataset and operation separately."
+        }
+      }
+    },
+    {
+      "id": "pinellas-water-quality-dashboard",
+      "title": "Pinellas County Water Quality Dashboard",
+      "publisher": "Pinellas County Government",
+      "service_url": "https://pcdem.shinyapps.io/dashboard/",
+      "layer_id": null,
+      "source_vintage": "Official source documentation observed 2026-12-16; record-level vintages and completeness not established.",
+      "intended_product": "Pinellas County Water Quality Dashboard",
+      "decision": "BLOCKED_PENDING_REVIEW",
+      "terms_url": "https://pinellas.gov/programs/water-quality-monitoring-program",
+      "terms_evidence": [
+        "County monitoring program page says surface-water monitoring began in 1991 and links the dashboard as a detailed data view.",
+        "Dashboard runtime, data dictionary, export methods and terms were not inspected in this review."
+      ],
+      "reviewed_at": "2026-12-16",
+      "reviewer": "ZQM Observatory source discovery inventory",
+      "permitted_uses": {
+        "automated_capture": null,
+        "transformation": null,
+        "spatial_join": null,
+        "public_display": null,
+        "raw_redistribution": null,
+        "derived_redistribution": null
+      },
+      "required_attribution": null,
+      "unresolved_questions": [
+        "Inspect dashboard data source, station identifiers, units, parameter codes, sample methods, QA flags, detection limits, dates and publication lag.",
+        "Determine export/API support and item-level terms; review data attribution and downstream use.",
+        "Separate ambient sampling from biological, benthic, phytoplankton and seagrass program datasets.",
+        "Assess spatial precision, sensitive habitat data and whether historical series have method or station discontinuities."
+      ],
+      "metadata_review_only": true,
+      "rights_assessment": {
+        "jurisdiction": {
+          "country": "US",
+          "state": "Florida",
+          "locality": "Pinellas County",
+          "level": "county"
+        },
+        "source_system": {
+          "type": "public_records_search_portal",
+          "authentication": "not_established",
+          "official_endpoint": "https://pcdem.shinyapps.io/dashboard/"
+        },
+        "public_records": {
+          "status": "unknown",
+          "authority": [
+            "Florida Statutes Chapter 119; source-specific exemptions require review"
+          ],
+          "exemptions_reviewed": false
+        },
+        "copyright": {
+          "status": "unknown",
+          "rights_holder": null,
+          "upstream_license": null,
+          "third_party_content_possible": true,
+          "commercial_reuse_assessed": false,
+          "notes": "Public-record availability does not establish copyright ownership or redistribution permission."
+        },
+        "operations": {
+          "automated_capture": null,
+          "raw_storage": null,
+          "transformation": null,
+          "fact_extraction": null,
+          "public_display": null,
+          "raw_redistribution": null,
+          "derived_redistribution": null,
+          "commercial_use": null,
+          "spatial_join": null
+        },
+        "privacy": {
+          "classification": "unknown",
+          "protected_person_data": "unknown",
+          "sensitive_locations": "unknown",
+          "mosaic_risk_assessed": false,
+          "controls": []
+        },
+        "attachments": {
+          "availability": "unknown",
+          "classes": [
+            "unknown"
+          ],
+          "download_allowed": false,
+          "ephemeral_extraction_allowed": false,
+          "public_mirroring_allowed": false
+        },
+        "access": {
+          "captcha_present": null,
+          "authentication_required": null,
+          "explicit_block_or_objection": null,
+          "bypass_prohibited": true,
+          "unlinked_id_enumeration_prohibited": true,
+          "request_concurrency": 1,
+          "minimum_interval_seconds": 1,
+          "honor_retry_after": true,
+          "stop_on_sustained_latency": true
+        },
+        "provenance": {
+          "source_record_id_required": true,
+          "source_url_required": true,
+          "retrieved_at_required": true,
+          "content_hash_required": true,
+          "source_vintage_required": true,
+          "transformation_lineage_required": true
+        },
+        "legal_review": {
+          "status": "not_reviewed",
+          "scope": [
+            "access",
+            "public_records",
+            "exemptions",
+            "copyright",
+            "license",
+            "commercial_use",
+            "privacy",
+            "attachments",
+            "retention",
+            "redistribution",
+            "terms"
+          ],
+          "reviewer": null,
+          "reviewed_at": null,
+          "next_review_at": null,
+          "notes": "Official discovery and documentation only. No collection, storage, transformation, spatial joining, display or redistribution authorized. Assess each record class, contributing dataset and operation separately."
+        }
+      }
+    },
+    {
+      "id": "tampa-bay-water-atlas",
+      "title": "Tampa Bay Water Atlas",
+      "publisher": "University of South Florida Water Institute and contributing data providers",
+      "service_url": "https://tampabay.wateratlas.usf.edu/",
+      "layer_id": null,
+      "source_vintage": "Official source documentation observed 2026-12-16; record-level vintages and completeness not established.",
+      "intended_product": "Tampa Bay Water Atlas",
+      "decision": "BLOCKED_PENDING_REVIEW",
+      "terms_url": "https://tampabay.wateratlas.usf.edu/",
+      "terms_evidence": [
+        "USF Water Institute portal states 120 organizations supply data to the Tampa Bay Estuary Atlas.",
+        "Pinellas County's official Water Atlas page states its standalone atlas was discontinued 2025-10-01 and directs users to the Tampa Bay Water Atlas.",
+        "Multi-provider portal presentation does not establish a uniform upstream license or reuse permission for each contributed dataset."
+      ],
+      "reviewed_at": "2026-12-16",
+      "reviewer": "ZQM Observatory source discovery inventory",
+      "permitted_uses": {
+        "automated_capture": null,
+        "transformation": null,
+        "spatial_join": null,
+        "public_display": null,
+        "raw_redistribution": null,
+        "derived_redistribution": null
+      },
+      "required_attribution": null,
+      "unresolved_questions": [
+        "Inventory contributing data providers and exact item-level provenance, license, vintage, update cadence and stable IDs.",
+        "Determine whether the portal offers public data downloads/APIs and review per-dataset terms.",
+        "Confirm Pinellas coverage and identify datasets that replaced the discontinued Pinellas Water Atlas.",
+        "Do not attribute partner-produced observations to USF or Pinellas County without provider-level evidence."
+      ],
+      "metadata_review_only": true,
+      "rights_assessment": {
+        "jurisdiction": {
+          "country": "US",
+          "state": "Florida",
+          "locality": "Tampa Bay region; multi-provider data with Pinellas County waterbodies represented",
+          "level": "other"
+        },
+        "source_system": {
+          "type": "public_records_search_portal",
+          "authentication": "not_established",
+          "official_endpoint": "https://tampabay.wateratlas.usf.edu/"
+        },
+        "public_records": {
+          "status": "unknown",
+          "authority": [
+            "Florida Statutes Chapter 119; source-specific exemptions require review"
+          ],
+          "exemptions_reviewed": false
+        },
+        "copyright": {
+          "status": "unknown",
+          "rights_holder": null,
+          "upstream_license": null,
+          "third_party_content_possible": true,
+          "commercial_reuse_assessed": false,
+          "notes": "Public-record availability does not establish copyright ownership or redistribution permission."
+        },
+        "operations": {
+          "automated_capture": null,
+          "raw_storage": null,
+          "transformation": null,
+          "fact_extraction": null,
+          "public_display": null,
+          "raw_redistribution": null,
+          "derived_redistribution": null,
+          "commercial_use": null,
+          "spatial_join": null
+        },
+        "privacy": {
+          "classification": "unknown",
+          "protected_person_data": "unknown",
+          "sensitive_locations": "unknown",
+          "mosaic_risk_assessed": false,
+          "controls": []
+        },
+        "attachments": {
+          "availability": "unknown",
+          "classes": [
+            "unknown"
+          ],
+          "download_allowed": false,
+          "ephemeral_extraction_allowed": false,
+          "public_mirroring_allowed": false
+        },
+        "access": {
+          "captcha_present": null,
+          "authentication_required": null,
+          "explicit_block_or_objection": null,
+          "bypass_prohibited": true,
+          "unlinked_id_enumeration_prohibited": true,
+          "request_concurrency": 1,
+          "minimum_interval_seconds": 1,
+          "honor_retry_after": true,
+          "stop_on_sustained_latency": true
+        },
+        "provenance": {
+          "source_record_id_required": true,
+          "source_url_required": true,
+          "retrieved_at_required": true,
+          "content_hash_required": true,
+          "source_vintage_required": true,
+          "transformation_lineage_required": true
+        },
+        "legal_review": {
+          "status": "not_reviewed",
+          "scope": [
+            "access",
+            "public_records",
+            "exemptions",
+            "copyright",
+            "license",
+            "commercial_use",
+            "privacy",
+            "attachments",
+            "retention",
+            "redistribution",
+            "terms"
+          ],
+          "reviewer": null,
+          "reviewed_at": null,
+          "next_review_at": null,
+          "notes": "Official discovery and documentation only. No collection, storage, transformation, spatial joining, display or redistribution authorized. Assess each record class, contributing dataset and operation separately. Publisher/operator is a university research institute; the rights-register jurisdiction enum uses 'other' because 'university' is not a jurisdiction level."
+        }
+      }
     }
-  ]
+  ],
+  "inventory_as_of": "2026-12-16"
 }
