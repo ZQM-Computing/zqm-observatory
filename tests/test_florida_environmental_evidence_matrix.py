@@ -77,5 +77,17 @@ class FloridaEnvironmentalEvidenceMatrixTests(unittest.TestCase):
         self.assertIn("2026-07-07", " ".join(swfwmd["interface_constraints"]))
 
 
+
+    def test_pinellas_sources_are_separate_and_blocked(self):
+        access = next(item for item in MATRIX["sources"] if item["id"] == "pinellas-county-access-portal")
+        gis = next(item for item in MATRIX["sources"] if item["id"] == "pinellas-county-enterprise-gis-open-data")
+        self.assertEqual(access["authority_id"], "pinellas-county")
+        self.assertEqual(gis["authority_id"], "pinellas-county")
+        self.assertEqual(access["rights_status"], "blocked_pending_review")
+        self.assertEqual(gis["rights_status"], "blocked_pending_review")
+        self.assertIn("past two years", " ".join(access["interface_constraints"]))
+        self.assertIn("near-real-time", " ".join(gis["interface_constraints"]))
+        self.assertIn("not a permit or case register", " ".join(gis["known_exclusions"]).lower())
+
 if __name__ == "__main__":
     unittest.main()
