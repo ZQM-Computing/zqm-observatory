@@ -176,7 +176,7 @@ C-CAP's regional 30 m time series lists data through 2021 and five-year updates.
 **Use:** Combine coastal water-level/tide observations and elevation/land-cover context only after checking station datum, observation interval, quality flags, sensor gaps, acquisition dates, and dataset vintage. A land-cover product several years old is not a current construction observation.
 
 **NOAA C-CAP Land Cover Atlas**  
-https://coast.noaa.gov/digitalcoast/tools/lca.html
+<https://coast.noaa.gov/digitalcoast/tools/lca.html>
 
 The Atlas provides coastal land-cover and land-cover-change summaries by county or watershed, with maps and downloadable/shareable reports. It is a useful discovery and communication layer for broad forest loss, development, and other land-cover transitions. It is not a parcel-level land-use permit history or proof that a particular project caused a change. Before quantitative use, inspect the underlying C-CAP product vintage, classification schema, change interval, spatial resolution, and accuracy assessment rather than relying on the Atlas display alone.
 
@@ -206,7 +206,7 @@ The documented STAC endpoint is based on STAC 1.1.0 and exposes Sentinel-1, Sent
 ### 2.7 Landsat Dynamic Surface Water Extent (DSWE)
 
 **USGS Landsat Collection 2 Level-3 DSWE**  
-https://www.usgs.gov/landsat-missions/landsat-collection-2-level-3-dynamic-surface-water-extent-science-product
+<https://www.usgs.gov/landsat-missions/landsat-collection-2-level-3-dynamic-surface-water-extent-science-product>
 
 DSWE provides six acquisition-based raster products describing surface-water presence/condition at Landsat pixel scale. Collection 2 covers Landsat 4–9 sensor periods (1982 onward, with mission-specific gaps) and uses Collection 2 Analysis Ready Data surface reflectance and QA_PIXEL cloud/cloud-shadow/snow information. The product is 30 m, Albers Equal Area, tiled to 5 km squares. Its outputs include diagnostic tests, interpreted water classes, masked interpretations, cloud/shadow/snow/terrain/land-cover masks, hillshade, and XML metadata. USGS identifies uses in hydrologic modeling, wetland science, flood mitigation/recovery, drought monitoring, and reservoir monitoring.
 
@@ -701,8 +701,6 @@ Do not add a hosted vector database, workflow SaaS, document SaaS, paid LLM API,
 
 This catalog remains a discovery and design input. All newly identified sources remain unapproved unless an exact source/version/operation has a reviewed decision in the machine-readable source-rights register. Nothing in this addendum enables live requests or data acquisition.
 
-
-
 ## 11. Additional research expansion — 2026-12-15
 
 ### 11.1 Florida ERP and exemption visibility is a multi-system problem
@@ -714,6 +712,7 @@ The DEP ERP MapServer, shared Water Permitting Portal, Map Direct, DEP PA system
 ### 11.2 Water-quality evidence is a chain, not one score
 
 A defensible watershed narrative can combine:
+
 1. Station/sample observations (WIN/STORET, WQP, WMD portals, USGS).
 2. State and federal assessment records (DEP Biennial Assessment, EPA ATTAINS).
 3. Regulatory and restoration instruments (TMDLs, BMAPs, NPDES permits, discharge monitoring, enforcement).
@@ -725,6 +724,7 @@ These layers answer different questions. A DMR value is generally reported by a 
 ### 11.3 Surface-water observations and wetland inventory need temporal QA
 
 For retrospective flood/wetland analysis, combine satellite observations and field/agency sources without conflating them:
+
 - Landsat DSWE: acquisition-based 30 m surface-water classification with masks and sensor/processing caveats.
 - Sentinel-1 SAR: useful under cloud cover, but sensitive to acquisition geometry, vegetation, roughness, and urban scattering; classify candidates, not certain inundation.
 - NWI: wetland inventory with project/imagery dates, biannual refresh, and explicit non-jurisdictional status.
@@ -743,6 +743,7 @@ DEP STCM reports and Petroleum Restoration Program downloads provide facility, s
 ### 11.5 Research synthesis must preserve evidence class and contradiction
 
 When answering open-ended environmental questions, every claim should carry:
+
 - Claim type: source fact, measurement, regulatory status, model output, spatial inference, analyst interpretation, or recommendation.
 - Evidence class and native record identifiers.
 - Source and capture timestamps, publication/vintage, and version.
@@ -765,7 +766,6 @@ Contradictions are not automatically errors. They may arise from different time 
 | P1 | Add NWI project metadata and DSWE retrospective water-observation adapters | Imagery/acquisition vintage, QA masks, spatial resolution, class semantics, and non-jurisdictional limitations retained. |
 | P1 | Add DEP STCM contamination/cleanup source profile | Facility/discharge ID relationships, 2006 transition, withheld-field policy, and cleanup-status dictionary. |
 | P2 | Add C-CAP change summary as broad regional context | Underlying product vintage, classification, spatial resolution, change epoch, and accuracy metadata reviewed. |
-
 
 ## Source review notes
 
