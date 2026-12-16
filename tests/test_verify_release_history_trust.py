@@ -19,6 +19,8 @@ except ImportError:
 from scripts.release_history import append_entry, canonical_json
 from scripts.sign_release_attestation import public_key_id
 from scripts.sign_release_attestation import sign
+from scripts.create_history_checkpoint import create_checkpoint
+from scripts.verify_history_checkpoint import verify_checkpoint
 from scripts.verify_release_history_trust import (
     REGISTRY_TYPE,
     _copy_at,
@@ -167,6 +169,35 @@ class CompleteHistoryTrustTests(unittest.TestCase):
         data, errors = _read_at(self.bundle, link.name, "symlink")
         self.assertIsNone(data)
         self.assertTrue(any("cannot be read safely" in item for item in errors), errors)
+
+    def test_checkpoint_create_and_accept_use_complete_history_verifier(self):
+        anchor = Ed25519PrivateKey.generate()
+        anchor_private_path = self.trust / "anchor-private.pem"
+        anchor_public_path = self.trust / "anchor-public.pem"
+        anchor_private_path.write_bytes(anchor.private_bytes(
+            serialization.Encoding.PEM,
+            serialization.PrivateFormat.PKCS8,
+            serialization.NoEncryption(),
+        ))
+        anchor_public_path.write_bytes(anchor.public_key().public_bytes(
+            serialization.Encoding.PEM,
+            serialization.PublicFormat.SubjectPublicKeyInfo,
+        ))
+        checkpoint_path = self.root / "verified-checkpoint.json"
+        with patch("scripts.sign_release_attestation.verify_manifest", return_value=[]):
+            self.assertEqual(create_checkpoint(
+                self.history, anchor_private_path, checkpoint_path,
+                history_id=self.history_id, issuer="test-anchor",
+                attestation_dir=self.bundle,
+                trust_registry_path=self.trust / "registry.json",
+                issued_at=self.now,
+            ), [])
+            self.assertEqual(verify_checkpoint(
+                self.history, checkpoint_path, anchor_public_path,
+                expected_history_id=self.history_id, now=self.now,
+                attestation_dir=self.bundle,
+                trust_registry_path=self.trust / "registry.json",
+            ), [])
 
     def test_complete_history_verifies_all_trusted_attestations(self):
         errors, summary = self._verify()
