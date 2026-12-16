@@ -517,16 +517,20 @@
       "authority_id": "sjrwmd",
       "name": "SJRWMD EPermit ERP ArcGIS MapServer candidate",
       "source_url": "https://permitting.sjrwmd.com/arcgis02/rest/services/SJRWMD/EPermit_ERP/MapServer",
-      "source_kind": "arcgis_mapserver_candidate",
+      "source_kind": "arcgis_mapserver",
       "data_classes": "environmental_resource_permits",
-      "access_model": "public_rest_candidate_unverified",
-      "discovery_status": "user_supplied_candidate_not_verified",
-      "endpoint_status": "user_supplied_candidate_not_verified",
+      "access_model": "public_rest_metadata_documented",
+      "discovery_status": "official_source_documented",
+      "endpoint_status": "metadata_verified",
       "rights_register_source_id": "sjrwmd-erp-mapserver",
       "collection_authorized": false,
       "host_group": "permitting.sjrwmd.com",
       "native_srid_claim": 3857,
-      "layer_ids_claim": null,
+      "layer_ids_claim": [
+        0,
+        1,
+        2
+      ],
       "operational_constraints": {
         "max_requests_per_second": 1,
         "concurrency": 1,
@@ -535,31 +539,38 @@
       },
       "approval_status": "unapproved",
       "notes": [
-        "User-supplied candidate endpoint; not independently runtime-verified in this change.",
-        "Native CRS and layer IDs must be confirmed from service/layer metadata before adapter configuration.",
-        "No request has been made; source remains blocked pending rights, privacy, terms and access review."
+        "Official REST root and child feature layers 1 and 2 inspected; pending/currently permitted ERP polygon layers.",
+        "Applicant-supplied location maps can vary in scale and quality; polygons are not survey-grade legal boundaries.",
+        "10/2 FDEP self-certification subset is included only when processed through SJRWMD E-Reg; source description says nightly replacement from DEP FTP.",
+        "No feature queries or records retrieved; rights/privacy review remains required."
       ],
       "layer_names_claim": [
         "Pending",
         "Currently Permitted"
       ],
-      "claims_verification_status": "unverified_user_supplied"
+      "claims_verification_status": "official_metadata_verified",
+      "supports_pagination_claim": true,
+      "max_record_count_claim": 2000
     },
     {
       "id": "srwmd-erp-mapserver",
       "authority_id": "srwmd",
       "name": "SRWMD EPermit ERP ArcGIS MapServer candidate",
       "source_url": "https://permitting.sjrwmd.com/arcgis02/rest/services/SRWMD/EPermit_ERP/MapServer",
-      "source_kind": "arcgis_mapserver_candidate",
+      "source_kind": "arcgis_mapserver",
       "data_classes": "environmental_resource_permits",
-      "access_model": "public_rest_candidate_unverified",
-      "discovery_status": "user_supplied_candidate_not_verified",
-      "endpoint_status": "user_supplied_candidate_not_verified",
+      "access_model": "public_rest_metadata_documented",
+      "discovery_status": "official_source_documented",
+      "endpoint_status": "metadata_verified",
       "rights_register_source_id": "srwmd-erp-mapserver",
       "collection_authorized": false,
       "host_group": "permitting.sjrwmd.com",
       "native_srid_claim": 3857,
-      "layer_ids_claim": null,
+      "layer_ids_claim": [
+        0,
+        1,
+        2
+      ],
       "operational_constraints": {
         "max_requests_per_second": 1,
         "concurrency": 1,
@@ -568,32 +579,38 @@
       },
       "approval_status": "unapproved",
       "notes": [
-        "User-supplied candidate endpoint; shared host claim is unverified here.",
-        "Do not infer that service folders or layer schemas are interchangeable across districts.",
-        "No request has been made; source remains blocked pending rights, privacy, terms and access review."
+        "Official REST root and child feature layers 1 and 2 inspected; pending/currently permitted ERP polygon layers.",
+        "Fields include district permit ID, FDEP ID, applicant/owner, status and waterbody attributes.",
+        "Applicant-supplied polygons are not survey-grade legal boundaries.",
+        "No feature queries or records retrieved; rights/privacy review remains required."
       ],
       "layer_names_claim": [
         "ERP Boundaries",
         "Pending",
         "Currently Permitted"
       ],
-      "claims_verification_status": "unverified_user_supplied"
+      "claims_verification_status": "official_metadata_verified",
+      "supports_pagination_claim": true,
+      "max_record_count_claim": 2000
     },
     {
       "id": "nwfwmd-erp-mapserver",
       "authority_id": "nwfwmd",
       "name": "NWFWMD EPermit ERP ArcGIS MapServer candidate",
       "source_url": "https://permitting.sjrwmd.com/arcgis02/rest/services/NWFWMD/EPermit_ERP/MapServer",
-      "source_kind": "arcgis_mapserver_candidate",
+      "source_kind": "arcgis_mapserver",
       "data_classes": "environmental_resource_permits",
-      "access_model": "public_rest_candidate_unverified",
-      "discovery_status": "user_supplied_candidate_not_verified",
-      "endpoint_status": "user_supplied_candidate_not_verified",
+      "access_model": "public_rest_metadata_documented",
+      "discovery_status": "official_source_documented",
+      "endpoint_status": "metadata_verified",
       "rights_register_source_id": "nwfwmd-erp-mapserver",
       "collection_authorized": false,
       "host_group": "permitting.sjrwmd.com",
       "native_srid_claim": 3857,
-      "layer_ids_claim": null,
+      "layer_ids_claim": [
+        2,
+        0
+      ],
       "operational_constraints": {
         "max_requests_per_second": 1,
         "concurrency": 1,
@@ -602,21 +619,25 @@
       },
       "approval_status": "unapproved",
       "notes": [
-        "User-supplied candidate endpoint; shared host claim is unverified here.",
-        "No request has been made; source remains blocked pending rights, privacy, terms and access review."
+        "Official REST root and child feature layer 0 inspected; root exposes only Currently Permitted group/point layer in its layer inventory.",
+        "Applicant/owner and permit status fields exist; point geometry is a locator, not a project boundary.",
+        "No pending or historical layer was identified in this service root; alternate official records may exist elsewhere.",
+        "No feature queries or records retrieved; rights/privacy review remains required."
       ],
-      "claims_verification_status": "unverified_user_supplied"
+      "claims_verification_status": "official_metadata_verified",
+      "supports_pagination_claim": true,
+      "max_record_count_claim": 2000
     },
     {
       "id": "swfwmd-regulation-mapserver",
       "authority_id": "swfwmd",
       "name": "SWFWMD Regulation Layers ArcGIS MapServer candidate",
       "source_url": "https://www25.swfwmd.state.fl.us/arcgis10/rest/services/Permits/RegulationLayers/MapServer",
-      "source_kind": "arcgis_mapserver_candidate",
+      "source_kind": "arcgis_mapserver",
       "data_classes": "environmental_resource_permits_wup_well_compliance_exemptions",
-      "access_model": "public_rest_candidate_unverified",
-      "discovery_status": "user_supplied_candidate_not_verified",
-      "endpoint_status": "user_supplied_candidate_not_verified",
+      "access_model": "public_rest_metadata_documented",
+      "discovery_status": "official_source_documented",
+      "endpoint_status": "metadata_verified",
       "rights_register_source_id": "swfwmd-regulation-mapserver",
       "collection_authorized": false,
       "host_group": "www25.swfwmd.state.fl.us",
@@ -625,7 +646,11 @@
         1,
         2,
         4,
+        5,
+        6,
+        7,
         8,
+        9,
         10,
         11,
         12
@@ -633,22 +658,24 @@
       "operational_constraints": {
         "max_requests_per_second": 1,
         "concurrency": 1,
-        "pagination_strategy": "metadata_first_determine_supported_query_mode",
+        "pagination_strategy": "metadata_first_then_source_specific_review",
         "availability_window": {
           "value": "06:00-22:00",
           "timezone": "America/New_York",
-          "verification_status": "unverified_user_supplied"
+          "verification_status": "official_service_metadata"
         }
       },
       "approval_status": "unapproved",
       "notes": [
-        "User-supplied candidate; operating-hours claim, layer IDs, CRS, maxRecordCount and pagination support are not verified.",
-        "The stated availability window is a scheduling hint only and must not be enforced until confirmed from current official metadata or operator documentation.",
-        "No request has been made; source remains blocked pending rights, privacy, terms and access review."
+        "Official service root and ERP layer 1 inspected; root identifies ERP, mitigation, WUP, WCP, active compliance and exemption layers.",
+        "Service metadata states daily availability 06:00–22:00 and disclaims surveyor/mapper certification; data are as-is and intended for resource-management use.",
+        "ERP layer 1 is polygon geometry, MaxRecordCount 10,000, with pagination advertised.",
+        "A separate Permits/Permits service and OpenData/Regulatory service also exist; keep these source records distinct until overlap and lineage are evaluated.",
+        "No feature queries or records retrieved; rights/privacy review remains required."
       ],
-      "supports_pagination_claim": false,
-      "max_record_count_claim": 1000,
-      "claims_verification_status": "unverified_user_supplied"
+      "supports_pagination_claim": true,
+      "max_record_count_claim": 10000,
+      "claims_verification_status": "official_metadata_verified"
     },
     {
       "id": "fdep-ogc-api-records",
