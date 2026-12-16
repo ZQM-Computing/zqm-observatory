@@ -73,3 +73,8 @@ Still to be designated or decided before production trust provisioning:
 - external checkpoint/anchor mechanism, if any, and its privacy/availability implications.
 
 These are implementation prerequisites, not reasons to delay documentation, synthetic testing, connector research, or review preparation.
+
+
+## Weighted AI governance model
+
+The human-primacy multilateral direction is being translated into a separate review proposal: [Weighted AI governance model proposal](weighted-ai-governance-model-proposal.md). Its participant inventory and proposed 51/8/8/8/25 influence allocation are **not approved or active** until the human operator reviews and explicitly approves them. No voting weights or permissions have been changed.
