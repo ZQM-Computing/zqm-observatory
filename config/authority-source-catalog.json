@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "catalog_status": "endpoint_inventory_in_progress",
-  "inventory_as_of": "2026-12-15",
+  "inventory_as_of": "2026-12-16",
   "policy": {
     "collection_authorized": false,
     "publication_authorized": false,
@@ -10,7 +10,7 @@
     "unlinked_identifier_enumeration_allowed": false,
     "bulk_download_preferred_when_officially_provided": true
   },
-  "source_count": 42,
+  "source_count": 43,
   "sources": [
     {
       "id": "usace-saj-public-notices",
@@ -1202,6 +1202,34 @@
         "max_requests_per_second": 1,
         "concurrency": 1,
         "pagination_strategy": "manual_or_documented_portal_search_only_until_terms_review",
+        "availability_window": null
+      }
+    },
+    {
+      "id": "usgs-water-data-apis",
+      "authority_id": "usgs",
+      "name": "USGS modern Water Data APIs",
+      "source_url": "https://api.waterdata.usgs.gov/docs/",
+      "source_kind": "multi_api_documentation",
+      "data_classes": "continuous_values_daily_values_monitoring_locations_time_series_metadata_water_quality_samples",
+      "access_model": "public_rest_and_ogc_apis_api_key_for_higher_rate_limits",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "documented_api_not_runtime_tested",
+      "notes": [
+        "Modernized USGS Water Data APIs provide machine-readable continuous sensor measurements, daily values, monitoring-location metadata and time-series metadata.",
+        "USGS documents OGC APIs, STAC endpoints, Water Quality API, Water Quality Portal APIs, Water Data Statistics and National Imagery Management System endpoints.",
+        "USGS states legacy WaterServices APIs will be decommissioned in Q1 2027; downstream applications using waterservices.usgs.gov and legacy NWIS methods must migrate.",
+        "Water Quality Portal aggregates discrete observations from USGS, EPA and 400+ state, federal, tribal and local agencies; preserve contributor/provider lineage and do not attribute every record to USGS.",
+        "No live request, API-key registration, endpoint schema test or data retrieval was performed in this review."
+      ],
+      "rights_register_source_id": "usgs-landsat-c2-dswe",
+      "collection_authorized": false,
+      "approval_status": "unapproved",
+      "host_group": "api.waterdata.usgs.gov",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "metadata_first_then_source_specific_review",
         "availability_window": null
       }
     }
