@@ -34,8 +34,10 @@ shared bearer token and does not provide per-user or per-record authorization.
 
 The service defaults to `127.0.0.1:8789`, SQLite at
 `runtime/observatory.sqlite`, and the frontend at `../../apps/map-explain/dist`.
-`--host`, `--port`, `--db`, and `--static` override these paths/settings. The token
-is not printed. Runtime files and virtual environments are ignored by Git.
+`--host`, `--port`, `--db`, and `--static` override these paths/settings.
+When Permit Intelligence is enabled, the server accepts only a literal loopback
+IP bind (`127.0.0.1` or `::1`); wildcard, LAN, and hostname binds are rejected.
+The token is not printed. Runtime files and virtual environments are ignored by Git.
 Open the service origin for production-build offline support, or run `npm run dev`
 in `apps/map-explain` (its same-origin `/api` proxy targets port 8789).
 
