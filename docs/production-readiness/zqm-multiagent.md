@@ -406,3 +406,6 @@ Latest multiagent PR #16 head: `83d9a0439795c27df22373ae71c3b1c880c042f3`.
 - The candidate branch includes the immutable Git dependency pin, complete declared dependency install in CI, and credential setup in both CI and supply-chain workflows. The full install/audit remain unvalidated until the secret exists.
 
 The connector has no supported Actions secret create/update operation. The user must add the fine-grained read-only token as repository secret `ZQM_INTEL_READ_TOKEN` in `ZQM-Computing/zqm-multiagent`, scoped only to `ZQM-Computing/zqm-intel` with Contents: read-only. Never provide the token in chat. After it is set, rerun and verify the exact PR head. PR #16 and #18 remain draft/open/unmerged; no deployment.
+
+
+The supply-chain workflow for the same head has now completed **FAIL CLOSED** at the identical missing-secret preflight. Its Python/npm/Go audit steps were skipped; no dependency vulnerability conclusion can be drawn from this run. Both validation workflows therefore await the user-managed Actions secret. Gitleaks remains passed.
