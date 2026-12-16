@@ -168,7 +168,7 @@ class CompleteHistoryTrustTests(unittest.TestCase):
         except (OSError, NotImplementedError):
             self.skipTest("symlink creation is unavailable on this platform")
         errors, _ = self._verify()
-        self.assertTrue(any("must be a regular file" in item or "cannot be read safely" in item for item in errors), errors)
+        self.assertTrue(any("must be a regular file" in item or "cannot be snapshotted safely" in item for item in errors), errors)
 
 
 if __name__ == "__main__":
