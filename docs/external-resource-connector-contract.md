@@ -189,12 +189,12 @@ The updated USGS notice specifies final WaterServices decommissioning on **2027-
 
 The official [migration guide](https://api.waterdata.usgs.gov/docs/ogcapi/migration/) maps:
 
-- Latest automated measurements (\`/nwis/iv/\`) to \`/ogcapi/v1/collections/latest-continuous\`.
-- Historical automated measurements (\`/nwis/iv/\`) to \`/ogcapi/v1/collections/continuous\`.
-- Daily values (\`/nwis/dv/\`) to \`/ogcapi/v1/collections/daily\`.
-- Field measurements to \`/ogcapi/v1/collections/field-measurements\`.
+- Latest automated measurements (`/nwis/iv/`) to `/ogcapi/v1/collections/latest-continuous`.
+- Historical automated measurements (`/nwis/iv/`) to `/ogcapi/v1/collections/continuous`.
+- Daily values (`/nwis/dv/`) to `/ogcapi/v1/collections/daily`.
+- Field measurements to `/ogcapi/v1/collections/field-measurements`.
 
-The USGS overview directs Python package users to the modern \`waterdata\` module and R users to \`read_waterdata()\`. Connector acceptance should use synthetic contract fixtures and the modern OpenAPI/OGC documentation; no new legacy endpoint dependency should be introduced.
+The USGS overview directs Python package users to the modern `waterdata` module and R users to `read_waterdata()`. Connector acceptance should use synthetic contract fixtures and the modern OpenAPI/OGC documentation; no new legacy endpoint dependency should be introduced.
 
 ### Connector conformance and acceptance sequence
 
@@ -283,8 +283,8 @@ The [official CO-OPS GIS Portal](https://tidesandcurrents.noaa.gov/gis-data-port
 
 ### Service quality and request controls
 
-The linked Stations, Products and OFS ArcGIS service metadata explicitly says the raw GIS service data are preliminary and have not undergone NOS QA/QC. They are not time-enabled. The Stations and Products services report weekday updates around 15:00 UTC and \`MaxRecordCount=2000\`; the OFS coverage service reports daily updates. Products service value \`-99999.99\` denotes missing/null and must be normalized only with a retained raw value and explicit sentinel mapping. Preserve NOAA/NOS/CO-OPS attribution.
+The linked Stations, Products and OFS ArcGIS service metadata explicitly says the raw GIS service data are preliminary and have not undergone NOS QA/QC. They are not time-enabled. The Stations and Products services report weekday updates around 15:00 UTC and `MaxRecordCount=2000`; the OFS coverage service reports daily updates. Products service value `-99999.99` denotes missing/null and must be normalized only with a retained raw value and explicit sentinel mapping. Preserve NOAA/NOS/CO-OPS attribution.
 
 Use metadata-only discovery first. No feature requests, WMS GetCapabilities, hosted item query, shapefile download or THREDDS/OPeNDAP retrieval is authorized by source discovery. If separately approved, enforce concurrency 1, bounded pagination, response-size caps, cache validators, Retry-After, freshness checks and a stop condition for errors/latency. The 10-second Observatory interval is an internal conservative default, not an NOAA-published quota.
 
-NOAA's portal states government-server content is public domain unless specifically annotated, prohibits modifying content and presenting it as official government material, and disclaims warranties. Record these terms as evidence; do not infer permission for every operation or ignore third-party item annotations. All nine NOAA GIS/model records remain \`BLOCKED_PENDING_REVIEW\`.
+NOAA's portal states government-server content is public domain unless specifically annotated, prohibits modifying content and presenting it as official government material, and disclaims warranties. Record these terms as evidence; do not infer permission for every operation or ignore third-party item annotations. All nine NOAA GIS/model records remain `BLOCKED_PENDING_REVIEW`.
