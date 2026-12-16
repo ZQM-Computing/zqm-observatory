@@ -181,6 +181,24 @@ class CompleteHistoryTrustTests(unittest.TestCase):
         errors, _ = self._verify()
         self.assertTrue(any("duplicate JSON object key" in item for item in errors), errors)
 
+    def test_registry_rejects_unsupported_attestation_type(self):
+        self._write_registry()
+        registry_path = self.trust / "registry.json"
+        registry = json.loads(registry_path.read_text(encoding="utf-8"))
+        registry["keys"][0]["attestation_types"] = ["unreviewed-attestation-type"]
+        registry_path.write_text(json.dumps(registry), encoding="utf-8")
+        errors, _ = self._verify()
+        self.assertTrue(any("supported version-1 attestation types" in item for item in errors), errors)
+
+    def test_registry_rejects_duplicate_key_ids(self):
+        self._write_registry()
+        registry_path = self.trust / "registry.json"
+        registry = json.loads(registry_path.read_text(encoding="utf-8"))
+        registry["keys"].append(dict(registry["keys"][0]))
+        registry_path.write_text(json.dumps(registry), encoding="utf-8")
+        errors, _ = self._verify()
+        self.assertTrue(any("duplicates key_id" in item for item in errors), errors)
+
     def test_missing_historical_attestation_fails_closed(self):
         self.attestation.unlink()
         errors, _ = self._verify()
