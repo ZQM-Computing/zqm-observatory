@@ -1430,7 +1430,7 @@
       "id": "usgs-water-data-apis",
       "authority_id": "usgs",
       "name": "USGS modern Water Data APIs",
-      "source_url": "https://api.waterdata.usgs.gov/docs/",
+      "source_url": "https://api.waterdata.usgs.gov/ogcapi/v1/",
       "source_kind": "multi_api_documentation",
       "data_classes": "continuous_values_daily_values_monitoring_locations_time_series_metadata_water_quality_samples",
       "access_model": "public_rest_and_ogc_apis_api_key_for_higher_rate_limits",
@@ -1442,7 +1442,9 @@
         "USGS states legacy WaterServices APIs will be decommissioned on 2027-02-22. Intentional degradation began 2026-11-16, with further delays/outages before decommissioning; new integrations must target modern APIs.",
         "Water Quality Portal aggregates discrete observations from USGS, EPA and 400+ state, federal, tribal and local agencies; preserve contributor/provider lineage and do not attribute every record to USGS.",
         "No live request, API-key registration, endpoint schema test or data retrieval was performed in this review.",
-        "Official migration guide maps legacy latest continuous, historical continuous and daily endpoints to modern OGC API collections. Python dataretrieval users should migrate to the modern waterdata module; R users to read_waterdata()."
+        "Official migration guide maps legacy latest continuous, historical continuous and daily endpoints to modern OGC API collections. Python dataretrieval users should migrate to the modern waterdata module; R users to read_waterdata().",
+        "The current OGC API v1 collections catalog also exposes latest field measurements, channel measurements, field-measurement metadata, combined metadata, annual peaks, time-series revisions and time-series methods, plus reference lists for parameter/statistic/agency/site/method/coordinate codes and datums.",
+        "USGS states the modern OGC API data are US Government work in the public domain and provides citation templates; API keys increase rate limits. This applies to USGS service data, not automatically to third-party WQP contributor datasets."
       ],
       "rights_register_source_id": "usgs-water-data-apis",
       "collection_authorized": false,
