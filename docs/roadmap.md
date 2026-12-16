@@ -61,5 +61,5 @@ declined. See [Contributing](../CONTRIBUTING.md).
 
 - [Scope](scope.md): what the Observatory covers, and where it starts.
 - [Methods](methods.md): the verification standard.
-- [Development resource catalog](development-resource-catalog.md): dated source, standards, research, and document-processing references; discovery only, not source authorization.
+- [Florida environmental evidence matrix](../config/florida-environmental-evidence-matrix.json): machine-readable Florida source coverage, exclusions, lineage, rights state, QA status, and next validation; see its [schema](../schemas/florida-environmental-evidence-matrix.schema.json) and [validator](../scripts/validate_florida_environmental_evidence_matrix.py).- [Development resource catalog](development-resource-catalog.md): dated source, standards, research, and document-processing references; discovery only, not source authorization.
 - [Data sources](data-sources.md): the public source categories.
