@@ -833,7 +833,7 @@ DEP's [OpenData/WMS MapServer](https://ags.dep.state.fl.us/arcgis/rest/services/
 
 ## 13. Florida Environmental Evidence Matrix — initial source coverage baseline
 
-The machine-readable [Florida Environmental Evidence Matrix](../config/florida-environmental-evidence-matrix.json) converts the source research into 18 explicit source-system records across DEP, SJRWMD, NWFWMD, SRWMD, SWFWMD, and SFWMD. It records authority, source family, native identifiers and CRS status, record classes, lifecycle semantics, known exclusions, privacy flags, provenance requirements, rights-register linkage, QA state, and next validation.
+The machine-readable [Florida Environmental Evidence Matrix](../config/florida-environmental-evidence-matrix.json) converts the source research into 24 explicit source-system records across DEP, all five WMDs, USACE, EPA, USFWS, NOAA Fisheries, NOAA Office for Coastal Management, FEMA, and USGS. It records authority, source family, native identifiers and CRS status, record classes, lifecycle semantics, known exclusions, privacy flags, provenance requirements, rights-register linkage, QA state, and next validation.
 
 The matrix intentionally distinguishes:
 
@@ -842,13 +842,15 @@ The matrix intentionally distinguishes:
 - official documented services from candidate endpoints that have not been runtime validated;
 - source-rights records (all still blocked) from source approval; every matrix row links to a dedicated rights-register record.
 
-**Current baseline:** 18 source rows; all 18 resolve to dedicated authority-source catalog and source-rights register entries. All 18 remain `BLOCKED_PENDING_REVIEW`; no source is approved for collection, transformation, display, or redistribution. These counts describe this matrix only, not statewide source completeness.
+**Current baseline:** 24 source rows; all 24 resolve to dedicated authority-source catalog and source-rights register entries. All 24 remain `BLOCKED_PENDING_REVIEW`; no source is approved for collection, transformation, display, or redistribution. These counts describe this matrix only, not statewide source completeness.
 
 Validation is implemented in [validate_florida_environmental_evidence_matrix.py](../scripts/validate_florida_environmental_evidence_matrix.py), with regression tests in [test_florida_environmental_evidence_matrix.py](../tests/test_florida_environmental_evidence_matrix.py) and a machine-readable [JSON Schema](../schemas/florida-environmental-evidence-matrix.schema.json).
 
-**P0 next work:** verify DEP ERP layer metadata and pagination; resolve and validate the four district permit endpoint candidates; then add station-level hydrology source profiles and tests for provider, units, timestamps, and provisional/approved quality flags. All 18 matrix sources now have blocked rights records; metadata review must precede any authorized record retrieval.
+**P0 next work:** verify DEP ERP layer metadata and pagination; resolve and validate the four district permit endpoint candidates; then add station-level hydrology source profiles and tests for provider, units, timestamps, and provisional/approved quality flags. All 24 matrix sources now have blocked rights records; metadata review must precede any authorized record retrieval.
 
-**P1 matrix expansion:** onboard the separately researched DEP STCM contamination system, EPA DMR and ATTAINS, USFWS National Wetlands Inventory, Landsat Collection 2 Dynamic Surface Water Extent, NOAA C-CAP land-cover products, and NOAA sea-level-rise planning layers. Each needs its own source-catalog entry, rights record, authority mapping, vintage/update profile, and semantic limitations before it enters this matrix. In particular: DMR values are permittee-reported measurements, not automatic agency violation findings; ATTAINS assessment cycles and catchment indexing must remain distinct; NWI is not a jurisdictional determination; DSWE is acquisition-based 30 m observation, not a continuous flood record; C-CAP is regional land-cover context, not parcel-level causal evidence; and NOAA SLR products are planning/screening layers, not regulatory flood maps.
+**P1 expansion completed in this pass:** added separate source-catalog, rights-register, authority, and matrix entries for DEP STCM, EPA DMR and ATTAINS, USFWS NWI, Landsat Collection 2 DSWE, and NOAA C-CAP. All six remain blocked pending operation-specific rights review and technical validation. Their semantics remain explicit: DMR values are permittee-reported measurements, not automatic agency violation findings; ATTAINS assessment cycles and catchment indexing remain distinct; NWI is not a jurisdictional determination; DSWE is acquisition-based 30 m observation, not a continuous flood record; and C-CAP is regional land-cover context, not parcel-level causal evidence.
+
+**Next P1:** add NOAA sea-level-rise planning products and the remaining source families documented in Sections 9–12 as separate source records, then technically validate each interface, vintage, coverage, and QA model before any collection decision. NOAA SLR products are planning/screening layers, not regulatory flood maps.
 
 
 ## Source review notes
