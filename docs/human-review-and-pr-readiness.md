@@ -760,6 +760,14 @@ collection without separate explicit approval.
   remain `BLOCKED_PENDING_REVIEW` / `unapproved`. The intake's mismatch
   between 154 claimed sites and 145 tabulated sites remains unresolved;
   neither count should be used as settled until reconciled.
+- **Documentation-only follow-up:** pass 3d adds official-page evidence
+  for the Samples API, WQP, FDEP GIS/MapDirect, ECHO, SJRWMD, and NWI.
+  The findings do not alter Review 22's hold: FDEP's portal-level
+  `licenseInfo: CC-BY-SA` has no established per-dataset scope, and
+  SJRWMD hydrologic data include multiple contributing agencies. No
+  dataset query or collection was performed. PR #135 remains a draft;
+  its current head and exact-head CI must be checked on GitHub after
+  every push rather than inferred from an earlier run.
 
 ### Lint remediation (this session)
 

@@ -298,3 +298,45 @@ the citation guidance above. Check publisher/agency metadata and any
 record-specific rights annotation before applying this assessment to
 individual records. Until a human decision is recorded in the canonical
 rights register, all operations remain blocked and unapproved.
+
+### Pass 3d addendum (2026-12-16) — Samples, WQP, FDEP, and ECHO documentation
+
+Research-only fetches of official documentation and portal metadata; no
+dataset query or collection was performed.
+
+- **USGS Samples API (§2):** the [Samples API OpenAPI
+  document](https://api.waterdata.usgs.gov/samples-data/openapi.json)
+  confirms a read-only interface for historical data following WQX
+  standards and points to the [WQP User
+  Guide](https://waterqualitydata.us/portal_userguide/). Its OpenAPI
+  `info` object has no license block, and the document has no
+  `securitySchemes`. This confirms documentation gaps; it does not
+  transfer the OGC API v1 terms to Samples. Every operation remains
+  `unknown`.
+- **WQP (§3):** the [Web Services
+  Guide](https://waterqualitydata.epa.gov/webservices_documentation/)
+  documents public REST-style access and the
+  [User Guide](https://waterqualitydata.us/portal_userguide/) describes
+  underlying NWIS and WQX sources. These pages explain access and data
+  structure, not blanket reuse or redistribution rights. Source
+  providers and record-level terms remain unresolved; every operation
+  remains `unknown`.
+- **FDEP WMS (§4):** the [FDEP Geospatial Open Data
+  portal](https://geodata.dep.state.fl.us/) application metadata includes
+  `licenseInfo: CC-BY-SA`, but no version or linked license text was
+  present, and its scope over individual services is not established.
+  The [MapDirect disclaimer](https://ca.dep.state.fl.us/mapdirect/v7.260309/disclaimer.htm)
+  is a warranty/liability disclaimer, not a reuse grant. Per-service
+  terms remain unresolved; every operation remains `unknown`.
+- **EPA ECHO (§5):** the [Web Services
+  page](https://echo.epa.gov/tools/web-services) describes public,
+  query-only REST-like services and directs large-volume retrieval to
+  [ECHO Data Downloads](https://echo.epa.gov/tools/data-downloads).
+  The [water facility service page](https://echo.epa.gov/tools/web-services/facility-search-water)
+  extraction exposed only its page title, not substantive terms.
+  Interface descriptions do not establish reuse rights; every
+  operation remains `unknown`.
+
+Review 22's hold remains in force. These documentation findings do not
+authorize queries, downloads, retention, transformation, display, or
+redistribution, and do not resolve record-specific exceptions.

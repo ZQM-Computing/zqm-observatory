@@ -346,3 +346,68 @@ links to the current Collection, Item, and Asset specifications.
 - No source operation is cleared. Source-specific terms and retrieval
   evidence must still be reviewed before any operation is presented for
   clearance.
+
+## Pass 3d addendum (2026-12-16) — agency terms and mixed provenance
+
+Research-only fetches of official documentation and portal metadata; no
+dataset query or collection was performed.
+
+### SJRWMD GIS and hydrologic portals (A2/B1)
+
+The official [GIS development program page](https://ra.sjrwmd.com/data/gis/)
+is now fetchable. It directs users to the
+[SJRWMD ArcGIS Hub](https://data-floridaswater.opendata.arcgis.com/)
+for public geospatial content and describes subset-query and export
+formats. Its general website disclaimer addresses changing content,
+accuracy, warranties, and liability, but does not grant reuse or
+redistribution rights. The earlier pass-3b fetch failures remain a
+historical record; this later retrieval used no access circumvention.
+
+The [hydrologic data page](https://www.sjrwmd.com/data/hydrologic/)
+states that the District operates nearly 1,300 monitoring stations and
+processes data from approximately 200 additional sites collected by
+federal, state, local, other-district, and USGS sources. Its disclaimer
+likewise addresses liability, not permission. This mixed provenance
+means a District portal or interface cannot be treated as a blanket
+license for every contributing record.
+
+**Updated evidence, unchanged verdicts:** the pages confirm public
+interfaces and publish general disclaimers, but not per-operation
+permission. All A2/B1 operations remain `unknown`; review rights at the
+dataset/record level and obtain terms for third-party contributions.
+
+### FDEP GIS portal and MapDirect (A1/B2)
+
+The [FDEP Geospatial Open Data portal](https://geodata.dep.state.fl.us/)
+HTML metadata for the portal application contains `licenseInfo:
+CC-BY-SA`. It provides no license version or linked text in that
+metadata, and it does not establish that the portal application's
+license value applies to every dataset or service. Treat it as a lead
+for dataset-level review, not blanket permission.
+
+The official [MapDirect disclaimer](https://ca.dep.state.fl.us/mapdirect/v7.260309/disclaimer.htm)
+disclaims warranties and responsibility for accuracy, completeness,
+usefulness, and infringement of privately owned rights. It is not an
+affirmative reuse grant. The
+[FDEP ERP permit guidance](https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/finding-erp-permit-dep-internet)
+describes MapDirect and other permit-search interfaces, but does not
+state data reuse terms.
+
+**Updated evidence, unchanged verdicts:** all A1/B2 operations remain
+`unknown`. Confirm the meaning and scope of any portal-level
+`licenseInfo`, and inspect the license/terms attached to each selected
+dataset before any operation is proposed for clearance.
+
+### USFWS NWI data limitations (B3)
+
+The official [NWI data limitations, exclusions, and precautions
+page](https://www.fws.gov/page/wetlands-data-limitations-exclusions-and-precautions)
+describes the inventory as reconnaissance-level mapping based on
+imagery, notes that boundaries/classifications can differ from current
+conditions, and warns that NWI data do not establish regulatory
+wetland presence, absence, or extent. This is data-fitness guidance,
+not reuse permission; all B3 operation verdicts remain `unknown`.
+
+No new clearance decisions were made. Public access, generic
+disclaimers, and ambiguous portal-level metadata do not authorize any
+source operation.

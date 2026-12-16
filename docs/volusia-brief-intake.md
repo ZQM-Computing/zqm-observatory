@@ -125,6 +125,19 @@ Pass-2 verdicts will be appended to `volusia-rights-review-spine.md`
 and `volusia-rights-review-themes.md`; clearances are re-presented only
 after the relevant open items close.
 
+### Documentation-only evidence follow-up (2026-12-16)
+
+The rights-review documents now record later official-page fetches for
+the USGS Samples API, WQP, FDEP GIS/MapDirect, ECHO, SJRWMD, and NWI.
+These fetches found useful service, disclaimer, provenance, and data-
+fitness details, but no blanket reuse authorization for the unresolved
+operations. FDEP's portal-level `licenseInfo: CC-BY-SA` has no stated
+version or established per-dataset scope and is not treated as
+clearance. The SJRWMD hydrologic portal identifies mixed agency
+provenance, so contributing-record rights remain relevant. Review 22's
+hold remains unchanged; no dataset query, download, or collection was
+performed by this follow-up.
+
 ## Still to fix in intake
 
 - Reconcile the 154-site narrative with the HUC-8 row sum of 145; identify
