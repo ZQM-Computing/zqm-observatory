@@ -65,7 +65,7 @@ declined. See [Contributing](../CONTRIBUTING.md).
 - **Stage 2 — first data product:** not started. No source has been approved for collection/publication and no first dated product has passed the release gate.
 - **Stage 3 — recurring products:** not started; depends on a verified Stage 2 product.
 
-Current branch inventory as of 2026-12-15: 29 Florida evidence-matrix rows, 43 source-catalog entries, 55 rights-register records and 24 authority records. These are discovery counts, not proof of complete statewide source or record coverage. All source operations remain blocked pending operation-specific rights decisions. PR #117's separate unmerged branch reports 36 matrix rows, 50 catalog entries, 62 rights records and 26 authorities; do not represent those branch-only additions as merged.
+Current branch inventory as of 2026-12-15: 30 Florida evidence-matrix rows, 44 source-catalog entries, 56 rights-register records and 25 authority records. These are discovery counts, not proof of complete statewide source or record coverage. All source operations remain blocked pending operation-specific rights decisions. PR #117's separate unmerged branch reports 36 matrix rows, 50 catalog entries, 62 rights records and 26 authorities; do not represent those branch-only additions as merged.
 
 ## Related documents
 
@@ -108,3 +108,10 @@ Current branch inventory as of 2026-12-15: 29 Florida evidence-matrix rows, 43 s
 - **P1 USGS migration:** modern API contract and synthetic tests are immediate priority; WaterServices shutdown is scheduled for 2027-02-22 and degradation has already begun.
 - **P1 connector foundation:** metadata-only protocol discovery, then synthetic adapter conformance, then separately authorized metadata/query operations.
 - **P2 independent trust:** Rekor witness design and TUF software metadata are separate integrations; no live public submission or new infrastructure cost without approval.
+
+
+### NOAA CO-OPS connector workstream — 2026-12-15
+
+- Source and authority added to the discovery catalog, matrix and rights register.
+- Rights remain blocked; no API request or station inventory performed.
+- Next gate: metadata-only station/datum schema review, then synthetic product/time-window tests; only after access and rights approval may bounded station queries occur.
