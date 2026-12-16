@@ -1077,3 +1077,13 @@ The source, authority and rights record are registered in the Observatory branch
 - Metadata API and Data Retrieval API are now separate source records with separate blocked rights assessments and connector contracts.
 
 No live metadata request or station inventory was performed.
+
+
+## 29. EPA ECHO API families and connector scoping — 2026-12-15
+
+- [EPA ECHO Web Services](https://echo.epa.gov/tools/web-services) documents public GET/query-only REST-like services returning XML, JSON or JSONP.
+- Service families are program-specific: All Media Programs facility search; air; drinking water; hazardous waste; wastewater/stormwater/biosolids (ICIS-NPDES); enforcement cases; corporate compliance screener; NPDES noncompliance reports; detailed facility reports; effluent charts; and water pollutant loading tools.
+- EPA directs large-volume retrieval to official ECHO Data Downloads. Do not use the web interface as a crawler or assume one service covers all program records.
+- Preserve each returned record's underlying source system and program. DMR values are permittee-reported observations; noncompliance flags and calculated exceedances are not automatically final agency violation determinations. Corporate compliance screener results do not establish beneficial ownership or corporate control.
+
+The ECHO catalog host group is now resolved to `echo.epa.gov`. Endpoint-specific rights and access decisions remain blocked; no API request or bulk download was performed.
