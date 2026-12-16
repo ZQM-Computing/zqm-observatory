@@ -1961,7 +1961,7 @@
       "id": "usgs-water-data-apis",
       "authority_id": "usgs",
       "system": "USGS modern Water Data APIs",
-      "source_url": "https://api.waterdata.usgs.gov/docs/",
+      "source_url": "https://api.waterdata.usgs.gov/ogcapi/v1/",
       "source_family": "hydrologic_and_water_quality_api",
       "source_catalog_id": "usgs-water-data-apis",
       "rights_register_source_id": "usgs-water-data-apis",
@@ -1995,13 +1995,16 @@
         "USGS announced WaterServices final decommissioning for 2027-02-22. Intentional degradation began 2026-11-16; announced delay increases occur 2027-01-11, 2027-01-25 and 2027-02-01, with temporary redirects 2027-01-27 and 2027-02-15.",
         "USGS says API keys can provide higher rate limits; exact rate limits and key requirements must be verified for each endpoint.",
         "Water Quality Portal includes observations from USGS, EPA and 400+ other agencies; preserve provider attribution and dataset-level provenance.",
-        "USGS migration guide maps legacy latest continuous, historical continuous and daily values to modern OGC API collections: latest-continuous, continuous and daily. Use modern Python dataretrieval waterdata module or R read_waterdata() functions where appropriate."
+        "USGS migration guide maps legacy latest continuous, historical continuous and daily values to modern OGC API collections: latest-continuous, continuous and daily. Use modern Python dataretrieval waterdata module or R read_waterdata() functions where appropriate.",
+        "Current OGC API v1 collection catalog includes latest field measurements, channel measurements, field-measurement metadata, combined metadata, annual peaks, time-series revisions and methods, in addition to continuous/daily/monitoring-location/time-series collections.",
+        "USGS states OGC API data are US Government work in the public domain and provides citation templates; API keys increase rate limits. This rights statement is not transferable to third-party Water Quality Portal contributors."
       ],
       "known_exclusions": [
         "Monitoring-location inventory does not prove continuous operation or complete parameter/time coverage.",
         "Continuous sensor values, daily statistics and discrete samples are different observation types and must not be merged without explicit semantics.",
         "Water Quality Portal contributor data are not all authored, collected or quality-controlled by USGS.",
-        "API documentation does not establish a license or permission for automated collection, retention, transformation, display or redistribution."
+        "API documentation does not establish a license or permission for automated collection, retention, transformation, display or redistribution.",
+        "The USGS OGC API's public-domain statement applies to USGS service data, not all WQP contributor datasets or separately hosted imagery."
       ],
       "privacy_flags": [
         "Review station coordinates and any sensitive ecological or infrastructure context before fine-scale joins.",
@@ -2012,7 +2015,7 @@
       ],
       "rights_status": "blocked_pending_review",
       "rights_operations": "Dedicated source-rights record remains BLOCKED_PENDING_REVIEW; no collection, transformation, display, or redistribution authorized.",
-      "qa_status": "Official USGS API overview, migration guide and updated decommission schedule reviewed 2026-12-15; no endpoint runtime or record-level coverage tested.",
+      "qa_status": "Official USGS API index, OGC API v1 collection catalog, migration guide and decommission schedule reviewed; no endpoint runtime or record-level coverage tested.",
       "next_validation": [
         "Map the exact modern API endpoint catalog and OGC conformance classes to typed adapter operations.",
         "Inventory Florida station and time-series coverage using metadata-only or otherwise authorized queries after rights review.",
