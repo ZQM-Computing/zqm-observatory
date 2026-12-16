@@ -1527,6 +1527,116 @@
         "Verify current executed Broward ERP agreement, amendments, exclusions and retained DEP/SFWMD responsibilities.",
         "Obtain source-specific terms/privacy/copyright/attachment/retention/redistribution review before any record access."
       ]
+    },
+    {
+      "id": "pinellas-county-access-portal",
+      "authority_id": "pinellas-county",
+      "system": "Pinellas County Access Portal",
+      "source_url": "https://aca-prod.accela.com/Pinellas/Default.aspx",
+      "source_family": "local_regulatory_search",
+      "source_catalog_id": "pinellas-county-access-portal",
+      "rights_register_source_id": "pinellas-county-access-portal",
+      "discovery_status": "official_source_documented",
+      "interface_status": "public_portal",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "Environmental Service applications/records",
+        "Water and Navigation permits and records",
+        "Dock, Dredge and Fill permits",
+        "Habitat permits",
+        "Development Review and Site Plan records",
+        "Surface Water Assessment requests and drainage complaints"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "Pinellas County; county jurisdiction only, with municipal, DEP, WMD and federal records held separately.",
+      "date_coverage": "Module-specific; Development Review search help says results include records created within the past two years unless the start date is changed. Do not generalize this cutoff to all portal modules.",
+      "update_cadence": "Not established; portal service availability does not establish record update cadence.",
+      "native_identifiers": [
+        "Record/application identifiers are module- and dataset-specific; inventory exact native fields before integration."
+      ],
+      "native_crs": "Not established at portal level; inspect each dataset/layer separately.",
+      "interface_constraints": [
+        "Portal exposes multiple Accela modules and public search/request categories; account login is needed for account-associated information and unregistered visitors have limited access.",
+        "Development Review module search instructions state the default results include records created within the past two years unless the start date is changed.",
+        "County public-records page identifies separate custodians for certain record classes; portal does not represent records held by every municipal/state/federal agency.",
+        "No documented API, bulk export or automated access authorization established."
+      ],
+      "known_exclusions": [
+        "Not a complete county, municipal or statewide environmental permit register.",
+        "Two-year default search window applies to the documented Development Review search workflow only; other modules require separate coverage assessment.",
+        "Portal module names do not prove that each class contains complete historical applications, issued permits, inspections, enforcement or closure events.",
+        "Records held by other government agencies must be requested from those custodians."
+      ],
+      "privacy_flags": [
+        "Environmental and water-navigation records may include applicant, owner, property, address, complaint and contact details; apply protected-person and data minimization review.",
+        "Plans, reports, maps, photographs and other attachments may contain third-party copyrighted material."
+      ],
+      "lineage_requirements": [
+        "Preserve portal/module or dataset item ID, authority, native record/layer ID, source timestamps, retrieval method, query parameters, source vintage, CRS, custodian and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Linked rights record blocks collection, transformation, spatial join, display and redistribution pending operation-specific review.",
+      "qa_status": "Official portal and program pages reviewed; no record-level searches, feature retrieval, or dataset downloads performed.",
+      "next_validation": [
+        "Inventory each public module's search types, default date range, fields, pagination and record lifecycle from official help only.",
+        "Determine whether documented APIs or exports exist for each module; otherwise use county public-records request channels.",
+        "Confirm module-specific terms, authentication, rate limits, exemptions, attachment rights, retention and redistribution before any retrieval.",
+        "Resolve county/municipal/state/federal record custody and avoid assuming Pinellas County holds every record."
+      ]
+    },
+    {
+      "id": "pinellas-county-enterprise-gis-open-data",
+      "authority_id": "pinellas-county",
+      "system": "Pinellas County Enterprise GIS Open Data",
+      "source_url": "https://new-pinellas-egis.opendata.arcgis.com/",
+      "source_family": "local_regulatory_search",
+      "source_catalog_id": "pinellas-county-enterprise-gis-open-data",
+      "rights_register_source_id": "pinellas-county-enterprise-gis-open-data",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_service",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "Public county GIS datasets in environment, hydrology, stormwater, floodplain, coastal, imagery and infrastructure categories"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "Pinellas County Enterprise GIS managed public layers; not statewide or municipal-complete.",
+      "date_coverage": "Dataset-item-specific; no single portal-wide period established.",
+      "update_cadence": "County describes near-real-time portal access, but item-level update cadence must be verified for each dataset.",
+      "native_identifiers": [
+        "Record/application identifiers are module- and dataset-specific; inventory exact native fields before integration."
+      ],
+      "native_crs": "Not established at portal level; inspect each dataset/layer separately.",
+      "interface_constraints": [
+        "Official portal is a self-service platform for public county GIS data exploration, download and connection.",
+        "County identifies environment and hydrology among portal data categories and describes near-real-time public access.",
+        "Only publicly available layers currently managed in County Enterprise GIS are represented; program pages do not prove every program has a GIS dataset.",
+        "Each item requires independent metadata review for owner, vintage, update cadence, CRS, scale, geometry, quality and terms."
+      ],
+      "known_exclusions": [
+        "Not a permit or case register; does not establish completeness of environmental applications, permits, inspections or enforcement.",
+        "Does not include every dataset held by municipalities, state/federal agencies, or non-Enterprise-GIS county systems.",
+        "Portal-level near-real-time language does not establish the freshness of every individual dataset."
+      ],
+      "privacy_flags": [
+        "Public GIS availability does not establish permission for every downstream use or parcel-level display.",
+        "Screen for sensitive ecological locations, critical infrastructure, household/private well or septic details, protected-person data and mosaic risk."
+      ],
+      "lineage_requirements": [
+        "Preserve portal/module or dataset item ID, authority, native record/layer ID, source timestamps, retrieval method, query parameters, source vintage, CRS, custodian and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Linked rights record blocks collection, transformation, spatial join, display and redistribution pending operation-specific review.",
+      "qa_status": "Official portal and program pages reviewed; no record-level searches, feature retrieval, or dataset downloads performed.",
+      "next_validation": [
+        "Inventory candidate environment/hydrology/stormwater/floodplain/coastal datasets and item IDs.",
+        "Review item-level metadata, data dictionaries, update cadence, CRS, scale, geometry, lineage, license and restrictions.",
+        "Assess whether each item is suitable for screening versus regulatory/legal/engineering claims.",
+        "Obtain rights approval for each intended operation before download, transformation, spatial joining or public display."
+      ]
     }
   ]
 }
