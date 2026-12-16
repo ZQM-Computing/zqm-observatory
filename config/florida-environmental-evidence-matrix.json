@@ -2154,6 +2154,75 @@
         "Define response size, expansion depth, station-count and request-rate controls.",
         "Keep metadata station coverage separate from observed data coverage and forecast coverage."
       ]
+    },
+    {
+      "id": "noaa-coops-derived-product-api",
+      "authority_id": "noaa-nos-coops",
+      "system": "NOAA CO-OPS Derived Product API",
+      "source_url": "https://api.tidesandcurrents.noaa.gov/dpapi/prod",
+      "source_family": "coastal_derived_historical_and_trend_products",
+      "source_catalog_id": "noaa-coops-derived-product-api",
+      "rights_register_source_id": "noaa-coops-derived-product-api",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_service",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "Top-ten water-level records",
+        "Peak water-level events and event station peak values",
+        "Extreme water-level products",
+        "Observed sea-level trend and seasonal-cycle products",
+        "High-tide-flooding record and typical-day products",
+        "Decadal high-tide-flooding projections by threshold and scenario"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "National CO-OPS network; Florida station coverage varies by station and product and requires inventory.",
+      "date_coverage": "Product-specific; Florida station coverage, historical depth, event availability and trend periods have not been inventoried.",
+      "update_cadence": "Product-specific; refresh and revision cadence not established.",
+      "native_identifiers": [
+        "CO-OPS station ID",
+        "Peak water-level event ID",
+        "Product name",
+        "Event date/year",
+        "Trend type",
+        "Flood threshold",
+        "Projection decade/scenario",
+        "Reference datum",
+        "Units"
+      ],
+      "native_crs": "Station latitude/longitude in decimal degrees; coordinate reference details and survey accuracy must be verified from the station metadata before transformation or parcel-level use.",
+      "interface_constraints": [
+        "NOAA lists DPAPI as a separate service from Data Retrieval API and Metadata API; register and govern it independently.",
+        "Documented products include top-ten water levels, peak events and event station peaks, extreme water levels, observed sea-level trends, and high-tide-flooding historical and decadal projection products.",
+        "Preserve station/event identifiers, product name, datum, units, event category/source, trend type, flood threshold, decade, scenario and methodology metadata where supplied.",
+        "Observed sea-level trend products, event-derived summaries and high-tide-flooding projections are not raw time-series observations; preserve their derived/statistical/modelled semantics.",
+        "The general CO-OPS service page describes interval-based request limits but this review did not establish DPAPI-specific limits. Observatory proposes a conservative 10-second internal interval, not an NOAA-published quota.",
+        "No live DPAPI request, product retrieval, station inventory or runtime schema test was performed."
+      ],
+      "known_exclusions": [
+        "A top-ten or extreme-value product is not a complete station time series or exhaustive event register.",
+        "High-tide-flooding projections are scenario-based products, not deterministic parcel-level flood predictions or permit determinations.",
+        "Observed sea-level trends are statistical/derived products and do not alone establish local causal attribution.",
+        "Event date/category and source qualifiers must be retained; do not silently normalize event metadata into direct sensor observations.",
+        "Station coverage and product availability vary; absence from a returned product does not prove absence of flooding or coastal impact."
+      ],
+      "privacy_flags": [
+        "Screen station and infrastructure context before combining with sensitive infrastructure or ecological datasets."
+      ],
+      "lineage_requirements": [
+        "Preserve DPAPI product name, request parameters, station/event IDs, date range, datum, units, trend type, flood threshold, scenario/decade, response hash, retrieval timestamp, source version and derivation metadata."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Dedicated DPAPI source-rights record remains BLOCKED_PENDING_REVIEW; no collection, transformation, display or redistribution authorized.",
+      "qa_status": "Official NOAA CO-OPS service overview and DPAPI documentation reviewed; product families recorded. No runtime or Florida product-coverage validation.",
+      "next_validation": [
+        "Review product definitions and response schemas using official documentation only; do not query live endpoints before operation-specific approval.",
+        "Create synthetic fixtures for each product family, including datum, units, event metadata, trend types, thresholds and projection scenarios.",
+        "Inventory Florida station/product availability only after source-specific rights and access review.",
+        "Confirm product-specific request limits, attribution, correction semantics and update cadence.",
+        "Do not infer parcel-level flood risk or causal sea-level change from DPAPI products alone."
+      ]
     }
   ]
 }
