@@ -151,7 +151,7 @@ def _load_registry(registry_path: Path) -> tuple[dict[str, dict[str, Any]], dict
                 errors.append(f"{label} fields do not match the version-1 schema")
                 continue
             key_id = record.get("key_id")
-            if not isinstance(key_id, str) or not key_id.startswith("ed25519-sha256:") or len(key_id) != len("ed25519-sha256:") + 64:
+            if not isinstance(key_id, str) or not key_id.startswith("ed25519-sha256:") or len(key_id) != len("ed25519-sha256:") + 64 or any(ch not in "0123456789abcdef" for ch in key_id.split(":", 1)[1]):
                 errors.append(f"{label} key_id is malformed")
                 continue
             if key_id in records:
@@ -170,7 +170,7 @@ def _load_registry(registry_path: Path) -> tuple[dict[str, dict[str, Any]], dict
             if not isinstance(history_ids, list) or not history_ids or not all(isinstance(x, str) and x.strip() for x in history_ids) or len(set(history_ids)) != len(history_ids):
                 errors.append(f"{label} history_ids must be a non-empty unique string array")
             status = record.get("status")
-            if status not in ALLOWED_STATUSES:
+            if not isinstance(status, str) or status not in ALLOWED_STATUSES:
                 errors.append(f"{label} status must be active, retired, or revoked")
             valid_from = _parse_time(record.get("valid_from"))
             valid_until_value = record.get("valid_until")
@@ -183,6 +183,8 @@ def _load_registry(registry_path: Path) -> tuple[dict[str, dict[str, Any]], dict
                 errors.append(f"{label} valid_until must be later than valid_from")
             revoked_at_value = record.get("revoked_at")
             revoked_at = None if revoked_at_value is None else _parse_time(revoked_at_value)
+            if status == "retired" and valid_until is None:
+                errors.append(f"{label} valid_until is required for retired keys")
             if status == "revoked" and revoked_at is None:
                 errors.append(f"{label} revoked_at is required for revoked keys")
             if status != "revoked" and revoked_at_value is not None:
