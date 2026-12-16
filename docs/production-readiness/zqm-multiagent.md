@@ -162,10 +162,10 @@ Next acceptance steps:
 
 Further remediation commits and run evidence supersede the previous latest-head line:
 
-- Latest `zqm-multiagent` PR #16 head: `4acb5c1a45cb64acdcf34536277abe2a72781904`; still open, draft, and unmerged.
+- Latest `zqm-multiagent` PR #16 head: `989842476be2183beb562a1232b6f90604fa229a`; still open, draft, and unmerged.
 - Security Scan on that exact head: **PASS** (Gitleaks).
 - Documentation job on that exact head: **PASS**.
-- CI Python install/test job on that exact head: still running at the latest read; no test result is claimed.
+- CI on the previous head `4acb5c1` remained in progress while a focused test-dependency installation was prepared. On latest head `9898424`, the documentation and detect jobs have passed; the Python install/test job is running. No test result is claimed yet.
 - Supply Chain Security Scan on that exact head: **FAIL** because pip-audit cannot resolve `zqm-intel-platforms>=0.1.0` from the public package index. This remains a source/provenance failure, not a vulnerability finding.
 - The prior CI attempt at `004a2f3` failed because `localai-python-client` is unavailable from the configured package index. Repository code search did not find references to that client; the dependency declaration was removed from `pyproject.toml` in commit `4acb5c1`. The current CI run is the first validation of that correction.
 - The docs checker now passes after the stale sibling-workspace links were corrected.
@@ -182,5 +182,15 @@ Latest known remediation commit sequence includes:
 - `2903473`: CI public-dependency filtering and docs link fixes.
 - `004a2f3`: standard-library dependency-name filtering (the preceding attempt failed because `packaging` was not installed in the runner).
 - `4acb5c1`: remove the unavailable, unreferenced `localai-python-client` dependency.
+- `17de98b` / `9898424`: declare only the test suite's required runtime packages in the test extra and have CI install that focused set, avoiding a slow full production dependency install during security regression tests.
 
 No merge, release, or deployment has occurred. Continue to require exact-head CI, security and supply-chain passes, independent review, and explicit human release approval.
+
+
+### Current-head follow-up — 2026-12-16 06:12Z
+
+- Exact PR head: `989842476be2183beb562a1232b6f90604fa229a`.
+- Security Scan: **PASS**.
+- Supply Chain Security Scan: **FAIL** on the private `zqm-intel-platforms>=0.1.0` package resolution. This remains a blocker.
+- CI: docs and detection jobs **PASS**; Python test job is **in progress**. The focused test dependency workflow change is not yet validated by a completed test result.
+- The current PR remains draft and unmerged. No release or deployment authorization is implied.
