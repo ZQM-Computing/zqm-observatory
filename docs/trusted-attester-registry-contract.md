@@ -2,9 +2,9 @@
 
 ## Status
 
-The version-1 offline verifier is implemented in \`scripts/verify_release_history_trust.py\`. Checkpoint issuance and acceptance require it. This is an implementation contract, not evidence that production trust roots, private keys, checkpoint distribution or independent anchoring have been deployed.
+The version-1 offline verifier is implemented in `scripts/verify_release_history_trust.py`. Checkpoint issuance and acceptance require it. This is an implementation contract, not evidence that production trust roots, private keys, checkpoint distribution or independent anchoring have been deployed.
 
-The registry schema is \`schemas/trusted-attester-registry.schema.json\`.
+The registry schema is `schemas/trusted-attester-registry.schema.json`.
 
 ## Trust boundary
 
@@ -16,28 +16,28 @@ The verifier is offline. It does not fetch keys, rotate them, contact an identit
 
 The registry has exactly these top-level fields:
 
-- \`schema_version\`: integer \`1\`.
-- \`registry_type\`: \`zqm_observatory_trusted_attesters\`.
-- \`keys\`: non-empty array of trusted signer records.
+- `schema_version`: integer `1`.
+- `registry_type`: `zqm_observatory_trusted_attesters`.
+- `keys`: non-empty array of trusted signer records.
 
 Each key record has exactly:
 
-- \`key_id\`: \`ed25519-sha256:<64 lowercase hex>\`, computed from the DER SubjectPublicKeyInfo public-key bytes.
-- \`issuer\`: exact issuer string expected in the signed attestation.
-- \`public_key_file\`: basename of a PEM Ed25519 public key in the registry directory.
-- \`attestation_types\`: explicit allowed attestation types; no wildcard.
-- \`history_ids\`: explicit stable history IDs; no wildcard.
-- \`valid_from\`, \`valid_until\`: timezone-aware ISO-8601 validity bounds; \`valid_until\` may be null for an unbounded active key.
-- \`status\`: \`active\`, \`retired\`, or \`revoked\`.
-- \`revoked_at\`: null unless revoked; required for revoked keys.
+- `key_id`: `ed25519-sha256:<64 lowercase hex>`, computed from the DER SubjectPublicKeyInfo public-key bytes.
+- `issuer`: exact issuer string expected in the signed attestation.
+- `public_key_file`: basename of a PEM Ed25519 public key in the registry directory.
+- `attestation_types`: explicit allowed attestation types; no wildcard.
+- `history_ids`: explicit stable history IDs; no wildcard.
+- `valid_from`, `valid_until`: timezone-aware ISO-8601 validity bounds; `valid_until` may be null for an unbounded active key.
+- `status`: `active`, `retired`, or `revoked`.
+- `revoked_at`: null unless revoked; required for revoked keys.
 
-Retired keys require a \`valid_until\` value and may verify signatures created within their validity interval. Revoked keys are rejected for all history entries, including entries signed before the revocation timestamp. This conservative rule requires a separately reviewed re-attestation/recovery process rather than silently trusting a potentially compromised key. A key's issuer, attestation type and history scope must all match exactly.
+Retired keys require a `valid_until` value and may verify signatures created within their validity interval. Revoked keys are rejected for all history entries, including entries signed before the revocation timestamp. This conservative rule requires a separately reviewed re-attestation/recovery process rather than silently trusting a potentially compromised key. A key's issuer, attestation type and history scope must all match exactly.
 
 Unknown fields, duplicate key IDs, unsafe key filenames, symlinks, malformed timestamps, unsupported algorithms, fingerprint mismatches and invalid scopes fail closed.
 
 ## Verification procedure
 
-\`verify_release_history()\`:
+`verify_release_history()`:
 
 1. Reads the history file once without following a final-component symlink and validates a private snapshot of the complete JSONL chain.
 2. Loads the explicit trust registry and verifies each registered public-key fingerprint.
@@ -53,17 +53,17 @@ The verifier does not assert that evidence is true, that upstream data reuse is 
 
 ## Checkpoint integration
 
-Both \`scripts/create_history_checkpoint.py\` and \`scripts/verify_history_checkpoint.py\` now require:
+Both `scripts/create_history_checkpoint.py` and `scripts/verify_history_checkpoint.py` now require:
 
-- \`--attestation-dir\`
-- \`--trust-registry\`
-- \`--history-id\`
+- `--attestation-dir`
+- `--trust-registry`
+- `--history-id`
 
 Checkpoint issuance refuses to sign a history unless every attestation, signer, manifest and artifact verifies. Checkpoint acceptance verifies the complete history before comparing the checkpointed sequence/hash. The high-water state still requires independent protection and backup; a local file alone is not an external anchor.
 
 Example verification:
 
-\`\`\`sh
+```sh
 python scripts/verify_history_checkpoint.py \\
   --history data/release-history.jsonl \\
   --checkpoint /securely-delivered/checkpoint.json \\
@@ -73,11 +73,11 @@ python scripts/verify_history_checkpoint.py \\
   --trust-registry /etc/zqm/trust/trusted-attesters.json \\
   --max-age-seconds 86400 \\
   --state-file /var/lib/zqm/rollback-state.json
-\`\`\`
+```
 
 Example checkpoint issuance (only inside the separately controlled anchor trust domain):
 
-\`\`\`sh
+```sh
 python scripts/create_history_checkpoint.py \\
   --history /trusted-ingest/release-history.jsonl \\
   --private-key /secure/anchor/ed25519-private.pem \\
@@ -86,7 +86,7 @@ python scripts/create_history_checkpoint.py \\
   --issuer zqm-independent-anchor-01 \\
   --attestation-dir /trusted-ingest/release-evidence \\
   --trust-registry /secure/anchor/trusted-attesters.json
-\`\`\`
+```
 
 The checkpoint-signing key is a different trust role from release-attestation keys. Its public key must be delivered out-of-band to verifiers. The example is documentation only; no production key or checkpoint was created.
 
