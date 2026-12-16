@@ -380,8 +380,8 @@ def verify_release_history(
                     continue
 
                 manifest_name = payload.get("manifest_file")
-                if not _safe_basename(manifest_name):
-                    errors.append(f"entry {sequence}: manifest_file is unsafe")
+                if not _safe_basename(manifest_name) or manifest_name in {attestation_name, "trusted-public-key.pem"} or attestation_name == "trusted-public-key.pem":
+                    errors.append(f"entry {sequence}: manifest_file or attestation filename is unsafe or reserved")
                     continue
                 manifest_bytes, manifest_errors = _read_at(attestation_root_fd, manifest_name, f"entry {sequence} manifest", max_bytes=16 * 1024 * 1024)
                 errors.extend(manifest_errors)
@@ -413,7 +413,7 @@ def verify_release_history(
                         errors.append(f"entry {sequence}: artifact {role} filename is unsafe")
                         artifact_read_failed = True
                         continue
-                    if filename in artifact_names or filename in {attestation_name, manifest_name}:
+                    if filename in artifact_names or filename in {attestation_name, manifest_name, "trusted-public-key.pem"}:
                         errors.append(f"entry {sequence}: duplicate/colliding evidence filename {filename!r}")
                         artifact_read_failed = True
                         continue
