@@ -560,6 +560,103 @@
         "Verify DBKEY, parameter dictionaries, units and provisional flags.",
         "Establish station history and update cadence."
       ]
+    },
+    {
+      "id": "usace-saj-public-notices",
+      "authority_id": "usace-jacksonville-district",
+      "system": "USACE Jacksonville District regulatory public notices",
+      "source_url": "https://www.saj.usace.army.mil/Missions/Regulatory/Public-Notices/",
+      "source_family": "regulatory_public_notices",
+      "source_catalog_id": "usace-saj-public-notices",
+      "rights_register_source_id": "usace-saj-public-notices",
+      "discovery_status": "official_source_documented",
+      "interface_status": "public_portal",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "Standard permit public notices",
+        "Administrative penalty notices"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "USACE Jacksonville District jurisdiction includes Florida, Puerto Rico and U.S. Virgin Islands; only Florida-relevant records in Observatory scope.",
+      "date_coverage": "Portal/source-specific; complete historical coverage not established.",
+      "update_cadence": "Not established; verify from the authority's published source documentation.",
+      "native_identifiers": [
+        "Native identifiers and lifecycle semantics require source-specific inventory."
+      ],
+      "native_crs": "Not applicable to a notice/list portal unless a source dataset provides geometry; preserve native CRS when present.",
+      "interface_constraints": [
+        "Landing-page discovery only; no stable machine-readable bulk/API interface verified.",
+        "No unlinked identifier enumeration."
+      ],
+      "known_exclusions": [
+        "Public notices are not a complete permit-record API or comprehensive inventory of all federal authorizations.",
+        "Pending Individual Permit means federally complete application, not authorization; AJD is not a permit."
+      ],
+      "privacy_flags": [
+        "Applicant and project details may be present; protected-person and sensitive-location review required."
+      ],
+      "lineage_requirements": [
+        "Preserve authority, source URL, native record identifier, publication/effective dates, retrieval method, query parameters, and capture timestamp."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Linked source-rights record is BLOCKED_PENDING_REVIEW; no collection, transformation, spatial join, display, or redistribution authorized.",
+      "qa_status": "Official public-notice page discovered; no machine-readable bulk interface verified.",
+      "next_validation": [
+        "Resolve source page to exact stable notice identifiers and source datasets.",
+        "Document public notice lifecycle and publication timing.",
+        "Reconcile with DEP ERP/State 404 records using explicit cross-references, not spatial overlap alone."
+      ]
+    },
+    {
+      "id": "fdep-npdes-permit-lists",
+      "authority_id": "fdep",
+      "system": "FDEP NPDES stormwater permit lists",
+      "source_url": "https://floridadep.gov/water/stormwater/content/find-permit",
+      "source_family": "stormwater_regulatory_lists",
+      "source_catalog_id": "fdep-npdes-permit-lists",
+      "rights_register_source_id": "fdep-npdes-permit-lists",
+      "discovery_status": "official_source_documented",
+      "interface_status": "public_portal",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "NPDES construction stormwater",
+        "Industrial stormwater",
+        "Municipal separate storm sewer system (MS4)"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "Florida statewide; delegated program responsibilities and permit categories must be preserved.",
+      "date_coverage": "Portal/source-specific; complete historical coverage not established.",
+      "update_cadence": "Not established; verify from the authority's published source documentation.",
+      "native_identifiers": [
+        "Native identifiers and lifecycle semantics require source-specific inventory."
+      ],
+      "native_crs": "Not applicable to a notice/list portal unless a source dataset provides geometry; preserve native CRS when present.",
+      "interface_constraints": [
+        "Landing-page discovery only; no stable machine-readable bulk/API interface verified.",
+        "No unlinked identifier enumeration."
+      ],
+      "known_exclusions": [
+        "Permit list landing page is not itself a complete permit/case API.",
+        "Construction, industrial and MS4 authorizations are distinct program classes."
+      ],
+      "privacy_flags": [
+        "Permittee, facility and location attributes require privacy and critical-infrastructure review."
+      ],
+      "lineage_requirements": [
+        "Preserve authority, source URL, native record identifier, publication/effective dates, retrieval method, query parameters, and capture timestamp."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Linked source-rights record is BLOCKED_PENDING_REVIEW; no collection, transformation, spatial join, display, or redistribution authorized.",
+      "qa_status": "Official portal identified; linked dataset formats, update cadence and publication delay not validated.",
+      "next_validation": [
+        "Inventory exact linked lists, formats, record identifiers and vintage.",
+        "Determine whether source provides facility, permit, NOI, and MS4 records separately.",
+        "Review source-specific terms and public-record exclusions."
+      ]
     }
   ]
 }
