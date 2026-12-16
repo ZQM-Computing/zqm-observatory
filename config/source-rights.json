@@ -8329,6 +8329,1194 @@
           "notes": "No source-specific permission decision has been made. No automated collection, retention, transformation, display or redistribution is authorized."
         }
       }
+    },
+    {
+      "id": "noaa-coops-gis-stations-feature-service",
+      "title": "NOAA CO-OPS Stations ArcGIS FeatureServer",
+      "publisher": "NOAA National Ocean Service — Center for Operational Oceanographic Products and Services",
+      "service_url": "https://mapservices.weather.noaa.gov/static/rest/services/NOS_Observations/CO_OPS_Stations/FeatureServer",
+      "layer_id": null,
+      "source_vintage": "Official NOAA CO-OPS GIS Portal and linked service metadata reviewed 2026-12-16; no data retrieved.",
+      "intended_product": "active_historical_water_level_current_meteorological_conductivity_temperature_airgap_tsunami_visibility_station_locations",
+      "decision": "BLOCKED_PENDING_REVIEW",
+      "terms_url": "https://tidesandcurrents.noaa.gov/gis-data-portal/",
+      "terms_evidence": [
+        "NOAA portal states government-server information is public domain unless specifically annotated, but it must not be modified in content and then presented as official government material; NOS disclaims warranties and assigns use risk to the user.",
+        "Linked ArcGIS service metadata explicitly requests attribution NOAA / NOS / CO-OPS.",
+        "Service-specific technical metadata and preliminary-data warnings are documented in the source catalog and evidence matrix.",
+        "Public accessibility does not itself authorize Observatory's automated capture, retention, transformation, spatial join, display, or redistribution; no operation-specific decision has been made."
+      ],
+      "reviewed_at": "2026-12-16",
+      "reviewer": "ZQM Observatory source discovery inventory",
+      "permitted_uses": {
+        "automated_capture": null,
+        "transformation": null,
+        "spatial_join": null,
+        "public_display": null,
+        "raw_redistribution": null,
+        "derived_redistribution": null
+      },
+      "required_attribution": "NOAA / NOS / CO-OPS",
+      "unresolved_questions": [
+        "Review source-specific terms and any layer/item annotations before each intended operation.",
+        "Inspect each layer/item's metadata, schema, vintage, CRS, update/correction history and attribution requirements.",
+        "Determine whether any layer includes third-party or contributed material and whether it has separate reuse restrictions.",
+        "Assess public display, commercial use, raw redistribution and derived redistribution separately.",
+        "Validate service pagination, query limits, response sizes, caching guidance and update cadence before any authorized requests."
+      ],
+      "metadata_review_only": true,
+      "rights_assessment": {
+        "jurisdiction": {
+          "country": "US",
+          "state": "Florida",
+          "locality": null,
+          "level": "federal"
+        },
+        "source_system": {
+          "type": "arcgis_feature_service",
+          "authentication": "Official portal and service pages are publicly viewable; actual service authentication and API-key requirements were not tested.",
+          "official_endpoint": true
+        },
+        "public_records": {
+          "status": "unknown",
+          "authority": [
+            "Federal public-records and program-specific rules; applicability requires review"
+          ],
+          "exemptions_reviewed": false
+        },
+        "copyright": {
+          "status": "unknown",
+          "rights_holder": null,
+          "upstream_license": null,
+          "third_party_content_possible": true,
+          "commercial_reuse_assessed": false,
+          "notes": "NOAA portal says government-server information is public domain unless specifically annotated and warns not to modify content then present it as official government material. Linked service requests NOAA / NOS / CO-OPS attribution. These statements do not constitute Observatory operation-specific approval; upstream annotations and third-party contributions remain to be checked."
+        },
+        "operations": {
+          "automated_capture": null,
+          "raw_storage": null,
+          "transformation": null,
+          "spatial_join": null,
+          "fact_extraction": null,
+          "public_display": null,
+          "raw_redistribution": null,
+          "derived_redistribution": null,
+          "commercial_use": null
+        },
+        "privacy": {
+          "classification": "unknown",
+          "protected_person_data": "unknown",
+          "sensitive_locations": "unknown",
+          "mosaic_risk_assessed": false,
+          "controls": []
+        },
+        "attachments": {
+          "availability": "unknown",
+          "classes": [
+            "unknown"
+          ],
+          "download_allowed": false,
+          "ephemeral_extraction_allowed": false,
+          "public_mirroring_allowed": false
+        },
+        "access": {
+          "captcha_present": null,
+          "authentication_required": null,
+          "explicit_block_or_objection": null,
+          "bypass_prohibited": true,
+          "unlinked_id_enumeration_prohibited": true,
+          "request_concurrency": 1,
+          "minimum_interval_seconds": 10,
+          "honor_retry_after": true,
+          "stop_on_sustained_latency": true,
+          "notes": "Documentation and service metadata only. Observatory's 10-second interval and concurrency 1 are internal conservative defaults, not NOAA-published quotas. No request or download performed."
+        },
+        "provenance": {
+          "source_record_id_required": true,
+          "source_url_required": true,
+          "retrieved_at_required": true,
+          "content_hash_required": true,
+          "source_vintage_required": true,
+          "transformation_lineage_required": true
+        },
+        "legal_review": {
+          "status": "not_reviewed",
+          "scope": [
+            "access",
+            "public_records",
+            "exemptions",
+            "copyright",
+            "license",
+            "commercial_use",
+            "privacy",
+            "sensitive_locations",
+            "attachments",
+            "retention",
+            "redistribution",
+            "terms"
+          ],
+          "reviewer": null,
+          "reviewed_at": null,
+          "next_review_at": null,
+          "notes": "No operation-specific permission decision has been made. Collection, retention, transformation, spatial join, display and redistribution remain unauthorized pending review."
+        }
+      }
+    },
+    {
+      "id": "noaa-coops-gis-products-feature-service",
+      "title": "NOAA CO-OPS Products ArcGIS FeatureServer",
+      "publisher": "NOAA National Ocean Service — Center for Operational Oceanographic Products and Services",
+      "service_url": "https://mapservices.weather.noaa.gov/static/rest/services/NOS_Observations/CO_OPS_Products/FeatureServer",
+      "layer_id": null,
+      "source_vintage": "Official NOAA CO-OPS GIS Portal and linked service metadata reviewed 2026-12-16; no data retrieved.",
+      "intended_product": "coastal_datums_benchmarks_sea_level_trends_extreme_water_levels_water_level_constituents_currents_predictions_water_level_predictions",
+      "decision": "BLOCKED_PENDING_REVIEW",
+      "terms_url": "https://tidesandcurrents.noaa.gov/gis-data-portal/",
+      "terms_evidence": [
+        "NOAA portal states government-server information is public domain unless specifically annotated, but it must not be modified in content and then presented as official government material; NOS disclaims warranties and assigns use risk to the user.",
+        "Linked ArcGIS service metadata explicitly requests attribution NOAA / NOS / CO-OPS.",
+        "Service-specific technical metadata and preliminary-data warnings are documented in the source catalog and evidence matrix.",
+        "Public accessibility does not itself authorize Observatory's automated capture, retention, transformation, spatial join, display, or redistribution; no operation-specific decision has been made."
+      ],
+      "reviewed_at": "2026-12-16",
+      "reviewer": "ZQM Observatory source discovery inventory",
+      "permitted_uses": {
+        "automated_capture": null,
+        "transformation": null,
+        "spatial_join": null,
+        "public_display": null,
+        "raw_redistribution": null,
+        "derived_redistribution": null
+      },
+      "required_attribution": "NOAA / NOS / CO-OPS",
+      "unresolved_questions": [
+        "Review source-specific terms and any layer/item annotations before each intended operation.",
+        "Inspect each layer/item's metadata, schema, vintage, CRS, update/correction history and attribution requirements.",
+        "Determine whether any layer includes third-party or contributed material and whether it has separate reuse restrictions.",
+        "Assess public display, commercial use, raw redistribution and derived redistribution separately.",
+        "Validate service pagination, query limits, response sizes, caching guidance and update cadence before any authorized requests."
+      ],
+      "metadata_review_only": true,
+      "rights_assessment": {
+        "jurisdiction": {
+          "country": "US",
+          "state": "Florida",
+          "locality": null,
+          "level": "federal"
+        },
+        "source_system": {
+          "type": "arcgis_feature_service",
+          "authentication": "Official portal and service pages are publicly viewable; actual service authentication and API-key requirements were not tested.",
+          "official_endpoint": true
+        },
+        "public_records": {
+          "status": "unknown",
+          "authority": [
+            "Federal public-records and program-specific rules; applicability requires review"
+          ],
+          "exemptions_reviewed": false
+        },
+        "copyright": {
+          "status": "unknown",
+          "rights_holder": null,
+          "upstream_license": null,
+          "third_party_content_possible": true,
+          "commercial_reuse_assessed": false,
+          "notes": "NOAA portal says government-server information is public domain unless specifically annotated and warns not to modify content then present it as official government material. Linked service requests NOAA / NOS / CO-OPS attribution. These statements do not constitute Observatory operation-specific approval; upstream annotations and third-party contributions remain to be checked."
+        },
+        "operations": {
+          "automated_capture": null,
+          "raw_storage": null,
+          "transformation": null,
+          "spatial_join": null,
+          "fact_extraction": null,
+          "public_display": null,
+          "raw_redistribution": null,
+          "derived_redistribution": null,
+          "commercial_use": null
+        },
+        "privacy": {
+          "classification": "unknown",
+          "protected_person_data": "unknown",
+          "sensitive_locations": "unknown",
+          "mosaic_risk_assessed": false,
+          "controls": []
+        },
+        "attachments": {
+          "availability": "unknown",
+          "classes": [
+            "unknown"
+          ],
+          "download_allowed": false,
+          "ephemeral_extraction_allowed": false,
+          "public_mirroring_allowed": false
+        },
+        "access": {
+          "captcha_present": null,
+          "authentication_required": null,
+          "explicit_block_or_objection": null,
+          "bypass_prohibited": true,
+          "unlinked_id_enumeration_prohibited": true,
+          "request_concurrency": 1,
+          "minimum_interval_seconds": 10,
+          "honor_retry_after": true,
+          "stop_on_sustained_latency": true,
+          "notes": "Documentation and service metadata only. Observatory's 10-second interval and concurrency 1 are internal conservative defaults, not NOAA-published quotas. No request or download performed."
+        },
+        "provenance": {
+          "source_record_id_required": true,
+          "source_url_required": true,
+          "retrieved_at_required": true,
+          "content_hash_required": true,
+          "source_vintage_required": true,
+          "transformation_lineage_required": true
+        },
+        "legal_review": {
+          "status": "not_reviewed",
+          "scope": [
+            "access",
+            "public_records",
+            "exemptions",
+            "copyright",
+            "license",
+            "commercial_use",
+            "privacy",
+            "sensitive_locations",
+            "attachments",
+            "retention",
+            "redistribution",
+            "terms"
+          ],
+          "reviewer": null,
+          "reviewed_at": null,
+          "next_review_at": null,
+          "notes": "No operation-specific permission decision has been made. Collection, retention, transformation, spatial join, display and redistribution remain unauthorized pending review."
+        }
+      }
+    },
+    {
+      "id": "noaa-coops-gis-ofs-model-coverage",
+      "title": "NOAA CO-OPS OFS Models ArcGIS FeatureServer",
+      "publisher": "NOAA National Ocean Service — Center for Operational Oceanographic Products and Services",
+      "service_url": "https://mapservices.weather.noaa.gov/static/rest/services/NOS_Observations/CO_OPS_OFS_Models/FeatureServer",
+      "layer_id": null,
+      "source_vintage": "Official NOAA CO-OPS GIS Portal and linked service metadata reviewed 2026-12-16; no data retrieved.",
+      "intended_product": "operational_forecast_system_model_coverage_polygons",
+      "decision": "BLOCKED_PENDING_REVIEW",
+      "terms_url": "https://tidesandcurrents.noaa.gov/gis-data-portal/",
+      "terms_evidence": [
+        "NOAA portal states government-server information is public domain unless specifically annotated, but it must not be modified in content and then presented as official government material; NOS disclaims warranties and assigns use risk to the user.",
+        "Linked ArcGIS service metadata explicitly requests attribution NOAA / NOS / CO-OPS.",
+        "Service-specific technical metadata and preliminary-data warnings are documented in the source catalog and evidence matrix.",
+        "Public accessibility does not itself authorize Observatory's automated capture, retention, transformation, spatial join, display, or redistribution; no operation-specific decision has been made."
+      ],
+      "reviewed_at": "2026-12-16",
+      "reviewer": "ZQM Observatory source discovery inventory",
+      "permitted_uses": {
+        "automated_capture": null,
+        "transformation": null,
+        "spatial_join": null,
+        "public_display": null,
+        "raw_redistribution": null,
+        "derived_redistribution": null
+      },
+      "required_attribution": "NOAA / NOS / CO-OPS",
+      "unresolved_questions": [
+        "Review source-specific terms and any layer/item annotations before each intended operation.",
+        "Inspect each layer/item's metadata, schema, vintage, CRS, update/correction history and attribution requirements.",
+        "Determine whether any layer includes third-party or contributed material and whether it has separate reuse restrictions.",
+        "Assess public display, commercial use, raw redistribution and derived redistribution separately.",
+        "Validate service pagination, query limits, response sizes, caching guidance and update cadence before any authorized requests."
+      ],
+      "metadata_review_only": true,
+      "rights_assessment": {
+        "jurisdiction": {
+          "country": "US",
+          "state": "Florida",
+          "locality": null,
+          "level": "federal"
+        },
+        "source_system": {
+          "type": "arcgis_feature_service",
+          "authentication": "Official portal and service pages are publicly viewable; actual service authentication and API-key requirements were not tested.",
+          "official_endpoint": true
+        },
+        "public_records": {
+          "status": "unknown",
+          "authority": [
+            "Federal public-records and program-specific rules; applicability requires review"
+          ],
+          "exemptions_reviewed": false
+        },
+        "copyright": {
+          "status": "unknown",
+          "rights_holder": null,
+          "upstream_license": null,
+          "third_party_content_possible": true,
+          "commercial_reuse_assessed": false,
+          "notes": "NOAA portal says government-server information is public domain unless specifically annotated and warns not to modify content then present it as official government material. Linked service requests NOAA / NOS / CO-OPS attribution. These statements do not constitute Observatory operation-specific approval; upstream annotations and third-party contributions remain to be checked."
+        },
+        "operations": {
+          "automated_capture": null,
+          "raw_storage": null,
+          "transformation": null,
+          "spatial_join": null,
+          "fact_extraction": null,
+          "public_display": null,
+          "raw_redistribution": null,
+          "derived_redistribution": null,
+          "commercial_use": null
+        },
+        "privacy": {
+          "classification": "unknown",
+          "protected_person_data": "unknown",
+          "sensitive_locations": "unknown",
+          "mosaic_risk_assessed": false,
+          "controls": []
+        },
+        "attachments": {
+          "availability": "unknown",
+          "classes": [
+            "unknown"
+          ],
+          "download_allowed": false,
+          "ephemeral_extraction_allowed": false,
+          "public_mirroring_allowed": false
+        },
+        "access": {
+          "captcha_present": null,
+          "authentication_required": null,
+          "explicit_block_or_objection": null,
+          "bypass_prohibited": true,
+          "unlinked_id_enumeration_prohibited": true,
+          "request_concurrency": 1,
+          "minimum_interval_seconds": 10,
+          "honor_retry_after": true,
+          "stop_on_sustained_latency": true,
+          "notes": "Documentation and service metadata only. Observatory's 10-second interval and concurrency 1 are internal conservative defaults, not NOAA-published quotas. No request or download performed."
+        },
+        "provenance": {
+          "source_record_id_required": true,
+          "source_url_required": true,
+          "retrieved_at_required": true,
+          "content_hash_required": true,
+          "source_vintage_required": true,
+          "transformation_lineage_required": true
+        },
+        "legal_review": {
+          "status": "not_reviewed",
+          "scope": [
+            "access",
+            "public_records",
+            "exemptions",
+            "copyright",
+            "license",
+            "commercial_use",
+            "privacy",
+            "sensitive_locations",
+            "attachments",
+            "retention",
+            "redistribution",
+            "terms"
+          ],
+          "reviewer": null,
+          "reviewed_at": null,
+          "next_review_at": null,
+          "notes": "No operation-specific permission decision has been made. Collection, retention, transformation, spatial join, display and redistribution remain unauthorized pending review."
+        }
+      }
+    },
+    {
+      "id": "noaa-coops-high-tide-flooding-hosted-layers",
+      "title": "NOAA CO-OPS High Tide Flooding Hosted Feature Layers",
+      "publisher": "NOAA National Ocean Service — Center for Operational Oceanographic Products and Services",
+      "service_url": "https://tidesandcurrents.noaa.gov/gis-data-portal/",
+      "layer_id": null,
+      "source_vintage": "Official NOAA CO-OPS GIS Portal and linked service metadata reviewed 2026-12-16; no data retrieved.",
+      "intended_product": "annual_high_tide_flood_days_annual_outlook_projected_flood_days_monthly_max_daily_flood_likelihood",
+      "decision": "BLOCKED_PENDING_REVIEW",
+      "terms_url": "https://tidesandcurrents.noaa.gov/gis-data-portal/",
+      "terms_evidence": [
+        "NOAA portal states government-server information is public domain unless specifically annotated, but it must not be modified in content and then presented as official government material; NOS disclaims warranties and assigns use risk to the user.",
+        "Linked ArcGIS service metadata explicitly requests attribution NOAA / NOS / CO-OPS.",
+        "Service-specific technical metadata and preliminary-data warnings are documented in the source catalog and evidence matrix.",
+        "Public accessibility does not itself authorize Observatory's automated capture, retention, transformation, spatial join, display, or redistribution; no operation-specific decision has been made."
+      ],
+      "reviewed_at": "2026-12-16",
+      "reviewer": "ZQM Observatory source discovery inventory",
+      "permitted_uses": {
+        "automated_capture": null,
+        "transformation": null,
+        "spatial_join": null,
+        "public_display": null,
+        "raw_redistribution": null,
+        "derived_redistribution": null
+      },
+      "required_attribution": "NOAA / NOS / CO-OPS",
+      "unresolved_questions": [
+        "Review source-specific terms and any layer/item annotations before each intended operation.",
+        "Inspect each layer/item's metadata, schema, vintage, CRS, update/correction history and attribution requirements.",
+        "Determine whether any layer includes third-party or contributed material and whether it has separate reuse restrictions.",
+        "Assess public display, commercial use, raw redistribution and derived redistribution separately.",
+        "Validate service pagination, query limits, response sizes, caching guidance and update cadence before any authorized requests."
+      ],
+      "metadata_review_only": true,
+      "rights_assessment": {
+        "jurisdiction": {
+          "country": "US",
+          "state": "Florida",
+          "locality": null,
+          "level": "federal"
+        },
+        "source_system": {
+          "type": "arcgis_online_hosted_feature_layer_catalog",
+          "authentication": "Official portal and service pages are publicly viewable; actual service authentication and API-key requirements were not tested.",
+          "official_endpoint": true
+        },
+        "public_records": {
+          "status": "unknown",
+          "authority": [
+            "Federal public-records and program-specific rules; applicability requires review"
+          ],
+          "exemptions_reviewed": false
+        },
+        "copyright": {
+          "status": "unknown",
+          "rights_holder": null,
+          "upstream_license": null,
+          "third_party_content_possible": true,
+          "commercial_reuse_assessed": false,
+          "notes": "NOAA portal says government-server information is public domain unless specifically annotated and warns not to modify content then present it as official government material. Linked service requests NOAA / NOS / CO-OPS attribution. These statements do not constitute Observatory operation-specific approval; upstream annotations and third-party contributions remain to be checked."
+        },
+        "operations": {
+          "automated_capture": null,
+          "raw_storage": null,
+          "transformation": null,
+          "spatial_join": null,
+          "fact_extraction": null,
+          "public_display": null,
+          "raw_redistribution": null,
+          "derived_redistribution": null,
+          "commercial_use": null
+        },
+        "privacy": {
+          "classification": "unknown",
+          "protected_person_data": "unknown",
+          "sensitive_locations": "unknown",
+          "mosaic_risk_assessed": false,
+          "controls": []
+        },
+        "attachments": {
+          "availability": "unknown",
+          "classes": [
+            "unknown"
+          ],
+          "download_allowed": false,
+          "ephemeral_extraction_allowed": false,
+          "public_mirroring_allowed": false
+        },
+        "access": {
+          "captcha_present": null,
+          "authentication_required": null,
+          "explicit_block_or_objection": null,
+          "bypass_prohibited": true,
+          "unlinked_id_enumeration_prohibited": true,
+          "request_concurrency": 1,
+          "minimum_interval_seconds": 10,
+          "honor_retry_after": true,
+          "stop_on_sustained_latency": true,
+          "notes": "Documentation and service metadata only. Observatory's 10-second interval and concurrency 1 are internal conservative defaults, not NOAA-published quotas. No request or download performed."
+        },
+        "provenance": {
+          "source_record_id_required": true,
+          "source_url_required": true,
+          "retrieved_at_required": true,
+          "content_hash_required": true,
+          "source_vintage_required": true,
+          "transformation_lineage_required": true
+        },
+        "legal_review": {
+          "status": "not_reviewed",
+          "scope": [
+            "access",
+            "public_records",
+            "exemptions",
+            "copyright",
+            "license",
+            "commercial_use",
+            "privacy",
+            "sensitive_locations",
+            "attachments",
+            "retention",
+            "redistribution",
+            "terms"
+          ],
+          "reviewer": null,
+          "reviewed_at": null,
+          "next_review_at": null,
+          "notes": "No operation-specific permission decision has been made. Collection, retention, transformation, spatial join, display and redistribution remain unauthorized pending review."
+        }
+      }
+    },
+    {
+      "id": "noaa-coops-erma-latest-water-level-wms",
+      "title": "NOAA CO-OPS Latest Water Level Observations — ERMA WMS",
+      "publisher": "NOAA National Ocean Service — Center for Operational Oceanographic Products and Services",
+      "service_url": "https://prod-erma-api.orr.noaa.gov/wms/43286/?VERSION=1.3.0&request=getcapabilities&service=wms",
+      "layer_id": null,
+      "source_vintage": "Official NOAA CO-OPS GIS Portal and linked service metadata reviewed 2026-12-16; no data retrieved.",
+      "intended_product": "latest_water_level_observation_map_layer",
+      "decision": "BLOCKED_PENDING_REVIEW",
+      "terms_url": "https://tidesandcurrents.noaa.gov/gis-data-portal/",
+      "terms_evidence": [
+        "NOAA portal states government-server information is public domain unless specifically annotated, but it must not be modified in content and then presented as official government material; NOS disclaims warranties and assigns use risk to the user.",
+        "Linked ArcGIS service metadata explicitly requests attribution NOAA / NOS / CO-OPS.",
+        "Service-specific technical metadata and preliminary-data warnings are documented in the source catalog and evidence matrix.",
+        "Public accessibility does not itself authorize Observatory's automated capture, retention, transformation, spatial join, display, or redistribution; no operation-specific decision has been made."
+      ],
+      "reviewed_at": "2026-12-16",
+      "reviewer": "ZQM Observatory source discovery inventory",
+      "permitted_uses": {
+        "automated_capture": null,
+        "transformation": null,
+        "spatial_join": null,
+        "public_display": null,
+        "raw_redistribution": null,
+        "derived_redistribution": null
+      },
+      "required_attribution": "NOAA / NOS / CO-OPS",
+      "unresolved_questions": [
+        "Review source-specific terms and any layer/item annotations before each intended operation.",
+        "Inspect each layer/item's metadata, schema, vintage, CRS, update/correction history and attribution requirements.",
+        "Determine whether any layer includes third-party or contributed material and whether it has separate reuse restrictions.",
+        "Assess public display, commercial use, raw redistribution and derived redistribution separately.",
+        "Validate service pagination, query limits, response sizes, caching guidance and update cadence before any authorized requests."
+      ],
+      "metadata_review_only": true,
+      "rights_assessment": {
+        "jurisdiction": {
+          "country": "US",
+          "state": "Florida",
+          "locality": null,
+          "level": "federal"
+        },
+        "source_system": {
+          "type": "ogc_wms_service",
+          "authentication": "Official portal and service pages are publicly viewable; actual service authentication and API-key requirements were not tested.",
+          "official_endpoint": true
+        },
+        "public_records": {
+          "status": "unknown",
+          "authority": [
+            "Federal public-records and program-specific rules; applicability requires review"
+          ],
+          "exemptions_reviewed": false
+        },
+        "copyright": {
+          "status": "unknown",
+          "rights_holder": null,
+          "upstream_license": null,
+          "third_party_content_possible": true,
+          "commercial_reuse_assessed": false,
+          "notes": "NOAA portal says government-server information is public domain unless specifically annotated and warns not to modify content then present it as official government material. Linked service requests NOAA / NOS / CO-OPS attribution. These statements do not constitute Observatory operation-specific approval; upstream annotations and third-party contributions remain to be checked."
+        },
+        "operations": {
+          "automated_capture": null,
+          "raw_storage": null,
+          "transformation": null,
+          "spatial_join": null,
+          "fact_extraction": null,
+          "public_display": null,
+          "raw_redistribution": null,
+          "derived_redistribution": null,
+          "commercial_use": null
+        },
+        "privacy": {
+          "classification": "unknown",
+          "protected_person_data": "unknown",
+          "sensitive_locations": "unknown",
+          "mosaic_risk_assessed": false,
+          "controls": []
+        },
+        "attachments": {
+          "availability": "unknown",
+          "classes": [
+            "unknown"
+          ],
+          "download_allowed": false,
+          "ephemeral_extraction_allowed": false,
+          "public_mirroring_allowed": false
+        },
+        "access": {
+          "captcha_present": null,
+          "authentication_required": null,
+          "explicit_block_or_objection": null,
+          "bypass_prohibited": true,
+          "unlinked_id_enumeration_prohibited": true,
+          "request_concurrency": 1,
+          "minimum_interval_seconds": 10,
+          "honor_retry_after": true,
+          "stop_on_sustained_latency": true,
+          "notes": "Documentation and service metadata only. Observatory's 10-second interval and concurrency 1 are internal conservative defaults, not NOAA-published quotas. No request or download performed."
+        },
+        "provenance": {
+          "source_record_id_required": true,
+          "source_url_required": true,
+          "retrieved_at_required": true,
+          "content_hash_required": true,
+          "source_vintage_required": true,
+          "transformation_lineage_required": true
+        },
+        "legal_review": {
+          "status": "not_reviewed",
+          "scope": [
+            "access",
+            "public_records",
+            "exemptions",
+            "copyright",
+            "license",
+            "commercial_use",
+            "privacy",
+            "sensitive_locations",
+            "attachments",
+            "retention",
+            "redistribution",
+            "terms"
+          ],
+          "reviewer": null,
+          "reviewed_at": null,
+          "next_review_at": null,
+          "notes": "No operation-specific permission decision has been made. Collection, retention, transformation, spatial join, display and redistribution remain unauthorized pending review."
+        }
+      }
+    },
+    {
+      "id": "noaa-coops-ports-geospatial-data",
+      "title": "NOAA CO-OPS PORTS Stations and Locations Geospatial Data",
+      "publisher": "NOAA National Ocean Service — Center for Operational Oceanographic Products and Services",
+      "service_url": "https://tidesandcurrents.noaa.gov/gis-data-portal/",
+      "layer_id": null,
+      "source_vintage": "Official NOAA CO-OPS GIS Portal and linked service metadata reviewed 2026-12-16; no data retrieved.",
+      "intended_product": "physical_oceanographic_real_time_system_ports_facility_and_station_locations",
+      "decision": "BLOCKED_PENDING_REVIEW",
+      "terms_url": "https://tidesandcurrents.noaa.gov/gis-data-portal/",
+      "terms_evidence": [
+        "NOAA portal states government-server information is public domain unless specifically annotated, but it must not be modified in content and then presented as official government material; NOS disclaims warranties and assigns use risk to the user.",
+        "Linked ArcGIS service metadata explicitly requests attribution NOAA / NOS / CO-OPS.",
+        "Service-specific technical metadata and preliminary-data warnings are documented in the source catalog and evidence matrix.",
+        "Public accessibility does not itself authorize Observatory's automated capture, retention, transformation, spatial join, display, or redistribution; no operation-specific decision has been made."
+      ],
+      "reviewed_at": "2026-12-16",
+      "reviewer": "ZQM Observatory source discovery inventory",
+      "permitted_uses": {
+        "automated_capture": null,
+        "transformation": null,
+        "spatial_join": null,
+        "public_display": null,
+        "raw_redistribution": null,
+        "derived_redistribution": null
+      },
+      "required_attribution": "NOAA / NOS / CO-OPS",
+      "unresolved_questions": [
+        "Review source-specific terms and any layer/item annotations before each intended operation.",
+        "Inspect each layer/item's metadata, schema, vintage, CRS, update/correction history and attribution requirements.",
+        "Determine whether any layer includes third-party or contributed material and whether it has separate reuse restrictions.",
+        "Assess public display, commercial use, raw redistribution and derived redistribution separately.",
+        "Validate service pagination, query limits, response sizes, caching guidance and update cadence before any authorized requests."
+      ],
+      "metadata_review_only": true,
+      "rights_assessment": {
+        "jurisdiction": {
+          "country": "US",
+          "state": "Florida",
+          "locality": null,
+          "level": "federal"
+        },
+        "source_system": {
+          "type": "official_shapefile_and_hosted_feature_layer_catalog",
+          "authentication": "Official portal and service pages are publicly viewable; actual service authentication and API-key requirements were not tested.",
+          "official_endpoint": true
+        },
+        "public_records": {
+          "status": "unknown",
+          "authority": [
+            "Federal public-records and program-specific rules; applicability requires review"
+          ],
+          "exemptions_reviewed": false
+        },
+        "copyright": {
+          "status": "unknown",
+          "rights_holder": null,
+          "upstream_license": null,
+          "third_party_content_possible": true,
+          "commercial_reuse_assessed": false,
+          "notes": "NOAA portal says government-server information is public domain unless specifically annotated and warns not to modify content then present it as official government material. Linked service requests NOAA / NOS / CO-OPS attribution. These statements do not constitute Observatory operation-specific approval; upstream annotations and third-party contributions remain to be checked."
+        },
+        "operations": {
+          "automated_capture": null,
+          "raw_storage": null,
+          "transformation": null,
+          "spatial_join": null,
+          "fact_extraction": null,
+          "public_display": null,
+          "raw_redistribution": null,
+          "derived_redistribution": null,
+          "commercial_use": null
+        },
+        "privacy": {
+          "classification": "unknown",
+          "protected_person_data": "unknown",
+          "sensitive_locations": "unknown",
+          "mosaic_risk_assessed": false,
+          "controls": []
+        },
+        "attachments": {
+          "availability": "unknown",
+          "classes": [
+            "unknown"
+          ],
+          "download_allowed": false,
+          "ephemeral_extraction_allowed": false,
+          "public_mirroring_allowed": false
+        },
+        "access": {
+          "captcha_present": null,
+          "authentication_required": null,
+          "explicit_block_or_objection": null,
+          "bypass_prohibited": true,
+          "unlinked_id_enumeration_prohibited": true,
+          "request_concurrency": 1,
+          "minimum_interval_seconds": 10,
+          "honor_retry_after": true,
+          "stop_on_sustained_latency": true,
+          "notes": "Documentation and service metadata only. Observatory's 10-second interval and concurrency 1 are internal conservative defaults, not NOAA-published quotas. No request or download performed."
+        },
+        "provenance": {
+          "source_record_id_required": true,
+          "source_url_required": true,
+          "retrieved_at_required": true,
+          "content_hash_required": true,
+          "source_vintage_required": true,
+          "transformation_lineage_required": true
+        },
+        "legal_review": {
+          "status": "not_reviewed",
+          "scope": [
+            "access",
+            "public_records",
+            "exemptions",
+            "copyright",
+            "license",
+            "commercial_use",
+            "privacy",
+            "sensitive_locations",
+            "attachments",
+            "retention",
+            "redistribution",
+            "terms"
+          ],
+          "reviewer": null,
+          "reviewed_at": null,
+          "next_review_at": null,
+          "notes": "No operation-specific permission decision has been made. Collection, retention, transformation, spatial join, display and redistribution remain unauthorized pending review."
+        }
+      }
+    },
+    {
+      "id": "noaa-nwlon-coverage-gap-data",
+      "title": "NOAA NWLON Coverage and Gaps Geospatial Data",
+      "publisher": "NOAA National Ocean Service — Center for Operational Oceanographic Products and Services",
+      "service_url": "https://tidesandcurrents.noaa.gov/gis-data-portal/",
+      "layer_id": null,
+      "source_vintage": "Official NOAA CO-OPS GIS Portal and linked service metadata reviewed 2026-12-16; no data retrieved.",
+      "intended_product": "national_water_level_observation_network_coverage_gap_and_prioritization_polygons",
+      "decision": "BLOCKED_PENDING_REVIEW",
+      "terms_url": "https://tidesandcurrents.noaa.gov/gis-data-portal/",
+      "terms_evidence": [
+        "NOAA portal states government-server information is public domain unless specifically annotated, but it must not be modified in content and then presented as official government material; NOS disclaims warranties and assigns use risk to the user.",
+        "Linked ArcGIS service metadata explicitly requests attribution NOAA / NOS / CO-OPS.",
+        "Service-specific technical metadata and preliminary-data warnings are documented in the source catalog and evidence matrix.",
+        "Public accessibility does not itself authorize Observatory's automated capture, retention, transformation, spatial join, display, or redistribution; no operation-specific decision has been made."
+      ],
+      "reviewed_at": "2026-12-16",
+      "reviewer": "ZQM Observatory source discovery inventory",
+      "permitted_uses": {
+        "automated_capture": null,
+        "transformation": null,
+        "spatial_join": null,
+        "public_display": null,
+        "raw_redistribution": null,
+        "derived_redistribution": null
+      },
+      "required_attribution": "NOAA / NOS / CO-OPS",
+      "unresolved_questions": [
+        "Review source-specific terms and any layer/item annotations before each intended operation.",
+        "Inspect each layer/item's metadata, schema, vintage, CRS, update/correction history and attribution requirements.",
+        "Determine whether any layer includes third-party or contributed material and whether it has separate reuse restrictions.",
+        "Assess public display, commercial use, raw redistribution and derived redistribution separately.",
+        "Validate service pagination, query limits, response sizes, caching guidance and update cadence before any authorized requests."
+      ],
+      "metadata_review_only": true,
+      "rights_assessment": {
+        "jurisdiction": {
+          "country": "US",
+          "state": "Florida",
+          "locality": null,
+          "level": "federal"
+        },
+        "source_system": {
+          "type": "official_shapefile_catalog",
+          "authentication": "Official portal and service pages are publicly viewable; actual service authentication and API-key requirements were not tested.",
+          "official_endpoint": true
+        },
+        "public_records": {
+          "status": "unknown",
+          "authority": [
+            "Federal public-records and program-specific rules; applicability requires review"
+          ],
+          "exemptions_reviewed": false
+        },
+        "copyright": {
+          "status": "unknown",
+          "rights_holder": null,
+          "upstream_license": null,
+          "third_party_content_possible": true,
+          "commercial_reuse_assessed": false,
+          "notes": "NOAA portal says government-server information is public domain unless specifically annotated and warns not to modify content then present it as official government material. Linked service requests NOAA / NOS / CO-OPS attribution. These statements do not constitute Observatory operation-specific approval; upstream annotations and third-party contributions remain to be checked."
+        },
+        "operations": {
+          "automated_capture": null,
+          "raw_storage": null,
+          "transformation": null,
+          "spatial_join": null,
+          "fact_extraction": null,
+          "public_display": null,
+          "raw_redistribution": null,
+          "derived_redistribution": null,
+          "commercial_use": null
+        },
+        "privacy": {
+          "classification": "unknown",
+          "protected_person_data": "unknown",
+          "sensitive_locations": "unknown",
+          "mosaic_risk_assessed": false,
+          "controls": []
+        },
+        "attachments": {
+          "availability": "unknown",
+          "classes": [
+            "unknown"
+          ],
+          "download_allowed": false,
+          "ephemeral_extraction_allowed": false,
+          "public_mirroring_allowed": false
+        },
+        "access": {
+          "captcha_present": null,
+          "authentication_required": null,
+          "explicit_block_or_objection": null,
+          "bypass_prohibited": true,
+          "unlinked_id_enumeration_prohibited": true,
+          "request_concurrency": 1,
+          "minimum_interval_seconds": 10,
+          "honor_retry_after": true,
+          "stop_on_sustained_latency": true,
+          "notes": "Documentation and service metadata only. Observatory's 10-second interval and concurrency 1 are internal conservative defaults, not NOAA-published quotas. No request or download performed."
+        },
+        "provenance": {
+          "source_record_id_required": true,
+          "source_url_required": true,
+          "retrieved_at_required": true,
+          "content_hash_required": true,
+          "source_vintage_required": true,
+          "transformation_lineage_required": true
+        },
+        "legal_review": {
+          "status": "not_reviewed",
+          "scope": [
+            "access",
+            "public_records",
+            "exemptions",
+            "copyright",
+            "license",
+            "commercial_use",
+            "privacy",
+            "sensitive_locations",
+            "attachments",
+            "retention",
+            "redistribution",
+            "terms"
+          ],
+          "reviewer": null,
+          "reviewed_at": null,
+          "next_review_at": null,
+          "notes": "No operation-specific permission decision has been made. Collection, retention, transformation, spatial join, display and redistribution remain unauthorized pending review."
+        }
+      }
+    },
+    {
+      "id": "noaa-coops-tidal-zoning-data",
+      "title": "NOAA CO-OPS Tidal Zoning Geospatial Data",
+      "publisher": "NOAA National Ocean Service — Center for Operational Oceanographic Products and Services",
+      "service_url": "https://tidesandcurrents.noaa.gov/gis-data-portal/",
+      "layer_id": null,
+      "source_vintage": "Official NOAA CO-OPS GIS Portal and linked service metadata reviewed 2026-12-16; no data retrieved.",
+      "intended_product": "tidal_zoning_discrete_polygons_and_time_range_correctors",
+      "decision": "BLOCKED_PENDING_REVIEW",
+      "terms_url": "https://tidesandcurrents.noaa.gov/gis-data-portal/",
+      "terms_evidence": [
+        "NOAA portal states government-server information is public domain unless specifically annotated, but it must not be modified in content and then presented as official government material; NOS disclaims warranties and assigns use risk to the user.",
+        "Linked ArcGIS service metadata explicitly requests attribution NOAA / NOS / CO-OPS.",
+        "Service-specific technical metadata and preliminary-data warnings are documented in the source catalog and evidence matrix.",
+        "Public accessibility does not itself authorize Observatory's automated capture, retention, transformation, spatial join, display, or redistribution; no operation-specific decision has been made."
+      ],
+      "reviewed_at": "2026-12-16",
+      "reviewer": "ZQM Observatory source discovery inventory",
+      "permitted_uses": {
+        "automated_capture": null,
+        "transformation": null,
+        "spatial_join": null,
+        "public_display": null,
+        "raw_redistribution": null,
+        "derived_redistribution": null
+      },
+      "required_attribution": "NOAA / NOS / CO-OPS",
+      "unresolved_questions": [
+        "Review source-specific terms and any layer/item annotations before each intended operation.",
+        "Inspect each layer/item's metadata, schema, vintage, CRS, update/correction history and attribution requirements.",
+        "Determine whether any layer includes third-party or contributed material and whether it has separate reuse restrictions.",
+        "Assess public display, commercial use, raw redistribution and derived redistribution separately.",
+        "Validate service pagination, query limits, response sizes, caching guidance and update cadence before any authorized requests."
+      ],
+      "metadata_review_only": true,
+      "rights_assessment": {
+        "jurisdiction": {
+          "country": "US",
+          "state": "Florida",
+          "locality": null,
+          "level": "federal"
+        },
+        "source_system": {
+          "type": "official_shapefile_catalog",
+          "authentication": "Official portal and service pages are publicly viewable; actual service authentication and API-key requirements were not tested.",
+          "official_endpoint": true
+        },
+        "public_records": {
+          "status": "unknown",
+          "authority": [
+            "Federal public-records and program-specific rules; applicability requires review"
+          ],
+          "exemptions_reviewed": false
+        },
+        "copyright": {
+          "status": "unknown",
+          "rights_holder": null,
+          "upstream_license": null,
+          "third_party_content_possible": true,
+          "commercial_reuse_assessed": false,
+          "notes": "NOAA portal says government-server information is public domain unless specifically annotated and warns not to modify content then present it as official government material. Linked service requests NOAA / NOS / CO-OPS attribution. These statements do not constitute Observatory operation-specific approval; upstream annotations and third-party contributions remain to be checked."
+        },
+        "operations": {
+          "automated_capture": null,
+          "raw_storage": null,
+          "transformation": null,
+          "spatial_join": null,
+          "fact_extraction": null,
+          "public_display": null,
+          "raw_redistribution": null,
+          "derived_redistribution": null,
+          "commercial_use": null
+        },
+        "privacy": {
+          "classification": "unknown",
+          "protected_person_data": "unknown",
+          "sensitive_locations": "unknown",
+          "mosaic_risk_assessed": false,
+          "controls": []
+        },
+        "attachments": {
+          "availability": "unknown",
+          "classes": [
+            "unknown"
+          ],
+          "download_allowed": false,
+          "ephemeral_extraction_allowed": false,
+          "public_mirroring_allowed": false
+        },
+        "access": {
+          "captcha_present": null,
+          "authentication_required": null,
+          "explicit_block_or_objection": null,
+          "bypass_prohibited": true,
+          "unlinked_id_enumeration_prohibited": true,
+          "request_concurrency": 1,
+          "minimum_interval_seconds": 10,
+          "honor_retry_after": true,
+          "stop_on_sustained_latency": true,
+          "notes": "Documentation and service metadata only. Observatory's 10-second interval and concurrency 1 are internal conservative defaults, not NOAA-published quotas. No request or download performed."
+        },
+        "provenance": {
+          "source_record_id_required": true,
+          "source_url_required": true,
+          "retrieved_at_required": true,
+          "content_hash_required": true,
+          "source_vintage_required": true,
+          "transformation_lineage_required": true
+        },
+        "legal_review": {
+          "status": "not_reviewed",
+          "scope": [
+            "access",
+            "public_records",
+            "exemptions",
+            "copyright",
+            "license",
+            "commercial_use",
+            "privacy",
+            "sensitive_locations",
+            "attachments",
+            "retention",
+            "redistribution",
+            "terms"
+          ],
+          "reviewer": null,
+          "reviewed_at": null,
+          "next_review_at": null,
+          "notes": "No operation-specific permission decision has been made. Collection, retention, transformation, spatial join, display and redistribution remain unauthorized pending review."
+        }
+      }
+    },
+    {
+      "id": "noaa-coops-ofs-thredds-opendap",
+      "title": "NOAA CO-OPS Operational Forecast System THREDDS/OPeNDAP Data Access",
+      "publisher": "NOAA National Ocean Service — Center for Operational Oceanographic Products and Services",
+      "service_url": "https://opendap.co-ops.nos.noaa.gov/",
+      "layer_id": null,
+      "source_vintage": "Official NOAA CO-OPS GIS Portal and linked service metadata reviewed 2026-12-16; no data retrieved.",
+      "intended_product": "operational_forecast_system_netcdf_model_data_and_subsets",
+      "decision": "BLOCKED_PENDING_REVIEW",
+      "terms_url": "https://tidesandcurrents.noaa.gov/gis-data-portal/",
+      "terms_evidence": [
+        "NOAA portal states government-server information is public domain unless specifically annotated, but it must not be modified in content and then presented as official government material; NOS disclaims warranties and assigns use risk to the user.",
+        "Linked ArcGIS service metadata explicitly requests attribution NOAA / NOS / CO-OPS.",
+        "Service-specific technical metadata and preliminary-data warnings are documented in the source catalog and evidence matrix.",
+        "Public accessibility does not itself authorize Observatory's automated capture, retention, transformation, spatial join, display, or redistribution; no operation-specific decision has been made."
+      ],
+      "reviewed_at": "2026-12-16",
+      "reviewer": "ZQM Observatory source discovery inventory",
+      "permitted_uses": {
+        "automated_capture": null,
+        "transformation": null,
+        "spatial_join": null,
+        "public_display": null,
+        "raw_redistribution": null,
+        "derived_redistribution": null
+      },
+      "required_attribution": "NOAA / NOS / CO-OPS",
+      "unresolved_questions": [
+        "Review source-specific terms and any layer/item annotations before each intended operation.",
+        "Inspect each layer/item's metadata, schema, vintage, CRS, update/correction history and attribution requirements.",
+        "Determine whether any layer includes third-party or contributed material and whether it has separate reuse restrictions.",
+        "Assess public display, commercial use, raw redistribution and derived redistribution separately.",
+        "Validate service pagination, query limits, response sizes, caching guidance and update cadence before any authorized requests."
+      ],
+      "metadata_review_only": true,
+      "rights_assessment": {
+        "jurisdiction": {
+          "country": "US",
+          "state": "Florida",
+          "locality": null,
+          "level": "federal"
+        },
+        "source_system": {
+          "type": "thredds_opendap_service_landing_page",
+          "authentication": "Official portal and service pages are publicly viewable; actual service authentication and API-key requirements were not tested.",
+          "official_endpoint": true
+        },
+        "public_records": {
+          "status": "unknown",
+          "authority": [
+            "Federal public-records and program-specific rules; applicability requires review"
+          ],
+          "exemptions_reviewed": false
+        },
+        "copyright": {
+          "status": "unknown",
+          "rights_holder": null,
+          "upstream_license": null,
+          "third_party_content_possible": true,
+          "commercial_reuse_assessed": false,
+          "notes": "NOAA portal says government-server information is public domain unless specifically annotated and warns not to modify content then present it as official government material. Linked service requests NOAA / NOS / CO-OPS attribution. These statements do not constitute Observatory operation-specific approval; upstream annotations and third-party contributions remain to be checked."
+        },
+        "operations": {
+          "automated_capture": null,
+          "raw_storage": null,
+          "transformation": null,
+          "spatial_join": null,
+          "fact_extraction": null,
+          "public_display": null,
+          "raw_redistribution": null,
+          "derived_redistribution": null,
+          "commercial_use": null
+        },
+        "privacy": {
+          "classification": "unknown",
+          "protected_person_data": "unknown",
+          "sensitive_locations": "unknown",
+          "mosaic_risk_assessed": false,
+          "controls": []
+        },
+        "attachments": {
+          "availability": "unknown",
+          "classes": [
+            "unknown"
+          ],
+          "download_allowed": false,
+          "ephemeral_extraction_allowed": false,
+          "public_mirroring_allowed": false
+        },
+        "access": {
+          "captcha_present": null,
+          "authentication_required": null,
+          "explicit_block_or_objection": null,
+          "bypass_prohibited": true,
+          "unlinked_id_enumeration_prohibited": true,
+          "request_concurrency": 1,
+          "minimum_interval_seconds": 10,
+          "honor_retry_after": true,
+          "stop_on_sustained_latency": true,
+          "notes": "Documentation and service metadata only. Observatory's 10-second interval and concurrency 1 are internal conservative defaults, not NOAA-published quotas. No request or download performed."
+        },
+        "provenance": {
+          "source_record_id_required": true,
+          "source_url_required": true,
+          "retrieved_at_required": true,
+          "content_hash_required": true,
+          "source_vintage_required": true,
+          "transformation_lineage_required": true
+        },
+        "legal_review": {
+          "status": "not_reviewed",
+          "scope": [
+            "access",
+            "public_records",
+            "exemptions",
+            "copyright",
+            "license",
+            "commercial_use",
+            "privacy",
+            "sensitive_locations",
+            "attachments",
+            "retention",
+            "redistribution",
+            "terms"
+          ],
+          "reviewer": null,
+          "reviewed_at": null,
+          "next_review_at": null,
+          "notes": "No operation-specific permission decision has been made. Collection, retention, transformation, spatial join, display and redistribution remain unauthorized pending review."
+        }
+      }
     }
   ],
   "inventory_as_of": "2026-12-16"
