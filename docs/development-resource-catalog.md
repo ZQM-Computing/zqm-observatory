@@ -1024,3 +1024,24 @@ The matrix now includes Broward ENVIROS as a distinct source. Current counts aft
 - [ArcGIS REST layer query](https://developers.arcgis.com/rest/services-reference/enterprise/query-map-service-layer-/) and [ArcGIS metadata reference](https://developers.arcgis.com/rest/users-groups-and-items/metadata-reference/): source-specific metadata and query operations; validate service/layer identity before any data request.
 
 These are protocol and implementation references only. Standards do not grant source-data rights. Connector onboarding remains subject to exact source identity, per-operation rights, privacy, rate limits, network controls and provenance requirements. No live connector or external transparency submission was performed during this review.
+
+
+## 25. Agency API migration and external-service limits — 2026-12-16
+
+### USGS Water Data API modernization
+
+- [USGS Water Data APIs](https://www.usgs.gov/tools/usgs-water-data-apis): official overview dated 2026-01-29 for continuous values, daily values, monitoring locations and time-series metadata.
+- [USGS API documentation](https://api.waterdata.usgs.gov/docs/): documents OGC APIs, STAC, Water Quality APIs, Water Quality Portal APIs, statistics and gaging-station imagery endpoints.
+- [USGS WaterServices decommission notice](https://waterdata.usgs.gov/blog/api-waterservices-decom): legacy WaterServices endpoints are scheduled for decommissioning in Q1 2027. New adapters should target the modern API family, not `waterservices.usgs.gov` or legacy NWIS paths.
+- The Water Quality Portal includes data from USGS, EPA and 400+ state, federal, tribal and local agencies. Preserve provider-level lineage and do not attribute every record to USGS.
+
+### NOAA CO-OPS
+
+- [NOAA CO-OPS web services](https://www.co-ops.nos.noaa.gov/web_services_info.html): Data API, Metadata API and Derived Product API have moved to updated cloud-hosted service URLs. Per-request interval limits include one month for six-minute data, one year for hourly/high-low data, and up to 200 years for monthly means.
+- [CO-OPS Data API documentation](https://api.tidesandcurrents.noaa.gov/api/dev/): document station ID, product, datum, interval, date/time and preliminary-versus-verified semantics before adapter implementation.
+
+### EPA ECHO
+
+- [EPA ECHO web services](https://echo.epa.gov/tools/web-services): documents query-only GET/REST-like services for program-specific facility searches and reports; EPA directs large-volume users to official ECHO data downloads. Keep program scope and underlying data system explicit.
+
+The USGS Water Data API is now registered as a discovery-only source in the Florida catalog, rights register and evidence matrix. Its rights decision remains `BLOCKED_PENDING_REVIEW`; no API key was registered and no data endpoint was queried.
