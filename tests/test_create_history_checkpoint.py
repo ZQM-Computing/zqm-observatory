@@ -157,7 +157,7 @@ class CreateHistoryCheckpointTests(unittest.TestCase):
             self.history, self.private_path, self.output,
             history_id="test-history", issuer="test-anchor", issued_at=self.now,
         )
-        self.assertTrue(any("history is invalid" in error for error in errors))
+        self.assertTrue(any("complete trusted history verification failed" in error for error in errors))
         self.assertFalse(self.output.exists())
 
 
