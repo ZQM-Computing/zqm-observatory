@@ -37,9 +37,11 @@ except ImportError:  # pragma: no cover - dependency failure is covered by CLI
 try:
     from scripts.release_history import canonical_json
     from scripts.strict_json import loads_strict
+    from scripts.verify_release_history_trust import verify_release_history
 except ModuleNotFoundError:
     from release_history import canonical_json
     from strict_json import loads_strict
+    from verify_release_history_trust import verify_release_history
 
 
 CHECKPOINT_TYPE = "zqm_observatory_history_checkpoint"
