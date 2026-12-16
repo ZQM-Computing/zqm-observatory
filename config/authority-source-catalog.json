@@ -10,7 +10,7 @@
     "unlinked_identifier_enumeration_allowed": false,
     "bulk_download_preferred_when_officially_provided": true
   },
-  "source_count": 54,
+  "source_count": 63,
   "sources": [
     {
       "id": "usace-saj-public-notices",
@@ -1542,6 +1542,374 @@
         "pagination_strategy": "product_and_station_bounded_documented_requests",
         "availability_window": null
       }
+    },
+    {
+      "id": "noaa-coops-gis-stations-feature-service",
+      "authority_id": "noaa-nos-coops",
+      "name": "NOAA CO-OPS Stations ArcGIS FeatureServer",
+      "source_url": "https://mapservices.weather.noaa.gov/static/rest/services/NOS_Observations/CO_OPS_Stations/FeatureServer",
+      "source_kind": "arcgis_feature_service",
+      "data_classes": "active_historical_water_level_current_meteorological_conductivity_temperature_airgap_tsunami_visibility_station_locations",
+      "access_model": "official_public_service_documented_but_operation_specific_rights_not_approved",
+      "discovery_status": "official_endpoint_confirmed",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
+      "notes": [
+        "Official ArcGIS FeatureServer lists ten station layers with IDs 0-9.",
+        "Service metadata explicitly says raw data have not undergone NOS QA/QC and are preliminary; do not label them official verified observations.",
+        "The service is not time-enabled. It is a station-location/layer catalog, not a continuous observation archive.",
+        "MaxRecordCount is 2000; query pagination and object-ID behavior must be tested only after rights approval.",
+        "Native spatial reference is EPSG:4326. Required attribution: NOAA / NOS / CO-OPS.",
+        "No layer query, feature download, station inventory or runtime validation performed."
+      ],
+      "rights_register_source_id": "noaa-coops-gis-stations-feature-service",
+      "collection_authorized": false,
+      "approval_status": "unapproved",
+      "host_group": "mapservices.weather.noaa.gov",
+      "operational_constraints": {
+        "max_requests_per_second": 0.1,
+        "concurrency": 1,
+        "pagination_strategy": "bounded_layer_or_item_queries_after_explicit_approval; respect service limits and retry-after",
+        "availability_window": null
+      },
+      "layer_ids_claim": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "layer_names_claim": [
+        "Waterlevel_Active_Stations",
+        "Waterlevel_Active_Historic_Stations",
+        "Currents_Active_Stations",
+        "Currents_Historic_Stations",
+        "Met_Active_Historic_Stations",
+        "Conductivity_Stations",
+        "Water_Temperature_Stations",
+        "Airgap_Stations",
+        "Tsunami_Waterlevel_Stations",
+        "Visibility_Stations"
+      ],
+      "native_srid_claim": 4326,
+      "max_record_count_claim": 2000,
+      "supports_pagination_claim": null,
+      "claims_verification_status": "verified_official_metadata"
+    },
+    {
+      "id": "noaa-coops-gis-products-feature-service",
+      "authority_id": "noaa-nos-coops",
+      "name": "NOAA CO-OPS Products ArcGIS FeatureServer",
+      "source_url": "https://mapservices.weather.noaa.gov/static/rest/services/NOS_Observations/CO_OPS_Products/FeatureServer",
+      "source_kind": "arcgis_feature_service",
+      "data_classes": "coastal_datums_benchmarks_sea_level_trends_extreme_water_levels_water_level_constituents_currents_predictions_water_level_predictions",
+      "access_model": "official_public_service_documented_but_operation_specific_rights_not_approved",
+      "discovery_status": "official_endpoint_confirmed",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
+      "notes": [
+        "Official ArcGIS FeatureServer lists eight layers with IDs 0-7.",
+        "Service metadata explicitly says raw data have not undergone NOS QA/QC and are preliminary.",
+        "The service is not time-enabled. It locates stations where derived products are available; it is not itself a complete time-series archive.",
+        "The value -99999.99 is documented as a missing/null sentinel and must be normalized only with a preserved raw value and null-reason mapping.",
+        "MaxRecordCount is 2000. Native spatial reference is EPSG:4326. Required attribution: NOAA / NOS / CO-OPS.",
+        "No layer query, feature download, station inventory or runtime validation performed."
+      ],
+      "rights_register_source_id": "noaa-coops-gis-products-feature-service",
+      "collection_authorized": false,
+      "approval_status": "unapproved",
+      "host_group": "mapservices.weather.noaa.gov",
+      "operational_constraints": {
+        "max_requests_per_second": 0.1,
+        "concurrency": 1,
+        "pagination_strategy": "bounded_layer_or_item_queries_after_explicit_approval; respect service limits and retry-after",
+        "availability_window": null
+      },
+      "layer_ids_claim": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "layer_names_claim": [
+        "Datums_Stations",
+        "Published_Benchmark_Stations",
+        "Benchmarks",
+        "Extreme_Waterlevel_Stations",
+        "Currents_Prediction_Stations",
+        "Waterlevel_Prediction_Stations",
+        "Waterlevel_Constituent_Stations",
+        "Sealevel_Trend_Stations"
+      ],
+      "native_srid_claim": 4326,
+      "max_record_count_claim": 2000,
+      "supports_pagination_claim": null,
+      "claims_verification_status": "verified_official_metadata"
+    },
+    {
+      "id": "noaa-coops-gis-ofs-model-coverage",
+      "authority_id": "noaa-nos-coops",
+      "name": "NOAA CO-OPS OFS Models ArcGIS FeatureServer",
+      "source_url": "https://mapservices.weather.noaa.gov/static/rest/services/NOS_Observations/CO_OPS_OFS_Models/FeatureServer",
+      "source_kind": "arcgis_feature_service",
+      "data_classes": "operational_forecast_system_model_coverage_polygons",
+      "access_model": "official_public_service_documented_but_operation_specific_rights_not_approved",
+      "discovery_status": "official_endpoint_confirmed",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
+      "notes": [
+        "The sole feature layer represents geographic coverage of operational hydrodynamic models; it is not the forecast values themselves.",
+        "NOAA describes operational nowcast and forecast guidance up to 48 hours for water levels, water temperature, salinity and currents.",
+        "Service metadata explicitly says data are preliminary and not subjected to NOS QA/QC.",
+        "MaxRecordCount is 2000; native spatial reference EPSG:4326; required attribution NOAA / NOS / CO-OPS.",
+        "Underlying model data are exposed separately through CO-OPS THREDDS/OPeNDAP/NetCDF services; keep coverage geometry separate from forecast grids/time series.",
+        "No layer query or model data retrieval performed."
+      ],
+      "rights_register_source_id": "noaa-coops-gis-ofs-model-coverage",
+      "collection_authorized": false,
+      "approval_status": "unapproved",
+      "host_group": "mapservices.weather.noaa.gov",
+      "operational_constraints": {
+        "max_requests_per_second": 0.1,
+        "concurrency": 1,
+        "pagination_strategy": "bounded_layer_or_item_queries_after_explicit_approval; respect service limits and retry-after",
+        "availability_window": null
+      },
+      "layer_ids_claim": [
+        0
+      ],
+      "layer_names_claim": [
+        "OFS_Models_Coverage"
+      ],
+      "native_srid_claim": 4326,
+      "max_record_count_claim": 2000,
+      "supports_pagination_claim": null,
+      "claims_verification_status": "verified_official_metadata"
+    },
+    {
+      "id": "noaa-coops-high-tide-flooding-hosted-layers",
+      "authority_id": "noaa-nos-coops",
+      "name": "NOAA CO-OPS High Tide Flooding Hosted Feature Layers",
+      "source_url": "https://tidesandcurrents.noaa.gov/gis-data-portal/",
+      "source_kind": "arcgis_online_hosted_feature_layer_catalog",
+      "data_classes": "annual_high_tide_flood_days_annual_outlook_projected_flood_days_monthly_max_daily_flood_likelihood",
+      "access_model": "official_public_service_documented_but_operation_specific_rights_not_approved",
+      "discovery_status": "official_endpoint_confirmed",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
+      "notes": [
+        "Portal lists five hosted ArcGIS Online feature layers: Annual Flood Days (item 084f254b14ba449ca5f3f936911917f2), Annual High Tide Flooding Outlook (c6ae4c6718e44e549cfe8093b168bcfc), Projected High Tide Flood Days through 2100 (0accb694ceae4e49a2accfcf349e4467), Monthly Max Flood Likelihood (8815455ac165426a9f0e0ce8270a4562), and Daily Flood Likelihood (fc1e0ff3e05b42178f939a37f72496fd).",
+        "These are distinct observed/summary/outlook/projection products; preserve each layer's definition, reference period, threshold, scenario and publication date.",
+        "Projected high-tide flooding is scenario-based coastal context, not a deterministic parcel-level flood prediction or regulatory determination.",
+        "Individual item metadata, service URLs, layer schemas, update cadence, attribution and operation-specific reuse terms have not been reviewed.",
+        "No hosted feature-layer query or download performed."
+      ],
+      "rights_register_source_id": "noaa-coops-high-tide-flooding-hosted-layers",
+      "collection_authorized": false,
+      "approval_status": "unapproved",
+      "host_group": "noaa.maps.arcgis.com",
+      "operational_constraints": {
+        "max_requests_per_second": 0.1,
+        "concurrency": 1,
+        "pagination_strategy": "bounded_layer_or_item_queries_after_explicit_approval; respect service limits and retry-after",
+        "availability_window": null
+      },
+      "layer_ids_claim": null,
+      "layer_names_claim": [
+        "Annual Flood Days",
+        "Annual High Tide Flooding Outlook",
+        "Projected High Tide Flood Days through 2100",
+        "Monthly Max Flood Likelihood",
+        "Daily Flood Likelihood"
+      ],
+      "native_srid_claim": null,
+      "max_record_count_claim": null,
+      "supports_pagination_claim": null,
+      "claims_verification_status": "verified_official_metadata"
+    },
+    {
+      "id": "noaa-coops-erma-latest-water-level-wms",
+      "authority_id": "noaa-nos-coops",
+      "name": "NOAA CO-OPS Latest Water Level Observations — ERMA WMS",
+      "source_url": "https://prod-erma-api.orr.noaa.gov/wms/43286/?VERSION=1.3.0&request=getcapabilities&service=wms",
+      "source_kind": "ogc_wms_service",
+      "data_classes": "latest_water_level_observation_map_layer",
+      "access_model": "official_public_service_documented_but_operation_specific_rights_not_approved",
+      "discovery_status": "official_endpoint_confirmed",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
+      "notes": [
+        "NOAA portal describes latest water-level observations from more than 200 tidal and non-tidal stations across coastal US, territories and Great Lakes.",
+        "Underlying observations are delivered every six minutes; the ERMA map layer is configured to refresh every 15 minutes. Do not claim a six-minute refresh for this WMS layer.",
+        "This is a display/map surface, not a substitute for station-specific verified observation history from the Data Retrieval API.",
+        "WMS capabilities, layer names, CRS, GetFeatureInfo behavior, cache headers and exact data lineage were not inspected.",
+        "No WMS GetCapabilities or map request performed."
+      ],
+      "rights_register_source_id": "noaa-coops-erma-latest-water-level-wms",
+      "collection_authorized": false,
+      "approval_status": "unapproved",
+      "host_group": "prod-erma-api.orr.noaa.gov",
+      "operational_constraints": {
+        "max_requests_per_second": 0.1,
+        "concurrency": 1,
+        "pagination_strategy": "bounded_layer_or_item_queries_after_explicit_approval; respect service limits and retry-after",
+        "availability_window": null
+      },
+      "layer_ids_claim": null,
+      "layer_names_claim": null,
+      "native_srid_claim": null,
+      "max_record_count_claim": null,
+      "supports_pagination_claim": null,
+      "claims_verification_status": "verified_official_metadata"
+    },
+    {
+      "id": "noaa-coops-ports-geospatial-data",
+      "authority_id": "noaa-nos-coops",
+      "name": "NOAA CO-OPS PORTS Stations and Locations Geospatial Data",
+      "source_url": "https://tidesandcurrents.noaa.gov/gis-data-portal/",
+      "source_kind": "official_shapefile_and_hosted_feature_layer_catalog",
+      "data_classes": "physical_oceanographic_real_time_system_ports_facility_and_station_locations",
+      "access_model": "official_public_service_documented_but_operation_specific_rights_not_approved",
+      "discovery_status": "official_endpoint_confirmed",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
+      "notes": [
+        "Portal lists PORTS Stations as a shapefile and PORTS Locations as a hosted feature layer and shapefile.",
+        "Portal states 43 active PORTS facilities and 361 active PORTS observation stations in a September 2026 snapshot; treat counts as dated metadata, not a current invariant.",
+        "Official shapefile link for PORTS Stations: https://tidesandcurrents.noaa.gov/gis-data-portal/data/portsstation.zip . PORTS Locations feature item: https://noaa.maps.arcgis.com/home/item.html?id=59be3f37cc91468f80615353d9eaefb1 .",
+        "Underlying PORTS observations are a separate source family and should not be inferred from location geometry alone.",
+        "No shapefile download, hosted-layer query or Florida PORTS inventory performed."
+      ],
+      "rights_register_source_id": "noaa-coops-ports-geospatial-data",
+      "collection_authorized": false,
+      "approval_status": "unapproved",
+      "host_group": "tidesandcurrents.noaa.gov",
+      "operational_constraints": {
+        "max_requests_per_second": 0.1,
+        "concurrency": 1,
+        "pagination_strategy": "bounded_layer_or_item_queries_after_explicit_approval; respect service limits and retry-after",
+        "availability_window": null
+      },
+      "layer_ids_claim": null,
+      "layer_names_claim": [
+        "PORTS Stations",
+        "PORTS Locations"
+      ],
+      "native_srid_claim": null,
+      "max_record_count_claim": null,
+      "supports_pagination_claim": null,
+      "claims_verification_status": "verified_official_metadata"
+    },
+    {
+      "id": "noaa-nwlon-coverage-gap-data",
+      "authority_id": "noaa-nos-coops",
+      "name": "NOAA NWLON Coverage and Gaps Geospatial Data",
+      "source_url": "https://tidesandcurrents.noaa.gov/gis-data-portal/",
+      "source_kind": "official_shapefile_catalog",
+      "data_classes": "national_water_level_observation_network_coverage_gap_and_prioritization_polygons",
+      "access_model": "official_public_service_documented_but_operation_specific_rights_not_approved",
+      "discovery_status": "official_endpoint_confirmed",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
+      "notes": [
+        "Portal lists NWLON coverage and gaps shapefiles plus a prioritization web map/dashboard.",
+        "Official downloads: https://tidesandcurrents.noaa.gov/gis-data-portal/data/NWLON_coverage.zip and https://tidesandcurrents.noaa.gov/gis-data-portal/data/NWLON_gaps.zip .",
+        "Portal states shapefiles were updated June 2023; this is a material staleness warning for current network coverage decisions.",
+        "Coverage and gap polygons are planning products, not a live station inventory or guarantee of sensor uptime.",
+        "No shapefile download or feature inventory performed."
+      ],
+      "rights_register_source_id": "noaa-nwlon-coverage-gap-data",
+      "collection_authorized": false,
+      "approval_status": "unapproved",
+      "host_group": "tidesandcurrents.noaa.gov",
+      "operational_constraints": {
+        "max_requests_per_second": 0.1,
+        "concurrency": 1,
+        "pagination_strategy": "bounded_layer_or_item_queries_after_explicit_approval; respect service limits and retry-after",
+        "availability_window": null
+      },
+      "layer_ids_claim": null,
+      "layer_names_claim": [
+        "NWLON Coverage",
+        "NWLON Gaps",
+        "NWLON Prioritization"
+      ],
+      "native_srid_claim": null,
+      "max_record_count_claim": null,
+      "supports_pagination_claim": null,
+      "claims_verification_status": "verified_official_metadata"
+    },
+    {
+      "id": "noaa-coops-tidal-zoning-data",
+      "authority_id": "noaa-nos-coops",
+      "name": "NOAA CO-OPS Tidal Zoning Geospatial Data",
+      "source_url": "https://tidesandcurrents.noaa.gov/gis-data-portal/",
+      "source_kind": "official_shapefile_catalog",
+      "data_classes": "tidal_zoning_discrete_polygons_and_time_range_correctors",
+      "access_model": "official_public_service_documented_but_operation_specific_rights_not_approved",
+      "discovery_status": "official_endpoint_confirmed",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
+      "notes": [
+        "Portal describes discrete tidal-zone polygons constructed relative to a tidal datum using time and range correctors from a tide station.",
+        "Official shapefile: https://tidesandcurrents.noaa.gov/gis-data-portal/data/CO-OPS_Regional_Zoning.zip .",
+        "Portal states the shapefile was updated March 2025; do not assume current validity without a newer source-vintage check.",
+        "Tidal zoning is not a parcel flood boundary, elevation surface or legal survey control.",
+        "No shapefile download or CRS/schema inspection performed."
+      ],
+      "rights_register_source_id": "noaa-coops-tidal-zoning-data",
+      "collection_authorized": false,
+      "approval_status": "unapproved",
+      "host_group": "tidesandcurrents.noaa.gov",
+      "operational_constraints": {
+        "max_requests_per_second": 0.1,
+        "concurrency": 1,
+        "pagination_strategy": "bounded_layer_or_item_queries_after_explicit_approval; respect service limits and retry-after",
+        "availability_window": null
+      },
+      "layer_ids_claim": null,
+      "layer_names_claim": [
+        "CO-OPS Tidal Zoning"
+      ],
+      "native_srid_claim": null,
+      "max_record_count_claim": null,
+      "supports_pagination_claim": null,
+      "claims_verification_status": "verified_official_metadata"
+    },
+    {
+      "id": "noaa-coops-ofs-thredds-opendap",
+      "authority_id": "noaa-nos-coops",
+      "name": "NOAA CO-OPS Operational Forecast System THREDDS/OPeNDAP Data Access",
+      "source_url": "https://opendap.co-ops.nos.noaa.gov/",
+      "source_kind": "thredds_opendap_service_landing_page",
+      "data_classes": "operational_forecast_system_netcdf_model_data_and_subsets",
+      "access_model": "official_public_service_documented_but_operation_specific_rights_not_approved",
+      "discovery_status": "official_endpoint_confirmed",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
+      "notes": [
+        "NOAA CO-OPS documents a THREDDS server that exposes OFS NetCDF model data and subsets through OPeNDAP.",
+        "Documented formats include NetCDF, ASCII and binary; actual catalog, model names, time axes, grid CRS, forecast cycles and access limits remain uninspected.",
+        "Keep this source separate from the OFS GIS model-coverage polygon FeatureServer and from observed station measurements.",
+        "Model nowcast/forecast guidance is not an observation or agency finding; preserve model cycle, issue time, valid time, parameter, vertical datum/reference, grid and model version.",
+        "No THREDDS catalog browse, OPeNDAP request or NetCDF download performed."
+      ],
+      "rights_register_source_id": "noaa-coops-ofs-thredds-opendap",
+      "collection_authorized": false,
+      "approval_status": "unapproved",
+      "host_group": "opendap.co-ops.nos.noaa.gov",
+      "operational_constraints": {
+        "max_requests_per_second": 0.1,
+        "concurrency": 1,
+        "pagination_strategy": "bounded_layer_or_item_queries_after_explicit_approval; respect service limits and retry-after",
+        "availability_window": null
+      },
+      "layer_ids_claim": null,
+      "layer_names_claim": null,
+      "native_srid_claim": null,
+      "max_record_count_claim": null,
+      "supports_pagination_claim": null,
+      "claims_verification_status": "verified_official_metadata"
     }
   ]
 }
