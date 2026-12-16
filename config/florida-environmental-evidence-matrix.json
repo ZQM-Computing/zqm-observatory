@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "matrix_id": "florida-environmental-evidence",
+  "reviewed_on": "2026-12-15",
+  "status": "research_inventory_not_source_validation",
+  "scope": {
+    "geography": "Florida statewide; environmental and water-management proving ground",
+    "domains": [
+      "environmental_resource_permitting",
+      "water_quantity",
+      "water_quality",
+      "hydrology",
+      "wetlands",
+      "flooding",
+      "land_change"
+    ],
+    "completeness": "not_claimed",
+    "purpose": "Track authority, source systems, record classes, coverage, technical interface, lineage, rights, quality, and next validation."
+  },
+  "policy": {
+    "collection_authorized": false,
+    "publication_authorized": false,
+    "authenticated_automation_allowed": false,
+    "access_control_bypass_allowed": false,
+    "unlinked_identifier_enumeration_allowed": false,
+    "rights_register_is_authoritative": true,
+    "unknown_or_unregistered_rights_block_operations": true
+  },
+  "sources": [
+    {
+      "id": "fdep-erp-opendata-mapserver",
+      "authority_id": "fdep",
+      "system": "DEP OpenData ERP MapServer",
+      "source_url": "https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer",
+      "source_family": "regulatory_geospatial",
+      "source_catalog_id": "fdep-gis-open-data",
+      "rights_register_source_id": "fdep-open-data-erp-issued-permits-layer",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_service",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "SPGP (2012-present)",
+        "ERP issued permits (2007-present)",
+        "historic ERP",
+        "ERP PA applications",
+        "ERP compliance/enforcement",
+        "conservation easements",
+        "inspection status",
+        "delegation areas"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "Florida statewide; layer-specific extents and delegation boundaries apply.",
+      "date_coverage": "Source/layer-specific; not established as a uniform complete period.",
+      "update_cadence": "Not established uniformly; measure per source, layer, station, or parameter.",
+      "native_identifiers": [
+        "Native identifiers must be inventoried before integration."
+      ],
+      "native_crs": "Preserve native CRS; verify per layer or dataset before transformation.",
+      "interface_constraints": [
+        "Metadata discovery is not runtime validation.",
+        "No unlinked identifier enumeration."
+      ],
+      "known_exclusions": [
+        "Issued ERP layer excludes DE, EE, ME, and FD-07.",
+        "SPGP includes eligible activities only; denied/ineligible activities require separate USACE application.",
+        "Point geometry is not a legal project boundary."
+      ],
+      "privacy_flags": [
+        "Applicant/company fields occur in some layers; protected-person and minimization review required."
+      ],
+      "lineage_requirements": [
+        "Preserve source URL, authority, native IDs, source timestamps, retrieval method, query parameters, native CRS, and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Linked source-rights record remains blocked pending operation-specific review.",
+      "qa_status": "Official service metadata documented; runtime paging, count reconciliation, schema and refresh not tested.",
+      "next_validation": [
+        "Inventory each layer's fields, IDs, geometry, definition queries and edit metadata.",
+        "Test object-ID paging and count reconciliation using read-only fixtures.",
+        "Reconcile layer dates, permit classes and lifecycle semantics."
+      ]
+    }
+  ]
+}
