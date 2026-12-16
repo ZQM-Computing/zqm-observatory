@@ -242,3 +242,16 @@ No credential was created, rotated, or added; no private repository was made pub
 2. Review the source PR #15 checks after their successful runs; keep draft pending independent review.
 3. Resolve the private dependency distribution path without weakening repository privacy or creating unapproved credentials/recurring spend.
 4. Re-run consumer supply-chain validation using the approved distribution mechanism and immutable package provenance.
+
+
+### Shared intelligence package security review — 2026-12-16
+
+Static source review of `ZQM-Computing/zqm-intel` found a concrete credential-handling risk:
+- Shodan API credentials are supplied as a query parameter; raw `requests` exception text can include the full request URL, potentially disclosing `SHODAN_API_KEY` in logs.
+- The CLI exposed `--splunk-token`, placing a long-lived HEC credential in shell history and process arguments.
+- Draft PR #16: [redact OSINT secrets and remove CLI token argument](https://github.com/ZQM-Computing/zqm-intel/pull/16), head `478903f326f0241477b4e4dfccd151a66aa48e37`.
+- Proposed changes log only the exception class for Shodan failures and read the Splunk token from `SPLUNK_HEC_TOKEN` in the environment. Regression tests cover both controls.
+- PR #16 is draft and its fresh workflows had not yet appeared at last read. No validation is claimed yet.
+- Other inspected adapters use HTTPS endpoints and requests' default certificate verification with explicit timeouts. Configurable sink URLs still require deployment-time validation and trusted endpoint controls; no production integrations are approved.
+
+The earlier CI/source PR #15 has completed all three workflows successfully on its exact branch head, including 13 tests in both Python jobs. It remains draft and unmerged.
