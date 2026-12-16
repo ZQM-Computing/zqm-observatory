@@ -57,9 +57,27 @@ and geospatial layers, with the gap stated rather than interpolated.
   underlying rationale (hydrologic units for defensible joins, no
   unqualified county generalization) is preserved per-basin.
 
+## Review 20 — Time window: five complete water years
+
+**Decision (2026-12-16):** the observation window is the five complete
+water years **2021-10-01 through 2026-09-30**, common to all sub-basins
+and all three themes.
+
+- Partial WY2027 data (2026-10-01 onward) is excluded from trend
+  denominators and any windowed statistics; it may appear only as
+  clearly labelled post-window context, never blended into the window.
+- A source whose defensible record ends or begins mid-window truncates
+  that evidence thread; gaps are disclosed per basin. The window is
+  never extended per-source to compensate.
+- Pre-window material (before 2021-10-01) enters only as dated context,
+  labelled as such (Review 15).
+- The publication date is stamped separately at evidence freeze and
+  never silently moved; changing the window itself requires a new
+  recorded decision.
+
 ## Still to fix in intake
 
-- Exact trailing-five-year dates (Review 20) and stamped publication date.
 - Per-operation rights candidates per source/theme (Review 21).
+- Stamped publication date at evidence freeze.
 - Named watershed set confirmation at HUC-12 granularity if sub-basin
   comparisons need finer units than HUC-8.
