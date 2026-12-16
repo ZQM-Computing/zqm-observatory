@@ -24,13 +24,11 @@ The proposed [open-ended research and evidence synthesis contract](open-ended-re
 
 ## Stage 2: first data product
 
-Use the [first-product release gate](first-product-release-gate.md) as the working checklist from question selection through rights review, QA, privacy review, bundle validation, and publication approval.
+Use the [first-product release gate](first-product-release-gate.md) as the working checklist from question selection through rights review, QA, privacy review, bundle validation, independent review, and publication approval.
 
-The first dated, sourced, verified product lands in the data directory.
-The most likely shape is a community brief or a family guide for one
-Volusia County community: aggregated, field-verified where place
-conditions matter, with its source, retrieval date, and method inside the
-product.
+The approved first-product direction is one bounded, dated environmental intelligence brief using Volusia County as the initial proving ground. The exact question, watershed/geography, observation window, audience, and source set remain to be defined through product intake. The brief must be aggregated, source-backed, explicit about uncertainty and field-verification gaps, and traceable to its sources, retrieval dates, and methods.
+
+This product direction does not authorize collection or publication. Every exact source and intended operation must first be approved in the source-rights register; all product-level QA, privacy, factual review, and release gates still apply.
 
 Gate: the product passes every item of the verification standard in
 [methods](methods.md). At this stage, and not before, the DATA-LICENSE
@@ -58,10 +56,10 @@ retrieval date, and method. If a proposed product cannot meet the
 standard, the roadmap does not bend for it; the proposal waits or is
 declined. See [Contributing](../CONTRIBUTING.md).
 
-## Current stage tracking — 2026-12-15
+## Current stage tracking — 2026-12-16
 
 - **Stage 0 — repository and direction:** complete as documented.
-- **Stage 1 — documentation and standards:** in progress. The source inventory and evidence matrix are expanding, but the verification standard, source-rights reviews, and research contract implementation/evaluation gates are not all complete. PR #116 has merged; exact-head Product validation and Prose workflows completed successfully. The documentation gate still requires review of the complete verification standard, source-rights decisions, research contract implementation/evaluation, and execution evidence for the Python regression suite.
+- **Stage 1 — documentation and standards:** in progress. The source inventory and evidence matrix are expanding, but the verification standard, source-rights reviews, and research contract implementation/evaluation gates are not all complete. PRs #116 and #117 are merged to main. The latest main commit inspected is `0e4e32f` (PR #121). Exact-head Product/Prose workflow results cited for earlier PRs do not establish that the full Python regression suite was executed or that source access is authorized. The documentation gate still requires review of the complete verification standard, source-rights decisions, research contract implementation/evaluation, and execution evidence for the Python regression suite.
 - **Stage 2 — first data product:** not started. No source has been approved for collection/publication and no first dated product has passed the release gate.
 - **Stage 3 — recurring products:** not started; depends on a verified Stage 2 product.
 
@@ -76,14 +74,14 @@ Current inventory is a discovery register only. The 36 matrix rows do not imply 
 - [Open-ended research and evidence synthesis](open-ended-research-synthesis.md): proposed question-planning, evidence, synthesis, and evaluation contract.
 - [Data sources](data-sources.md): the public source categories.
 
-## Research and roadmap checkpoint — 2026-12-15
+## Research and roadmap checkpoint — 2026-12-16
 
-- PR #116 merged to main. Exact-head Product validation and Prose workflows succeeded. This confirms those CI workflows only; it does not establish that the Python test suite was executed or that source access is authorized.
+- PRs #116 and #117 are merged to main. Historical exact-head Product/Prose validation results confirm only those workflows; they do not establish that the full Python test suite was executed or that source access is authorized.
 - Current discovery inventory as of 2026-12-16: 36 Florida matrix rows, 50 source-catalog entries, 62 rights records, 26 authority records. The DEP district-office jurisdiction reference records the 2026-11-01 boundary change; Pinellas is assigned to Southwest District and Volusia to Central District. All matrix sources remain blocked pending operation-specific rights review.
 - Added Pinellas County as a distinct local authority, with separate Accela public permit/records, Enterprise GIS, water-quality dashboard and watershed evidence sources. Added USF Water Institute as the presenter/operator authority for the multi-provider Tampa Bay Water Atlas.
 - Documented SWFWMD's 2026-07-07 Appian ERP cutover, continuing WMIS WUP/WCP workflows, legacy ERP search uncertainty, and DEP shared Water Permitting Portal's 2007 start and exempt-project omission.
 - Stage 0: complete.
-- Stage 1: in progress. PR #117 extends the catalog and matrix but remains unmerged. Remaining work includes source-specific rights decisions, full verification-standard review, research synthesis implementation/evaluation, Python test execution, exact-head CI and measured coverage gaps.
+- Stage 1: in progress. PR #117's source-inventory work is already included in main; it is not pending. Remaining work includes source-specific rights decisions, full verification-standard review, research synthesis implementation/evaluation, Python test execution, exact-head CI and measured coverage gaps.
 - Stage 2: not started. No source has been approved for collection/publication and no first dated product has passed the release gate.
 - Stage 3: not started; depends on Stage 2.
 
@@ -94,3 +92,15 @@ Current inventory is a discovery register only. The 36 matrix rows do not imply 
 - All 36 matrix source rows remain blocked pending operation-specific rights review.
 - Stage 0 complete; Stage 1 in progress; Stage 2 not started; Stage 3 not started.
 - No data collection, feature download, transformation, public publication or deployment authorized or performed.
+
+## Approved governance and roadmap checkpoint — 2026-12-16
+
+- The approved working decisions are recorded in [approved working governance direction](approved-working-governance-direction.md). They cover independent trust-root governance, controlled signing-key overlap, fail-closed verification, deferred production provisioning, all six connector families as staged priorities, risk-tiered research autonomy, tiered evidence, and an environmental intelligence brief as the first deliverable.
+- The main-branch discovery inventory at baseline `0e4e32f` is 36 Florida evidence-matrix rows, 50 authority-source catalog entries, 62 source-rights records, and 26 authorities. These are discovery records, not complete coverage or source-operation approvals.
+- PR #118 is a separate, open draft branch proposing expanded connector research and an inventory of 58 matrix rows, 72 catalog entries, 84 rights records, and 27 authorities. Those expanded counts are not merged-main counts. Its branch reports all 58 matrix rows blocked pending operation-specific review; verify exact-head validators and cross-register consistency before accepting that branch inventory.
+- PR #133 is a separate, open draft implementing candidate offline complete-history attestation verification. Its exact-head checks were queued at review time; no pass or independent security approval is claimed.
+- PR #118 and PR #133 require coordinated review because they touch adjacent trust, connector, source-rights, and roadmap concerns. See [human review and PR readiness](human-review-and-pr-readiness.md) for exact heads, checklists, and unresolved gates.
+- Stage 0 remains complete. Stage 1 remains in progress: governance decisions are recorded and review preparation is documented, but implementation acceptance, independent security review, exact-head CI, complete Python regression evidence, and source-specific rights decisions remain open.
+- Stage 2 remains not started. The environmental brief is the approved product direction only; no source is thereby approved, and no first product has passed the release gate.
+- Stage 3 remains not started and depends on a verified Stage 2 product.
+- Production trust-root provisioning, external source collection, public release, merge, and deployment remain outside this approval.
