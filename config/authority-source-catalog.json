@@ -314,7 +314,7 @@
     },
     {
       "id": "fdoh-wastewater-gis-layer",
-      "authority_id": "fdoh",
+      "authority_id": "florida-department-of-health-county-health-departments",
       "name": "Florida Department of Health wastewater GIS layer",
       "source_url": "https://maps.floridahealth.gov/server/rest/services/FLWMI/FLWMI_Wastewater/MapServer/0",
       "source_kind": "arcgis_map_layer",
