@@ -88,6 +88,10 @@ The public service describes separate layers for ERP standard/general permits (2
 
 DEP's Water Permitting Portal also states that it excludes projects exempt from permitting requirements and dates only to 2007. Map Direct may expose verified exemptions/self-certifications and PA records beyond what the shared portal shows. Therefore, do not use one portal as a universal permit inventory; record system, permit class, issuing authority, lifecycle stage, and known exclusion for every result.
 
+**Additional FWPP feature-layer exclusion:** DEP's [ERP feature service](https://ca.dep.state.fl.us/arcgis/rest/services/External_Services/FDEP_ERP/MapServer) states that its public portal layer contains ERP permit types from the DEP PA system **minus DE, EE, ME, and FD-07 types**. It also has a 1,000-record maximum and WKID 102967. This is a second, independent coverage exclusion beyond the portal's 2007 start date and omission of exempt projects. Treat the FWPP feature service as a display/search subset, not a complete export of DEP PA. Preserve the service's own layer ID and excluded permit-type list in source metadata.
+
+**SPGP is not Florida's assumed State 404 Program:** the ERP MapServer's SPGP layer describes State Programmatic General Permit-eligible activities and records DEP/Corps status separately. Its description says only eligible activities are represented; activities denied or not eligible for SPGP require a separate USACE application. Do not conflate this layer or its SPGP label with the State 404 Program under Chapter 62-331, F.A.C.
+
 **Storage Tank and Petroleum Contamination / Cleanup Monitoring (STCM)**  
 [DEP Storage Tank and Petroleum Contamination/Cleanup page](https://floridadep.gov/waste/permitting-compliance-assistance/content/storage-tank-and-petroleum-contaminationcleanup)
 
@@ -705,7 +709,7 @@ This catalog remains a discovery and design input. All newly identified sources 
 
 ### 11.1 Florida ERP and exemption visibility is a multi-system problem
 
-The DEP ERP MapServer, shared Water Permitting Portal, Map Direct, DEP PA system, Nexus/EDMS, WMD-specific permit systems, and USACE ORM public site are not one unified permit register. Each covers different authorities, permit classes, lifecycle states, date ranges, and records. The shared DEP/WMD portal itself says its records begin in 2007 and exclude exempt projects. DEP's public ERP GIS service exposes distinct current, historic, PA, and compliance/enforcement layer families; its query limit is 1,000 records per response and its native CRS is WKID 102967. USACE's public interface separately exposes federally complete pending Individual Permits, final decisions, NEPA reviews, AJDs, Section 408, and other program records.
+The DEP ERP MapServer, shared Water Permitting Portal, Map Direct, DEP PA system, Nexus/EDMS, WMD-specific permit systems, and USACE ORM public site are not one unified permit register. Each covers different authorities, permit classes, lifecycle states, date ranges, and records. The shared DEP/WMD portal states that records begin in 2007 and exclude exempt projects; its ERP feature service separately excludes permit types DE, EE, ME, and FD-07. DEP's public ERP GIS service exposes distinct SPGP, current, historic, PA, compliance/enforcement, conservation-easement, inspection-status, and delegation-area layers; its query limit is 1,000 records per response and its native CRS is WKID 102967. The SPGP layer is not the same program as Florida's assumed Clean Water Act Section 404 program. USACE's public interface separately exposes federally complete pending Individual Permits, final decisions, NEPA reviews, AJDs, Section 408, and other program records.
 
 **Architecture consequence:** Represent a regulatory authorization as a case with one or more native source records and events, not as a single universal "permit" row. The source registry needs a per-system inclusion/exclusion matrix for authority, permit class, geography, date coverage, exempt/verified-exempt status, application/authorization/compliance stage, attachment access, and last observed refresh. A query result is a source observation; a cross-system case match requires explicit identifiers or reviewed evidence. Never infer a missing permit from absence in one system.
 
@@ -766,6 +770,65 @@ Contradictions are not automatically errors. They may arise from different time 
 | P1 | Add NWI project metadata and DSWE retrospective water-observation adapters | Imagery/acquisition vintage, QA masks, spatial resolution, class semantics, and non-jurisdictional limitations retained. |
 | P1 | Add DEP STCM contamination/cleanup source profile | Facility/discharge ID relationships, 2006 transition, withheld-field policy, and cleanup-status dictionary. |
 | P2 | Add C-CAP change summary as broad regional context | Underlying product vintage, classification, spatial resolution, change epoch, and accuracy metadata reviewed. |
+
+## 12. Regulatory status correction and additional source-level findings — 2026-12-15
+
+### 12.1 Florida State 404 Program: do not model it as currently operational
+
+**Current authority status must be treated as federal, not state.**
+
+The DEP State 404 Program page still contains background language describing the program's 2020 assumption, but its update notice says a February 15, 2024 federal court order divested DEP of its authority and paused State 404 Program activity. The page's update is dated July 16, 2024 and is therefore not a sufficient current legal-status source by itself.
+
+Subsequent authoritative developments materially change the historical picture:
+
+- On March 27, 2026, the D.C. Circuit affirmed vacatur of EPA's approval of Florida's Section 404 assumption program in *Center for Biological Diversity v. Zeldin*, Nos. 24-5101, 24-5156, 24-5159. The official opinion is available through [GovInfo](https://www.govinfo.gov/app/details/USCOURTS-caDC-24-05101/USCOURTS-caDC-24-05101-0).
+- The D.C. Circuit denied panel and en banc rehearing on October 7, 2026, as reported by Inside EPA. This is secondary reporting; obtain and retain the actual court orders from the appellate docket before treating the rehearing denial as a primary-source record.
+- EPA's [State and Tribal Section 404 assumption page](https://www.epa.gov/cwa404g/tribal-and-state-section-404-assumption-efforts) says that the U.S. Army Corps of Engineers is currently the permitting authority for all discharges of dredged or fill material into waters of the United States in Florida.
+- The [Northwest Florida Water Management District ERP page](https://nwfwater.com/Permits/Environmental-Resource-Permits/) independently states that the Corps processes all Florida Section 404 permit applications.
+
+**Observatory modeling rule:** as of this review, classify Florida Section 404 permitting authority as **USACE / federal**. Keep DEP's historical State 404 Program records as a separate historical program/source class. Do not route current Section 404 applications to DEP or represent the old DEP State 404 service as evidence of active state issuance. Distinguish:
+1. ERP authorization under Chapter 62-330, F.A.C.;
+2. historical Florida State 404 authorizations issued during the state-assumption period;
+3. current USACE Section 404 authorizations in Florida;
+4. USACE retained waters and the Corps' jurisdictional determinations;
+5. historical pending applications transferred between agencies.
+
+The DEP page also contains older text describing program procedures and joint ERP/404 processing. Those procedural descriptions are historical unless independently confirmed against current law and agency guidance. A court decision does not itself establish the status of every previously issued permit; preserve the court's prospective treatment and each permit's issuing authority/date. This catalog is a technical research artifact, not legal advice.
+
+**Legal monitoring:** record the appellate opinion, rehearing orders, any Supreme Court certiorari petition/docket, and any later legislative or agency action as separate dated legal events. The Supreme Court extension docket [25A1408](https://www.supremecourt.gov/docket/docketfiles/html/public/25A1408.html) granted Florida an extension to August 24, 2026 to file a certiorari petition; that extension docket alone does not prove whether a petition was filed or its disposition. Do not infer the Supreme Court's status from the extension order.
+
+### 12.2 Distinguish DEP ERP, SPGP, State 404, and USACE Section 404 records
+
+DEP's [OpenData/ERP MapServer](https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer) exposes separate layers for:
+- SPGP (2012 onward);
+- ERP (2007 onward);
+- historic ERP;
+- ERP records from the PA system;
+- ERP compliance/enforcement facilities;
+- ERP conservation easement points;
+- ERP site-inspection status;
+- ERP delegation areas for selected districts.
+
+The SPGP layer description says it contains statewide DEP PA projects eligible for the State Programmatic General Permit. When issued, that permit authorizes eligible work on behalf of both DEP and USACE. Activities that are ineligible or denied SPGP require a separate USACE application. The layer contains its own DEP and Corps status fields. This is not the same thing as Florida's now-vacated State 404 assumption program.
+
+**Adapter requirement:** preserve the layer ID, source service, application number, permit type/subtype, permit/program status, DEP SPGP status, COE SPGP status, agency action/date, native geometry, CRS, and document-link field as distinct values. Do not infer an issued permit from SPGP eligibility, or federal authorization from a DEP-only status. Verify the official document and actual status before presenting a project as authorized.
+
+### 12.3 DEP Watershed Monitoring Section GIS services require privacy-aware filtering
+
+DEP's [OpenData/WMS MapServer](https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/WMS/MapServer) lists public layers including Status Network Locations, private-well locations, flowing waters, lakes, temporal-variability network stations, and VISA project well locations. This is a useful discovery source for water-quality monitoring context, but layer inclusion in a public map service is not a blanket publication authorization for household-level enrichment.
+
+**Default Observatory rule:** do not ingest or expose private household well locations as parcel-level public enrichment. Prioritize agency monitoring stations and public network observations. Any future use of well layers requires a distinct review of the exact layer's attributes, location precision, intended public purpose, privacy risks, source terms, and whether generalized or aggregated display is more appropriate. Do not infer household drinking-water quality, septic condition, exposure, or health risk from a nearby monitoring point.
+
+### 12.4 New implementation priorities from this review
+
+| Priority | Work item | Acceptance evidence |
+| --- | --- | --- |
+| P0 | Correct the Florida Section 404 authority registry | Current Section 404 authority points to USACE; DEP State 404 retained as historical; legal events and effective dates recorded. |
+| P0 | Add ERP feature-service exclusion metadata | FWPP excluded types DE, EE, ME, FD-07 and 2007/exempt limitations represented in source coverage tests. |
+| P1 | Separate ERP/SPGP/USACE Section 404 case classes | Crosswalk tests prevent SPGP eligibility, DEP ERP, and Section 404 authority from being conflated. |
+| P1 | Review DEP WMS well-related layers | Private household well points excluded by default; agency monitoring networks reviewed separately. |
+| P1 | Verify rehearing and Supreme Court proceedings from primary dockets | Court orders and docket events retained with filing dates and exact procedural status. |
+
 
 ## Source review notes
 
