@@ -482,6 +482,26 @@ collection without separate explicit approval.
   gate, source-rights checks, privacy review, independent factual/method
   review, and exact-head validation remain prerequisites.
 
+### Review 15 — Volusia brief time window: trailing five years (Packet D)
+
+- **Decision:** the observation window is the **trailing five years**
+  ending at the latest date each approved source can defensibly support
+  at intake; the publication date is fixed at intake, stamped on the
+  brief, and never silently moved. The window is an intake invariant:
+  widening, narrowing, or re-anchoring it requires a new recorded
+  decision, not an edit. Trend language is permitted only where sampling
+  density supports it; seasonal variation and gaps are disclosed, and no
+  extrapolated or future-dated claims are allowed.
+- **Consequences:** five years supports both current-status and trend
+  readings for impairments and discharge/compliance signals (Reviews
+  13–14), while the fixed end-date prevents "latest data" drift between
+  collection and publication. Cost: older structural changes (pre-window
+  permits, historic land conversion) enter only as dated context, clearly
+  labelled outside the observation window.
+- **Recorded:** direction only. Exact start/end dates are set at intake
+  once the watershed and approved sources are fixed; no collection or
+  publication is authorized by this decision.
+
 ### Lint remediation (this session)
 
 - Fixed all 16 markdownlint errors in PR #134's three files (MD022/MD032/MD012) on
