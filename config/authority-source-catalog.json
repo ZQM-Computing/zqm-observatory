@@ -1102,6 +1102,43 @@
       "supports_pagination_claim": true,
       "max_record_count_claim": 1000,
       "claims_verification_status": "official_metadata_verified"
+    },
+    {
+      "id": "sfwmd-erp-permitting-portal-mapserver",
+      "authority_id": "sfwmd",
+      "name": "SFWMD Regulation Florida Permits ERP MapServer",
+      "source_url": "https://geoweb.sfwmd.gov/agsext1/rest/services/RegulationApplicationPermitsApp/RegulationFloridaPermitsERP/MapServer",
+      "source_kind": "arcgis_mapserver",
+      "data_classes": "environmental_resource_permits_pending_and_currently_permitted",
+      "access_model": "public_rest_metadata_documented",
+      "discovery_status": "official_source_documented",
+      "endpoint_status": "metadata_verified",
+      "rights_register_source_id": "sfwmd-erp-permitting-portal-mapserver",
+      "collection_authorized": false,
+      "host_group": "geoweb.sfwmd.gov",
+      "native_srid_claim": 3857,
+      "layer_ids_claim": [
+        0,
+        1,
+        2
+      ],
+      "supports_pagination_claim": true,
+      "max_record_count_claim": 2000,
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "metadata_first_then_source_specific_review",
+        "availability_window": null
+      },
+      "approval_status": "unapproved",
+      "claims_verification_status": "official_metadata_verified",
+      "notes": [
+        "Official SFWMD ERP service for the Florida Water Management Districts permitting portal; root lists ERP Boundaries group with Pending and Currently Permitted child layers.",
+        "Service root and children 1 and 2 use EPSG:3857; child features are polygons and advertise MaxRecordCount 2,000 with pagination support.",
+        "Service metadata states source data refresh daily beginning at 18:30; verify observed refresh and field date semantics before operational scheduling.",
+        "Child fields include application/permit number, project name, permittee, issue date, status, rule type and document link.",
+        "No feature queries or records retrieved; rights/privacy review remains required."
+      ]
     }
   ]
 }
