@@ -66,32 +66,67 @@ def _parse_time(value: object) -> datetime | None:
     return parsed.astimezone(timezone.utc)
 
 
-def _open_directory(path: Path, label: str) -> tuple[int | None, list[str]]:
+def _open_directory(path: Path, label: str) -> tuple[int | Path | None, list[str]]:
+    """Open a trusted root; use directory descriptors where the platform supports them."""
     if path.is_symlink():
         return None, [f"{label} directory must not be a symlink"]
-    flags = os.O_RDONLY
-    if hasattr(os, "O_DIRECTORY"):
-        flags |= os.O_DIRECTORY
-    if hasattr(os, "O_NOFOLLOW"):
-        flags |= os.O_NOFOLLOW
     try:
-        fd = os.open(path, flags)
-        if not stat.S_ISDIR(os.fstat(fd).st_mode):
-            os.close(fd)
+        resolved = path.resolve(strict=True)
+        if not resolved.is_dir():
             return None, [f"{label} path must be a directory"]
-        return fd, []
+        if os.open in getattr(os, "supports_dir_fd", set()) and hasattr(os, "O_DIRECTORY") and hasattr(os, "O_NOFOLLOW"):
+            flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+            fd = os.open(resolved, flags)
+            if not stat.S_ISDIR(os.fstat(fd).st_mode):
+                os.close(fd)
+                return None, [f"{label} path must be a directory"]
+            return fd, []
+        # Windows and other platforms without dir_fd/O_NOFOLLOW use the resolved
+        # root path plus lstat/fstat identity checks in the child-file helpers.
+        return resolved, []
     except OSError as exc:
         return None, [f"{label} directory cannot be opened safely: {exc}"]
 
 
-def _read_at(directory_fd: int, filename: object, label: str, *, max_bytes: int = 16 * 1024 * 1024) -> tuple[bytes | None, list[str]]:
+def _open_child(directory: int | Path, filename: str) -> int:
+    flags = os.O_RDONLY
+    if hasattr(os, "O_NOFOLLOW") and isinstance(directory, int):
+        flags |= os.O_NOFOLLOW
+    if hasattr(os, "O_BINARY"):
+        flags |= os.O_BINARY
+    if isinstance(directory, int):
+        return os.open(filename, flags, dir_fd=directory)
+    root = directory.resolve(strict=True)
+    candidate = root / filename
+    before_path = candidate.lstat()
+    if stat.S_ISLNK(before_path.st_mode):
+        raise OSError("symlinked file is not permitted")
+    fd = os.open(candidate, flags)
+    try:
+        opened = os.fstat(fd)
+        after_path = candidate.lstat()
+        if stat.S_ISLNK(after_path.st_mode):
+            raise OSError("file became a symlink while opening")
+        if (opened.st_dev, opened.st_ino) != (after_path.st_dev, after_path.st_ino):
+            raise OSError("file identity changed while opening")
+        if candidate.resolve(strict=True).parent != root or directory.resolve(strict=True) != root:
+            raise OSError("file path escaped its configured directory")
+        return fd
+    except Exception:
+        os.close(fd)
+        raise
+
+
+def _close_directory(directory: int | Path) -> None:
+    if isinstance(directory, int):
+        os.close(directory)
+
+
+def _read_at(directory_fd: int | Path, filename: object, label: str, *, max_bytes: int = 16 * 1024 * 1024) -> tuple[bytes | None, list[str]]:
     if not _safe_basename(filename):
         return None, [f"{label} filename is unsafe"]
-    flags = os.O_RDONLY
-    if hasattr(os, "O_NOFOLLOW"):
-        flags |= os.O_NOFOLLOW
     try:
-        fd = os.open(filename, flags, dir_fd=directory_fd)
+        fd = _open_child(directory_fd, filename)
         try:
             info = os.fstat(fd)
             if not stat.S_ISREG(info.st_mode):
@@ -118,16 +153,12 @@ def _read_at(directory_fd: int, filename: object, label: str, *, max_bytes: int 
         return None, [f"{label} cannot be read safely: {exc}"]
 
 
-
-def _copy_at(directory_fd: int, filename: object, destination: Path, label: str) -> list[str]:
-    """Copy a potentially large evidence artifact from one no-follow file descriptor."""
+def _copy_at(directory_fd: int | Path, filename: object, destination: Path, label: str) -> list[str]:
+    """Copy a potentially large evidence artifact from a checked file descriptor."""
     if not _safe_basename(filename):
         return [f"{label} filename is unsafe"]
-    flags = os.O_RDONLY
-    if hasattr(os, "O_NOFOLLOW"):
-        flags |= os.O_NOFOLLOW
     try:
-        fd = os.open(filename, flags, dir_fd=directory_fd)
+        fd = _open_child(directory_fd, filename)
         try:
             before = os.fstat(fd)
             if not stat.S_ISREG(before.st_mode):
@@ -262,7 +293,7 @@ def _load_registry(registry_path: Path) -> tuple[dict[str, dict[str, Any]], dict
             return {}, {}, errors
         return records, public_keys, []
     finally:
-        os.close(root_fd)
+        _close_directory(root_fd)
 
 
 def verify_release_history(
@@ -302,7 +333,7 @@ def verify_release_history(
         history_bytes, read_errors = _read_at(history_parent_fd, history_path.name, "history file", max_bytes=128 * 1024 * 1024)
         errors.extend(read_errors)
     finally:
-        os.close(history_parent_fd)
+        _close_directory(history_parent_fd)
     if history_bytes is None:
         return errors, summary
 
@@ -446,7 +477,7 @@ def verify_release_history(
             else:
                 summary["complete"] = False
     finally:
-        os.close(attestation_root_fd)
+        _close_directory(attestation_root_fd)
     return errors, summary
 
 
