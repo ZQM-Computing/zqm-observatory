@@ -288,3 +288,19 @@ The linked Stations, Products and OFS ArcGIS service metadata explicitly says th
 Use metadata-only discovery first. No feature requests, WMS GetCapabilities, hosted item query, shapefile download or THREDDS/OPeNDAP retrieval is authorized by source discovery. If separately approved, enforce concurrency 1, bounded pagination, response-size caps, cache validators, Retry-After, freshness checks and a stop condition for errors/latency. The 10-second Observatory interval is an internal conservative default, not an NOAA-published quota.
 
 NOAA's portal states government-server content is public domain unless specifically annotated, prohibits modifying content and presenting it as official government material, and disclaims warranties. Record these terms as evidence; do not infer permission for every operation or ignore third-party item annotations. All nine NOAA GIS/model records remain `BLOCKED_PENDING_REVIEW`.
+
+## 17. USGS water-data and imagery connector family boundaries
+
+The modern [USGS OGC API v1](https://api.waterdata.usgs.gov/ogcapi/v1/) exposes separate collections for continuous/latest continuous, daily/latest daily, field/latest field measurements, channel measurements, peaks, monitoring locations, time-series/field metadata, revisions, methods and reference lists. These are related but not interchangeable. Preserve parameter/statistic codes, units, method intervals, approval status, time zones, native site IDs, coordinate datum/accuracy, revision metadata and source vintage.
+
+Five additional services are registered independently:
+
+- **Samples API:** USGS discrete field/lab observations. Use sample/activity identity and analytical method semantics; never append these as if they were continuous sensor readings.
+- **Water Quality Portal WQX 3.0:** a multi-provider aggregator over NWIS and EPA WQX contributions. Preserve provider/organization, native site ID and WQP MonitoringLocationIdentifier. NWIS refreshes every 24 hours; WQX refreshes weekly Thursday evening. WQX3 is beta. Dataset-level rights are provider-specific; the portal is not a blanket license.
+- **Water Data Statistics API:** beta derived statistics from approved daily values. Preserve sample_count, calculation definition, period-of-record and data revision. Statistics documentation warns no checks are made for incorrect/missing/negative values and that tidal/regulated/watershed changes can bias calculations.
+- **Real-Time Flood Impacts API:** surveyed critical infrastructure/safety reference points associated with nearby streamgages. Data are explicitly preliminary/provisional and may be revised. Keep reference-point geometry/height, gage ID, gage height, threshold, active/inactive/flooding state and source timestamp distinct. Do not treat these as parcel flood polygons, final agency determinations or stand-alone safety decisions. Exact infrastructure locations require sensitive-location review.
+- **NIMS API:** gaging-station camera metadata and image listings. v0 is supported but legacy; /listFiles defaults to 1,000 items and caps at 50,000. Use small limits/time windows and API-key guidance only after approval. No automated image mirroring or public image analysis without privacy/retention review.
+
+USGS states API keys provide higher rate limits and documents the OGC water data as US Government work in the public domain with citation templates. That does not erase RTFI's provisional-data caveat or NIMS privacy risks. WQP contributor data remain a separate, heterogeneous rights problem.
+
+All five new source IDs have separate blocked rights records. No API keys were requested, no live query was performed, and no sample, statistics, RTFI location, camera or image data were retrieved.
