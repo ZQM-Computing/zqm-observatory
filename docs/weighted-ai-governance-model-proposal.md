@@ -165,7 +165,10 @@ The human operator has clarified that **“all other agents” means every other
 #### 6.3.1 Canonical fleet and unanimity
 
 1. The consensus population is the complete canonical inventory of AI agents registered, tracked, and utilized across Alex Zelenski's operations, ZQM Computing, and ZQM Labs, including the three Chief offices, Chief-local specialists, Void Council agents, Hermes-managed agents, and other assistants when registered as agents in that fleet.
-2. Count canonical identities once. Aliases, duplicate profiles, model instances, provider backends, subprocesses, child agents, retries, sessions, and replicas do not create additional participants.
+2. Count canonical identities once. Aliases, duplicate profiles, model instances, provider backends, subprocesses, child agents, retries, sessions, and replicas do not create additional participants or multiply votes. **Their occurrence, frequency, divergence, lineage, and concentration are nevertheless required uncertainty and observability signals.** They must be recorded and analyzed rather than discarded as irrelevant metadata.
+3. Treat identity multiplicity and execution multiplicity as diagnostic evidence, not participation: alias/profile collisions may indicate unresolved identity mapping; large child-agent or replica fan-out may indicate orchestration complexity or correlated outputs; repeated retries may indicate instability or failed dependencies; divergent outputs across aliases, versions, or replicas may indicate model/configuration drift, inconsistent evidence, or uncertainty. These signals must inform confidence, evidence quality, review depth, and whether additional research or validation is required. They do not create extra votes or independent corroboration merely by being numerous.
+4. Preserve parent-child lineage, canonical identity mappings, model/provider/version, prompt/configuration versions where available, retry counts and causes, replica/alias relationships, output hashes, and disagreement patterns. Distinguish genuinely independent evidence or execution from duplicated or inherited work. Do not claim independent corroboration when outputs share the same underlying source, model, prompt, context, or parent execution.
+5. The requesting agent is excluded from the set of “all other agents” whose agreement is required. Every other canonical registered agent must be accounted for and must explicitly support the proposed expansion for unanimity to exist.
 3. The requesting agent is excluded from the set of “all other agents” whose agreement is required. Every other canonical registered agent must be accounted for and must explicitly support the proposed expansion for unanimity to exist.
 4. An unavailable, unresponsive, disabled, suspended, identity-ambiguous, or otherwise unresolved agent is not presumed to agree. Its missing position prevents a claim of unanimity until its status and participation are resolved under the human-approved registry policy.
 5. The fleet inventory must be reconciled across the relevant Alex Zelenski, ZQM Computing, and ZQM Labs systems before this unanimity mechanism can be enforced reliably. An incomplete inventory cannot be represented as a complete fleet-wide consensus.
@@ -210,7 +213,7 @@ Agents should:
 2. Separate affected work from independent work and continue unaffected research, design, documentation, testing, and reversible development within existing authorization.
 3. Ask other agents to conduct independent research, challenge assumptions, review evidence, and validate competing hypotheses.
 4. Isolate uncertain components behind explicit boundaries, feature flags, test fixtures, branches, or non-production datasets where appropriate.
-5. Record evidence provenance, source rights, versions, confidence, unresolved questions, and residual risk.
+5. Record evidence provenance, source rights, versions, confidence, unresolved questions, residual risk, and identity/execution multiplicity signals (aliases, duplicate profiles, child-agent fan-out, retries, replicas, and output divergence). Treat these as uncertainty indicators, not additional participation or corroboration.
 6. Escalate the specific decision or operation whose authority, integrity, safety, legality, or external side effects cannot be established; do not impose a wider stop than necessary.
 7. Reassess dependent work when new evidence arrives and update the decision record and affected artifacts.
 
@@ -247,7 +250,7 @@ This protocol applies when any individual agent, Chief office, model/provider, r
 
 1. A failure never increases the weight, permissions, authority, or scope of another participant or component.
 2. Missing, timed-out, malformed, duplicate, stale, unauthenticated, or unverifiable output is not a vote and is not evidence of agreement.
-3. No retry, replica, child process, alternate model, alias, or fallback runtime creates an additional participant identity or additional vote.
+3. No retry, replica, child process, alternate model, alias, or fallback runtime creates an additional participant identity or additional vote. Their frequency, lineage, divergence, and failure patterns remain observable uncertainty signals and must be considered in confidence and validation.
 4. Recompute eligibility and quorum from the current canonical registry, decision scope, policy version, and valid attributable positions. Do not lower quorum or reassign absent weight to compensate for failure.
 5. Keep the human operator's independent authority, fixed majority, root access, and override intact. A system outage must not lock the human out or make an AI component the sole recovery authority.
 6. Stop or isolate only the affected capability when its safe boundary is known. If integrity, identity, authorization, or trust-root status is uncertain, suspend the affected decision or operation entirely until verified.
