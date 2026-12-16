@@ -12,9 +12,48 @@ except ImportError:
     serialization = None
     Ed25519PrivateKey = None
 
-from scripts.create_history_checkpoint import create_checkpoint
-from scripts.release_history import append_entry
-from scripts.verify_history_checkpoint import verify_checkpoint
+from unittest.mock import patch
+
+from scripts.create_history_checkpoint import create_checkpoint as _create_checkpoint
+from scripts.release_history import append_entry, load_entries
+from scripts.sign_release_attestation import public_key_id
+from scripts.verify_history_checkpoint import verify_checkpoint as _verify_checkpoint
+
+
+def _mock_history_result(history_path):
+    entries, errors = load_entries(history_path)
+    hashes = [entry["entry_sha256"] for entry in entries]
+    if not entries and not errors:
+        errors = ["history is empty; complete-history verification requires at least one entry"]
+    return errors, {
+        "complete": not errors and bool(entries),
+        "sequence": len(entries),
+        "entry_sha256": hashes[-1] if hashes else None,
+        "entry_hashes": hashes,
+        "trusted_signer_key_ids": ["ed25519-sha256:" + "f" * 64],
+    }
+
+
+def create_checkpoint(history_path, private_key_path, output_path, **kwargs):
+    errors, summary = _mock_history_result(history_path)
+    with patch("scripts.create_history_checkpoint.verify_release_history", return_value=(errors, summary)):
+        return _create_checkpoint(
+            history_path, private_key_path, output_path,
+            attestation_dir=history_path.parent,
+            trust_registry_path=history_path.parent / "synthetic-trust-registry.json",
+            **kwargs,
+        )
+
+
+def verify_checkpoint(history_path, checkpoint_path, public_key_path, **kwargs):
+    errors, summary = _mock_history_result(history_path)
+    with patch("scripts.verify_history_checkpoint.verify_release_history", return_value=(errors, summary)):
+        return _verify_checkpoint(
+            history_path, checkpoint_path, public_key_path,
+            attestation_dir=history_path.parent,
+            trust_registry_path=history_path.parent / "synthetic-trust-registry.json",
+            **kwargs,
+        )
 
 
 @unittest.skipIf(Ed25519PrivateKey is None, "optional cryptography dependency is not installed")
@@ -52,12 +91,53 @@ class CreateHistoryCheckpointTests(unittest.TestCase):
             now=self.now, expected_history_id="test-history",
         ), [])
 
+    def test_checkpoint_creation_blocks_when_any_attestation_is_untrusted(self):
+        self.assertEqual(append_entry(self.history, self.attestation), [])
+        with patch("scripts.create_history_checkpoint.verify_release_history", return_value=(
+            ["entry 1: signer key is revoked"],
+            {"complete": False, "sequence": 0, "entry_sha256": None, "entry_hashes": []},
+        )):
+            errors = _create_checkpoint(
+                self.history, self.private_path, self.output,
+                history_id="test-history", issuer="test-anchor",
+                attestation_dir=self.root,
+                trust_registry_path=self.root / "trust-registry.json",
+                issued_at=self.now,
+            )
+        self.assertTrue(any("complete trusted history verification failed" in error for error in errors))
+        self.assertFalse(self.output.exists())
+
+    def test_checkpoint_signer_must_differ_from_release_attestation_signer(self):
+        self.assertEqual(append_entry(self.history, self.attestation), [])
+        entries, errors = load_entries(self.history)
+        self.assertEqual(errors, [])
+        signer_id = public_key_id(self.private.public_key())
+        with patch("scripts.create_history_checkpoint.verify_release_history", return_value=(
+            [],
+            {
+                "complete": True,
+                "sequence": len(entries),
+                "entry_sha256": entries[-1]["entry_sha256"],
+                "entry_hashes": [entry["entry_sha256"] for entry in entries],
+                "trusted_signer_key_ids": [signer_id],
+            },
+        )):
+            errors = _create_checkpoint(
+                self.history, self.private_path, self.output,
+                history_id="test-history", issuer="test-anchor",
+                attestation_dir=self.root,
+                trust_registry_path=self.root / "trust-registry.json",
+                issued_at=self.now,
+            )
+        self.assertTrue(any("must be separate" in error for error in errors), errors)
+        self.assertFalse(self.output.exists())
+
     def test_empty_history_is_rejected(self):
         errors = create_checkpoint(
             self.history, self.private_path, self.output,
             history_id="test-history", issuer="test-anchor", issued_at=self.now,
         )
-        self.assertTrue(any("empty history" in error for error in errors))
+        self.assertTrue(any("complete trusted history verification failed" in error for error in errors))
         self.assertFalse(self.output.exists())
 
     def test_existing_checkpoint_is_never_overwritten(self):
@@ -77,7 +157,7 @@ class CreateHistoryCheckpointTests(unittest.TestCase):
             self.history, self.private_path, self.output,
             history_id="test-history", issuer="test-anchor", issued_at=self.now,
         )
-        self.assertTrue(any("history is invalid" in error for error in errors))
+        self.assertTrue(any("complete trusted history verification failed" in error for error in errors))
         self.assertFalse(self.output.exists())
 
 

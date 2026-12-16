@@ -35,11 +35,13 @@ except ImportError:  # pragma: no cover - dependency failure is covered by CLI
     Ed25519PublicKey = None
 
 try:
-    from scripts.release_history import load_entries, canonical_json
+    from scripts.release_history import canonical_json
     from scripts.strict_json import loads_strict
+    from scripts.verify_release_history_trust import verify_release_history
 except ModuleNotFoundError:
-    from release_history import load_entries, canonical_json
+    from release_history import canonical_json
     from strict_json import loads_strict
+    from verify_release_history_trust import verify_release_history
 
 
 CHECKPOINT_TYPE = "zqm_observatory_history_checkpoint"
@@ -80,8 +82,10 @@ def verify_checkpoint(
     now: datetime | None = None,
     minimum_sequence: int = 0,
     expected_history_id: str | None = None,
+    attestation_dir: Path,
+    trust_registry_path: Path,
 ) -> list[str]:
-    """Return validation errors; an empty list means signature and local consistency pass."""
+    """Return errors; an empty list requires checkpoint and complete trusted history to pass."""
     errors: list[str] = []
     if Ed25519PublicKey is None or serialization is None:
         return ["cryptography is required; install requirements-security.txt"]
@@ -159,17 +163,42 @@ def verify_checkpoint(
     except Exception:
         return ["checkpoint signature verification failed"]
 
-    entries, chain_errors = load_entries(history_path)
-    if chain_errors:
-        errors.extend("history: " + error for error in chain_errors)
-        return errors
-    if expected_history_id is not None and payload["history_id"] != expected_history_id:
+    configured_history_id = expected_history_id or payload["history_id"]
+    if payload["history_id"] != configured_history_id:
         errors.append("checkpoint history_id does not match configured history identifier")
-    if type(sequence) is int and sequence > len(entries):
-        errors.append("checkpoint is ahead of local history; restore or reconcile history")
-    elif type(sequence) is int and sequence >= 1 and sequence <= len(entries):
-        if entries[sequence - 1].get("entry_sha256") != entry_hash:
-            errors.append("local history does not match the independently signed checkpoint")
+        return errors
+    history_errors, history_summary = verify_release_history(
+        history_path, attestation_dir, trust_registry_path,
+        expected_history_id=configured_history_id, now=now,
+    )
+    if history_errors or not history_summary.get("complete"):
+        errors.extend("complete history verification: " + error for error in history_errors)
+        if not history_errors:
+            errors.append("complete trusted history verification did not complete")
+        return errors
+    verified_hashes = history_summary.get("entry_hashes")
+    verified_sequence = history_summary.get("sequence")
+    signer_key_ids = history_summary.get("trusted_signer_key_ids")
+    if (
+        not isinstance(verified_hashes, list)
+        or type(verified_sequence) is not int
+        or not isinstance(signer_key_ids, list)
+        or not signer_key_ids
+        or len(verified_hashes) != verified_sequence
+        or not verified_hashes
+        or history_summary.get("entry_sha256") != verified_hashes[-1]
+        or any(not isinstance(item, str) or not item for item in signer_key_ids)
+    ):
+        return ["complete trusted history verifier returned an invalid or inconsistent summary"]
+    if "ed25519-sha256:" + fingerprint in signer_key_ids:
+        return ["checkpoint signing key must be separate from release-attestation signing keys"]
+    if type(sequence) is int and sequence > verified_sequence:
+        errors.append("checkpoint is ahead of fully verified local history; restore or reconcile history")
+    elif type(sequence) is int and sequence < verified_sequence:
+        errors.append("checkpoint is behind fully verified local history; newer entries remain unanchored")
+    elif type(sequence) is int and sequence == verified_sequence and sequence >= 1:
+        if verified_hashes[sequence - 1] != entry_hash:
+            errors.append("fully verified local history does not match the independently signed checkpoint")
     return errors
 
 
@@ -222,6 +251,8 @@ def verify_and_update_state(
     max_age_seconds: int = 86400,
     now: datetime | None = None,
     expected_history_id: str | None = None,
+    attestation_dir: Path,
+    trust_registry_path: Path,
 ) -> list[str]:
     """Verify a checkpoint and monotonically persist its accepted high-water mark.
 
@@ -262,6 +293,8 @@ def verify_and_update_state(
                 max_age_seconds=max_age_seconds, now=now,
                 minimum_sequence=minimum_sequence,
                 expected_history_id=expected_history_id or (prior.get("history_id") if prior else None),
+                attestation_dir=attestation_dir,
+                trust_registry_path=trust_registry_path,
             )
             if errors:
                 return errors
@@ -314,13 +347,17 @@ def main() -> int:
     parser.add_argument("--max-age-seconds", type=int, default=86400)
     parser.add_argument("--minimum-sequence", type=int, default=0, help="externally persisted high-water sequence; prevents accepted rollback")
     parser.add_argument("--state-file", type=Path, help="atomically persist the accepted high-water mark; protect this file independently")
-    parser.add_argument("--history-id", help="expected stable history identifier from trusted configuration")
+    parser.add_argument("--history-id", required=True, help="expected stable history identifier from trusted configuration")
+    parser.add_argument("--attestation-dir", required=True, type=Path, help="directory containing attestation, manifest and evidence files")
+    parser.add_argument("--trust-registry", required=True, type=Path, help="out-of-band trusted-attester registry JSON")
     args = parser.parse_args()
     if args.state_file:
         errors = verify_and_update_state(
             args.history, args.checkpoint, args.public_key, args.state_file,
             max_age_seconds=args.max_age_seconds,
             expected_history_id=args.history_id,
+            attestation_dir=args.attestation_dir,
+            trust_registry_path=args.trust_registry,
         )
     else:
         errors = verify_checkpoint(
@@ -328,13 +365,15 @@ def main() -> int:
             max_age_seconds=args.max_age_seconds,
             minimum_sequence=args.minimum_sequence,
             expected_history_id=args.history_id,
+            attestation_dir=args.attestation_dir,
+            trust_registry_path=args.trust_registry,
         )
     if errors:
         print("CHECKPOINT INVALID / BLOCKED", file=sys.stderr)
         for error in errors:
             print(f"- {error}", file=sys.stderr)
         return 1
-    print("CHECKPOINT SIGNATURE AND LOCAL HISTORY MATCH VERIFIED")
+    print("CHECKPOINT AND COMPLETE TRUSTED HISTORY VERIFIED")
     if args.state_file:
         print("Accepted checkpoint high-water mark persisted under the state-file lock.")
         print("Protect the state file and backups in a separate trust domain; local state alone is not an external anchor.")

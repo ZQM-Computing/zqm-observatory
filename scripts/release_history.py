@@ -231,7 +231,7 @@ def main() -> int:
     add = sub.add_parser("append", help="append an attestation to a hash-linked history")
     add.add_argument("--history", required=True, type=Path)
     add.add_argument("--attestation", required=True, type=Path)
-    check = sub.add_parser("verify", help="verify history chain and each referenced attestation file hash")
+    check = sub.add_parser("verify", help="verify history chain and referenced attestation file hashes only")
     check.add_argument("--history", required=True, type=Path)
     check.add_argument("--attestation-dir", type=Path, help="directory holding the attestation files; defaults to history directory")
     args = parser.parse_args()
@@ -263,7 +263,7 @@ def main() -> int:
             if actual != entry["attestation_sha256"]:
                 errors.append(f"entry {entry['sequence']}: attestation hash mismatch")
         if not errors:
-            print(f"Release history verified: {len(entries)} chained entries. This is not tamper-proof without an external anchor.")
+            print(f"History chain and attestation file hashes verified: {len(entries)} entries. Signatures, manifests, trusted-key policy and external anchoring were not verified.")
     if errors:
         print("\n".join(f"ERROR: {error}" for error in errors), file=sys.stderr)
         return 1

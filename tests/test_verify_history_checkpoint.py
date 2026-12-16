@@ -15,8 +15,49 @@ except ImportError:
     serialization = None
     Ed25519PrivateKey = None
 
+from unittest.mock import patch
+
 from scripts.release_history import append_entry, load_entries, canonical_json
-from scripts.verify_history_checkpoint import verify_checkpoint, verify_and_update_state
+from scripts.verify_history_checkpoint import (
+    verify_checkpoint as _verify_checkpoint,
+    verify_and_update_state as _verify_and_update_state,
+)
+
+
+def _mock_history_result(history_path):
+    entries, errors = load_entries(history_path)
+    hashes = [entry["entry_sha256"] for entry in entries]
+    if not entries and not errors:
+        errors = ["history is empty; complete-history verification requires at least one entry"]
+    return errors, {
+        "complete": not errors and bool(entries),
+        "sequence": len(entries),
+        "entry_sha256": hashes[-1] if hashes else None,
+        "entry_hashes": hashes,
+        "trusted_signer_key_ids": ["ed25519-sha256:" + "f" * 64],
+    }
+
+
+def verify_checkpoint(history_path, checkpoint_path, trusted_public_key_path, **kwargs):
+    errors, summary = _mock_history_result(history_path)
+    with patch("scripts.verify_history_checkpoint.verify_release_history", return_value=(errors, summary)):
+        return _verify_checkpoint(
+            history_path, checkpoint_path, trusted_public_key_path,
+            attestation_dir=history_path.parent,
+            trust_registry_path=history_path.parent / "synthetic-trust-registry.json",
+            **kwargs,
+        )
+
+
+def verify_and_update_state(history_path, checkpoint_path, trusted_public_key_path, state_path, **kwargs):
+    errors, summary = _mock_history_result(history_path)
+    with patch("scripts.verify_history_checkpoint.verify_release_history", return_value=(errors, summary)):
+        return _verify_and_update_state(
+            history_path, checkpoint_path, trusted_public_key_path, state_path,
+            attestation_dir=history_path.parent,
+            trust_registry_path=history_path.parent / "synthetic-trust-registry.json",
+            **kwargs,
+        )
 
 
 @unittest.skipIf(Ed25519PrivateKey is None, "optional cryptography dependency is not installed")
@@ -71,6 +112,79 @@ class HistoryCheckpointTests(unittest.TestCase):
             self.history, self.checkpoint_path, self.public_path,
             now=self.now, expected_history_id="test-history-01",
         ), [])
+
+    def test_checkpoint_acceptance_blocks_when_history_attestation_is_untrusted(self):
+        with patch("scripts.verify_history_checkpoint.verify_release_history", return_value=(
+            ["entry 1: signer key is revoked"],
+            {"complete": False, "sequence": 0, "entry_sha256": None, "entry_hashes": []},
+        )):
+            errors = _verify_checkpoint(
+                self.history, self.checkpoint_path, self.public_path,
+                now=self.now, expected_history_id="test-history-01",
+                attestation_dir=self.root,
+                trust_registry_path=self.root / "trust-registry.json",
+            )
+        self.assertTrue(any("complete history verification" in error and "revoked" in error for error in errors), errors)
+
+    def test_checkpoint_acceptance_rejects_attester_key_reuse(self):
+        with patch("scripts.verify_history_checkpoint.verify_release_history", return_value=(
+            [],
+            {
+                "complete": True,
+                "sequence": len(self.entries),
+                "entry_sha256": self.entries[-1]["entry_sha256"],
+                "entry_hashes": [entry["entry_sha256"] for entry in self.entries],
+                "trusted_signer_key_ids": ["ed25519-sha256:" + self.fingerprint],
+            },
+        )):
+            errors = _verify_checkpoint(
+                self.history, self.checkpoint_path, self.public_path,
+                now=self.now, expected_history_id="test-history-01",
+                attestation_dir=self.root,
+                trust_registry_path=self.root / "trust-registry.json",
+            )
+        self.assertTrue(any("must be separate" in error for error in errors), errors)
+
+    def test_checkpoint_behind_verified_history_fails_closed(self):
+        second = self.root / "attestation-2.json"
+        second.write_text('{"synthetic":2}\\n', encoding="utf-8")
+        self.assertEqual(append_entry(self.history, second), [])
+        with patch("scripts.verify_history_checkpoint.verify_release_history", return_value=(
+            [],
+            {
+                "complete": True,
+                "sequence": 2,
+                "entry_sha256": load_entries(self.history)[0][-1]["entry_sha256"],
+                "entry_hashes": [entry["entry_sha256"] for entry in load_entries(self.history)[0]],
+                "trusted_signer_key_ids": ["ed25519-sha256:" + "a" * 64],
+            },
+        )):
+            errors = _verify_checkpoint(
+                self.history, self.checkpoint_path, self.public_path,
+                now=self.now, expected_history_id="test-history-01",
+                attestation_dir=self.root,
+                trust_registry_path=self.root / "trust-registry.json",
+            )
+        self.assertTrue(any("behind fully verified local history" in error for error in errors), errors)
+
+    def test_inconsistent_complete_history_summary_fails_closed(self):
+        with patch("scripts.verify_history_checkpoint.verify_release_history", return_value=(
+            [],
+            {
+                "complete": True,
+                "sequence": 1,
+                "entry_sha256": "a" * 64,
+                "entry_hashes": ["b" * 64],
+                "trusted_signer_key_ids": ["ed25519-sha256:" + "c" * 64],
+            },
+        )):
+            errors = _verify_checkpoint(
+                self.history, self.checkpoint_path, self.public_path,
+                now=self.now, expected_history_id="test-history-01",
+                attestation_dir=self.root,
+                trust_registry_path=self.root / "trust-registry.json",
+            )
+        self.assertTrue(any("invalid or inconsistent summary" in error for error in errors), errors)
 
     def test_modified_payload_fails_signature(self):
         envelope = json.loads(self.checkpoint_path.read_text(encoding="utf-8"))
