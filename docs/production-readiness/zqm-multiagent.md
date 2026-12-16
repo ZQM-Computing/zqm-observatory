@@ -328,3 +328,17 @@ The two security PRs were re-inspected at their recorded candidate heads using G
 3. Enforce API key quality and close the filesystem validation/open race before any network deployment.
 4. Sanitize external sink error logging and run security tests on the resulting exact candidate heads.
 5. Obtain an actual independent code review, configure required branch protections through an authorized owner path, and require explicit approval for any merge/release candidate.
+
+
+## API key-strength hardening follow-up — 2026-12-16
+
+The independent review identified that API authentication accepted any non-empty configured key despite documentation requiring a high-entropy secret. A bounded follow-up was committed to the existing draft PR #16 branch:
+
+- New multiagent candidate head: `7cabfe4c93244434a58a2d997b2bc8754045f76f`.
+- Protected routes now fail closed with HTTP 503 if `API_KEY` is whitespace-only or shorter than 32 UTF-8 bytes.
+- Regression coverage adds weak/whitespace key cases; existing valid-key tests now use a test key longer than the enforced minimum.
+- README and API security documentation specify the 32-byte minimum.
+- GitHub content readback verified the middleware, tests, and both documentation updates at the new head.
+- A workflow-run lookup for this exact head returned no runs at the time of this update. **No test or scan pass is claimed for this new head.** The preceding head's 52-test CI and Gitleaks passes do not transfer to this candidate.
+
+This is a minimum-length control, not a proof of entropy. Production secret generation, storage, access policy, rotation, and revocation remain deployment gates. The API service still defaults to loopback; no exposure or deployment was performed.
