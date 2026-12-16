@@ -102,11 +102,14 @@ is not merged progress.
 Permit Intelligence also runs as an internal system outside this
 repository's release process, with a five-district Florida
 permit-history inventory held internally and a public Observatory page
-that presents the work as in development. No bulk dataset is
-published and data licensing is undecided. That internal system is
-evidence of implementation progress; it is not a Stage 2 product, does
-not satisfy the release gate, and grants no source or publication
-rights.
+that presents the work as in development. The full internal inventory
+is not released and no bulk dataset is published; the public page
+serves only a limited static snapshot (dated 2026-12-14, three permit
+features in the audited snapshot, per
+`docs/service-deployment-inventory.md`), and those snapshot assets
+carry `UNDECIDED` licensing. That internal system is evidence of
+implementation progress; it is not a Stage 2 product, does not satisfy
+the release gate, and grants no source or publication rights.
 
 ### Stage 1 gate checklist
 
