@@ -7807,6 +7807,129 @@
           "notes": "Official discovery and documentation only. No collection, storage, transformation, spatial joining, display or redistribution authorized. Assess each record class, contributing dataset and operation separately. Publisher/operator is a university research institute; the rights-register jurisdiction enum uses 'other' because 'university' is not a jurisdiction level."
         }
       }
+    },
+    {
+      "id": "usgs-ogc-volusia-count-reconciliation",
+      "title": "USGS OGC API v1 Volusia monitoring-location count reconciliation",
+      "publisher": "U.S. Geological Survey",
+      "service_url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/monitoring-locations/items",
+      "layer_id": null,
+      "source_vintage": "OGC API v1 specification and terms observed 2026-12-16; one bounded count-reconciliation operation performed, with no raw response retained.",
+      "intended_product": "Private, one-time reconciliation of the Volusia monitoring-location counts in the research intake.",
+      "decision": "APPROVED_WITH_CONDITIONS",
+      "terms_url": "https://api.waterdata.usgs.gov/ogcapi/v1/",
+      "terms_evidence": [
+        "OGC API v1 landing page states that service data are U.S. Government work in the public domain and requests citation when used in a publication; observed 2026-12-16.",
+        "Machine-readable OGC API v1 OpenAPI document identifies its license as U.S. Government work in the public domain and links CC0 1.0; observed 2026-12-16.",
+        "Human user explicitly authorized one bounded, read-only Volusia station-count reconciliation query on 2026-12-16; authorization does not cover other USGS services or operations."
+      ],
+      "reviewed_at": "2026-12-16",
+      "reviewer": "Human user (explicit one-query authorization recorded in conversation)",
+      "permitted_uses": {
+        "automated_capture": true,
+        "transformation": true,
+        "spatial_join": false,
+        "public_display": false,
+        "raw_redistribution": false,
+        "derived_redistribution": false
+      },
+      "required_attribution": "USGS Water Data APIs, OGC API v1, accessed 2026-12-16. Cite DOI 10.5066/F7P55KJN if used in a publication; publication is not authorized by this decision.",
+      "unresolved_questions": [],
+      "metadata_review_only": false,
+      "rights_assessment": {
+        "jurisdiction": {
+          "country": "US",
+          "state": "Florida",
+          "locality": "Volusia County",
+          "level": "federal"
+        },
+        "source_system": {
+          "type": "USGS Water Data OGC API v1 monitoring-locations collection",
+          "authentication": "Public low-volume request; no API key used.",
+          "official_endpoint": true
+        },
+        "public_records": {
+          "status": "unknown",
+          "authority": [
+            "No public-records-law determination is relied upon for this one-time query."
+          ],
+          "exemptions_reviewed": false
+        },
+        "copyright": {
+          "status": "public_domain_confirmed",
+          "rights_holder": "U.S. Government",
+          "upstream_license": "CC0 1.0",
+          "third_party_content_possible": true,
+          "commercial_reuse_assessed": false,
+          "notes": "This conditional decision is limited to the USGS OGC API v1 monitoring-locations count query. Stop if the response indicates a contrary record-specific restriction; no other service, record class, or use is cleared."
+        },
+        "operations": {
+          "automated_capture": true,
+          "raw_storage": false,
+          "transformation": true,
+          "fact_extraction": true,
+          "public_display": false,
+          "raw_redistribution": false,
+          "derived_redistribution": false,
+          "commercial_use": false,
+          "spatial_join": false
+        },
+        "privacy": {
+          "classification": "unknown",
+          "protected_person_data": "unknown",
+          "sensitive_locations": "unknown",
+          "mosaic_risk_assessed": false,
+          "controls": [
+            "Request only hydrologic_unit_code; do not request names, coordinates, monitoring-location IDs, or measurements."
+          ]
+        },
+        "attachments": {
+          "availability": "unknown",
+          "classes": [],
+          "download_allowed": false,
+          "ephemeral_extraction_allowed": false,
+          "public_mirroring_allowed": false
+        },
+        "access": {
+          "captcha_present": false,
+          "authentication_required": false,
+          "explicit_block_or_objection": false,
+          "bypass_prohibited": true,
+          "unlinked_id_enumeration_prohibited": true,
+          "request_concurrency": 1,
+          "minimum_interval_seconds": 0.5,
+          "honor_retry_after": true,
+          "stop_on_sustained_latency": true,
+          "notes": "Use state_code=12, county_code=127, limit=500, and properties=hydrologic_unit_code. One identical follow-up GET is allowed only if the first response omits numberMatched; do not paginate."
+        },
+        "provenance": {
+          "source_record_id_required": true,
+          "source_url_required": true,
+          "retrieved_at_required": true,
+          "content_hash_required": true,
+          "source_vintage_required": true,
+          "transformation_lineage_required": true
+        },
+        "legal_review": {
+          "status": "approved_with_conditions",
+          "scope": [
+            "access",
+            "copyright",
+            "license",
+            "terms"
+          ],
+          "reviewer": "Human user (explicit one-query authorization recorded in conversation)",
+          "reviewed_at": "2026-12-16",
+          "next_review_at": null,
+          "notes": "This is a one-time operational authorization based on the stated USGS OGC API v1 terms, not a legal opinion or a general source-rights clearance. No raw response retention, publication, redistribution, or other USGS service is authorized."
+        }
+      },
+      "conditions": [
+        "Perform one bounded read-only count-reconciliation operation using state_code=12, county_code=127, limit=500, and properties=hydrologic_unit_code; one identical follow-up GET is allowed only if the first response omits numberMatched.",
+        "Process only the aggregate record and HUC-8 counts in memory; do not save or retain the raw response and do not paginate.",
+        "Stop without retrying if the request is blocked, the response exposes a contrary record-specific restriction, or numberMatched exceeds 500.",
+        "Do not access legacy NWIS, USGS Samples, WQP, or any other source; do not display or redistribute the response or derived counts publicly."
+      ]
     }
   ],
   "inventory_as_of": "2026-12-16"

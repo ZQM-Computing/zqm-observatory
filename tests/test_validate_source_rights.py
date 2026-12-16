@@ -81,7 +81,10 @@ class SourceRightsValidatorTests(unittest.TestCase):
     def test_current_register_is_valid_and_fail_closed(self):
         self.assertEqual(validate_document(REGISTER), [])
         non_blocked = [s for s in REGISTER["sources"] if s["decision"] not in {"BLOCKED_PENDING_REVIEW", "REJECTED"}]
-        self.assertEqual([s["id"] for s in non_blocked], ["zqm-observatory-snapshot-history"])
+        self.assertEqual(
+            [s["id"] for s in non_blocked],
+            ["zqm-observatory-snapshot-history", "usgs-ogc-volusia-count-reconciliation"],
+        )
         snapshot = non_blocked[0]
         self.assertEqual(snapshot["decision"], "APPROVED_WITH_CONDITIONS")
         self.assertFalse(snapshot["public_consumption"])
@@ -93,6 +96,22 @@ class SourceRightsValidatorTests(unittest.TestCase):
         for key in ("automated_capture", "transformation", "spatial_join", "raw_redistribution", "derived_redistribution"):
             self.assertFalse(snapshot["permitted_uses"][key])
         self.assertEqual(snapshot["rights_assessment"]["legal_review"]["status"], "approved_with_conditions")
+        usgs_count = non_blocked[1]
+        self.assertEqual(usgs_count["decision"], "APPROVED_WITH_CONDITIONS")
+        self.assertEqual(
+            usgs_count["service_url"],
+            "https://api.waterdata.usgs.gov/ogcapi/v1/collections/monitoring-locations/items",
+        )
+        self.assertTrue(usgs_count["permitted_uses"]["automated_capture"])
+        self.assertTrue(usgs_count["permitted_uses"]["transformation"])
+        for key in ("spatial_join", "public_display", "raw_redistribution", "derived_redistribution"):
+            self.assertFalse(usgs_count["permitted_uses"][key])
+        operations = usgs_count["rights_assessment"]["operations"]
+        self.assertFalse(operations["raw_storage"])
+        self.assertFalse(operations["commercial_use"])
+        self.assertTrue(usgs_count["conditions"])
+        self.assertIn("Do not access legacy NWIS, USGS Samples, WQP", usgs_count["conditions"][3])
+        self.assertEqual(usgs_count["rights_assessment"]["legal_review"]["status"], "approved_with_conditions")
 
     def test_duplicate_ids_are_rejected(self):
         document = copy.deepcopy(REGISTER)
