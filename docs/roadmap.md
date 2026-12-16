@@ -181,3 +181,9 @@ Current inventory after the merged PR #117 baseline plus this branch's additions
 - Documented service-level MaxRecordCount values 1,000/1,000/2,000/4,000 and native service WKID 102967/latestWkid 6439. Captured mixed vintages, removed legacy layers, sensitive ecological layers and child-layer source/CRS review requirements.
 - FDEP GIS disclaimer provides no warranty and places responsibility on users; it is not a license. Four new source/right/matrix records remain blocked. No MapServer feature query or dataset download performed.
 - PR #118 branch inventory: 58 matrix rows, 72 catalog entries, 84 rights records, 27 authorities; all 58 matrix rows remain blocked.
+
+
+### Cross-PR P0 trust implementation status — 2026-12-16
+
+- PR #133 (draft/open) implements the complete-history verifier, trusted-attester registry and checkpoint integration. Latest recorded head: 0664d6591ca6fb53ee6214c9ce37fbf1aadd532f; Product validation and Prose are queued. No test pass is claimed.
+- PR #133 remains separate from this source-inventory PR. Production key custody, external checkpoint anchoring, restore/rotation exercises and human security review remain uncompleted.
