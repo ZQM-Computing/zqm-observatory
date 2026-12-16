@@ -10,7 +10,7 @@
     "unlinked_identifier_enumeration_allowed": false,
     "bulk_download_preferred_when_officially_provided": true
   },
-  "source_count": 68,
+  "source_count": 72,
   "sources": [
     {
       "id": "usace-saj-public-notices",
@@ -228,10 +228,13 @@
       "collection_authorized": false,
       "notes": [
         "Official FDEP GIS page identifies MapDirect and the Open Data Portal for publicly available GIS data.",
-        "Resolve each portal item to its native service and assess license, attribution, fields, and update cadence."
+        "Resolve each portal item to its native service and assess license, attribution, fields, and update cadence.",
+        "FDEP GIS page explicitly identifies both MapDirect and the DEP Geospatial Open Data Portal as separate resources. Open Data Portal is for searching/analyzing/downloading publicly available DEP GIS data; MapDirect is a public mapping app with layers from DEP and dozens of agencies.",
+        "MapDirect is an aggregation/discovery surface, not a canonical source for every layer. Its layer properties expose underlying ArcGIS REST and ArcGIS Online item links; many MapDirect layers originate from external agencies.",
+        "FDEP GIS Data Disclaimer states no warranty of accuracy/fitness and places responsibility/consequence of use on the user. This is a disclaimer, not a data license or permission grant."
       ],
       "approval_status": "unapproved",
-      "host_group": "unresolved-host",
+      "host_group": "floridadep.gov;geodata.dep.state.fl.us;ca.dep.state.fl.us",
       "operational_constraints": {
         "max_requests_per_second": 1,
         "concurrency": 1,
@@ -2087,6 +2090,126 @@
       "native_srid_claim": null,
       "max_record_count_claim": null,
       "supports_pagination_claim": null
+    },
+    {
+      "id": "fdep-mapdirect-boundaries-mapserver",
+      "authority_id": "fdep",
+      "name": "FDEP MapDirect Boundaries ArcGIS MapServer",
+      "source_url": "https://ca.dep.state.fl.us/arcgis/rest/services/Map_Direct/Boundaries/MapServer",
+      "source_kind": "arcgis_mapserver",
+      "data_classes": "administrative_and_cadastral_boundaries",
+      "access_model": "public_arcgis_rest_mapserver_discovery_only",
+      "discovery_status": "official_endpoint_confirmed",
+      "endpoint_status": "documented_service_not_runtime_tested",
+      "rights_register_source_id": "fdep-mapdirect-boundaries-mapserver",
+      "collection_authorized": false,
+      "notes": [
+        "Official ArcGIS MapServer lists boundary, cadastral and flight-date layer groups. Service metadata declares WKID 102967/latestWkid 6439 and MaxRecordCount 1000.",
+        "The parcel layer is explicitly titled Cadastral 2023 Property Appraiser Parcels - Public View; it is a dated public-view parcel dataset, not a current survey/legal boundary or guaranteed parcel register.",
+        "TIGER county layer vintage is 2020; places layer is 2010; PLSS layer is 2006; flight-date layers are mostly 2004-2015. Preserve layer-level vintages and do not imply currentness.",
+        "MapDirect documentation says source links may resolve to external agencies and separate ArcGIS Online item pages. Resolve original provider and metadata for each layer before any integration.",
+        "Service description says content may change without notice. No layer query, parcel download or feature retrieval performed."
+      ],
+      "approval_status": "unapproved",
+      "host_group": "ca.dep.state.fl.us",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "metadata_first_then_layer_specific_bounded_queries_only_after_approval",
+        "availability_window": null
+      },
+      "service_max_record_count_claim": 1000,
+      "native_srid_claim": "WKID 102967 (latestWkid 6439); preserve exact service and child-layer spatial reference metadata."
+    },
+    {
+      "id": "fdep-mapdirect-environment-mapserver",
+      "authority_id": "fdep",
+      "name": "FDEP MapDirect Environment ArcGIS MapServer",
+      "source_url": "https://ca.dep.state.fl.us/arcgis/rest/services/Map_Direct/Environment/MapServer",
+      "source_kind": "arcgis_mapserver",
+      "data_classes": "environmental_sites_erp_and_state_land_context",
+      "access_model": "public_arcgis_rest_mapserver_discovery_only",
+      "discovery_status": "official_endpoint_confirmed",
+      "endpoint_status": "documented_service_not_runtime_tested",
+      "rights_register_source_id": "fdep-mapdirect-environment-mapserver",
+      "collection_authorized": false,
+      "notes": [
+        "Official ArcGIS MapServer includes DEP cleanup/STCM, existing ERP permit, state lands, NHD, conservation and program-support layers. Service declares WKID 102967/latestWkid 6439 and MaxRecordCount 1000.",
+        "The MapDirect layer catalog includes multiple record classes: cleanup sites, storage-tank monitoring, ERP permit mapping, state land, hydrography, conservation lands and project locations. Do not flatten them into one permit dataset.",
+        "Some child-layer metadata exposes site names, address/ZIP/city, status and location fields; screen protected-person and business-sensitive data before any use.",
+        "MapDirect documentation states layer detail pages link to underlying ArcGIS REST endpoints and ArcGIS Online items; many layers originate from other agencies. Provider, item ID and source vintage must be resolved layer-by-layer.",
+        "Service description says content may change without notice. No layer query, permit/cleanup-site retrieval or feature download performed."
+      ],
+      "approval_status": "unapproved",
+      "host_group": "ca.dep.state.fl.us",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "metadata_first_then_layer_specific_bounded_queries_only_after_approval",
+        "availability_window": null
+      },
+      "service_max_record_count_claim": 1000,
+      "native_srid_claim": "WKID 102967 (latestWkid 6439); preserve exact service and child-layer spatial reference metadata."
+    },
+    {
+      "id": "fdep-mapdirect-essa-support-mapserver",
+      "authority_id": "fdep",
+      "name": "FDEP MapDirect ESSA Support ArcGIS MapServer",
+      "source_url": "https://ca.dep.state.fl.us/arcgis/rest/services/Map_Direct/ESSA_Support/MapServer",
+      "source_kind": "arcgis_mapserver",
+      "data_classes": "environmental_species_habitat_exclusion_and_protected_area_context",
+      "access_model": "public_arcgis_rest_mapserver_discovery_only",
+      "discovery_status": "official_endpoint_confirmed",
+      "endpoint_status": "documented_service_not_runtime_tested",
+      "rights_register_source_id": "fdep-mapdirect-essa-support-mapserver",
+      "collection_authorized": false,
+      "notes": [
+        "Official ArcGIS MapServer lists species critical habitat, range, exclusion zones, seagrass, manatee protection zones, federal channels and shipping lanes.",
+        "Service metadata declares WKID 102967/latestWkid 6439 and MaxRecordCount 2000; copyright text FDEP. MapDirect source-layer links may identify upstream federal or other agency owners.",
+        "Sensitive ecological location and critical-habitat mosaic risks require review. Do not expose precise nesting/critical habitat locations or sensitive species sites at unrestricted detail without ecological/privacy review.",
+        "Some layers are explicitly marked removed (e.g. older sawfish and federal navigation channel layers); do not ingest removed layers as current.",
+        "No layer query or data retrieval performed."
+      ],
+      "approval_status": "unapproved",
+      "host_group": "ca.dep.state.fl.us",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "metadata_first_then_layer_specific_bounded_queries_only_after_approval",
+        "availability_window": null
+      },
+      "service_max_record_count_claim": 2000,
+      "native_srid_claim": "WKID 102967 (latestWkid 6439); preserve exact service and child-layer spatial reference metadata."
+    },
+    {
+      "id": "fdep-mapdirect-program-support-mapserver",
+      "authority_id": "fdep",
+      "name": "FDEP MapDirect Program Support ArcGIS MapServer",
+      "source_url": "https://ca.dep.state.fl.us/arcgis/rest/services/Map_Direct/Program_Support/MapServer",
+      "source_kind": "arcgis_mapserver",
+      "data_classes": "state_environmental_program_and_water_resource_context",
+      "access_model": "public_arcgis_rest_mapserver_discovery_only",
+      "discovery_status": "official_endpoint_confirmed",
+      "endpoint_status": "documented_service_not_runtime_tested",
+      "rights_register_source_id": "fdep-mapdirect-program-support-mapserver",
+      "collection_authorized": false,
+      "notes": [
+        "Official ArcGIS MapServer groups general, program and pending layers; service declares WKID 102967/latestWkid 6439 and MaxRecordCount 4000.",
+        "The layer list includes older items explicitly marked removed: FEMA DFIRM/Q3 layers removed 2018, NEEPP watersheds removed 2019, EPA permitted dams removed 2019, and other legacy entries. Do not treat removed layer names as active data.",
+        "Current listed items include NWI wetlands, SSURGO, CERP, retained waters, ERP conservation easements, wastewater and beach sampling facilities, port facilities, NOAA MHHW and shoreline products. Many have external agency origins and require item-level provenance.",
+        "Service copyright text FDEP does not establish ownership or redistribution rights for every embedded external layer. MapDirect guide directs users to each layer's source links.",
+        "Potential nesting-buffer and ecological layers require sensitivity review; service description says content may change without notice. No layer query or data retrieval performed."
+      ],
+      "approval_status": "unapproved",
+      "host_group": "ca.dep.state.fl.us",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "metadata_first_then_layer_specific_bounded_queries_only_after_approval",
+        "availability_window": null
+      },
+      "service_max_record_count_claim": 4000,
+      "native_srid_claim": "WKID 102967 (latestWkid 6439); preserve exact service and child-layer spatial reference metadata."
     }
   ]
 }
