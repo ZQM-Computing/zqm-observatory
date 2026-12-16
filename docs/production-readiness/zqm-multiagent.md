@@ -255,3 +255,36 @@ Static source review of `ZQM-Computing/zqm-intel` found a concrete credential-ha
 - Other inspected adapters use HTTPS endpoints and requests' default certificate verification with explicit timeouts. Configurable sink URLs still require deployment-time validation and trusted endpoint controls; no production integrations are approved.
 
 The earlier CI/source PR #15 has completed all three workflows successfully on its exact branch head, including 13 tests in both Python jobs. It remains draft and unmerged.
+
+
+## Latest exact-head results — 2026-12-16 06:20Z
+
+### Multiagent PR #16
+
+- Head: `c83369b885d076ef844a547481c327aae2b8100d`.
+- CI: **PASS**; Python security/regression suite completed with 52 tests passing.
+- Gitleaks Security Scan: **PASS**.
+- Supply Chain Security Scan: **FAIL** only at resolving the private `zqm-intel-platforms>=0.1.0` distribution from the public package index. The scan had already reported no known vulnerabilities in the resolvable public dependencies.
+- The latest remote tool parameter hardening is included in the passing test suite.
+- PR remains draft/open/unmerged. No production release.
+
+### Intelligence package PR #18
+
+- Head: `2fe3cf079bdb49619380d6f80c502c4608d50756`.
+- CI: **PASS**, 16 tests passed.
+- Dedicated Tests workflow: **PASS**, 16 tests passed.
+- Supply Chain Security Scan: **PASS**.
+- Shodan exception log redaction, CLI removal of the SPLUNK token argument, and environment-based Splunk token loading are covered by tests.
+- Ten non-fatal Python deprecation warnings remain in the checks.
+- PR #18 is draft/open/unmerged. Earlier PR #15, #16, and #17 were closed as superseded; no source changes were merged or released.
+
+### Distribution gate remains unresolved
+
+The source package itself now has passing tests and supply-chain validation on its proposed security candidate, but the consumer's standard pip dependency still cannot resolve the private package. The consumer needs an approved, immutable distribution path and authenticated access strategy. No credentials, private index, recurring service, or release asset were created.
+
+### Outstanding
+
+1. Select and approve the private package distribution/access mechanism.
+2. Re-run the consumer supply-chain scan after that mechanism is implemented and pinned.
+3. Complete independent review of both draft PRs and then obtain explicit human merge/release approval.
+4. Resolve branch protection and production deployment architecture separately; neither is changed by these PRs.
