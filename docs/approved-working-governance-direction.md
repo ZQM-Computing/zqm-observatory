@@ -1,0 +1,73 @@
+# Approved working governance direction
+
+**Status:** Approved working direction; recorded 2026-12-16  
+**Authority:** User-approved decisions in the ZQM Observatory project conversation  
+**Scope:** ZQM Observatory governance, research, source integration, and first product planning  
+**Effect:** Governs documentation, technical preparation, review planning, and roadmap sequencing. It does not approve a merge, production trust-root provisioning, external source collection, publication, or deployment.
+
+## Decision register
+
+| Area | Approved direction | Operational interpretation |
+|---|---|---|
+| Trust-root governance | Independent | Trust-root policy and authorization must be controlled by an authority independent of the routine application/release operators. The actual independent authority and named custodians remain to be designated; no organization or person is presumed appointed. |
+| Signing-key rotation | Controlled overlap | Support a bounded transition in which old and new keys coexist for explicitly defined validity windows and scopes. Revocation remains immediate for compromised keys; overlap is not a grace period for revoked keys. |
+| Verification failures | Block / fail closed | Unknown, invalid, incomplete, stale, revoked, tampered, or unverifiable trust evidence blocks checkpoint acceptance and downstream release decisions. Preserve diagnostic evidence separately; do not downgrade to warning-only acceptance. |
+| Production provisioning | Deferred | Do not provision production trust roots, production signing keys, or external anchors until an independent security review and documented recovery/governance procedure are complete. Any later provisioning requires explicit human authorization and multi-party controls. |
+| External connectors | All six priority families | Plan for ArcGIS REST, OGC API Records/Features, EPA ECHO, modern USGS Water Data APIs, NOAA CO-OPS, and STAC. “All” means roadmap coverage and staged engineering—not blanket permission to query, download, retain, transform, display, or redistribute any source. |
+| Research autonomy | Risk-tiered | Permit independent low-risk discovery and analysis within approved sources and bounded budgets. Require human review for sensitive, consequential, ambiguous, rights-sensitive, privacy-sensitive, or public-release decisions. |
+| Evidence standard | Tiered | Prefer authoritative primary evidence; corroborate material claims where independence and relevance warrant it; preserve contradictions and uncertainty; distinguish source facts, calculations, interpretation, hypotheses, and recommendations. |
+| First deliverable | Environmental intelligence brief | Prepare one bounded, dated, source-backed Florida environmental brief, using Volusia County as the initial proving ground. Exact watershed/geography, question, sources, and publication scope must be defined through the product intake and release gate. |
+
+## Trust and key-management controls
+
+1. Keep the trusted-attester registry and trust-root public keys outside writable release history and evidence directories.
+2. Separate release-attestation signing keys from checkpoint-anchor signing keys.
+3. Require explicit signer identity, key fingerprint, issuer, attestation type, history scope, validity interval, and revocation state.
+4. Define a controlled overlap window for rotation, with exact start/end timestamps and allowed scopes. Reject signatures outside the applicable key validity interval.
+5. Treat compromise as revocation, not retirement: compromised keys are rejected regardless of overlap.
+6. Require independent authorization for trust-root changes, with multi-party approval, auditable change records, recovery testing, and a documented rollback/revocation path.
+7. Fail closed on missing registry, unknown signer, invalid signature, inconsistent history, unanchored history tail, invalid manifest, tampered evidence, unsafe path, or incomplete verification.
+8. Keep production provisioning deferred pending independent security review. Synthetic test keys and offline test registries remain acceptable for isolated tests only.
+
+## Connector authorization boundary
+
+The six connector families are approved as research and engineering priorities only. Source-specific permissions remain governed by `config/source-rights.json`, the source-rights/provenance contract, and any applicable source-specific review. No connector may infer authorization from inclusion in a catalog or roadmap. Rights must be assessed independently for discovery, query, download, raw retention, transformation, spatial joins, fact extraction, display, redistribution, and commercial use. Unknown or unapproved operations remain blocked.
+
+Connector sequence should minimize risk and maximize reusable interfaces:
+1. ArcGIS REST and OGC API patterns as shared geospatial foundations.
+2. EPA ECHO and modern USGS Water Data APIs for environmental/regulatory evidence.
+3. NOAA CO-OPS for coastal and water-level context.
+4. STAC for imagery/catalog discovery, with item-level license and asset review.
+
+The sequence is planning guidance, not a commitment to enable all operations at once. Live endpoint testing and collection require the exact source/operation authorization and bounded network controls.
+
+## Research autonomy and evidence controls
+
+- Low-risk internal research may proceed without a human decision at each retrieval step when the source and operation are already approved, the question is bounded, and request/retention budgets are enforced.
+- A human must review source-rights changes, sensitive data, privacy/mosaic risks, disputed interpretations, consequential recommendations, and all public product releases.
+- Every material claim must link to evidence that directly supports it. Primary-source status does not eliminate the need to check freshness, scope, method, and limitations.
+- Corroboration must be genuinely independent; syndicated copies of one source do not count as independent confirmation.
+- Contradictions, source gaps, stale observations, and uncertainty remain visible. If evidence is insufficient, abstain rather than infer a stronger conclusion.
+
+## First product boundary
+
+The first deliverable is a bounded environmental intelligence brief, not a general-purpose nationwide platform release. Volusia County remains the proving ground. The product intake must define one decision-relevant environmental question, a bounded watershed or other defensible geography, an observation/publication time window, audience, and acceptance criteria. It must pass the existing first-product release gate, methods standard, source-specific rights checks, privacy review, independent factual/method review, and exact-head validation. No currently blocked source is made available by this decision.
+
+## Approval boundaries and deferred decisions
+
+This record does **not**:
+- merge PR #118, PR #133, or any other pull request;
+- provision or activate production trust roots, signing keys, checkpoint anchors, or external transparency services;
+- approve collection, download, retention, processing, display, redistribution, or commercial use for any source;
+- approve a public product or its release;
+- authorize production deployment or changes to production infrastructure.
+
+Still to be designated or decided before production trust provisioning:
+- the actual independent trust authority and its authorized custodians;
+- multi-party threshold and recovery quorum;
+- key custody and hardware-backed storage requirements;
+- exact rotation overlap duration and emergency-revocation runbook;
+- independent security reviewer and audit scope;
+- external checkpoint/anchor mechanism, if any, and its privacy/availability implications.
+
+These are implementation prerequisites, not reasons to delay documentation, synthetic testing, connector research, or review preparation.
