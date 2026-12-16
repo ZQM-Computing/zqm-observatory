@@ -151,7 +151,7 @@ Current inventory after the merged PR #117 baseline plus this branch's additions
 
 - PR #117 is merged to main at `b5a6547aff20b278aa73c6fccbc6c82b65a02824`.
 - PR #118 is synchronized with main and remains draft/open/unmerged; GitHub reports it mergeable. Consult the live PR for the current head SHA and exact-head check state.
-- Exact-head Prose run `49713105333` and Product validation run `49713105386` are queued. Product validation runs `python -m unittest discover -s tests -v` plus source-rights and registry validators. No pass is claimed until completed.
+- Exact-head Product validation run `49720653462` and Prose run `49720653423` are queued. Product validation runs `python -m unittest discover -s tests -v` plus source-rights and registry validators. No pass is claimed until completed.
 - PR #118 branch inventory after NOAA, USGS and FDEP MapDirect expansion: 58 matrix rows, 72 catalog entries, 84 rights records, 27 authorities. Cross-register reference inspection found zero missing links; all 58 matrix rows remain blocked.
 - P0 crypto remains open under Issue #119: history-wide attestation, manifest and trusted-key verification must be integrated before checkpoint issuance or acceptance.
 - External connector implementation remains open under Issue #120. NOAA CO-OPS Data Retrieval, Metadata and Derived Product APIs are distinct blocked sources. Nine additional CO-OPS GIS/model source families are now registered, including Stations, Products, OFS coverage, high-tide-flooding hosted layers, ERMA WMS, PORTS, NWLON coverage/gaps, tidal zoning and THREDDS/OPeNDAP. Preliminary/no-QA-QC service warnings and stale NWLON/tidal-zone vintages are documented.
@@ -185,5 +185,5 @@ Current inventory after the merged PR #117 baseline plus this branch's additions
 
 ### Cross-PR P0 trust implementation status — 2026-12-16
 
-- PR #133 (draft/open) implements the complete-history verifier, trusted-attester registry and checkpoint integration. Latest recorded head: a185846ca87f4af90382b906d28b98b8d5e5efc3; Product validation and Prose are queued. No test pass is claimed.
+- PR #133 (draft/open) implements the complete-history verifier, trusted-attester registry and checkpoint integration. Latest inspected head: c1811ddfdd6e06e38ffd7ff2db3cf31a11691a9b. Exact-head Product validation run 49720817968 and Prose run 49720817873 are queued; no test pass is claimed. No test pass is claimed.
 - PR #133 remains separate from this source-inventory PR. Production key custody, external checkpoint anchoring, restore/rotation exercises and human security review remain uncompleted.
