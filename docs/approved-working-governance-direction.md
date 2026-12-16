@@ -78,3 +78,17 @@ These are implementation prerequisites, not reasons to delay documentation, synt
 ## Weighted AI governance model
 
 The human-primacy multilateral direction is being translated into a separate review proposal: [Weighted AI governance model proposal](weighted-ai-governance-model-proposal.md). The human operator approved the 51/8/8/8/25 allocation as the starting model on 2026-12-16. The participant inventory, detailed voting rules, and implementation remain subject to review; no voting weights or permissions have been activated or changed.
+
+
+## Signing-key rotation — approved working policy (2026-12-16)
+
+The human operator approved controlled, bounded key overlap with these conditions:
+- A replacement key is authorized before activation.
+- Old and new keys may coexist only during a bounded transition; the maximum duration is set after propagation, offline verification, recovery, and rollback testing rather than assumed in advance.
+- New attestations use the replacement key after cutover.
+- Historical verification may continue for legitimate attestations created under the old key, using its historical validity record.
+- A compromised key is revoked immediately; no overlap or grace period applies.
+- The old key is not accepted for new attestations after the transition deadline.
+- AI agents may prepare and review rotation proposals but cannot independently authorize or execute overarching trust-root changes.
+
+This is an approved working policy, not an implemented rotation procedure. Production provisioning remains deferred.
