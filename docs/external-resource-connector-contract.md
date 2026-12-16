@@ -1,0 +1,142 @@
+# External resource connector contract
+
+**Status:** Architecture contract and research findings; connector runtime not verified as deployed  
+**Reviewed:** 2026-12-16  
+**Scope:** Typed, rights-aware connections from Observatory to external public data systems, catalogs, APIs and transparency services
+
+## 1. Purpose
+
+Observatory needs repeatable connections to external resources without becoming an arbitrary-URL fetcher. Every connector must be tied to a registered source, a known protocol, a scoped set of operations, source-specific rights, bounded network behavior, and reproducible provenance.
+
+The source catalog is a discovery inventory. A listed URL is not proof that a connector exists, that an endpoint is operational, or that any collection or redistribution operation is authorized.
+
+## 2. Connector boundary
+
+A connector is a typed adapter with an explicit contract:
+
+- **Source binding:** immutable source ID, publisher/steward, canonical endpoint, host group, source version and applicable authority.
+- **Protocol adapter:** OGC API Records, STAC API, OGC API Features, ArcGIS REST, documented agency REST API, bulk-download manifest, or a source-specific adapter.
+- **Operation declaration:** discovery, metadata preflight, query, download, ephemeral processing, retention, transformation, spatial join, public display, raw redistribution and derived redistribution are distinct operations.
+- **Rights binding:** current rights-register record and item/layer-level review. Unknown or unregistered permissions block the affected operation.
+- **Network policy:** approved hostname, TLS verification, redirect policy, timeout, byte/record limits, concurrency, rate limit and Retry-After behavior.
+- **Output contract:** source-native response preserved where permitted, validated metadata snapshot, normalized representation, provenance and explicit quality state.
+- **Failure contract:** authentication required, forbidden, rate-limited, stale, schema-changed, unavailable, incomplete, malformed, rights-blocked or source-objection states are distinct.
+
+A model, user-supplied URL, search result or connector response cannot add itself to the trusted source registry.
+
+## 3. External protocol families
+
+| Protocol/resource family | Appropriate use | Observatory adapter boundary |
+|---|---|---|
+| OGC API - Records | Search and discovery of geospatial metadata records and linked resources | Records discovery adapter; preserve record IDs, links, metadata fields, pagination and catalog provenance |
+| STAC API | Discovery/query of spatiotemporal assets such as imagery, elevation, point clouds and derived raster/vector assets | STAC Catalog/Collection/Item/Asset adapter; preserve item and asset IDs, acquisition time, platform, processing baseline, asset roles, license and checksums |
+| OGC API - Features | Query geospatial feature collections and individual features | Feature adapter; preserve collection and feature IDs, CRS, geometry, properties, pagination and source timestamps |
+| ArcGIS REST | Discover services/layers/tables, inspect metadata and query supported layers | ArcGIS adapter; bind service URL and integer layer ID, validate response layer identity, preserve native object IDs and field metadata |
+| Agency-specific REST APIs | Query source-owner systems such as EPA, USGS, NOAA and water-management districts | Dedicated adapter per documented API, with source-specific authentication, query, rate, coverage and version rules |
+| Official bulk downloads | Obtain a publisher-provided archive or data package | Manifest/download adapter; verify URL, version, checksum, file size, archive paths and item-level rights before processing |
+
+Standards and primary documentation:
+- [OGC API - Records](https://ogcapi.ogc.org/records/)
+- [OGC API - Features](https://www.ogc.org/standards/ogcapi-features/)
+- [STAC standards](https://www.ogc.org/standards/stac/)
+- [Esri ArcGIS REST layer query](https://developers.arcgis.com/rest/services-reference/enterprise/query-map-service-layer-/)
+- [Esri ArcGIS metadata reference](https://developers.arcgis.com/rest/users-groups-and-items/metadata-reference/)
+
+These standards define interfaces; they do not grant rights to use data exposed through them.
+
+## 4. Source onboarding and operation gate
+
+Before enabling a connector:
+
+1. Resolve the exact publisher, steward, source ID, endpoint and item/layer identity.
+2. Verify the endpoint documentation and protocol version. Do not infer an API from browser traffic or a visible portal control.
+3. Capture metadata and terms evidence with retrieval time, source version, attribution and applicable legal notices.
+4. Evaluate each operation independently in the source-rights register.
+5. Define privacy, protected-person, sensitive-location, security and third-party copyright controls.
+6. Define bounded request behavior and explicit stop conditions.
+7. Create schema/identity validation and synthetic fixtures.
+8. Run a metadata-only preflight; no feature records or files until the relevant operation is authorized.
+9. Verify provenance and QA outputs before the source can support a product claim.
+10. Recheck terms and endpoint behavior when the source version, API, publisher, intended use or output changes.
+
+No source may be enabled by a broad portal-level permission when dataset, layer, attachment, or contributing-provider terms differ.
+
+## 5. Network and credential security
+
+All connectors must fail closed on unsafe endpoints and must not permit arbitrary outbound fetches.
+
+- Use an explicit hostname allowlist derived from the registered source. Reject URL userinfo, non-HTTPS endpoints unless a documented exception is approved, and unexpected ports.
+- Resolve DNS and reject loopback, private, link-local, multicast, reserved and metadata-service destinations. Revalidate after redirects and DNS changes to mitigate SSRF and DNS-rebinding risks.
+- Disable redirects by default. If a source requires them, allow only a small bounded count and revalidate every destination against the same policy.
+- Verify TLS certificates. Never disable certificate validation to make a source work.
+- Set connect/read timeouts, maximum response bytes, maximum records, maximum pagination depth, maximum archive expansion, and a per-host request budget.
+- Limit concurrency; honor Retry-After and source-specific rate limits; use exponential backoff with jitter only where retry is safe.
+- Do not place API keys, tokens, passwords or signed query strings in logs, URLs committed to the repository, provenance records or public error messages.
+- Use least-privilege credentials only when a documented source explicitly requires them and the user has authorized that connection. Do not automate interactive account creation or bypass access controls.
+- Treat HTML, PDF, archive and API response bodies as untrusted input. Validate content type, size, encoding, archive paths and parser resource limits.
+- Keep secrets out of CI artifacts, logs, fixtures and pull requests. Use synthetic credentials and mock endpoints in tests.
+
+## 6. Provenance and normalized records
+
+Each retrieval attempt should record:
+
+- source ID, publisher, endpoint, adapter name/version and protocol version;
+- item, collection, layer, record or asset native identifier;
+- exact request method and non-secret query parameters;
+- request and response timestamps, status, duration, pagination and retry information;
+- source-reported publication/observation/update time separately from retrieval time;
+- response content type, byte count, ETag/Last-Modified where provided, checksum and source version;
+- rights decision and operations permitted at the time of retrieval;
+- normalization code/version, schema version, CRS, units and transformation lineage;
+- quality checks, rejected records, known gaps and failure state.
+
+Preserve source-native data separately from normalized and derived representations. Never overwrite a source-native identifier with a generated Observatory ID. A normalized record must link back to its exact source artifact or permitted source reference.
+
+## 7. Connector lifecycle and states
+
+Recommended states:
+
+- `DISCOVERED` — official source identified; endpoint not yet technically tested.
+- `METADATA_VERIFIED` — protocol and metadata identity checked without feature collection.
+- `RIGHTS_BLOCKED` — one or more intended operations remain unknown, denied or unreviewed.
+- `READY_FOR_AUTHORIZED_PREFLIGHT` — metadata-only checks are permitted.
+- `READY_FOR_COLLECTION` — exact collection operation is authorized and technical/privacy gates pass.
+- `COLLECTING` — bounded operation executing under source-specific limits.
+- `VALIDATED` — provenance, schema, identity, quality and coverage checks pass.
+- `DEGRADED` — source stale, partial, unavailable, schema-changed or rate-limited.
+- `SUSPENDED` — explicit objection, access denial, security concern or rights change.
+- `RETIRED` — endpoint discontinued or replaced; retain historical lineage.
+
+A successful HTTP response is not equivalent to a valid, complete, authorized dataset.
+
+## 8. Florida proving-ground connector sequence
+
+Recommended order, subject to rights review:
+
+1. **Metadata/catalog discovery:** OGC API Records, STAC API, ArcGIS service/layer metadata and official dataset catalogs. Build identity, freshness and coverage inventory first.
+2. **Low-risk public reference APIs:** USGS NWIS and NOAA CO-OPS documentation and schema preflight, then selected metadata-only fixtures.
+3. **Regulatory records:** EPA ECHO documented services, DEP/WMD portals and local authority systems, with program-specific lifecycle and cutover semantics.
+4. **Earth observation:** STAC discovery for Sentinel, Landsat and elevation products; inspect each collection and asset license, quality metadata and vintage.
+5. **Local monitoring and GIS:** Pinellas dashboard, Tampa Bay Water Atlas and Enterprise GIS dataset-level metadata, with partner-level rights.
+6. **External trust service:** a separate security workstream for transparency checkpoints; never reuse a data-source connector to submit private release evidence.
+
+Do not turn this sequence into a collection schedule. Every source remains subject to its own rights, access, privacy, quality and approval gates.
+
+## 9. Required tests
+
+- Unregistered source and unknown operation permission are blocked.
+- Host allowlist, DNS resolution, private-address and redirect checks resist SSRF.
+- TLS failure, timeout, 429/Retry-After, 5xx, partial pagination and oversized responses are handled safely.
+- API-key and token values never appear in logs or artifacts.
+- Schema drift, changed layer IDs, duplicate native IDs, changed CRS and stale source metadata are detected.
+- Pagination is bounded and deterministic; retries do not duplicate records.
+- Source-native payload, normalized output and derived output remain distinguishable.
+- Every output links to source ID, native ID, retrieval time, source vintage, rights decision and transformation version.
+- Rights revocation, source objection, or access denial suspends affected operations.
+- Synthetic fixtures cover success, failure, stale, malformed, partial and conflicting-source cases.
+
+## 10. Current implementation status
+
+The repository has a source catalog, rights register, source metadata preflight, provenance and product-validation tooling. This review did not verify a production connector runtime for OGC API Records, STAC API, OGC API Features, ArcGIS REST, or the listed agency APIs. The protocol adapters above are architecture targets, not claimed live integrations.
+
+No feature records, bulk archives, credentials, or private release evidence were sent to external services during this review.
