@@ -149,3 +149,20 @@ TUF is complementary to the release-history verifier and a transparency log. Its
 Do not introduce a new TUF service until the deployment model, root-key custody, threshold policy, metadata expiration, offline recovery and client update behavior are specified and tested.
 
 Reference: [The Update Framework specification](https://theupdateframework.org/specification/latest/).
+
+
+## Residual checkpoint and rollback-state filesystem review
+
+The complete-history verifier uses no-follow/identity-checked reads for the history, trusted-attester registry, public attester keys, attestations, manifests and evidence artifacts. That protection does not automatically cover every file used by the checkpoint consumer/issuer.
+
+Before production use, separately harden and test:
+
+- Checkpoint envelope reads in `verify_history_checkpoint.py`.
+- The out-of-band checkpoint public-key file read by the verifier.
+- The anchor private-key file read by the issuer.
+- The persisted rollback-state file and its sidecar lock, including Windows reparse-point handling and race-resistant identity checks.
+- Atomic state replacement, parent-directory trust, permissions, backup/restore and behavior on network filesystems.
+
+These paths currently use ordinary `Path.read_text()`/`read_bytes()` or path-level symlink checks in parts of the checkpoint flow. Signature verification still protects checkpoint contents, but the trust-root and rollback-state filesystem boundary deserves its own explicit no-follow/fstat/reparse-point controls and adversarial tests. Do not claim this residual hardening is complete because the evidence-bundle verifier is hardened.
+
+Required tests: symlinked checkpoint/key/state paths; Windows reparse points; file replacement between lstat/open; non-regular files; state-lock substitution; interrupted atomic replacement; permission and ownership checks where supported; and clean-host rollback-state restore.
