@@ -121,3 +121,38 @@ References:
 ## 6. Current status
 
 Local Ed25519 signing and offline checkpoint verification tools exist. The complete history-wide signature/trust-policy integration and external transparency connection are not verified as implemented. No independent anchor service, production key, trust-root distribution service, or live Rekor submission is deployed by this review. Release and publication gates remain unchanged.
+
+
+## 7. Independent trust-domain and transparency-log threat model — 2026-12-15
+
+### 7.1 What the local checkpoint proves
+
+The current checkpoint verifier validates the checkpoint envelope schema, freshness, key fingerprint, Ed25519 signature, local history chain, configured history ID, and checkpoint sequence/head consistency. The checkpoint issuer similarly refuses malformed local history. Both call \`load_entries\`, which verifies JSONL chain structure and entry hashes but does not read the attestation files named by those entries.
+
+The standalone release-history verifier additionally checks that referenced attestation files exist and match their recorded SHA-256 hashes. The individual attestation verifier checks one envelope against one explicitly supplied public key and one supplied manifest. These are useful components, but they are not yet composed into a history-wide verifier with a configured trusted-key policy. Checkpoint acceptance must not be described as complete attestation validation until that composition exists.
+
+### 7.2 Rekor is a witness, not a backup or sole trust root
+
+Rekor's own specification explicitly treats a transparency service as a verifiable witness, not trusted storage. Clients need independently provisioned log trust keys, verify signed checkpoints and inclusion proofs, verify consistency between previously accepted tree sizes and newer checkpoints, and monitor for split views. Rekor's log key endpoint is informational and must not be used as the sole source of trust. Independent witnesses must be in a logically separate trust domain. See the [Rekor specification](https://github.com/sigstore/architecture-docs/blob/main/rekor-spec.md) and [Sigstore Rekor overview](https://docs.sigstore.dev/logging/overview/).
+
+### 7.3 Privacy and irreversibility
+
+A public append-only log is not an appropriate destination for raw evidence, case identifiers, source URLs, internal project names, private repository paths, personal data or unreviewed metadata. Entries cannot be removed by design. Even a digest can reveal equality across submissions and approximate submission timing; a predictable artifact can be guessed and matched offline. Before any public submission, assess whether the digest itself is sensitive and whether a salted/commitment construction is needed. A salt or nonce must not defeat independent auditability; design and test the commitment protocol first.
+
+### 7.4 TUF is complementary, not a transparency log
+
+TUF secures software update metadata through root/targets/snapshot/timestamp roles, threshold signatures, key rotation, version rollback checks and expiry/freeze protection. It is a candidate for distributing Observatory software and connector release metadata, not a replacement for source-data provenance, release-history attestation verification or Rekor-style public transparency. TUF's trusted root must be provisioned independently. See the [TUF specification](https://theupdateframework.github.io/specification/latest/).
+
+### 7.5 Canonicalization decision
+
+RFC 8785 JCS is an informational RFC specifying I-JSON constraints, ECMAScript-compatible primitive serialization and deterministic property sorting. Observatory's existing Python serializer uses sorted keys and compact separators but also appends a line feed; it does not implement the complete JCS number/string rules or I-JSON constraints. Do not switch existing signed payloads to JCS in place. Introduce an explicit canonicalization identifier and version, test vectors for Unicode, numbers, duplicate keys, negative zero, invalid Unicode and property ordering, and cross-language conformance tests. Keep legacy v1 verification frozen.
+
+### 7.6 Required architecture before a live anchor
+
+1. Complete-history verifier: verify each history entry, referenced file containment and bytes, trusted issuer/key ID, key validity/revocation at issuance and verification time, signature, manifest, artifact hashes and required review evidence.
+2. Trust policy: explicit key registry, purpose/scope, key fingerprints, validity interval, revocation/compromise status, rotation and threshold rules.
+3. Checkpoint envelope: bind history ID, sequence, head hash, verifier version, canonicalization ID, policy digest and timestamp.
+4. External witness: minimal privacy-reviewed commitment; verify log identity from out-of-band trust roots, inclusion proof, signed checkpoint, consistency proof and independent witness state.
+5. Recovery: second trust domain, persisted high-water mark, backup/restore, clock assumptions and compromised-key drill.
+
+No public log entry, key, TUF repository, or remote checkpoint was created during this review.
