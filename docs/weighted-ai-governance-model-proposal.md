@@ -156,6 +156,99 @@ A weighted AI tally may be treated as a valid AI recommendation only when at lea
 
 This is a human-approved policy rule, not an activation event. It does not enable voting, change participant permissions or weights, or authorize implementation, merge, deployment, or production trust-root provisioning.
 
+
+### 6.2 Failure, exception, and recovery protocol — human-approved 2026-12-16
+
+This protocol applies when any individual agent, Chief office, model/provider, runtime, connector, evidence source, registry, orchestrator, tally service, repository control, CI system, audit store, or supporting infrastructure component is unavailable, degraded, compromised, inconsistent, or otherwise fails. The default is **fail closed for authority and fail visibly for evidence**: preserve human control, stop only the affected operation where safe, disclose the degraded state, and never manufacture a vote, quorum, successful verification, or permission.
+
+#### 6.2.1 Required invariants
+
+1. A failure never increases the weight, permissions, authority, or scope of another participant or component.
+2. Missing, timed-out, malformed, duplicate, stale, unauthenticated, or unverifiable output is not a vote and is not evidence of agreement.
+3. No retry, replica, child process, alternate model, alias, or fallback runtime creates an additional participant identity or additional vote.
+4. Recompute eligibility and quorum from the current canonical registry, decision scope, policy version, and valid attributable positions. Do not lower quorum or reassign absent weight to compensate for failure.
+5. Keep the human operator's independent authority, fixed majority, root access, and override intact. A system outage must not lock the human out or make an AI component the sole recovery authority.
+6. Stop or isolate only the affected capability when its safe boundary is known. If integrity, identity, authorization, or trust-root status is uncertain, suspend the affected decision or operation entirely until verified.
+7. Preserve original outputs, timestamps, policy/registry versions, error details, hashes, and recovery actions as append-only evidence where the audit system is trustworthy. If it is not trustworthy, do not write through it as though it were sound; preserve evidence in a separately controlled recovery channel.
+8. Distinguish **unavailable**, **failed**, **abstained**, **rejected as invalid**, and **not applicable**. These states are not interchangeable.
+
+#### 6.2.2 Position and tally semantics
+
+- **Tie:** Record the tied alternatives and exact weighted totals. Declare no AI winner; do not break the tie by seniority, execution order, recency, or an agent selected after seeing the result. Present material options and dissent to the human operator.
+- **Abstention:** Record an explicit abstention and reason if supplied. The participant remains counted as having responded for participation reporting, but its weight is uncast and contributes zero to either position. An abstention does not satisfy a requirement for a substantive position where the decision protocol requires one.
+- **Unavailable / timeout:** Record no position, the timeout boundary, and any known cause. Do not treat silence as abstention, agreement, or a negative vote. A retry may be made under the same canonical identity and decision ID; only one final valid position is retained, with superseded attempts preserved in the audit trail.
+- **Stale position:** Reject a position if it references a superseded policy/registry version, expired decision window, withdrawn or superseded evidence, or a materially changed decision scope. Preserve it as historical evidence, mark it stale, and request a fresh position against the current decision packet.
+- **Invalid / unverifiable position:** Exclude from the tally if identity, provenance, scope, schema, timestamp, or evidence references cannot be validated. Preserve the reason for exclusion. Do not repair missing provenance by inference.
+- **Quorum not met:** Mark the assessment incomplete. The remaining valid positions may be shown as partial evidence, but not represented as a valid quorum-backed AI recommendation.
+- **Tie or quorum failure:** Neither blocks the human operator from making an independent decision. Any resulting action remains subject to the reserved-action and normal authorization controls.
+
+#### 6.2.3 Failure classes and required remediation
+
+| Failure class | Immediate containment and decision treatment | Remediation and return-to-service criteria |
+|---|---|---|
+| One agent crashes, times out, or is unreachable | Mark that identity unavailable; preserve any partial output as non-voting diagnostic material unless it independently passes validation. Recalculate quorum without it. | Check runtime health, resource limits, logs, dependency status, and last successful heartbeat/run. Restart only within existing permissions; retry once or under a bounded retry policy using the same identity and decision ID. Validate a complete fresh response, provenance, current policy version, and absence of duplicate voting before restoring eligibility. |
+| One agent returns malformed, contradictory, low-confidence, or unsupported output | Quarantine that position from the tally; retain it for review. Do not silently normalize its meaning or count unsupported claims. | Validate against the position schema; trace cited evidence; ask for a corrected, explicitly versioned response. If contradictions remain, record dissent/uncertainty and require independent review. Restore voting eligibility only for a validated position; repeated defects trigger suspension and human review of the profile. |
+| Identity, alias, owner, or authorization mismatch | Immediately exclude the affected identity and any ambiguous aliases from voting. If impersonation or privilege escalation is plausible, suspend the affected credential/session and halt dependent sensitive actions. | Reconcile canonical ID, accountable owner, repository/runtime origin, aliases, capabilities, and permissions against the human-approved registry. Review audit events and credential use. Only the human operator may approve identity separation, reactivation, or permission changes. |
+| Model/provider failure or model-version drift | Treat dependent agent outputs as unavailable or potentially non-comparable; do not count the provider as a voter. Preserve model/runtime/version metadata. | Verify provider health, configured model identifier, version, prompt/configuration hash, and output provenance. A fallback model may be used only within the same approved agent identity and scope; label the substitution and obtain a fresh position. Reassess comparability and quorum. |
+| Chief office or its local specialist subsystem fails | Mark the office seat unavailable; do not transfer its 8 points to another Chief or to the shared pool. Specialists retain only their own previously approved identities and eligible pool positions. | Restore the affected repository/runtime from a known-good, reviewed version; inspect local configuration and autonomy flags; run role-specific tests and verify the CoI → CoS → COO handoff remains intact. Revalidate the office's identity and current enablement before accepting a new office position. |
+| Registry, policy, or identity directory unavailable or inconsistent | Suspend tally finalization because participant eligibility and weight cannot be authoritatively established. Do not use a stale cache as current authority. Previously validated evidence may be displayed as provisional only. | Recover the canonical registry and policy from a human-controlled, integrity-verified source; compare version, hashes, signatures/attestations where configured, and history. Resolve discrepancies under human review. Re-run eligibility, duplicate detection, weight-cap, and quorum checks before resuming. |
+| Orchestrator, scheduler, or message bus fails | Stop dispatching new work through the failed component; mark in-flight tasks as indeterminate until reconciled. Never assume a task did or did not execute solely from a missing response. | Inspect queue state, durable task records, idempotency keys, run IDs, and worker acknowledgements. Reconcile each in-flight action before retrying. Retry only idempotent work or after explicit duplicate-effect checks. Preserve parent identity and decision ID across retries. |
+| Connector, API, or external integration fails | Mark the affected source/integration unavailable; do not substitute cached or alternate-source data without labeling it and checking its authority, freshness, rights, and scope. No external write is retried blindly. | Check authentication expiry, rate limits, schema changes, endpoint health, permissions, and source-specific terms. Use read-only diagnostics first. Reauthorize or change scopes only with human approval. Validate returned records, timestamps, provenance, and permitted operations before resuming. |
+| Evidence source is stale, corrupted, withdrawn, or inconsistent | Quarantine affected evidence references; invalidate dependent positions if the source is material. Mark the assessment incomplete if remaining evidence cannot support the decision. | Reacquire from an authorized source where permitted; compare hashes, timestamps, versions, source identifiers, and transformations. Record lineage and rights review. Ask affected participants for fresh positions against the corrected evidence packet. |
+| Tally/calculation service fails or produces inconsistent totals | Do not publish a final weighted result. Preserve individual validated positions and calculate no substitute by guesswork. | Recompute independently with a deterministic, version-controlled implementation; verify total allocation, identity deduplication, eligibility filters, uncast weight, and edge cases with tests. Compare independent results and record code/version/hash. Require human review if results differ. |
+| Audit log, storage, or integrity control fails | Do not claim a complete audit trail. Halt sensitive or irreversible operations that require auditability. Do not overwrite, truncate, or silently reconstruct missing history. | Preserve available artifacts read-only; use a separately controlled recovery record if available. Restore from a verified backup or append-only replica; reconcile sequence gaps and hashes. Document any irrecoverable gap explicitly and obtain human acceptance before resuming audit-dependent operations. |
+| GitHub, branch protection, CI, build, or release system fails | Treat checks as pending/failed, never passed. Keep protected changes unmerged and releases/deployments blocked. Do not bypass required reviews, protections, or trust controls. | Inspect exact commit/head SHA, workflow run, runner, permissions, artifacts, and logs. Repair the cause; rerun required checks against the exact candidate. Confirm branch protection and required reviews remain active. Human authorization remains required for protected merge/release/deploy. |
+| Security incident, suspected compromise, secret exposure, or trust-root/key failure | Suspend affected identities, credentials, integrations, and dependent decisions. For suspected key compromise, follow the approved immediate revocation policy; do not grant a grace period. Stop signing/verification-dependent actions where trust is uncertain. | Preserve incident evidence; revoke compromised credentials/keys through owner-controlled procedures; assess scope and affected attestations; rotate/recover only under the approved human-controlled trust-root process. Independently verify clean state, access boundaries, recovery, and historical validation before re-enabling. |
+| Host, network, filesystem, database, or infrastructure outage | Stop affected work and classify in-flight writes as indeterminate. Do not assume durability or retry non-idempotent writes. Keep unrelated verified capabilities operating only if isolation is established. | Restore from known-good backups/checkpoints; validate integrity, permissions, clocks, dependencies, and recovery point. Reconcile writes using transaction IDs and idempotency checks. Run health, security, and regression tests before resuming affected workloads. |
+
+#### 6.2.4 Standard incident and recovery sequence
+
+For every failure, the responsible operator or system must follow this sequence, recording each step against the originating decision/task ID:
+
+1. **Detect and declare:** Capture component identity, failure class, detection time, affected scope, last known-good state, and whether the failure is confirmed or suspected.
+2. **Contain:** Disable or isolate only the affected component where safe. Freeze dependent sensitive actions when identity, integrity, authorization, or side effects are uncertain. Do not expand another component's permissions to keep work moving.
+3. **Preserve:** Retain logs, inputs, outputs, run IDs, timestamps, hashes, policy/registry versions, and relevant commit/artifact references. Protect secrets; never copy credentials into incident records.
+4. **Classify impact:** Identify affected decisions, votes, evidence, tasks, external writes, credentials, and downstream artifacts. Mark dependent positions or results invalid/stale where their assumptions no longer hold.
+5. **Recompute safely:** Rebuild eligible participants and valid positions from the canonical policy/registry. Recalculate quorum and totals deterministically. If any required authority or integrity source remains uncertain, keep the result incomplete.
+6. **Remediate:** Repair the root cause with least privilege and reversible changes. Do not modify governance weights, identities, trust roots, permissions, or reserved controls without explicit human authorization.
+7. **Validate:** Run component-specific health checks, identity/provenance checks, regression tests, security checks, and recovery/rollback tests proportionate to the failure. Verify exact versions and artifacts.
+8. **Reconcile:** Account for every in-flight or externally visible side effect. Confirm whether it completed, failed, or remains indeterminate before retrying.
+9. **Re-enter service:** Restore the component only after its acceptance criteria pass. Security, identity, registry, audit, trust-root, and protected-release failures require explicit human review before reactivation.
+10. **Close and learn:** Record cause, impact, containment, remediation, tests, residual risk, recovery evidence, and the human disposition. Update runbooks/tests where a systemic gap was found.
+
+#### 6.2.5 Degraded operation and escalation
+
+- Continue independent, unaffected research or read-only work only when its inputs, permissions, and isolation remain trustworthy.
+- Do not continue an operation whose correctness depends on the failed component.
+- A missing Chief office does not transfer its seat or change the 51 / 8 / 8 / 8 / 25 allocation.
+- A missing agent may cause quorum failure; it does not authorize quorum reduction.
+- A failed evidence source may invalidate downstream conclusions even when the tally service is healthy.
+- A failed registry, policy source, identity check, tally implementation, or audit-integrity control prevents a trustworthy final AI recommendation until recovered and verified.
+- A suspected compromise, trust-root failure, or uncertain external side effect escalates immediately to the human operator and blocks dependent sensitive actions.
+- If the human operator is unavailable, the system may preserve evidence, contain known hazards within pre-authorized controls, and perform safe read-only diagnostics. It may not approve reserved actions, alter governance, grant itself authority, or treat AI consensus as a substitute human approval.
+- Emergency containment authority must be narrowly pre-authorized, logged, reversible where possible, and incapable of changing trust roots, voting policy, participant weights, or human access. If no such authority is explicitly configured, the component must fail closed and request human intervention.
+
+#### 6.2.6 Required failure tests before activation
+
+Before any weighted voting or autonomous execution is activated, tests must demonstrate at minimum:
+
+- one participant unavailable, timed out, duplicated, stale, disabled, or identity-ambiguous;
+- one Chief office unavailable without weight transfer;
+- one provider/model fallback without identity or vote multiplication;
+- registry/policy mismatch and stale cache rejection;
+- orchestrator crash with in-flight task reconciliation and idempotent retry;
+- connector outage, rate limiting, schema drift, and unauthorized scope rejection;
+- evidence withdrawal/corruption invalidating dependent positions;
+- deterministic tally failure, tie, abstention, and quorum failure;
+- audit-store outage, sequence gap, and integrity mismatch;
+- GitHub/CI/runner outage and exact-head check enforcement;
+- suspected credential/key compromise and immediate containment;
+- backup restore, rollback, recovery, and human override under partial infrastructure outage.
+
+All tests must fail closed where authority or integrity is uncertain. Test results, versions, logs, and residual risks must be recorded. Independent security review and explicit human authorization remain prerequisites to activation.
+
+This protocol is a human-approved policy direction, not proof that failure detection, isolation, recovery, failover, or enforcement is implemented. It does not activate voting, grant new permissions, authorize autonomous execution, or authorize merge, deployment, or production trust-root provisioning.
+
 ## 7. Reserved decisions and hard stops
 
 The following always require explicit affirmative human authorization, regardless of the tally:
@@ -183,11 +276,10 @@ The human override is not a substitute for authentication. Enforce it through ow
 
 ## 9. Unresolved human decisions
 
-The human operator approved the proposed 51 / 8 / 8 / 8 / 25 allocation as the starting governance model on 2026-12-16; approved the participation structure on 2026-12-16; and approved the identity and duplicate-prevention policy on 2026-12-16. The approved identity policy requires one human-approved canonical identity per participant, alias/profile reconciliation, inherited identity for child processes by default, human approval for separately registered specialists, and advisory-only status for unknown or ambiguous identities. This approval does not activate voting, change repository permissions, or authorize production trust-root provisioning. The following items remain for explicit human review:
+The human operator approved the proposed 51 / 8 / 8 / 8 / 25 allocation as the starting governance model on 2026-12-16; approved the participation structure on 2026-12-16; approved the identity and duplicate-prevention policy on 2026-12-16; approved the three-identity / two-domain eligible-AI quorum on 2026-12-16; and approved the tie, abstention, unavailable-agent, stale-vote, and component-failure policy on 2026-12-16. The approved identity policy requires one human-approved canonical identity per participant, alias/profile reconciliation, inherited identity for child processes by default, human approval for separately registered specialists, and advisory-only status for unknown or ambiguous identities. This approval does not activate voting, change repository permissions, or authorize production trust-root provisioning. The following items remain for explicit human review:
 
 - identify Wally's canonical runtime, owner, and repository/ledger identity;
 - decide which additional external assistants/providers are currently in scope;
-- define tie, abstention, unavailable-agent, and stale-vote behavior;
 - decide which low-risk decisions may use an AI recommendation without waiting for the human, while preserving the reserved-action list above.
 
 No unresolved item in this document is silently treated as approved. The allocation approval is limited to the starting model and does not approve any implementation or activation.
