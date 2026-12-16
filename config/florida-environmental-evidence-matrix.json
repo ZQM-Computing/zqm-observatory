@@ -912,7 +912,7 @@
       "source_catalog_id": "fdep-stcm",
       "rights_register_source_id": "fdep-stcm",
       "discovery_status": "official_source_documented",
-      "interface_status": "documented_service",
+      "interface_status": "public_portal",
       "technical_validation": "not_runtime_tested",
       "record_classes": [
         "Storage tank facilities",
@@ -967,7 +967,7 @@
       "source_catalog_id": "epa-icis-npdes-dmr",
       "rights_register_source_id": "epa-icis-npdes-dmr",
       "discovery_status": "official_source_documented",
-      "interface_status": "documented_service",
+      "interface_status": "bulk_download",
       "technical_validation": "not_runtime_tested",
       "record_classes": [
         "Permit limits",
@@ -1071,7 +1071,7 @@
       "source_catalog_id": "usfws-nwi",
       "rights_register_source_id": "usfws-nwi",
       "discovery_status": "official_source_documented",
-      "interface_status": "documented_service",
+      "interface_status": "bulk_download",
       "technical_validation": "not_runtime_tested",
       "record_classes": [
         "Wetland polygons",
@@ -1124,7 +1124,7 @@
       "source_catalog_id": "usgs-landsat-c2-dswe",
       "rights_register_source_id": "usgs-landsat-c2-dswe",
       "discovery_status": "official_source_documented",
-      "interface_status": "documented_service",
+      "interface_status": "bulk_download",
       "technical_validation": "not_runtime_tested",
       "record_classes": [
         "DIAG diagnostic raster",
@@ -1179,7 +1179,7 @@
       "source_catalog_id": "noaa-ccap-regional-land-cover",
       "rights_register_source_id": "noaa-ccap-regional-land-cover",
       "discovery_status": "official_source_documented",
-      "interface_status": "documented_service",
+      "interface_status": "bulk_download",
       "technical_validation": "not_runtime_tested",
       "record_classes": [
         "Regional land-cover classification",
