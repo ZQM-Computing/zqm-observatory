@@ -7,7 +7,6 @@ history/evidence directory. This verifier is offline and makes no network calls.
 from __future__ import annotations
 
 import argparse
-import base64
 import hashlib
 import os
 import shutil
