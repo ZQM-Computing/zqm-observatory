@@ -84,7 +84,7 @@ each operation clears individually, and intake advances per cleared
 operation, never per source.
 
 | Theme | Candidate sources (catalog IDs) | Operations to review per source |
-|---|---|---|
+| --- | --- | --- |
 | Impairment / water quality | `usgs-water-data-apis`, `water-quality-portal-wqx3-api`, `fdep-wms-monitoring`, `usgs-water-samples-api` | query, download, retain, transform, display |
 | Discharge / compliance | `epa-echo-web-services`, `fdep-npdes-permit-lists`, FDEP/SJRWMD ERP permit layers, `volusia-connect-live-permits` | query, download, retain, spatial join, display |
 | Land pressure | `sjrwmd-hydrology`, `sjrwmd-gis-data`, `fdep-gis-open-data`, `usfws-nwi` | query, download, transform, display |
