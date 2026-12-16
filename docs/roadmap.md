@@ -59,5 +59,6 @@ declined. See [Contributing](../CONTRIBUTING.md).
 ## Related documents
 
 - [Scope](scope.md): what the Observatory covers, and where it starts.
-- [Methods](methods.md): the verification standard.\n- [Open-ended research and evidence synthesis](open-ended-research-synthesis.md): proposed question-planning, evidence, synthesis, and evaluation contract.
+- [Methods](methods.md): the verification standard.
+- [Open-ended research and evidence synthesis](open-ended-research-synthesis.md): proposed question-planning, evidence, synthesis, and evaluation contract.
 - [Data sources](data-sources.md): the public source categories.
