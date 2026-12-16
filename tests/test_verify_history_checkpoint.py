@@ -112,6 +112,19 @@ class HistoryCheckpointTests(unittest.TestCase):
             now=self.now, expected_history_id="test-history-01",
         ), [])
 
+    def test_checkpoint_acceptance_blocks_when_history_attestation_is_untrusted(self):
+        with patch("scripts.verify_history_checkpoint.verify_release_history", return_value=(
+            ["entry 1: signer key is revoked"],
+            {"complete": False, "sequence": 0, "entry_sha256": None, "entry_hashes": []},
+        )):
+            errors = _verify_checkpoint(
+                self.history, self.checkpoint_path, self.public_path,
+                now=self.now, expected_history_id="test-history-01",
+                attestation_dir=self.root,
+                trust_registry_path=self.root / "trust-registry.json",
+            )
+        self.assertTrue(any("complete history verification" in error and "revoked" in error for error in errors), errors)
+
     def test_modified_payload_fails_signature(self):
         envelope = json.loads(self.checkpoint_path.read_text(encoding="utf-8"))
         envelope["payload"]["issuer"] = "attacker"
