@@ -35,7 +35,7 @@ Station counts verified 2026-12-16 against the public NWIS site index
 (read-only discovery; no operational collection approved by this check).
 
 | HUC-8 | Sub-basin | Sites (all) | Active stream gauges |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 03080101 | Upper St. Johns (incl. Blue Spring, Lake Ashby area, Deep Creek/Osteen) | 86 | St. Johns River at Astor (spring site also active) |
 | 03080103 | Volusia lakes (DeLand area: Winona, Hires) | 17 | none identified as active stream |
 | 03080201 | Coastal Halifax tributaries (Tomoka River, Spruce Creek) | 37 (21 stream) | Tomoka River nr Holly Hill; Spruce Creek nr Samsula |
