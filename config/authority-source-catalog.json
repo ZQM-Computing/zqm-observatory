@@ -51,10 +51,12 @@
       "collection_authorized": false,
       "notes": [
         "EPA documents query-only REST-like GET services; for large volumes EPA directs users to ECHO data downloads.",
-        "Select program-specific services and bulk-download products; confirm Florida state-delegated permit scope."
+        "Select program-specific services and bulk-download products; confirm Florida state-delegated permit scope.",
+        "Official EPA service catalog lists distinct GET/query-only REST-like service families: All Media Programs facility search, air, drinking water, hazardous waste, wastewater/stormwater/biosolids (ICIS-NPDES), enforcement cases, corporate compliance screener, NPDES noncompliance reports, detailed facility reports and effluent charts.",
+        "EPA directs large-volume requests to ECHO Data Downloads. Select program-specific services and preserve the underlying EPA system and data source for each returned record."
       ],
       "approval_status": "unapproved",
-      "host_group": "unresolved-host",
+      "host_group": "echo.epa.gov",
       "operational_constraints": {
         "max_requests_per_second": 1,
         "concurrency": 1,
