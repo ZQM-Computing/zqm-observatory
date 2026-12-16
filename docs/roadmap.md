@@ -19,6 +19,7 @@ checked on every change.
 
 Gate: the docs describe a standard a product can actually be judged
 against, and the repository contains no claim it cannot support.
+The proposed [open-ended research and evidence synthesis contract](open-ended-research-synthesis.md) extends this standard to multi-source questions: planning, claim-level evidence, contradiction handling, calibrated uncertainty, and evaluation. It remains a specification until a separately tested implementation passes its gates.
 
 ## Stage 2: first data product
 
