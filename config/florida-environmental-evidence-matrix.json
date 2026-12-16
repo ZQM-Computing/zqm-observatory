@@ -122,7 +122,7 @@
         "preserve_source_native_state"
       ],
       "geography": "Florida statewide DEP ERP records exposed through FWPP.",
-      "date_coverage": "Source/layer/station/parameter-specific; no uniform complete period established.",
+      "date_coverage": "DEP states the shared Water Permitting Portal data date back to 2007; excludes projects exempt from permitting requirements. This is portal coverage, not a complete ERP universe.",
       "update_cadence": "Not established uniformly; measure per source, layer, station, or parameter.",
       "native_identifiers": [
         "Native identifiers must be inventoried before integration."
@@ -130,11 +130,17 @@
       "native_crs": "Preserve native CRS; verify per layer or dataset before transformation.",
       "interface_constraints": [
         "Metadata discovery is not runtime validation.",
-        "No unlinked identifier enumeration."
+        "No unlinked identifier enumeration.",
+        "DEP's current permit-discovery guidance says FWPP includes WMD ERP and Consumptive Use/Water Use Permit searches; this DEP-specific feature service is a DEP ERP layer shared into FWPP, not all WMD permit content.",
+        "DEP guidance states FWPP data date back to 2007 and omit exempt projects; do not infer no activity from absence.",
+        "DEP's service layer is point geometry and lists application number, permit number, project name, permittee, issue date and document link if available.",
+        "The service description says FWPP is maintained by SJRWMD and DEP layer updates must be provided to SJRWMD; preserve producer (DEP) separately from portal operator (SJRWMD)."
       ],
       "known_exclusions": [
         "Excludes DE, EE, ME, and FD-07.",
-        "Not a complete DEP PA export or universal Florida permit register."
+        "Not a complete DEP PA export or universal Florida permit register.",
+        "FWPP portal history begins in 2007 according to DEP; older permit history and exempt projects are outside stated portal coverage.",
+        "DEP layer is not a statewide unified ERP dataset for all five WMDs, delegated local programs, or all permit classes."
       ],
       "privacy_flags": [
         "Project, permittee, issue date and document link may be displayed; protected-person review required."
@@ -144,11 +150,12 @@
       ],
       "rights_status": "blocked_pending_review",
       "rights_operations": "Linked source-rights record remains blocked pending operation-specific review.",
-      "qa_status": "Official metadata discovered; layer fields and paging not runtime tested.",
+      "qa_status": "Official DEP service root and currently permitted child metadata reviewed; point geometry, max record count 1,000, pagination advertised. DEP guidance documents portal's 2007 start and exempt-project omission. No feature queries performed.",
       "next_validation": [
-        "Inspect child layer fields and query capabilities.",
-        "Compare documented examples; do not enumerate unlinked IDs.",
-        "Confirm status transitions and refresh lag."
+        "Inspect pending child layer separately and compare field semantics with currently permitted layer.",
+        "Reconcile DEP-produced layer with the five WMD portal sources without duplicate counting.",
+        "Identify older/historic ERP and exempt-project sources separately; preserve source-native status and agency.",
+        "Verify source-specific refresh and update lag; no feature query until rights approval."
       ]
     },
     {
@@ -179,11 +186,14 @@
       "native_crs": "Preserve native CRS; verify per layer or dataset before transformation.",
       "interface_constraints": [
         "Metadata discovery is not runtime validation.",
-        "No unlinked identifier enumeration."
+        "No unlinked identifier enumeration.",
+        "DEP describes Map Direct as a more in-depth search of department-issued permits and verified exemptions/self-certifications; documents link onward to EDMS/Nexus. This is a distinct DEP search surface, not the shared FWPP layer.",
+        "DEP separately offers PA search for applications currently under DEP review; this is not the same as issued permit history."
       ],
       "known_exclusions": [
         "FWPP's 2007 start and exempt-project omission do not establish Map Direct completeness.",
-        "Negative portal result is not proof of no permit or exempt activity."
+        "Negative portal result is not proof of no permit or exempt activity.",
+        "FWPP 2007+ coverage and exempt-project omission apply to FWPP, not automatically to Map Direct, PA or EDMS; each must have separate coverage assessment."
       ],
       "privacy_flags": [
         "Applicant, permittee and property data require protected-person review."
@@ -197,7 +207,8 @@
       "next_validation": [
         "Document search semantics and result classes.",
         "Compare FWPP, Map Direct, PA and EDMS with known examples.",
-        "Record public-record request path and known gaps."
+        "Record public-record request path and known gaps.",
+        "Resolve Map Direct, PA, Nexus/EDMS and PASS to exact source interfaces, program scopes, record identifiers and permitted uses."
       ]
     },
     {
@@ -1404,6 +1415,58 @@
         "Review field meanings and source geometry lineage; do not assume applicant polygon is agency-surveyed.",
         "Compare with SWFWMD and FWPP services for duplication and district/state attribution.",
         "Rights, privacy and document-link review before any record-level use."
+      ]
+    },
+    {
+      "id": "hillsborough-epc-public-data-portal",
+      "authority_id": "hillsborough-epc-delegated-program",
+      "system": "Hillsborough EPC Public Data Portal",
+      "source_url": "https://portal.epchc.org/search",
+      "source_family": "delegated_local_regulatory_search",
+      "source_catalog_id": "hillsborough-epc-public-data-portal",
+      "rights_register_source_id": "hillsborough-epc-public-data-portal",
+      "discovery_status": "official_source_documented",
+      "interface_status": "public_portal",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "EPC electronic public records across multiple programs; ERP-specific scope not confirmed"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "Hillsborough County; delegated program scope and retained DEP/WMD jurisdiction require current agreement review.",
+      "date_coverage": "Portal record vintages and coverage not established; EPC warns not all records are online.",
+      "update_cadence": "Not established.",
+      "native_identifiers": [
+        "Project/complaint IDs and data-source-specific identifiers; native ERP identifiers not yet inventoried."
+      ],
+      "native_crs": "Not established; portal supports address, folio and location search but no GIS service verified.",
+      "interface_constraints": [
+        "Portal search fields include owner/project/business name, complaint/project ID, address/location, folio and data source.",
+        "EPC warns not all electronic records are accessible online; some are paper-only or managed by other government agencies.",
+        "Public records request process includes exemption review; extensive requests may incur labor/reproduction costs.",
+        "No API, bulk download, stable paging contract or automated access permission established."
+      ],
+      "known_exclusions": [
+        "Not proven to be a complete ERP application/permit register.",
+        "Does not contain all paper records or records maintained by other agencies.",
+        "No statewide coverage."
+      ],
+      "privacy_flags": [
+        "Search fields include owner and business names, address and folio; protect personal/residential and exempt data.",
+        "Documents may include third-party plans, reports, photos and other copyrighted attachments."
+      ],
+      "lineage_requirements": [
+        "Preserve portal source, authority, native case ID, data source, capture time, query parameters, record vintage and official custodian."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Linked rights record blocks all collection, transformation, display and redistribution pending review.",
+      "qa_status": "Official portal and public-record request guidance reviewed; search UI scope documented; no records queried.",
+      "next_validation": [
+        "Confirm delegated ERP record classes and portal data-source options with official documentation.",
+        "Identify a documented API or bulk export if one exists; otherwise use manual public-record process.",
+        "Determine records custodian and cross-agency referral rules.",
+        "Rights, privacy, retention and attachment review before any record retrieval."
       ]
     }
   ]
