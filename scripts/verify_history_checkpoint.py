@@ -35,10 +35,10 @@ except ImportError:  # pragma: no cover - dependency failure is covered by CLI
     Ed25519PublicKey = None
 
 try:
-    from scripts.release_history import load_entries, canonical_json
+    from scripts.release_history import canonical_json
     from scripts.strict_json import loads_strict
 except ModuleNotFoundError:
-    from release_history import load_entries, canonical_json
+    from release_history import canonical_json
     from strict_json import loads_strict
 
 
@@ -83,7 +83,7 @@ def verify_checkpoint(
     attestation_dir: Path,
     trust_registry_path: Path,
 ) -> list[str]:
-    """Return validation errors; an empty list means signature and local consistency pass."""
+    """Return errors; an empty list requires checkpoint and complete trusted history to pass."""
     errors: list[str] = []
     if Ed25519PublicKey is None or serialization is None:
         return ["cryptography is required; install requirements-security.txt"]
@@ -360,7 +360,7 @@ def main() -> int:
         for error in errors:
             print(f"- {error}", file=sys.stderr)
         return 1
-    print("CHECKPOINT SIGNATURE AND LOCAL HISTORY MATCH VERIFIED")
+    print("CHECKPOINT AND COMPLETE TRUSTED HISTORY VERIFIED")
     if args.state_file:
         print("Accepted checkpoint high-water mark persisted under the state-file lock.")
         print("Protect the state file and backups in a separate trust domain; local state alone is not an external anchor.")
