@@ -39,14 +39,14 @@
       "interface_status": "documented_service",
       "technical_validation": "metadata_reviewed",
       "record_classes": [
-        "Layer 0: SPGP-eligible DEP/USACE programmatic general permit projects (2012-present)",
-        "Layer 1: issued DEP ERP permits (2007-present), excluding DE, EE, ME, and FD-07",
-        "Layer 2: historic ERP (multipoint geometry; confirm layer-specific schema)",
-        "Layer 3: PA records for ERP and Beaches and Coastal Systems programs",
-        "Layer 4: ERP compliance/enforcement facilities",
-        "Layer 5: ERP conservation-easement points",
-        "Layer 6: ERP site-inspection status points",
-        "Layer 7: ERP delegation-area polygons"
+        "0 SPGP: eligible ERP/Beaches projects; DEP and USACE status fields distinct",
+        "1 issued ERP 2007-present; excludes DE, EE, ME, FD-07",
+        "2 historic ERP; multipoint geometry; legacy applicant/site/phone/location attributes",
+        "3 PA ERP and Beaches and Coastal Systems program applications",
+        "4 ERP compliance/enforcement facilities subsetted from DEP COMET",
+        "5 regulatory conservation-easement event points; official description says use with ERP Conservation Easements (Areas) companion",
+        "6 ERP site inspection status: overdue, due within 14 days, pending later, completed within last six months",
+        "7 Broward County ERP delegation polygon; source description identifies exceptions and retained jurisdiction"
       ],
       "lifecycle_states": [
         "preserve_source_native_state"
@@ -65,29 +65,42 @@
         "Layer 0 SPGP is a subset for eligible projects; denied or ineligible SPGP work requires a separate USACE application. Keep DEP and Corps SPGP status fields separate.",
         "Layer 1 current ERP service excludes DE, EE, ME, and FD-07; do not treat it as a complete PA or universal Florida permit register.",
         "Layer 3 is limited to PA records for ERP and Beaches and Coastal Systems programs.",
-        "Supported query formats include JSON, GeoJSON, and PBF; no feature queries are authorized by this review."
+        "Supported query formats include JSON, GeoJSON, and PBF; no feature queries are authorized by this review.",
+        "Layer 2 fields include applicant name, agent, site name/address, phone, status date and coordinate components; multipoint geometry is not a surveyed boundary.",
+        "Layer 4 is a COMET subset; fields include facility/site identity, ownership type, address, waterbody/basin, appraisal, determination date, details and document/report links. It is not a complete COMET export.",
+        "Layer 5 is point coverage only and explicitly requires companion ERP Conservation Easements (Areas); the companion is not listed as a child layer in this service root.",
+        "Layer 6 is inspection workflow status, not a compliance violation or permit status. Categories include Overdue, Due, Pending, Completed; field schema includes processor user ID and site address.",
+        "Layer 7 description specifically discusses Broward County delegation and retained DEP/SFWMD areas; do not generalize it to all WMD delegation boundaries."
       ],
       "known_exclusions": [
         "Issued ERP layer excludes DE, EE, ME, and FD-07.",
         "SPGP includes eligible activities only; denied/ineligible activities require separate USACE application.",
         "Historic layer uses multipoint geometry; do not interpret point or multipoint geometry as a legal project boundary.",
-        "Compliance, inspection, conservation-easement, and delegation layers are distinct record classes, not interchangeable permit lifecycle states."
+        "Compliance, inspection, conservation-easement, and delegation layers are distinct record classes, not interchangeable permit lifecycle states.",
+        "Layer 4 is a subset of COMET and does not establish completeness of the underlying compliance/enforcement system.",
+        "Layer 5 point locations do not define conservation-easement legal boundaries; use the companion Areas layer where lawfully available.",
+        "Layer 6 due/overdue inspection scheduling status is not proof of noncompliance or a violation.",
+        "Layer 7 is a Broward County delegation representation compiled/published in 2016, not a statewide current delegation authority register."
       ],
       "privacy_flags": [
         "Inspected child-layer schemas expose applicant/permittee names, site addresses, coordinate components, company fields, and document/report link fields in some layers.",
-        "Protected-person screening, data minimization, attachment rights, and public-display review are required before any use; metadata visibility does not authorize publication."
+        "Protected-person screening, data minimization, attachment rights, and public-display review are required before any use; metadata visibility does not authorize publication.",
+        "Layer 2 exposes phone and address fields; layer 4 exposes username, address, appraisal/details and report/document references; layer 6 exposes processor user ID and site address.",
+        "Layer 5 includes recorded-book/page and feature/event keys; treat as potentially identifying parcel/legal-record linkage data.",
+        "Layer 7 is an authority/jurisdiction boundary reference with 2016 compilation vintage; verify current operating agreement before legal routing."
       ],
       "lineage_requirements": [
         "Preserve service URL, child layer ID, authority, native identifiers, source timestamps, retrieval method, query parameters, sourceSpatialReference, service/output spatial reference, provider, and capture time."
       ],
       "rights_status": "blocked_pending_review",
       "rights_operations": "Linked source-rights record remains blocked pending operation-specific review.",
-      "qa_status": "DEP MapServer root metadata and child layers 0, 1, and 3 reviewed. Eight child layers, geometry types, service/output CRS, inspected source CRS, exclusions, maxRecordCount, and pagination capability documented. No features retrieved; actual paging, counts, refresh, and full child schemas remain untested.",
+      "qa_status": "Official root and all child-layer metadata reviewed (IDs 0–7). Layer 0–3, 4–7 record semantics, geometry, key fields, and exclusions documented. Metadata-only; no feature retrieval or attachments. Companion conservation-easement Areas layer not exposed as a child in this service.",
       "next_validation": [
-        "Inspect remaining child-layer metadata and field dictionaries, especially compliance, inspection, conservation-easement, historic, and delegation layers.",
-        "Verify OBJECTID/native identifier semantics per layer without enumerating unlinked records.",
-        "Use an approved read-only test fixture or a specifically authorized sample to test pagination and count reconciliation; do not retrieve feature records under the current rights block.",
-        "Reconcile layer-specific source/output CRS and coordinate transformations before any future spatial integration."
+        "Find and assess the official companion ERP Conservation Easements (Areas) layer and its separate rights record.",
+        "Inspect full metadata and CRS/sourceSpatialReference for each child layer, including whether layer 2 and 4–7 source CRS differ from service/output CRS.",
+        "Verify the current Broward operating agreement and retained-jurisdiction exceptions against the 2016 polygon description.",
+        "Keep inspection scheduling status separate from compliance/enforcement events and permit lifecycle.",
+        "Only after rights authorization, use approved bounded queries to test pagination, object-ID stability and count reconciliation."
       ]
     },
     {
@@ -191,15 +204,17 @@
       "id": "sjrwmd-erp",
       "authority_id": "sjrwmd",
       "system": "SJRWMD EPermit ERP feature service",
-      "source_url": "https://www.sjrwmd.com/",
+      "source_url": "https://permitting.sjrwmd.com/arcgis02/rest/services/SJRWMD/EPermit_ERP/MapServer",
       "source_family": "regulatory_geospatial",
       "source_catalog_id": "sjrwmd-erp-mapserver",
       "rights_register_source_id": "sjrwmd-erp-feature-layer",
-      "discovery_status": "candidate",
-      "interface_status": "not_runtime_tested",
-      "technical_validation": "not_runtime_tested",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_service",
+      "technical_validation": "metadata_reviewed",
       "record_classes": [
-        "ERP permit feature records; exact classes await service metadata validation."
+        "Group layer 0 ERP Boundaries",
+        "Layer 1 Pending ERP applications (polygon)",
+        "Layer 2 Currently Permitted ERP (polygon)"
       ],
       "lifecycle_states": [
         "preserve_source_native_state"
@@ -210,41 +225,48 @@
       "native_identifiers": [
         "Native identifiers must be inventoried before integration."
       ],
-      "native_crs": "Preserve native CRS; verify per layer or dataset before transformation.",
+      "native_crs": "EPSG:3857 (WKID 102100) service and child layers inspected.",
       "interface_constraints": [
-        "Metadata discovery is not runtime validation.",
-        "No unlinked identifier enumeration."
+        "Root MaxRecordCount 2,000; child layers 1 and 2 each advertise MaxRecordCount 2,000 and pagination support.",
+        "Layer 0 is a non-queryable group layer; queryable feature children are 1 and 2.",
+        "Pending and Currently Permitted are distinct layer/state views; do not infer a full historical permit register.",
+        "Layer description says boundaries are applicant-supplied and map quality restrictions are limited; not survey-grade legal boundaries.",
+        "Layer descriptions include FDEP 10/2 self-certification permits since 2012; only those also processed through SJRWMD E-Reg are included, and described as nightly replaced from DEP FTP."
       ],
       "known_exclusions": [
-        "Not statewide; delegated program boundaries apply."
+        "Applicant-supplied boundary maps may vary in scale/quality and are not legal survey boundaries.",
+        "10/2 subset is limited to records processed through SJRWMD E-Reg.",
+        "No complete historical date coverage established."
       ],
       "privacy_flags": [
-        "Applicant/property attributes require review."
+        "Applicant and owner names, site names, permit identifiers, reviewer/processor identifiers, receiving/impaired waterbody, and direct LINK fields appear in layer schema."
       ],
       "lineage_requirements": [
         "Preserve source URL, authority, native IDs, source timestamps, retrieval method, query parameters, native CRS, provider, and capture time."
       ],
       "rights_status": "blocked_pending_review",
       "rights_operations": "Linked source-rights record remains blocked pending operation-specific review.",
-      "qa_status": "Candidate only; prior evidence described metadata-only.",
+      "qa_status": "Official ArcGIS REST root and child layers 1 and 2 inspected. Polygon geometry, EPSG:3857, 2,000 max records, pagination support and core fields documented; no features queried.",
       "next_validation": [
-        "Verify endpoint and layer IDs.",
-        "Inspect fields, paging, CRS, date coverage and sample parity."
+        "Confirm layer 2 fields and current layer descriptions against the service item metadata.",
+        "Establish actual coverage/vintage and 10/2 nightly replacement semantics from current operator documentation.",
+        "Rights/terms and privacy review before record access; do not use applicant polygons as survey-grade boundaries."
       ]
     },
     {
       "id": "nwfwmd-erp",
       "authority_id": "nwfwmd",
       "system": "NWFWMD EPermit ERP feature service",
-      "source_url": "https://www.nwfwater.com/",
+      "source_url": "https://permitting.sjrwmd.com/arcgis02/rest/services/NWFWMD/EPermit_ERP/MapServer",
       "source_family": "regulatory_geospatial",
       "source_catalog_id": "nwfwmd-erp-mapserver",
       "rights_register_source_id": "nwfwmd-erp-mapserver",
-      "discovery_status": "candidate",
-      "interface_status": "not_runtime_tested",
-      "technical_validation": "not_runtime_tested",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_service",
+      "technical_validation": "metadata_reviewed",
       "record_classes": [
-        "ERP permit feature records; exact classes await service metadata validation."
+        "Group layer 2 Currently Permitted",
+        "Child layer 0 Currently Permitted ERP (point)"
       ],
       "lifecycle_states": [
         "preserve_source_native_state"
@@ -255,40 +277,47 @@
       "native_identifiers": [
         "Native identifiers must be inventoried before integration."
       ],
-      "native_crs": "Preserve native CRS; verify per layer or dataset before transformation.",
+      "native_crs": "EPSG:3857 (WKID 102100) service and child layer inspected.",
       "interface_constraints": [
-        "Metadata discovery is not runtime validation.",
-        "No unlinked identifier enumeration."
+        "Root MaxRecordCount 2,000; child layer 0 advertises MaxRecordCount 2,000 and pagination support.",
+        "Root exposes one Currently Permitted group and one child feature layer; no separate Pending layer appears in the service root inventory.",
+        "Point geometry is a site locator, not a project boundary.",
+        "Fields include applicant, owner, site/project name, permit IDs, status, compliance status, FDEP ID, legacy permit number, link and edit date."
       ],
       "known_exclusions": [
-        "Not statewide."
+        "The root inventory exposes Currently Permitted only; no pending or historical layer is confirmed by this service metadata.",
+        "Point locations do not represent legal project boundaries."
       ],
       "privacy_flags": [
-        "Applicant/property attributes require review."
+        "Applicant and owner names, site/project names, permit IDs, edit metadata and direct links are present."
       ],
       "lineage_requirements": [
         "Preserve source URL, authority, native IDs, source timestamps, retrieval method, query parameters, native CRS, provider, and capture time."
       ],
       "rights_status": "blocked_pending_review",
       "rights_operations": "Linked source-rights record remains blocked pending operation-specific review.",
-      "qa_status": "Candidate only; no runtime validation.",
+      "qa_status": "Official ArcGIS REST root and child feature layer 0 inspected. Point geometry, EPSG:3857, MaxRecordCount 2,000, pagination support and fields documented; no features queried.",
       "next_validation": [
-        "Verify endpoint, layer IDs, fields, paging, CRS, date coverage and sample parity."
+        "Determine whether NWFWMD exposes pending/historic records through another official source or portal; do not infer from this service.",
+        "Validate the scope and meaning of compliance/status fields with NWFWMD documentation.",
+        "Rights/terms/privacy review before any feature access."
       ]
     },
     {
       "id": "srwmd-erp",
       "authority_id": "srwmd",
       "system": "SRWMD EPermit ERP feature service",
-      "source_url": "https://www.mysuwanneeriver.com/",
+      "source_url": "https://permitting.sjrwmd.com/arcgis02/rest/services/SRWMD/EPermit_ERP/MapServer",
       "source_family": "regulatory_geospatial",
       "source_catalog_id": "srwmd-erp-mapserver",
       "rights_register_source_id": "srwmd-erp-mapserver",
-      "discovery_status": "candidate",
-      "interface_status": "not_runtime_tested",
-      "technical_validation": "not_runtime_tested",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_service",
+      "technical_validation": "metadata_reviewed",
       "record_classes": [
-        "ERP permit feature records; exact classes await service metadata validation."
+        "Group layer 0 ERP Boundaries",
+        "Layer 1 Pending ERP applications (polygon)",
+        "Layer 2 Currently Permitted ERP (polygon)"
       ],
       "lifecycle_states": [
         "preserve_source_native_state"
@@ -299,40 +328,51 @@
       "native_identifiers": [
         "Native identifiers must be inventoried before integration."
       ],
-      "native_crs": "Preserve native CRS; verify per layer or dataset before transformation.",
+      "native_crs": "EPSG:3857 (WKID 102100) service and child layers inspected.",
       "interface_constraints": [
-        "Metadata discovery is not runtime validation.",
-        "No unlinked identifier enumeration."
+        "Root MaxRecordCount 2,000; child layers 1 and 2 advertise MaxRecordCount 2,000 and pagination support.",
+        "Layer 0 is a non-queryable group layer; feature children are 1 and 2.",
+        "Pending and Currently Permitted are separate states; this service does not establish complete historical coverage.",
+        "Applicant/owner, permit identifiers, status, receiving/impaired waterbody and links are in schema; layer 1 includes SRWMD_PERMIT_NO and DTL_APP_NO.",
+        "Polygon geometry is applicant-submitted location mapping, not survey-grade boundary."
       ],
       "known_exclusions": [
-        "Not statewide."
+        "No complete historic coverage established.",
+        "Applicant-supplied boundaries have variable map quality and are not legal survey boundaries."
       ],
       "privacy_flags": [
-        "Applicant/property attributes require review."
+        "Applicant/owner names, project names, permit identifiers, reviewers, processing durations, waterbody attributes and direct links are present."
       ],
       "lineage_requirements": [
         "Preserve source URL, authority, native IDs, source timestamps, retrieval method, query parameters, native CRS, provider, and capture time."
       ],
       "rights_status": "blocked_pending_review",
       "rights_operations": "Linked source-rights record remains blocked pending operation-specific review.",
-      "qa_status": "Candidate only; no runtime validation.",
+      "qa_status": "Official ArcGIS REST root and child layers 1 and 2 inspected. Polygon geometry, EPSG:3857, MaxRecordCount 2,000, pagination support and core fields documented; no features queried.",
       "next_validation": [
-        "Verify endpoint, layer IDs, fields, paging, CRS, date coverage and sample parity."
+        "Verify current data dictionary and definitions for permit lifecycle and compliance fields.",
+        "Determine historic permit availability and any alternate official record search.",
+        "Rights/terms/privacy review before record-level use."
       ]
     },
     {
       "id": "swfwmd-regulatory",
       "authority_id": "swfwmd",
       "system": "SWFWMD regulatory permit GIS services",
-      "source_url": "https://www.swfwmd.state.fl.us/permits",
+      "source_url": "https://www25.swfwmd.state.fl.us/arcgis10/rest/services/Permits/RegulationLayers/MapServer",
       "source_family": "regulatory_geospatial",
       "source_catalog_id": "swfwmd-regulation-mapserver",
       "rights_register_source_id": "swfwmd-regulation-mapserver",
-      "discovery_status": "candidate",
-      "interface_status": "not_runtime_tested",
-      "technical_validation": "not_runtime_tested",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_service",
+      "technical_validation": "metadata_reviewed",
       "record_classes": [
-        "Regulatory permit layers; exact classes await endpoint validation."
+        "Layer 1 Environmental Resource Permits (polygon)",
+        "Layer 2 ERP Mitigation Areas",
+        "Layers 4–9 Water Use permit withdrawal/irrigation/boundary views",
+        "Layer 10 Well Construction Permits",
+        "Layer 11 Active Compliance",
+        "Layer 12 Exemptions"
       ],
       "lifecycle_states": [
         "preserve_source_native_state"
@@ -343,26 +383,32 @@
       "native_identifiers": [
         "Native identifiers must be inventoried before integration."
       ],
-      "native_crs": "Preserve native CRS; verify per layer or dataset before transformation.",
+      "native_crs": "EPSG:2882 (Florida West StatePlane feet; WKID 2882) at service and inspected ERP layer.",
       "interface_constraints": [
-        "Metadata discovery is not runtime validation.",
-        "No unlinked identifier enumeration."
+        "Root advertises MaxRecordCount 10,000 and JSON/GeoJSON/PBF; ERP layer 1 advertises MaxRecordCount 10,000 and pagination support.",
+        "Service explicitly states availability 06:00–22:00 daily; use the documented window and stop if unavailable.",
+        "ERP layer 1 is polygon geometry and fields include permittee, application/permit identifiers, status, activity description, received/issue/expiration dates, inspection/construction milestones and ERP_EXT_URL.",
+        "Service combines ERP, mitigation, WUP, WCP, active compliance and exemptions; maintain separate program semantics.",
+        "District disclaimer says data are as-is, intended for resource-management use, and not certified by a Florida-registered Surveyor and Mapper."
       ],
       "known_exclusions": [
-        "Not statewide; program boundaries and ePermitting transitions matter.",
-        "Do not conflate regulatory GIS with hydrologic EDP."
+        "Do not treat WUP, WCP, exemption, active compliance, ERP, and mitigation layers as interchangeable permit records.",
+        "Service is not available outside stated daily 06:00–22:00 window.",
+        "Spatial data are not surveyor/mapper-certified."
       ],
       "privacy_flags": [
-        "Applicant/property attributes require review."
+        "ERP layer exposes permittee name, application/permit numbers, engineering/inspection staff names, project attributes, and external URLs."
       ],
       "lineage_requirements": [
         "Preserve source URL, authority, native IDs, source timestamps, retrieval method, query parameters, native CRS, provider, and capture time."
       ],
       "rights_status": "blocked_pending_review",
       "rights_operations": "Linked source-rights record remains blocked pending operation-specific review.",
-      "qa_status": "Candidate endpoint only; not runtime tested.",
+      "qa_status": "Official ArcGIS REST root and ERP child layer 1 inspected. EPSG:2882, polygon geometry, MaxRecordCount 10,000, pagination, program layers and key fields documented; no features queried.",
       "next_validation": [
-        "Verify endpoint; document ERP/WUP/WCP separately; validate fields, paging, CRS and sample coverage."
+        "Inspect all child-layer schemas and verify their own maxRecordCount, pagination, and date semantics.",
+        "Compare this regulation layer service with the separate SWFWMD Permits/Permits service and OpenData/Regulatory service; avoid duplicate-source assumptions.",
+        "Rights, terms, privacy and resource-impact review before any feature access."
       ]
     },
     {
