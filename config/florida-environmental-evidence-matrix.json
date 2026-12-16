@@ -2223,6 +2223,484 @@
         "Confirm product-specific request limits, attribution, correction semantics and update cadence.",
         "Do not infer parcel-level flood risk or causal sea-level change from DPAPI products alone."
       ]
+    },
+    {
+      "id": "noaa-coops-gis-stations-feature-service",
+      "authority_id": "noaa-nos-coops",
+      "system": "NOAA CO-OPS Stations ArcGIS FeatureServer",
+      "source_url": "https://mapservices.weather.noaa.gov/static/rest/services/NOS_Observations/CO_OPS_Stations/FeatureServer",
+      "source_family": "coastal_station_observation_gis",
+      "source_catalog_id": "noaa-coops-gis-stations-feature-service",
+      "rights_register_source_id": "noaa-coops-gis-stations-feature-service",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_service",
+      "technical_validation": "metadata_reviewed",
+      "record_classes": [
+        "active_historical_water_level_current_meteorological_conductivity_temperature_airgap_tsunami_visibility_station_locations"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "National CO-OPS network; Florida station coverage varies by station and product and requires inventory.",
+      "date_coverage": "Portal/service-specific; only the listed source vintages are established. No Florida coverage or feature inventory performed.",
+      "update_cadence": "Official service metadata: updated weekdays; job runs about 14:45 UTC and completes about 15:00 UTC; use 15:15 UTC as conservative freshness bound. Not time-enabled.",
+      "native_identifiers": [
+        "NOAA service/layer or ArcGIS item identifier",
+        "Source-native station/facility identifier where provided",
+        "Source publication/update date",
+        "ArcGIS layer ID"
+      ],
+      "native_crs": "EPSG:4326 is declared by linked ArcGIS service metadata; preserve original coordinates and CRS.",
+      "interface_constraints": [
+        "Official ArcGIS FeatureServer lists ten station layers with IDs 0-9.",
+        "Service metadata explicitly says raw data have not undergone NOS QA/QC and are preliminary; do not label them official verified observations.",
+        "The service is not time-enabled. It is a station-location/layer catalog, not a continuous observation archive.",
+        "MaxRecordCount is 2000; query pagination and object-ID behavior must be tested only after rights approval.",
+        "Native spatial reference is EPSG:4326. Required attribution: NOAA / NOS / CO-OPS.",
+        "No layer query, feature download, station inventory or runtime validation performed."
+      ],
+      "known_exclusions": [
+        "Service data are preliminary and not NOS QA/QC-approved; no time dimension; no continuous observations.",
+        "Station locations do not establish sensor uptime or a complete observation record."
+      ],
+      "privacy_flags": [
+        "Review fine-scale infrastructure and station joins before exposing sensitive infrastructure relationships."
+      ],
+      "lineage_requirements": [
+        "Preserve source URL, service/item/layer identifier, source vintage, native CRS, attribution, response/file hash, retrieval timestamp, and transformation lineage."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Dedicated source-rights record remains BLOCKED_PENDING_REVIEW; no collection, transformation, display or redistribution authorized.",
+      "qa_status": "Official NOAA portal/service metadata reviewed; no live request or data retrieval.",
+      "next_validation": [
+        "Inspect item/layer metadata and schema without querying feature data; do not make live requests until source-specific approval.",
+        "Build synthetic fixtures for missing-value sentinels, preliminary/verified status, model forecast cycles and projection scenarios as applicable.",
+        "Review each source's vintage, update cadence, attribution and operation-specific rights.",
+        "Only after approval, run bounded metadata and feature requests with explicit limits, response-size caps and retry-after handling."
+      ]
+    },
+    {
+      "id": "noaa-coops-gis-products-feature-service",
+      "authority_id": "noaa-nos-coops",
+      "system": "NOAA CO-OPS Products ArcGIS FeatureServer",
+      "source_url": "https://mapservices.weather.noaa.gov/static/rest/services/NOS_Observations/CO_OPS_Products/FeatureServer",
+      "source_family": "coastal_derived_products_gis",
+      "source_catalog_id": "noaa-coops-gis-products-feature-service",
+      "rights_register_source_id": "noaa-coops-gis-products-feature-service",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_service",
+      "technical_validation": "metadata_reviewed",
+      "record_classes": [
+        "coastal_datums_benchmarks_sea_level_trends_extreme_water_levels_water_level_constituents_currents_predictions_water_level_predictions"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "National CO-OPS network; Florida station coverage varies by station and product and requires inventory.",
+      "date_coverage": "Portal/service-specific; only the listed source vintages are established. No Florida coverage or feature inventory performed.",
+      "update_cadence": "Official service metadata: updated weekdays; job runs about 14:45 UTC and completes about 15:00 UTC; use 15:15 UTC as conservative freshness bound. Not time-enabled.",
+      "native_identifiers": [
+        "NOAA service/layer or ArcGIS item identifier",
+        "Source-native station/facility identifier where provided",
+        "Source publication/update date",
+        "ArcGIS layer ID"
+      ],
+      "native_crs": "EPSG:4326 is declared by linked ArcGIS service metadata; preserve original coordinates and CRS.",
+      "interface_constraints": [
+        "Official ArcGIS FeatureServer lists eight layers with IDs 0-7.",
+        "Service metadata explicitly says raw data have not undergone NOS QA/QC and are preliminary.",
+        "The service is not time-enabled. It locates stations where derived products are available; it is not itself a complete time-series archive.",
+        "The value -99999.99 is documented as a missing/null sentinel and must be normalized only with a preserved raw value and null-reason mapping.",
+        "MaxRecordCount is 2000. Native spatial reference is EPSG:4326. Required attribution: NOAA / NOS / CO-OPS.",
+        "No layer query, feature download, station inventory or runtime validation performed."
+      ],
+      "known_exclusions": [
+        "Service data are preliminary and not NOS QA/QC-approved; no time dimension.",
+        "-99999.99 is a documented missing/null sentinel; do not treat as a numeric observation."
+      ],
+      "privacy_flags": [
+        "Review fine-scale infrastructure and station joins before exposing sensitive infrastructure relationships."
+      ],
+      "lineage_requirements": [
+        "Preserve source URL, service/item/layer identifier, source vintage, native CRS, attribution, response/file hash, retrieval timestamp, and transformation lineage."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Dedicated source-rights record remains BLOCKED_PENDING_REVIEW; no collection, transformation, display or redistribution authorized.",
+      "qa_status": "Official NOAA portal/service metadata reviewed; no live request or data retrieval.",
+      "next_validation": [
+        "Inspect item/layer metadata and schema without querying feature data; do not make live requests until source-specific approval.",
+        "Build synthetic fixtures for missing-value sentinels, preliminary/verified status, model forecast cycles and projection scenarios as applicable.",
+        "Review each source's vintage, update cadence, attribution and operation-specific rights.",
+        "Only after approval, run bounded metadata and feature requests with explicit limits, response-size caps and retry-after handling."
+      ]
+    },
+    {
+      "id": "noaa-coops-gis-ofs-model-coverage",
+      "authority_id": "noaa-nos-coops",
+      "system": "NOAA CO-OPS OFS Models ArcGIS FeatureServer",
+      "source_url": "https://mapservices.weather.noaa.gov/static/rest/services/NOS_Observations/CO_OPS_OFS_Models/FeatureServer",
+      "source_family": "coastal_model_coverage",
+      "source_catalog_id": "noaa-coops-gis-ofs-model-coverage",
+      "rights_register_source_id": "noaa-coops-gis-ofs-model-coverage",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_service",
+      "technical_validation": "metadata_reviewed",
+      "record_classes": [
+        "operational_forecast_system_model_coverage_polygons"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "National CO-OPS network; Florida station coverage varies by station and product and requires inventory.",
+      "date_coverage": "Portal/service-specific; only the listed source vintages are established. No Florida coverage or feature inventory performed.",
+      "update_cadence": "Official metadata says updated once daily; not time-enabled.",
+      "native_identifiers": [
+        "NOAA service/layer or ArcGIS item identifier",
+        "Source-native station/facility identifier where provided",
+        "Source publication/update date",
+        "ArcGIS layer ID"
+      ],
+      "native_crs": "EPSG:4326 is declared by linked ArcGIS service metadata; preserve original coordinates and CRS.",
+      "interface_constraints": [
+        "The sole feature layer represents geographic coverage of operational hydrodynamic models; it is not the forecast values themselves.",
+        "NOAA describes operational nowcast and forecast guidance up to 48 hours for water levels, water temperature, salinity and currents.",
+        "Service metadata explicitly says data are preliminary and not subjected to NOS QA/QC.",
+        "MaxRecordCount is 2000; native spatial reference EPSG:4326; required attribution NOAA / NOS / CO-OPS.",
+        "Underlying model data are exposed separately through CO-OPS THREDDS/OPeNDAP/NetCDF services; keep coverage geometry separate from forecast grids/time series.",
+        "No layer query or model data retrieval performed."
+      ],
+      "known_exclusions": [
+        "Coverage polygons are not model forecast values.",
+        "Forecast model outputs are not observations, official flood determinations or parcel-level predictions."
+      ],
+      "privacy_flags": [
+        "Review fine-scale infrastructure and station joins before exposing sensitive infrastructure relationships."
+      ],
+      "lineage_requirements": [
+        "Preserve source URL, service/item/layer identifier, source vintage, native CRS, attribution, response/file hash, retrieval timestamp, and transformation lineage."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Dedicated source-rights record remains BLOCKED_PENDING_REVIEW; no collection, transformation, display or redistribution authorized.",
+      "qa_status": "Official NOAA portal/service metadata reviewed; no live request or data retrieval.",
+      "next_validation": [
+        "Inspect item/layer metadata and schema without querying feature data; do not make live requests until source-specific approval.",
+        "Build synthetic fixtures for missing-value sentinels, preliminary/verified status, model forecast cycles and projection scenarios as applicable.",
+        "Review each source's vintage, update cadence, attribution and operation-specific rights.",
+        "Only after approval, run bounded metadata and feature requests with explicit limits, response-size caps and retry-after handling."
+      ]
+    },
+    {
+      "id": "noaa-coops-high-tide-flooding-hosted-layers",
+      "authority_id": "noaa-nos-coops",
+      "system": "NOAA CO-OPS High Tide Flooding Hosted Feature Layers",
+      "source_url": "https://tidesandcurrents.noaa.gov/gis-data-portal/",
+      "source_family": "high_tide_flooding_observed_outlook_projection_layers",
+      "source_catalog_id": "noaa-coops-high-tide-flooding-hosted-layers",
+      "rights_register_source_id": "noaa-coops-high-tide-flooding-hosted-layers",
+      "discovery_status": "official_source_documented",
+      "interface_status": "public_portal",
+      "technical_validation": "metadata_reviewed",
+      "record_classes": [
+        "annual_high_tide_flood_days_annual_outlook_projected_flood_days_monthly_max_daily_flood_likelihood"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "National CO-OPS network; Florida station coverage varies by station and product and requires inventory.",
+      "date_coverage": "Portal/service-specific; only the listed source vintages are established. No Florida coverage or feature inventory performed.",
+      "update_cadence": "Layer-specific; not established by portal index.",
+      "native_identifiers": [
+        "NOAA service/layer or ArcGIS item identifier",
+        "Source-native station/facility identifier where provided",
+        "Source publication/update date"
+      ],
+      "native_crs": "Not established from portal index; inspect item/service metadata before transformation.",
+      "interface_constraints": [
+        "Portal lists five hosted ArcGIS Online feature layers: Annual Flood Days (item 084f254b14ba449ca5f3f936911917f2), Annual High Tide Flooding Outlook (c6ae4c6718e44e549cfe8093b168bcfc), Projected High Tide Flood Days through 2100 (0accb694ceae4e49a2accfcf349e4467), Monthly Max Flood Likelihood (8815455ac165426a9f0e0ce8270a4562), and Daily Flood Likelihood (fc1e0ff3e05b42178f939a37f72496fd).",
+        "These are distinct observed/summary/outlook/projection products; preserve each layer's definition, reference period, threshold, scenario and publication date.",
+        "Projected high-tide flooding is scenario-based coastal context, not a deterministic parcel-level flood prediction or regulatory determination.",
+        "Individual item metadata, service URLs, layer schemas, update cadence, attribution and operation-specific reuse terms have not been reviewed.",
+        "No hosted feature-layer query or download performed."
+      ],
+      "known_exclusions": [
+        "Item-specific metadata and rights have not been assessed.",
+        "Projections/outlooks are not deterministic parcel-level flood predictions."
+      ],
+      "privacy_flags": [
+        "Review fine-scale infrastructure and station joins before exposing sensitive infrastructure relationships."
+      ],
+      "lineage_requirements": [
+        "Preserve source URL, service/item/layer identifier, source vintage, native CRS, attribution, response/file hash, retrieval timestamp, and transformation lineage."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Dedicated source-rights record remains BLOCKED_PENDING_REVIEW; no collection, transformation, display or redistribution authorized.",
+      "qa_status": "Official NOAA portal/service metadata reviewed; no live request or data retrieval.",
+      "next_validation": [
+        "Inspect item/layer metadata and schema without querying feature data; do not make live requests until source-specific approval.",
+        "Build synthetic fixtures for missing-value sentinels, preliminary/verified status, model forecast cycles and projection scenarios as applicable.",
+        "Review each source's vintage, update cadence, attribution and operation-specific rights.",
+        "Only after approval, run bounded metadata and feature requests with explicit limits, response-size caps and retry-after handling."
+      ]
+    },
+    {
+      "id": "noaa-coops-erma-latest-water-level-wms",
+      "authority_id": "noaa-nos-coops",
+      "system": "NOAA CO-OPS Latest Water Level Observations — ERMA WMS",
+      "source_url": "https://prod-erma-api.orr.noaa.gov/wms/43286/?VERSION=1.3.0&request=getcapabilities&service=wms",
+      "source_family": "coastal_latest_water_level_map",
+      "source_catalog_id": "noaa-coops-erma-latest-water-level-wms",
+      "rights_register_source_id": "noaa-coops-erma-latest-water-level-wms",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_service",
+      "technical_validation": "metadata_reviewed",
+      "record_classes": [
+        "latest_water_level_observation_map_layer"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "National CO-OPS network; Florida station coverage varies by station and product and requires inventory.",
+      "date_coverage": "Portal/service-specific; only the listed source vintages are established. No Florida coverage or feature inventory performed.",
+      "update_cadence": "Underlying CO-OPS observations are described as delivered every six minutes; ERMA display layer refreshes every 15 minutes at :00, :15, :30 and :45.",
+      "native_identifiers": [
+        "NOAA service/layer or ArcGIS item identifier",
+        "Source-native station/facility identifier where provided",
+        "Source publication/update date"
+      ],
+      "native_crs": "Not established from portal index; inspect item/service metadata before transformation.",
+      "interface_constraints": [
+        "NOAA portal describes latest water-level observations from more than 200 tidal and non-tidal stations across coastal US, territories and Great Lakes.",
+        "Underlying observations are delivered every six minutes; the ERMA map layer is configured to refresh every 15 minutes. Do not claim a six-minute refresh for this WMS layer.",
+        "This is a display/map surface, not a substitute for station-specific verified observation history from the Data Retrieval API.",
+        "WMS capabilities, layer names, CRS, GetFeatureInfo behavior, cache headers and exact data lineage were not inspected.",
+        "No WMS GetCapabilities or map request performed."
+      ],
+      "known_exclusions": [
+        "ERMA layer refresh is 15 minutes, not the six-minute underlying observation cadence."
+      ],
+      "privacy_flags": [
+        "Review fine-scale infrastructure and station joins before exposing sensitive infrastructure relationships."
+      ],
+      "lineage_requirements": [
+        "Preserve source URL, service/item/layer identifier, source vintage, native CRS, attribution, response/file hash, retrieval timestamp, and transformation lineage."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Dedicated source-rights record remains BLOCKED_PENDING_REVIEW; no collection, transformation, display or redistribution authorized.",
+      "qa_status": "Official NOAA portal/service metadata reviewed; no live request or data retrieval.",
+      "next_validation": [
+        "Inspect item/layer metadata and schema without querying feature data; do not make live requests until source-specific approval.",
+        "Build synthetic fixtures for missing-value sentinels, preliminary/verified status, model forecast cycles and projection scenarios as applicable.",
+        "Review each source's vintage, update cadence, attribution and operation-specific rights.",
+        "Only after approval, run bounded metadata and feature requests with explicit limits, response-size caps and retry-after handling."
+      ]
+    },
+    {
+      "id": "noaa-coops-ports-geospatial-data",
+      "authority_id": "noaa-nos-coops",
+      "system": "NOAA CO-OPS PORTS Stations and Locations Geospatial Data",
+      "source_url": "https://tidesandcurrents.noaa.gov/gis-data-portal/",
+      "source_family": "ports_station_and_facility_geography",
+      "source_catalog_id": "noaa-coops-ports-geospatial-data",
+      "rights_register_source_id": "noaa-coops-ports-geospatial-data",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_service",
+      "technical_validation": "metadata_reviewed",
+      "record_classes": [
+        "physical_oceanographic_real_time_system_ports_facility_and_station_locations"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "National CO-OPS network; Florida station coverage varies by station and product and requires inventory.",
+      "date_coverage": "Portal/service-specific; only the listed source vintages are established. No Florida coverage or feature inventory performed.",
+      "update_cadence": "PORTS station shapefile page vintage September 2026; current update cadence not established.",
+      "native_identifiers": [
+        "NOAA service/layer or ArcGIS item identifier",
+        "Source-native station/facility identifier where provided",
+        "Source publication/update date"
+      ],
+      "native_crs": "Not established from portal index; inspect item/service metadata before transformation.",
+      "interface_constraints": [
+        "Portal lists PORTS Stations as a shapefile and PORTS Locations as a hosted feature layer and shapefile.",
+        "Portal states 43 active PORTS facilities and 361 active PORTS observation stations in a September 2026 snapshot; treat counts as dated metadata, not a current invariant.",
+        "Official shapefile link for PORTS Stations: https://tidesandcurrents.noaa.gov/gis-data-portal/data/portsstation.zip . PORTS Locations feature item: https://noaa.maps.arcgis.com/home/item.html?id=59be3f37cc91468f80615353d9eaefb1 .",
+        "Underlying PORTS observations are a separate source family and should not be inferred from location geometry alone.",
+        "No shapefile download, hosted-layer query or Florida PORTS inventory performed."
+      ],
+      "known_exclusions": [
+        "PORTS station/facility geography does not provide all underlying observation records."
+      ],
+      "privacy_flags": [
+        "Review fine-scale infrastructure and station joins before exposing sensitive infrastructure relationships."
+      ],
+      "lineage_requirements": [
+        "Preserve source URL, service/item/layer identifier, source vintage, native CRS, attribution, response/file hash, retrieval timestamp, and transformation lineage."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Dedicated source-rights record remains BLOCKED_PENDING_REVIEW; no collection, transformation, display or redistribution authorized.",
+      "qa_status": "Official NOAA portal/service metadata reviewed; no live request or data retrieval.",
+      "next_validation": [
+        "Inspect item/layer metadata and schema without querying feature data; do not make live requests until source-specific approval.",
+        "Build synthetic fixtures for missing-value sentinels, preliminary/verified status, model forecast cycles and projection scenarios as applicable.",
+        "Review each source's vintage, update cadence, attribution and operation-specific rights.",
+        "Only after approval, run bounded metadata and feature requests with explicit limits, response-size caps and retry-after handling."
+      ]
+    },
+    {
+      "id": "noaa-nwlon-coverage-gap-data",
+      "authority_id": "noaa-nos-coops",
+      "system": "NOAA NWLON Coverage and Gaps Geospatial Data",
+      "source_url": "https://tidesandcurrents.noaa.gov/gis-data-portal/",
+      "source_family": "coastal_observation_network_coverage_planning",
+      "source_catalog_id": "noaa-nwlon-coverage-gap-data",
+      "rights_register_source_id": "noaa-nwlon-coverage-gap-data",
+      "discovery_status": "official_source_documented",
+      "interface_status": "bulk_download",
+      "technical_validation": "metadata_reviewed",
+      "record_classes": [
+        "national_water_level_observation_network_coverage_gap_and_prioritization_polygons"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "National CO-OPS network; Florida station coverage varies by station and product and requires inventory.",
+      "date_coverage": "Portal/service-specific; only the listed source vintages are established. No Florida coverage or feature inventory performed.",
+      "update_cadence": "Coverage/gap shapefile vintage June 2023; prioritization update cadence not established.",
+      "native_identifiers": [
+        "NOAA service/layer or ArcGIS item identifier",
+        "Source-native station/facility identifier where provided",
+        "Source publication/update date"
+      ],
+      "native_crs": "Not established from portal index; inspect item/service metadata before transformation.",
+      "interface_constraints": [
+        "Portal lists NWLON coverage and gaps shapefiles plus a prioritization web map/dashboard.",
+        "Official downloads: https://tidesandcurrents.noaa.gov/gis-data-portal/data/NWLON_coverage.zip and https://tidesandcurrents.noaa.gov/gis-data-portal/data/NWLON_gaps.zip .",
+        "Portal states shapefiles were updated June 2023; this is a material staleness warning for current network coverage decisions.",
+        "Coverage and gap polygons are planning products, not a live station inventory or guarantee of sensor uptime.",
+        "No shapefile download or feature inventory performed."
+      ],
+      "known_exclusions": [
+        "June 2023 vintage may be stale for present-day network coverage."
+      ],
+      "privacy_flags": [
+        "Review fine-scale infrastructure and station joins before exposing sensitive infrastructure relationships."
+      ],
+      "lineage_requirements": [
+        "Preserve source URL, service/item/layer identifier, source vintage, native CRS, attribution, response/file hash, retrieval timestamp, and transformation lineage."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Dedicated source-rights record remains BLOCKED_PENDING_REVIEW; no collection, transformation, display or redistribution authorized.",
+      "qa_status": "Official NOAA portal/service metadata reviewed; no live request or data retrieval.",
+      "next_validation": [
+        "Inspect item/layer metadata and schema without querying feature data; do not make live requests until source-specific approval.",
+        "Build synthetic fixtures for missing-value sentinels, preliminary/verified status, model forecast cycles and projection scenarios as applicable.",
+        "Review each source's vintage, update cadence, attribution and operation-specific rights.",
+        "Only after approval, run bounded metadata and feature requests with explicit limits, response-size caps and retry-after handling."
+      ]
+    },
+    {
+      "id": "noaa-coops-tidal-zoning-data",
+      "authority_id": "noaa-nos-coops",
+      "system": "NOAA CO-OPS Tidal Zoning Geospatial Data",
+      "source_url": "https://tidesandcurrents.noaa.gov/gis-data-portal/",
+      "source_family": "tidal_zoning_and_correction_regions",
+      "source_catalog_id": "noaa-coops-tidal-zoning-data",
+      "rights_register_source_id": "noaa-coops-tidal-zoning-data",
+      "discovery_status": "official_source_documented",
+      "interface_status": "bulk_download",
+      "technical_validation": "metadata_reviewed",
+      "record_classes": [
+        "tidal_zoning_discrete_polygons_and_time_range_correctors"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "National CO-OPS network; Florida station coverage varies by station and product and requires inventory.",
+      "date_coverage": "Portal/service-specific; only the listed source vintages are established. No Florida coverage or feature inventory performed.",
+      "update_cadence": "Shapefile vintage March 2025; refresh cadence not established.",
+      "native_identifiers": [
+        "NOAA service/layer or ArcGIS item identifier",
+        "Source-native station/facility identifier where provided",
+        "Source publication/update date"
+      ],
+      "native_crs": "Not established from portal index; inspect item/service metadata before transformation.",
+      "interface_constraints": [
+        "Portal describes discrete tidal-zone polygons constructed relative to a tidal datum using time and range correctors from a tide station.",
+        "Official shapefile: https://tidesandcurrents.noaa.gov/gis-data-portal/data/CO-OPS_Regional_Zoning.zip .",
+        "Portal states the shapefile was updated March 2025; do not assume current validity without a newer source-vintage check.",
+        "Tidal zoning is not a parcel flood boundary, elevation surface or legal survey control.",
+        "No shapefile download or CRS/schema inspection performed."
+      ],
+      "known_exclusions": [
+        "March 2025 vintage; not parcel flood boundary or survey control."
+      ],
+      "privacy_flags": [
+        "Review fine-scale infrastructure and station joins before exposing sensitive infrastructure relationships."
+      ],
+      "lineage_requirements": [
+        "Preserve source URL, service/item/layer identifier, source vintage, native CRS, attribution, response/file hash, retrieval timestamp, and transformation lineage."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Dedicated source-rights record remains BLOCKED_PENDING_REVIEW; no collection, transformation, display or redistribution authorized.",
+      "qa_status": "Official NOAA portal/service metadata reviewed; no live request or data retrieval.",
+      "next_validation": [
+        "Inspect item/layer metadata and schema without querying feature data; do not make live requests until source-specific approval.",
+        "Build synthetic fixtures for missing-value sentinels, preliminary/verified status, model forecast cycles and projection scenarios as applicable.",
+        "Review each source's vintage, update cadence, attribution and operation-specific rights.",
+        "Only after approval, run bounded metadata and feature requests with explicit limits, response-size caps and retry-after handling."
+      ]
+    },
+    {
+      "id": "noaa-coops-ofs-thredds-opendap",
+      "authority_id": "noaa-nos-coops",
+      "system": "NOAA CO-OPS Operational Forecast System THREDDS/OPeNDAP Data Access",
+      "source_url": "https://opendap.co-ops.nos.noaa.gov/",
+      "source_family": "coastal_hydrodynamic_model_forecast_data",
+      "source_catalog_id": "noaa-coops-ofs-thredds-opendap",
+      "rights_register_source_id": "noaa-coops-ofs-thredds-opendap",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_service",
+      "technical_validation": "metadata_reviewed",
+      "record_classes": [
+        "operational_forecast_system_netcdf_model_data_and_subsets"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "National CO-OPS network; Florida station coverage varies by station and product and requires inventory.",
+      "date_coverage": "Portal/service-specific; only the listed source vintages are established. No Florida coverage or feature inventory performed.",
+      "update_cadence": "Model-specific; forecast horizon and refresh vary by OFS model.",
+      "native_identifiers": [
+        "NOAA service/layer or ArcGIS item identifier",
+        "Source-native station/facility identifier where provided",
+        "Source publication/update date"
+      ],
+      "native_crs": "Not established from portal index; inspect item/service metadata before transformation.",
+      "interface_constraints": [
+        "NOAA CO-OPS documents a THREDDS server that exposes OFS NetCDF model data and subsets through OPeNDAP.",
+        "Documented formats include NetCDF, ASCII and binary; actual catalog, model names, time axes, grid CRS, forecast cycles and access limits remain uninspected.",
+        "Keep this source separate from the OFS GIS model-coverage polygon FeatureServer and from observed station measurements.",
+        "Model nowcast/forecast guidance is not an observation or agency finding; preserve model cycle, issue time, valid time, parameter, vertical datum/reference, grid and model version.",
+        "No THREDDS catalog browse, OPeNDAP request or NetCDF download performed."
+      ],
+      "known_exclusions": [
+        "Model coverage, model outputs and observations are distinct; forecast model grids are not agency findings."
+      ],
+      "privacy_flags": [
+        "Review fine-scale infrastructure and station joins before exposing sensitive infrastructure relationships."
+      ],
+      "lineage_requirements": [
+        "Preserve source URL, service/item/layer identifier, source vintage, native CRS, attribution, response/file hash, retrieval timestamp, and transformation lineage."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Dedicated source-rights record remains BLOCKED_PENDING_REVIEW; no collection, transformation, display or redistribution authorized.",
+      "qa_status": "Official NOAA portal/service metadata reviewed; no live request or data retrieval.",
+      "next_validation": [
+        "Inspect item/layer metadata and schema without querying feature data; do not make live requests until source-specific approval.",
+        "Build synthetic fixtures for missing-value sentinels, preliminary/verified status, model forecast cycles and projection scenarios as applicable.",
+        "Review each source's vintage, update cadence, attribution and operation-specific rights.",
+        "Only after approval, run bounded metadata and feature requests with explicit limits, response-size caps and retry-after handling."
+      ]
     }
   ]
 }
