@@ -493,7 +493,7 @@ USGS says new Elevation-Derived Hydrography (EDH) features/attributes are added 
 **OGC SensorThings API 2.0**  
 https://www.ogc.org/standards/sensorthings/
 
-OGC announced SensorThings API 2.0 on 2026-11-30. SensorThings provides a geospatially enabled model for heterogeneous IoT sensing devices, systems, and observations, using concepts aligned with Observations, Measurements and Samples (OMS / ISO 19156:2023). It complements OGC API – Features/Records and is relevant to future water-level, water-quality, weather, tide, and other station-based telemetry.
+The OGC SensorThings API 2.0 standard document records publication on 2026-11-04; OGC's announcement followed on 2026-11-30. SensorThings provides a geospatially enabled model for heterogeneous IoT sensing devices, systems, and observations, using concepts aligned with Observations, Measurements and Samples (OMS / ISO 19156:2023). It complements OGC API – Features/Records and is relevant to future water-level, water-quality, weather, tide, and other station-based telemetry.
 
 **Integration recommendation:** Use SensorThings/OMS as a semantic mapping reference for Thing, Sensor, ObservedProperty, Datastream, Observation, FeatureOfInterest, and unit/time semantics. Do not build a standalone SensorThings server until an actual producer/consumer integration justifies it. Existing source APIs may not implement SensorThings; normalize their observations into the canonical typed observation model and expose SensorThings only where it solves a real interoperability need.
 
