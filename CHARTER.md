@@ -66,6 +66,7 @@ See the project responsibility section in this repository's charter for the pill
 ZQM Observatory is the public-interest intelligence pillar. It develops a traceable spatial workbench and, subject to source-specific rights and review, intelligence products concerning places, public systems, regulatory activity, and environmental conditions. Florida is an initial proving ground; it is not a claim of statewide completeness or a limit on future scope.
 
 ### Commitments
+
 - Preserve a clear distinction between agency/source records, normalized records, derived observations, and analyst interpretation.
 - Build an auditable authority, source, case, record, event, and evidence-weighted relationship model.
 - Treat public permitting, environmental, hydrologic, remote-sensing, and infrastructure data according to source-specific rights and privacy constraints.
@@ -75,9 +76,11 @@ ZQM Observatory is the public-interest intelligence pillar. It develops a tracea
 - Use public telemetry and infrastructure observations as the accurate term for appropriately accessible AIS, ADS-B, sensor, and similar records; do not imply private communications interception or non-public signal collection.
 
 ### Exclusions
+
 Observatory is not a regulator, permitting authority, legal service, emergency dispatch service, certified survey, environmental field delineation, or substitute for professional judgment. An anomaly is a review candidate, not a finding of violation, causation, ownership, or wrongdoing.
 
 ### Related pillars
+
 - ZQM Computing may provide engineering methods and infrastructure under explicit operational and data controls.
 - ZQM Labs remains a separate product and game studio; no Labs customer or player data enters Observatory by default.
 - No integration authorizes publication, collection, or access beyond the specific approved purpose and rights.
