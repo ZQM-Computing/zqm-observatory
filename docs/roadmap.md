@@ -65,7 +65,7 @@ declined. See [Contributing](../CONTRIBUTING.md).
 - **Stage 2 — first data product:** not started. No source has been approved for collection/publication and no first dated product has passed the release gate.
 - **Stage 3 — recurring products:** not started; depends on a verified Stage 2 product.
 
-Current branch inventory as of 2026-12-15: 30 Florida evidence-matrix rows, 44 source-catalog entries, 56 rights-register records and 25 authority records. These are discovery counts, not proof of complete statewide source or record coverage. All source operations remain blocked pending operation-specific rights decisions. PR #117's separate unmerged branch reports 36 matrix rows, 50 catalog entries, 62 rights records and 26 authorities; do not represent those branch-only additions as merged.
+Current branch inventory as of 2026-12-15: 31 Florida evidence-matrix rows, 45 source-catalog entries, 57 rights-register records and 25 authority records. These are discovery counts, not proof of complete statewide source or record coverage. All source operations remain blocked pending operation-specific rights decisions. PR #117's separate unmerged branch reports 36 matrix rows, 50 catalog entries, 62 rights records and 26 authorities; do not represent those branch-only additions as merged.
 
 ## Related documents
 
@@ -92,7 +92,7 @@ Current branch inventory as of 2026-12-15: 30 Florida evidence-matrix rows, 44 s
 ### External resource connections
 
 - The source catalog and rights register exist, and metadata preflight tooling is present.
-- Typed production adapters for OGC API Records, STAC API, OGC API Features, ArcGIS REST and agency-specific services were not verified as deployed by this review. USGS modern Water Data APIs and NOAA CO-OPS are registered as discovery-only sources. WaterServices final decommissioning is scheduled for 2027-02-22; NOAA CO-OPS product, datum, timezone and request-window semantics are documented.
+- Typed production adapters for OGC API Records, STAC API, OGC API Features, ArcGIS REST and agency-specific services were not verified as deployed by this review. USGS modern Water Data APIs, NOAA CO-OPS Data Retrieval API and NOAA CO-OPS Metadata API are registered as discovery-only sources. WaterServices final decommissioning is scheduled for 2027-02-22; NOAA CO-OPS product, datum, timezone and request-window semantics are documented.
 - Next gate: implement one adapter at a time behind source registry and per-operation rights checks; start with the modern USGS API migration contract and NOAA CO-OPS metadata/product semantics using synthetic fixtures; target the 2027-02-22 WaterServices shutdown, then add authorized query/collection only after source-specific approval.
 - Status: **architecture documented; live connector coverage unverified**.
 
@@ -115,3 +115,10 @@ Current branch inventory as of 2026-12-15: 30 Florida evidence-matrix rows, 44 s
 - Source and authority added to the discovery catalog, matrix and rights register.
 - Rights remain blocked; no API request or station inventory performed.
 - Next gate: metadata-only station/datum schema review, then synthetic product/time-window tests; only after access and rights approval may bounded station queries occur.
+
+
+### NOAA Metadata API distinction — 2026-12-15
+
+- CO-OPS Data Retrieval and Metadata APIs are separate registered sources with independent rights records.
+- Datum metadata, station inventory, sensors, benchmarks and station lifecycle are handled by Metadata API; observations and predictions remain in Data Retrieval API.
+- Next gate: synthetic metadata fixtures, bounded station-list/expansion tests, and separate rights approval before any station query.
