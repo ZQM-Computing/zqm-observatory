@@ -359,6 +359,39 @@
       ],
       "inventory_state": "discovered",
       "notes": "NFHL is the effective regulatory flood-hazard layer. Preserve panel identifiers, effective dates, LOMR status, and preliminary/effective distinction. It is not a parcel survey or site-specific drainage analysis."
+    },
+    {
+      "id": "usgs",
+      "name": "U.S. Geological Survey",
+      "authority_level": "federal",
+      "jurisdiction": "Federal science agency; hydrologic and Earth-observation datasets cover Florida and broader national extents.",
+      "programs": [
+        "Landsat Earth observation",
+        "surface-water and flood-inundation science",
+        "hydrologic observations and data services"
+      ],
+      "evidence_urls": [
+        "https://www.usgs.gov/landsat-missions/landsat-collection-2-level-3-dynamic-surface-water-extent-science-product"
+      ],
+      "inventory_state": "discovered",
+      "notes": "USGS observations and science products are not regulatory determinations. Preserve acquisition time, product version, quality masks, native grid/CRS, and uncertainty."
+    },
+    {
+      "id": "noaa-office-coastal-management",
+      "name": "NOAA Office for Coastal Management",
+      "authority_level": "federal",
+      "jurisdiction": "National coastal data programs; C-CAP and sea-level-rise planning products cover coastal Florida where product coverage exists.",
+      "programs": [
+        "Coastal Change Analysis Program land cover",
+        "coastal land-cover change",
+        "sea-level-rise planning and screening"
+      ],
+      "evidence_urls": [
+        "https://www.coast.noaa.gov/digitalcoast/data/ccapregional.html",
+        "https://coast.noaa.gov/slr/"
+      ],
+      "inventory_state": "discovered",
+      "notes": "C-CAP products are regional screening datasets, not jurisdictional or litigation products. Preserve vintage, resolution, classification, and accuracy metadata. Sea-level-rise viewer layers are planning/screening context, not regulatory flood maps."
     }
   ],
   "source_systems": [
