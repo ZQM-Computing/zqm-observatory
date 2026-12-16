@@ -234,7 +234,7 @@
         "FDEP GIS Data Disclaimer states no warranty of accuracy/fitness and places responsibility/consequence of use on the user. This is a disclaimer, not a data license or permission grant."
       ],
       "approval_status": "unapproved",
-      "host_group": "floridadep.gov;geodata.dep.state.fl.us;ca.dep.state.fl.us",
+      "host_group": "floridadep.gov",
       "operational_constraints": {
         "max_requests_per_second": 1,
         "concurrency": 1,
@@ -2108,7 +2108,8 @@
         "The parcel layer is explicitly titled Cadastral 2023 Property Appraiser Parcels - Public View; it is a dated public-view parcel dataset, not a current survey/legal boundary or guaranteed parcel register.",
         "TIGER county layer vintage is 2020; places layer is 2010; PLSS layer is 2006; flight-date layers are mostly 2004-2015. Preserve layer-level vintages and do not imply currentness.",
         "MapDirect documentation says source links may resolve to external agencies and separate ArcGIS Online item pages. Resolve original provider and metadata for each layer before any integration.",
-        "Service description says content may change without notice. No layer query, parcel download or feature retrieval performed."
+        "Service description says content may change without notice. No layer query, parcel download or feature retrieval performed.",
+        "Layer IDs: 1 TIGER 2020 Counties; 2 TIGER 2020 Counties Spatial; 3 TIGER 2010 Places; 4 ZIP Areas; 5 PLSS 2006; 6/7 US National Grid 1k/10k; 8 National Park Boundaries; 9 Water Management Districts; 10 US Congressional Districts; 11/12 Florida Senate/House; 16 Cadastral 2023 Public View; 18-27 flight-date grids; 29 Florida extent."
       ],
       "approval_status": "unapproved",
       "host_group": "ca.dep.state.fl.us",
@@ -2138,7 +2139,8 @@
         "The MapDirect layer catalog includes multiple record classes: cleanup sites, storage-tank monitoring, ERP permit mapping, state land, hydrography, conservation lands and project locations. Do not flatten them into one permit dataset.",
         "Some child-layer metadata exposes site names, address/ZIP/city, status and location fields; screen protected-person and business-sensitive data before any use.",
         "MapDirect documentation states layer detail pages link to underlying ArcGIS REST endpoints and ArcGIS Online items; many layers originate from other agencies. Provider, item ID and source vintage must be resolved layer-by-layer.",
-        "Service description says content may change without notice. No layer query, permit/cleanup-site retrieval or feature download performed."
+        "Service description says content may change without notice. No layer query, permit/cleanup-site retrieval or feature download performed.",
+        "Layer IDs: 1 DEP Cleanup Sites; 2 STCM; 4 Existing ERP Permits; 5 ERP Rip Rap; 6 ERP NGP; 12 State Land Records; 13 LITS State-Owned Facilities; 22 Counties; 23 State Boundary; 26-29 WIN locations; 31-35 NHD child layers; 37-38 CLEAR conservation layers; 40 ICR Sites Verify; 42 LITS Surplus GIS Land; 43 Crediting Locations; 44 RPDP Nearby Projects."
       ],
       "approval_status": "unapproved",
       "host_group": "ca.dep.state.fl.us",
@@ -2168,7 +2170,8 @@
         "Service metadata declares WKID 102967/latestWkid 6439 and MaxRecordCount 2000; copyright text FDEP. MapDirect source-layer links may identify upstream federal or other agency owners.",
         "Sensitive ecological location and critical-habitat mosaic risks require review. Do not expose precise nesting/critical habitat locations or sensitive species sites at unrestricted detail without ecological/privacy review.",
         "Some layers are explicitly marked removed (e.g. older sawfish and federal navigation channel layers); do not ingest removed layers as current.",
-        "No layer query or data retrieval performed."
+        "No layer query or data retrieval performed.",
+        "Layer IDs 2-15 include species critical habitat/ranges, exclusion zones, shipping/federal channels and beach mouse/whale/turtle habitat; IDs 17-30 include woodstork, sturgeon, seagrass and manatee protection; IDs 51-52 are Water Management Districts and Jupiter Inlet District boundaries."
       ],
       "approval_status": "unapproved",
       "host_group": "ca.dep.state.fl.us",
@@ -2198,7 +2201,8 @@
         "The layer list includes older items explicitly marked removed: FEMA DFIRM/Q3 layers removed 2018, NEEPP watersheds removed 2019, EPA permitted dams removed 2019, and other legacy entries. Do not treat removed layer names as active data.",
         "Current listed items include NWI wetlands, SSURGO, CERP, retained waters, ERP conservation easements, wastewater and beach sampling facilities, port facilities, NOAA MHHW and shoreline products. Many have external agency origins and require item-level provenance.",
         "Service copyright text FDEP does not establish ownership or redistribution rights for every embedded external layer. MapDirect guide directs users to each layer's source links.",
-        "Potential nesting-buffer and ecological layers require sensitivity review; service description says content may change without notice. No layer query or data retrieval performed."
+        "Potential nesting-buffer and ecological layers require sensitivity review; service description says content may change without notice. No layer query or data retrieval performed.",
+        "Layer IDs: 3 Florida SSURGO; 5 Areas of Critical State Concern; 6 National Wetlands Inventory; 8 Florida Port Facilities; 9 CERP boundaries; 10 Ecoregions; 11 Potential Natural Areas; 12/13 woodstork/eagle nesting buffers; 16/17 ERP Conservation Easements; 18 Managed Entities; 19 PA; 20-25 wastewater, DOH septage and beach sampling layers; 30 NERR; 31-34 state park burn/management layers; 38 Florida Keys NMS; 39 FWC Shoreline; 40 NOAA MHHW; 41 NOAA Composite Shoreline; 42-44 Retained Waters; 45-46 Tribe 404/retained waters guideline; 47-48 Historic Commerce Waters; 49-50 Federal Projects."
       ],
       "approval_status": "unapproved",
       "host_group": "ca.dep.state.fl.us",
