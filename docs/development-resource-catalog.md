@@ -833,7 +833,7 @@ DEP's [OpenData/WMS MapServer](https://ags.dep.state.fl.us/arcgis/rest/services/
 
 ## 13. Florida Environmental Evidence Matrix — initial source coverage baseline
 
-The machine-readable [Florida Environmental Evidence Matrix](../config/florida-environmental-evidence-matrix.json) converts the source research into 13 explicit source-system records across DEP, SJRWMD, NWFWMD, SRWMD, SWFWMD, and SFWMD. It records authority, source family, native identifiers and CRS status, record classes, lifecycle semantics, known exclusions, privacy flags, provenance requirements, rights-register linkage, QA state, and next validation.
+The machine-readable [Florida Environmental Evidence Matrix](../config/florida-environmental-evidence-matrix.json) converts the source research into 18 explicit source-system records across DEP, SJRWMD, NWFWMD, SRWMD, SWFWMD, and SFWMD. It records authority, source family, native identifiers and CRS status, record classes, lifecycle semantics, known exclusions, privacy flags, provenance requirements, rights-register linkage, QA state, and next validation.
 
 The matrix intentionally distinguishes:
 
@@ -842,11 +842,11 @@ The matrix intentionally distinguishes:
 - official documented services from candidate endpoints that have not been runtime validated;
 - source-rights records (all still blocked) from source approval; every matrix row links to a dedicated rights-register record.
 
-**Current baseline:** 13 source rows; all 13 resolve to dedicated authority-source catalog and source-rights register entries. All 13 remain `BLOCKED_PENDING_REVIEW`; no source is approved for collection, transformation, display, or redistribution. These counts describe this matrix only, not statewide source completeness.
+**Current baseline:** 18 source rows; all 18 resolve to dedicated authority-source catalog and source-rights register entries. All 18 remain `BLOCKED_PENDING_REVIEW`; no source is approved for collection, transformation, display, or redistribution. These counts describe this matrix only, not statewide source completeness.
 
 Validation is implemented in [validate_florida_environmental_evidence_matrix.py](../scripts/validate_florida_environmental_evidence_matrix.py), with regression tests in [test_florida_environmental_evidence_matrix.py](../tests/test_florida_environmental_evidence_matrix.py) and a machine-readable [JSON Schema](../schemas/florida-environmental-evidence-matrix.schema.json).
 
-**P0 next work:** verify DEP ERP layer metadata and pagination; resolve and validate the four district permit endpoint candidates; then add station-level hydrology source profiles and tests for provider, units, timestamps, and provisional/approved quality flags. All 13 matrix sources now have blocked rights records; metadata review must precede any authorized record retrieval.
+**P0 next work:** verify DEP ERP layer metadata and pagination; resolve and validate the four district permit endpoint candidates; then add station-level hydrology source profiles and tests for provider, units, timestamps, and provisional/approved quality flags. All 18 matrix sources now have blocked rights records; metadata review must precede any authorized record retrieval.
 
 ## Source review notes
 
