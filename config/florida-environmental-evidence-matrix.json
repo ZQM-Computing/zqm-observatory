@@ -1563,9 +1563,10 @@
       "native_crs": "Geographic location metadata; inspect native API geometry/CRS and preserve original coordinate representation.",
       "interface_constraints": [
         "USGS modern APIs publish continuous values, daily values, monitoring locations and time-series metadata; the documentation also lists OGC APIs, STAC, water-quality samples and Water Quality Portal APIs.",
-        "USGS states legacy WaterServices APIs will be decommissioned in Q1 2027; do not build new adapters against waterservices.usgs.gov or legacy NWIS interfaces.",
+        "USGS announced WaterServices final decommissioning for 2027-02-22. Intentional degradation began 2026-11-16; announced delay increases occur 2027-01-11, 2027-01-25 and 2027-02-01, with temporary redirects 2027-01-27 and 2027-02-15.",
         "USGS says API keys can provide higher rate limits; exact rate limits and key requirements must be verified for each endpoint.",
-        "Water Quality Portal includes observations from USGS, EPA and 400+ other agencies; preserve provider attribution and dataset-level provenance."
+        "Water Quality Portal includes observations from USGS, EPA and 400+ other agencies; preserve provider attribution and dataset-level provenance.",
+        "USGS migration guide maps legacy latest continuous, historical continuous and daily values to modern OGC API collections: latest-continuous, continuous and daily. Use modern Python dataretrieval waterdata module or R read_waterdata() functions where appropriate."
       ],
       "known_exclusions": [
         "Monitoring-location inventory does not prove continuous operation or complete parameter/time coverage.",
@@ -1582,12 +1583,13 @@
       ],
       "rights_status": "blocked_pending_review",
       "rights_operations": "Dedicated source-rights record remains BLOCKED_PENDING_REVIEW; no collection, transformation, display, or redistribution authorized.",
-      "qa_status": "Official USGS API documentation and January 2026 modernization/decommission notice reviewed; no endpoint runtime or record-level coverage tested.",
+      "qa_status": "Official USGS API overview, migration guide and updated decommission schedule reviewed 2026-12-15; no endpoint runtime or record-level coverage tested.",
       "next_validation": [
         "Map the exact modern API endpoint catalog and OGC conformance classes to typed adapter operations.",
         "Inventory Florida station and time-series coverage using metadata-only or otherwise authorized queries after rights review.",
-        "Build a migration plan and synthetic contract tests for WaterServices-to-modern-API transition before Q1 2027.",
-        "Validate units, time zones, parameter codes, qualifiers, methods, revisions and Water Quality Portal contributor lineage."
+        "Build a migration plan and synthetic contract tests for WaterServices-to-modern-API transition before 2027-02-22.",
+        "Validate units, time zones, parameter codes, qualifiers, methods, revisions and Water Quality Portal contributor lineage.",
+        "Build synthetic migration contract tests against the official legacy-to-modern mapping; do not query legacy endpoints."
       ]
     }
   ]
