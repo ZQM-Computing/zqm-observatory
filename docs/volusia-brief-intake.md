@@ -75,9 +75,30 @@ and all three themes.
   never silently moved; changing the window itself requires a new
   recorded decision.
 
+## Review 21 — Rights-review queue: all themes in parallel
+
+**Decision (2026-12-16):** the spine and the corroborating families
+enter per-operation rights review **simultaneously**. The human accepts
+the longer intake (Reviews 17, 12). Queueing for review grants nothing:
+each operation clears individually, and intake advances per cleared
+operation, never per source.
+
+| Theme | Candidate sources (catalog IDs) | Operations to review per source |
+|---|---|---|
+| Impairment / water quality | `usgs-water-data-apis`, `water-quality-portal-wqx3-api`, `fdep-wms-monitoring`, `usgs-water-samples-api` | query, download, retain, transform, display |
+| Discharge / compliance | `epa-echo-web-services`, `fdep-npdes-permit-lists`, FDEP/SJRWMD ERP permit layers, `volusia-connect-live-permits` | query, download, retain, spatial join, display |
+| Land pressure | `sjrwmd-hydrology`, `sjrwmd-gis-data`, `fdep-gis-open-data`, `usfws-nwi` | query, download, transform, display |
+| Corroboration | `noaa-coops-data-api`, `noaa-coops-metadata-api`, `noaa-coops-derived-product-api`, STAC catalogs | query; STAC item-level license review before any asset use |
+
+Rules carried forward: relevance admits a source (Review 17); syndicated
+copies never count as independent corroboration; every added source
+names the claim(s) it corroborates or qualifies. All candidates remain
+`BLOCKED_PENDING_REVIEW` / `unapproved` until their operations clear.
+
 ## Still to fix in intake
 
-- Per-operation rights candidates per source/theme (Review 21).
 - Stamped publication date at evidence freeze.
 - Named watershed set confirmation at HUC-12 granularity if sub-basin
   comparisons need finer units than HUC-8.
+- Rights-review outcomes per operation (scheduled work; this intake
+  queues the candidates, it does not perform the reviews).
