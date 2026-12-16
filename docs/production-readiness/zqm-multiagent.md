@@ -156,3 +156,31 @@ Next acceptance steps:
 4. Complete independent review of the full route authorization surface, especially workflow/council/cache mutations and remote-read policy.
 5. Establish required branch protection through an authorized owner path, then require human approval of a specific release candidate.
 
+
+
+## Latest dependency and CI follow-up — 2026-12-16
+
+Further remediation commits and run evidence supersede the previous latest-head line:
+
+- Latest `zqm-multiagent` PR #16 head: `4acb5c1a45cb64acdcf34536277abe2a72781904`; still open, draft, and unmerged.
+- Security Scan on that exact head: **PASS** (Gitleaks).
+- Documentation job on that exact head: **PASS**.
+- CI Python install/test job on that exact head: still running at the latest read; no test result is claimed.
+- Supply Chain Security Scan on that exact head: **FAIL** because pip-audit cannot resolve `zqm-intel-platforms>=0.1.0` from the public package index. This remains a source/provenance failure, not a vulnerability finding.
+- The prior CI attempt at `004a2f3` failed because `localai-python-client` is unavailable from the configured package index. Repository code search did not find references to that client; the dependency declaration was removed from `pyproject.toml` in commit `4acb5c1`. The current CI run is the first validation of that correction.
+- The docs checker now passes after the stale sibling-workspace links were corrected.
+
+Private dependency source review:
+- `ZQM-Computing/zqm-intel` is a private repository; its `pyproject.toml` declares distribution `zqm-intel-platforms` version `0.1.0`, which matches the consuming requirement.
+- Its inspected main head is `c07ea7c6a2ca9f49a6d500ccfff8537122a8431b`. The branch listing reports `protected=false`.
+- The source repository's latest inspected CI, Tests, and Supply Chain Security Scan runs all concluded **failure** (run IDs `46348754163`, `46348754081`, and `46348754220`). Detailed job logs were not available through the connected integration, so causes remain unknown.
+- Code search against the consumer's default branch did not find import references to `zqm-intel-platforms`; the dependency is declared and described in README, but runtime integration is not yet demonstrated. Do not remove or bypass the dependency merely to make the consumer audit green. Reconcile intended usage, private distribution delivery, source pinning, and the source repository's failing gates.
+
+Latest known remediation commit sequence includes:
+- `ae601c0`: remote documentation-only read boundary.
+- `3a00683`: remote read and request-limit regression tests.
+- `2903473`: CI public-dependency filtering and docs link fixes.
+- `004a2f3`: standard-library dependency-name filtering (the preceding attempt failed because `packaging` was not installed in the runner).
+- `4acb5c1`: remove the unavailable, unreferenced `localai-python-client` dependency.
+
+No merge, release, or deployment has occurred. Continue to require exact-head CI, security and supply-chain passes, independent review, and explicit human release approval.
