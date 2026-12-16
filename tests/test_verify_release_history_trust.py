@@ -21,6 +21,8 @@ from scripts.sign_release_attestation import public_key_id
 from scripts.sign_release_attestation import sign
 from scripts.verify_release_history_trust import (
     REGISTRY_TYPE,
+    _copy_at,
+    _read_at,
     verify_release_history,
 )
 
@@ -108,6 +110,27 @@ class CompleteHistoryTrustTests(unittest.TestCase):
                 self.history, self.bundle, self.trust / "registry.json",
                 expected_history_id=self.history_id, now=self.now,
             )
+
+    def test_portable_path_handle_reads_and_snapshots_regular_files(self):
+        data, errors = _read_at(self.bundle, "manifest.json", "manifest")
+        self.assertEqual(errors, [])
+        self.assertEqual(data, self.manifest.read_bytes())
+        snapshot = self.root / "portable-copy.json"
+        copy_errors = _copy_at(self.bundle, "manifest.json", snapshot, "manifest")
+        self.assertEqual(copy_errors, [])
+        self.assertEqual(snapshot.read_bytes(), self.manifest.read_bytes())
+
+    def test_portable_path_handle_rejects_symlinked_files(self):
+        target = self.root / "external-file.json"
+        target.write_text('{"external":true}', encoding="utf-8")
+        link = self.bundle / "external-link.json"
+        try:
+            link.symlink_to(target)
+        except (OSError, NotImplementedError):
+            self.skipTest("symlink creation is unavailable on this platform")
+        data, errors = _read_at(self.bundle, link.name, "symlink")
+        self.assertIsNone(data)
+        self.assertTrue(any("cannot be read safely" in item for item in errors), errors)
 
     def test_complete_history_verifies_all_trusted_attestations(self):
         errors, summary = self._verify()
