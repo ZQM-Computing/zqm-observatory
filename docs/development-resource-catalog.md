@@ -1004,7 +1004,6 @@ Official reference: [SWFWMD Environmental Resource Permit and ePermitting transi
 
 The matrix now includes Broward ENVIROS as a distinct source. Current counts after this addition: 28 Florida matrix rows, 42 source-catalog entries, 54 rights-register records and 24 authority records. All matrix source operations remain blocked pending operation-specific review. These are discovery-inventory counts, not evidence of complete geographic, temporal or regulatory coverage.
 
-
 ## 21. Pinellas County local environmental and permitting source discovery — 2026-12-15
 
 ### Authority and program context
@@ -1035,6 +1034,7 @@ The GIS portal is not a permit case register and does not establish coverage of 
 - Do not treat portal-level near-real-time language as dataset-level freshness.
 
 Official references:
+
 - [Pinellas Environmental Management](https://pinellas.gov/department/environmental-management/)
 - [Pinellas Regulatory Programs / NPDES and TMDL](https://pinellas.gov/regulatory-programs/)
 - [Pinellas Stormwater & Vegetation](https://pinellas.gov/department/stormwater-vegetation/)
@@ -1046,7 +1046,6 @@ Official references:
 
 The Florida evidence matrix now has 31 source rows, the source catalog 45 entries, the rights register 57 records and the authority registry 25 authorities. Both Pinellas sources remain `BLOCKED_PENDING_REVIEW`. Counts describe documented source discovery, not completeness or operational authorization.
 
-
 ## 22. DEP district-office boundaries: effective-dated administrative geography
 
 DEP's current district page states that district-office boundaries changed effective **November 1, 2026**. Its current county assignment table places **Pinellas County in the Southwest District** and **Volusia County in the Central District**. The six district offices perform permit review, facility inspections, environmental-damage response, compliance assistance and enforcement.
@@ -1056,9 +1055,9 @@ This source is now registered separately as an administrative jurisdiction refer
 No downloadable district geometry, API, historical boundary series or machine-readable stable district IDs were established in this review. Do not digitize the embedded map as authoritative legal geometry without source and rights review.
 
 Official references:
+
 - [DEP District Offices and current county assignments](https://floridadep.gov/comm/comm/content/districts)
 - [DEP ERP coordination and operating agreements](https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/environmental-resource-permitting)
-
 
 ## 23. SWFWMD Appian cutover, DEP shared portal coverage, and Pinellas water-quality sources — 2026-12-16
 
@@ -1069,6 +1068,7 @@ SWFWMD's official ePermitting page states that ERP applications, permit modifica
 This does **not** establish that legacy WMIS remains the complete historical ERP record, that Appian exposes an unauthenticated API, or that the export control authorizes automated or downstream reuse. Observatory now tracks Appian ERP and legacy WMIS as separate sources. The legacy source record explicitly distinguishes post-cutover ERP uncertainty from WUP/WCP continuing in WMIS.
 
 Operational implications:
+
 - Preserve the July 7, 2026 ERP cutover as an effective-dated source-system event.
 - Keep ERP, WUP and WCP as distinct regulatory program types.
 - Do not assume GIS permit layers reflect Appian case status or all newly submitted applications.
@@ -1076,6 +1076,7 @@ Operational implications:
 - Do not automate portal login or use an export function until access and reuse rights are reviewed.
 
 Official references:
+
 - [SWFWMD ePermitting transition](https://www.swfwmd.state.fl.us/business/epermitting)
 - [SWFWMD ERP program](https://www.swfwmd.state.fl.us/business/epermitting/environmental-resource-permit)
 - [Legacy WMIS ERP search](https://www18.swfwmd.state.fl.us/Erp/Erp/Search/ErpSearch.aspx)
@@ -1087,6 +1088,7 @@ DEP documents the shared Water Permitting Portal as a search interface for WMD E
 This means the shared portal is a useful discovery index, not a statewide complete case register. Pre-2007 records, exempt projects, DEP-issued records, delegated local programs, and archival documents require distinct source paths and coverage statements. A negative result must never be rendered as proof that no permit or exempt activity exists.
 
 Official references:
+
 - [DEP finding an ERP permit](https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/finding-erp-permit-dep-internet)
 - [Shared Water Permitting Portal](https://flwaterpermits.com/)
 - [DEP ERP operating agreements](https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/environmental-resource-permitting)
@@ -1100,11 +1102,12 @@ The County links a Water Quality dashboard and a Water Atlas. The linked legacy 
 The County Shiny dashboard was linked from the official monitoring page, but its runtime/data schema was not accessible to this review. Do not claim that the dashboard's full record history extends to 1991 merely because the monitoring program began then. Likewise, do not assume all historical Pinellas Water Atlas data migrated to the regional successor.
 
 Official references:
+
 - [Pinellas County water-quality monitoring programs](https://pinellas.gov/programs/water-quality-monitoring-program)
 - [Pinellas County watershed information](https://pinellas.gov/watershed-information/)
 - [Pinellas Water Atlas closure notice](https://pinellas.wateratlas.usf.edu/atlas-closed/)
 - [Tampa Bay Water Atlas](https://tampabay.wateratlas.usf.edu/)
 
-### Inventory update
+### Inventory update — Pinellas sources
 
 The Florida evidence matrix now has 36 rows, the source catalog 50 entries, the rights register 62 records and the authority registry 26 authorities. Five new source records were added: SWFWMD Appian ERP, SWFWMD legacy WMIS, DEP's shared Water Permitting Portal, Pinellas County's water-quality dashboard, and the Tampa Bay Water Atlas. All five are discovery-only and BLOCKED_PENDING_REVIEW. The USF Water Institute is registered separately as the operator/presenter of the multi-provider Water Atlas; contributing organizations remain dataset-level provenance.
