@@ -37,16 +37,16 @@
       "rights_register_source_id": "fdep-open-data-erp-issued-permits-layer",
       "discovery_status": "official_source_documented",
       "interface_status": "documented_service",
-      "technical_validation": "not_runtime_tested",
+      "technical_validation": "metadata_reviewed",
       "record_classes": [
-        "SPGP (2012-present)",
-        "ERP issued permits (2007-present)",
-        "historic ERP",
-        "ERP PA applications",
-        "ERP compliance/enforcement",
-        "conservation easements",
-        "inspection status",
-        "delegation areas"
+        "Layer 0: SPGP-eligible DEP/USACE programmatic general permit projects (2012-present)",
+        "Layer 1: issued DEP ERP permits (2007-present), excluding DE, EE, ME, and FD-07",
+        "Layer 2: historic ERP (multipoint geometry; confirm layer-specific schema)",
+        "Layer 3: PA records for ERP and Beaches and Coastal Systems programs",
+        "Layer 4: ERP compliance/enforcement facilities",
+        "Layer 5: ERP conservation-easement points",
+        "Layer 6: ERP site-inspection status points",
+        "Layer 7: ERP delegation-area polygons"
       ],
       "lifecycle_states": [
         "preserve_source_native_state"
@@ -57,29 +57,37 @@
       "native_identifiers": [
         "Native identifiers must be inventoried before integration."
       ],
-      "native_crs": "Preserve native CRS; verify per layer or dataset before transformation.",
+      "native_crs": "MapServer service spatial reference WKID 102967 (latestWkid 6439); inspected child-layer sourceSpatialReference is WKID 3086 for layers 0, 1, and 3. Preserve service/output and layer source CRS separately; verify every child layer before transformation.",
       "interface_constraints": [
-        "Metadata discovery is not runtime validation.",
-        "No unlinked identifier enumeration."
+        "Metadata-only review of MapServer root and child layers 0, 1, and 3; no feature query or record retrieval performed.",
+        "Service and inspected child layers advertise maxRecordCount 1000 and advanced pagination support; actual object-ID paging and count reconciliation remain untested.",
+        "Root service lists eight child layers (IDs 0-7); child layer schemas and geometry differ.",
+        "Layer 0 SPGP is a subset for eligible projects; denied or ineligible SPGP work requires a separate USACE application. Keep DEP and Corps SPGP status fields separate.",
+        "Layer 1 current ERP service excludes DE, EE, ME, and FD-07; do not treat it as a complete PA or universal Florida permit register.",
+        "Layer 3 is limited to PA records for ERP and Beaches and Coastal Systems programs.",
+        "Supported query formats include JSON, GeoJSON, and PBF; no feature queries are authorized by this review."
       ],
       "known_exclusions": [
         "Issued ERP layer excludes DE, EE, ME, and FD-07.",
         "SPGP includes eligible activities only; denied/ineligible activities require separate USACE application.",
-        "Point geometry is not a legal project boundary."
+        "Historic layer uses multipoint geometry; do not interpret point or multipoint geometry as a legal project boundary.",
+        "Compliance, inspection, conservation-easement, and delegation layers are distinct record classes, not interchangeable permit lifecycle states."
       ],
       "privacy_flags": [
-        "Applicant/company fields occur in some layers; protected-person and minimization review required."
+        "Inspected child-layer schemas expose applicant/permittee names, site addresses, coordinate components, company fields, and document/report link fields in some layers.",
+        "Protected-person screening, data minimization, attachment rights, and public-display review are required before any use; metadata visibility does not authorize publication."
       ],
       "lineage_requirements": [
-        "Preserve source URL, authority, native IDs, source timestamps, retrieval method, query parameters, native CRS, and capture time."
+        "Preserve service URL, child layer ID, authority, native identifiers, source timestamps, retrieval method, query parameters, sourceSpatialReference, service/output spatial reference, provider, and capture time."
       ],
       "rights_status": "blocked_pending_review",
       "rights_operations": "Linked source-rights record remains blocked pending operation-specific review.",
-      "qa_status": "Official service metadata documented; runtime paging, count reconciliation, schema and refresh not tested.",
+      "qa_status": "DEP MapServer root metadata and child layers 0, 1, and 3 reviewed. Eight child layers, geometry types, service/output CRS, inspected source CRS, exclusions, maxRecordCount, and pagination capability documented. No features retrieved; actual paging, counts, refresh, and full child schemas remain untested.",
       "next_validation": [
-        "Inventory each layer's fields, IDs, geometry, definition queries and edit metadata.",
-        "Test object-ID paging and count reconciliation using read-only fixtures.",
-        "Reconcile layer dates, permit classes and lifecycle semantics."
+        "Inspect remaining child-layer metadata and field dictionaries, especially compliance, inspection, conservation-easement, historic, and delegation layers.",
+        "Verify OBJECTID/native identifier semantics per layer without enumerating unlinked records.",
+        "Use an approved read-only test fixture or a specifically authorized sample to test pagination and count reconciliation; do not retrieve feature records under the current rights block.",
+        "Reconcile layer-specific source/output CRS and coordinate transformations before any future spatial integration."
       ]
     },
     {
