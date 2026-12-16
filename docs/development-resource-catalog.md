@@ -1263,3 +1263,28 @@ USGS continuous observations may be delayed depending on station telemetry. Dail
 - USGS API keys are not created by this inventory. The proposed one-request-per-second, concurrency-one limit is an Observatory internal conservative control, not a published quota.
 
 PR #118 registers five additional USGS source families with separate blocked rights records. No API call, WQP query, sample/statistics download, RTFI location inventory, camera listing or image retrieval was performed.
+
+## 33. Florida DEP Geospatial Open Data and MapDirect — 2026-12-16
+
+Official DEP GIS entry point: [FDEP GIS](https://floridadep.gov/otis/enterprise-application-services/gis). It identifies two separate surfaces: [DEP Geospatial Open Data Portal](https://geodata.dep.state.fl.us/) for searching/analyzing/downloading publicly available DEP GIS data, and [MapDirect](https://ca.dep.state.fl.us/mapdirect/) for viewing and sharing maps with DEP and dozens of agency layers.
+
+MapDirect is a discovery/aggregation surface, not the canonical source for every layer. The 2022 MapDirect guide explains that each layer's Sources panel exposes the underlying ArcGIS Server REST endpoint and ArcGIS Online Layer Item; layer labels may differ from the original source names. Resolve those original endpoints and providers before integration.
+
+### MapDirect REST service inventory
+
+The official ArcGIS REST folder lists four MapServer services:
+
+- [Boundaries](https://ca.dep.state.fl.us/arcgis/rest/services/Map_Direct/Boundaries/MapServer): administrative boundaries, water management districts, TIGER 2020 counties, TIGER 2010 places, ZIP areas, PLSS 2006, and a Cadastral 2023 Property Appraiser Parcels public-view layer. Service MaxRecordCount is 1,000; native service WKID 102967/latestWkid 6439. Parcel/administrative layers have distinct vintages and are not legal survey boundaries.
+- [Environment](https://ca.dep.state.fl.us/arcgis/rest/services/Map_Direct/Environment/MapServer): DEP cleanup sites, storage tank contamination monitoring, existing ERP permits (including Rip Rap and NGP layers), state land/facilities, NHD, conservation lands and project locations. Service MaxRecordCount is 1,000; native service WKID 102967/latestWkid 6439. Some child-layer metadata exposes addresses, site names and status fields.
+- [ESSA Support](https://ca.dep.state.fl.us/arcgis/rest/services/Map_Direct/ESSA_Support/MapServer): species critical habitat/ranges, exclusion zones, seagrass, manatee protection zones, federal channels and shipping lanes. Service MaxRecordCount is 2,000; native service WKID 102967/latestWkid 6439. Precise ecological and sensitive-location exposure requires review.
+- [Program Support](https://ca.dep.state.fl.us/arcgis/rest/services/Map_Direct/Program_Support/MapServer): SSURGO, National Wetlands Inventory, CERP boundaries, ecoregions, port facilities, ERP conservation easements, retained waters, NOAA MHHW/shoreline and other program layers. Service MaxRecordCount is 4,000; native service WKID 102967/latestWkid 6439. The service lists legacy FEMA DFIRM/Q3 layers removed in 2018, NEEPP watersheds removed in 2019 and EPA permitted-dam layers removed in 2019; removed layers are not active data.
+
+All four MapServers support JSON/GeoJSON/PBF, but root service limits do not establish child-layer query/pagination behavior. Inspect each child layer separately after approval. Preserve service/output CRS and child-layer sourceSpatialReference independently.
+
+### Data limitations and rights
+
+FDEP's [GIS Data Disclaimer](https://ca.dep.state.fl.us/AGO/AGOImages/OpenDataSite/FDEP%20Data%20Disclaimer.pdf) says DEP makes efforts to provide accurate/complete data but provides no warranty of accuracy or fitness for purpose and places responsibility/consequences of use on the user. This is a disclaimer, not a license or permission grant.
+
+MapDirect service copyright text naming FDEP does not establish ownership or redistribution rights for each upstream agency layer. Preserve upstream source URL, ArcGIS item ID, provider, layer alias, native CRS, source vintage, attribution and terms. Do not assume the Open Data Portal's public availability creates one blanket license.
+
+PR #118 registers the four MapDirect MapServers as separate source, rights and evidence-matrix entries. All remain BLOCKED_PENDING_REVIEW. No MapServer feature query, Open Data item download, or MapDirect record retrieval was performed.
