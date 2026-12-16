@@ -1214,7 +1214,7 @@
       "data_classes": "county environmental service, water/navigation, dock/dredge/fill, habitat, development review and related permit/application search categories",
       "access_model": "public_web_portal",
       "discovery_status": "official_source_page_found",
-      "endpoint_status": "portal_landing_page",
+      "endpoint_status": "landing_page_only",
       "rights_register_source_id": "pinellas-county-access-portal",
       "collection_authorized": false,
       "notes": [
@@ -1242,7 +1242,7 @@
       "data_classes": "county-managed public GIS layers including environment, hydrology, infrastructure, planning, imagery and emergency management",
       "access_model": "public_web_portal",
       "discovery_status": "official_source_page_found",
-      "endpoint_status": "portal_landing_page",
+      "endpoint_status": "landing_page_only",
       "rights_register_source_id": "pinellas-county-enterprise-gis-open-data",
       "collection_authorized": false,
       "notes": [
@@ -1270,7 +1270,7 @@
       "data_classes": "effective_dated_DEP_district_office_service_areas_and_county_assignments",
       "access_model": "public_official_web_page_and_map",
       "discovery_status": "official_source_page_found",
-      "endpoint_status": "landing_page_with_embedded_map",
+      "endpoint_status": "landing_page_only",
       "rights_register_source_id": "fdep-district-office-jurisdictions",
       "collection_authorized": false,
       "notes": [
