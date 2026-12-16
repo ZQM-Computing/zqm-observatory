@@ -25,6 +25,7 @@ The ecosystem combines three distinct responsibilities. They may share standards
 5. **Public utility and user agency.** Make useful methods and appropriately licensed knowledge accessible. Avoid manufacturing dependency, overstating certainty, or disguising commercial interests.
 6. **Measured reality.** Validate against real acceptance criteria. A prototype, green CI run, synthetic fixture, public URL, or successful build is not by itself proof of deployment, accuracy, permission, safety, or customer fulfillment.
 7. **Accountability.** Assign owners to consequential decisions. Record approvals, source rights, release evidence, material changes, incidents, and corrections.
+8. **Auditable research synthesis.** Open-ended answers must be built from inspectable evidence, not unsupported model fluency. Preserve the research question and scope, source identity and dates, claim-level citations, counterevidence, uncertainty, and human review. Treat model output as analysis—not a source record, agency finding, or publication authorization.
 
 ## Evidence and data rules
 
