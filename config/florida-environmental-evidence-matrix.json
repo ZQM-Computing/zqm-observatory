@@ -81,6 +81,485 @@
         "Test object-ID paging and count reconciliation using read-only fixtures.",
         "Reconcile layer dates, permit classes and lifecycle semantics."
       ]
+    },
+    {
+      "id": "fdep-fwpp-feature-layer",
+      "authority_id": "fdep",
+      "system": "Florida Water Permitting Portal DEP ERP feature layer",
+      "source_url": "https://ca.dep.state.fl.us/arcgis/rest/services/External_Services/FDEP_ERP/MapServer",
+      "source_family": "regulatory_geospatial",
+      "source_catalog_id": "fdep-erp-permit-search",
+      "rights_register_source_id": "fdep-erp-permit-search",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_service",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "Pending DEP ERP",
+        "Currently permitted DEP ERP"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "Florida statewide DEP ERP records exposed through FWPP.",
+      "date_coverage": "Source/layer/station/parameter-specific; no uniform complete period established.",
+      "update_cadence": "Not established uniformly; measure per source, layer, station, or parameter.",
+      "native_identifiers": [
+        "Native identifiers must be inventoried before integration."
+      ],
+      "native_crs": "Preserve native CRS; verify per layer or dataset before transformation.",
+      "interface_constraints": [
+        "Metadata discovery is not runtime validation.",
+        "No unlinked identifier enumeration."
+      ],
+      "known_exclusions": [
+        "Excludes DE, EE, ME, and FD-07.",
+        "Not a complete DEP PA export or universal Florida permit register."
+      ],
+      "privacy_flags": [
+        "Project, permittee, issue date and document link may be displayed; protected-person review required."
+      ],
+      "lineage_requirements": [
+        "Preserve source URL, authority, native IDs, source timestamps, retrieval method, query parameters, native CRS, provider, and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Linked source-rights record remains blocked pending operation-specific review.",
+      "qa_status": "Official metadata discovered; layer fields and paging not runtime tested.",
+      "next_validation": [
+        "Inspect child layer fields and query capabilities.",
+        "Compare documented examples; do not enumerate unlinked IDs.",
+        "Confirm status transitions and refresh lag."
+      ]
+    },
+    {
+      "id": "fdep-mapdirect-pa",
+      "authority_id": "fdep",
+      "system": "DEP Map Direct / PA discovery",
+      "source_url": "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/finding-erp-permit-dep-internet",
+      "source_family": "regulatory_search",
+      "source_catalog_id": "fdep-erp-permit-search",
+      "rights_register_source_id": "fdep-mapdirect-pa-statewide-layer",
+      "discovery_status": "official_source_documented",
+      "interface_status": "public_portal",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "DEP PA applications",
+        "verified exemptions/self-certifications where exposed",
+        "ERP permit records"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "Statewide DEP programs; program and office boundaries apply.",
+      "date_coverage": "Source/layer/station/parameter-specific; no uniform complete period established.",
+      "update_cadence": "Not established uniformly; measure per source, layer, station, or parameter.",
+      "native_identifiers": [
+        "Native identifiers must be inventoried before integration."
+      ],
+      "native_crs": "Preserve native CRS; verify per layer or dataset before transformation.",
+      "interface_constraints": [
+        "Metadata discovery is not runtime validation.",
+        "No unlinked identifier enumeration."
+      ],
+      "known_exclusions": [
+        "FWPP's 2007 start and exempt-project omission do not establish Map Direct completeness.",
+        "Negative portal result is not proof of no permit or exempt activity."
+      ],
+      "privacy_flags": [
+        "Applicant, permittee and property data require protected-person review."
+      ],
+      "lineage_requirements": [
+        "Preserve source URL, authority, native IDs, source timestamps, retrieval method, query parameters, native CRS, provider, and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Linked source-rights record remains blocked pending operation-specific review.",
+      "qa_status": "Official discovery workflow documented; coverage and fields not measured.",
+      "next_validation": [
+        "Document search semantics and result classes.",
+        "Compare FWPP, Map Direct, PA and EDMS with known examples.",
+        "Record public-record request path and known gaps."
+      ]
+    },
+    {
+      "id": "sjrwmd-erp",
+      "authority_id": "sjrwmd",
+      "system": "SJRWMD EPermit ERP feature service",
+      "source_url": "https://www.sjrwmd.com/",
+      "source_family": "regulatory_geospatial",
+      "source_catalog_id": "sjrwmd-erp-mapserver",
+      "rights_register_source_id": "sjrwmd-erp-feature-layer",
+      "discovery_status": "candidate",
+      "interface_status": "not_runtime_tested",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "ERP permit feature records; exact classes await service metadata validation."
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "SJRWMD jurisdiction; ERP responsibilities follow current DEP/WMD operating agreements.",
+      "date_coverage": "Source/layer/station/parameter-specific; no uniform complete period established.",
+      "update_cadence": "Not established uniformly; measure per source, layer, station, or parameter.",
+      "native_identifiers": [
+        "Native identifiers must be inventoried before integration."
+      ],
+      "native_crs": "Preserve native CRS; verify per layer or dataset before transformation.",
+      "interface_constraints": [
+        "Metadata discovery is not runtime validation.",
+        "No unlinked identifier enumeration."
+      ],
+      "known_exclusions": [
+        "Not statewide; delegated program boundaries apply."
+      ],
+      "privacy_flags": [
+        "Applicant/property attributes require review."
+      ],
+      "lineage_requirements": [
+        "Preserve source URL, authority, native IDs, source timestamps, retrieval method, query parameters, native CRS, provider, and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Linked source-rights record remains blocked pending operation-specific review.",
+      "qa_status": "Candidate only; prior evidence described metadata-only.",
+      "next_validation": [
+        "Verify endpoint and layer IDs.",
+        "Inspect fields, paging, CRS, date coverage and sample parity."
+      ]
+    },
+    {
+      "id": "nwfwmd-erp",
+      "authority_id": "nwfwmd",
+      "system": "NWFWMD EPermit ERP feature service",
+      "source_url": "https://www.nwfwater.com/",
+      "source_family": "regulatory_geospatial",
+      "source_catalog_id": "nwfwmd-erp-mapserver",
+      "rights_register_source_id": "nwfwmd-erp-mapserver",
+      "discovery_status": "candidate",
+      "interface_status": "not_runtime_tested",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "ERP permit feature records; exact classes await service metadata validation."
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "NWFWMD jurisdiction; program-specific delegation applies.",
+      "date_coverage": "Source/layer/station/parameter-specific; no uniform complete period established.",
+      "update_cadence": "Not established uniformly; measure per source, layer, station, or parameter.",
+      "native_identifiers": [
+        "Native identifiers must be inventoried before integration."
+      ],
+      "native_crs": "Preserve native CRS; verify per layer or dataset before transformation.",
+      "interface_constraints": [
+        "Metadata discovery is not runtime validation.",
+        "No unlinked identifier enumeration."
+      ],
+      "known_exclusions": [
+        "Not statewide."
+      ],
+      "privacy_flags": [
+        "Applicant/property attributes require review."
+      ],
+      "lineage_requirements": [
+        "Preserve source URL, authority, native IDs, source timestamps, retrieval method, query parameters, native CRS, provider, and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Linked source-rights record remains blocked pending operation-specific review.",
+      "qa_status": "Candidate only; no runtime validation.",
+      "next_validation": [
+        "Verify endpoint, layer IDs, fields, paging, CRS, date coverage and sample parity."
+      ]
+    },
+    {
+      "id": "srwmd-erp",
+      "authority_id": "srwmd",
+      "system": "SRWMD EPermit ERP feature service",
+      "source_url": "https://www.mysuwanneeriver.com/",
+      "source_family": "regulatory_geospatial",
+      "source_catalog_id": "srwmd-erp-mapserver",
+      "rights_register_source_id": "srwmd-erp-mapserver",
+      "discovery_status": "candidate",
+      "interface_status": "not_runtime_tested",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "ERP permit feature records; exact classes await service metadata validation."
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "SRWMD jurisdiction; program-specific delegation applies.",
+      "date_coverage": "Source/layer/station/parameter-specific; no uniform complete period established.",
+      "update_cadence": "Not established uniformly; measure per source, layer, station, or parameter.",
+      "native_identifiers": [
+        "Native identifiers must be inventoried before integration."
+      ],
+      "native_crs": "Preserve native CRS; verify per layer or dataset before transformation.",
+      "interface_constraints": [
+        "Metadata discovery is not runtime validation.",
+        "No unlinked identifier enumeration."
+      ],
+      "known_exclusions": [
+        "Not statewide."
+      ],
+      "privacy_flags": [
+        "Applicant/property attributes require review."
+      ],
+      "lineage_requirements": [
+        "Preserve source URL, authority, native IDs, source timestamps, retrieval method, query parameters, native CRS, provider, and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Linked source-rights record remains blocked pending operation-specific review.",
+      "qa_status": "Candidate only; no runtime validation.",
+      "next_validation": [
+        "Verify endpoint, layer IDs, fields, paging, CRS, date coverage and sample parity."
+      ]
+    },
+    {
+      "id": "swfwmd-regulatory",
+      "authority_id": "swfwmd",
+      "system": "SWFWMD regulatory permit GIS services",
+      "source_url": "https://www.swfwmd.state.fl.us/permits",
+      "source_family": "regulatory_geospatial",
+      "source_catalog_id": "swfwmd-regulation-mapserver",
+      "rights_register_source_id": "swfwmd-regulation-mapserver",
+      "discovery_status": "candidate",
+      "interface_status": "not_runtime_tested",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "Regulatory permit layers; exact classes await endpoint validation."
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "SWFWMD jurisdiction; ERP, WUP and WCP are distinct programs.",
+      "date_coverage": "Source/layer/station/parameter-specific; no uniform complete period established.",
+      "update_cadence": "Not established uniformly; measure per source, layer, station, or parameter.",
+      "native_identifiers": [
+        "Native identifiers must be inventoried before integration."
+      ],
+      "native_crs": "Preserve native CRS; verify per layer or dataset before transformation.",
+      "interface_constraints": [
+        "Metadata discovery is not runtime validation.",
+        "No unlinked identifier enumeration."
+      ],
+      "known_exclusions": [
+        "Not statewide; program boundaries and ePermitting transitions matter.",
+        "Do not conflate regulatory GIS with hydrologic EDP."
+      ],
+      "privacy_flags": [
+        "Applicant/property attributes require review."
+      ],
+      "lineage_requirements": [
+        "Preserve source URL, authority, native IDs, source timestamps, retrieval method, query parameters, native CRS, provider, and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Linked source-rights record remains blocked pending operation-specific review.",
+      "qa_status": "Candidate endpoint only; not runtime tested.",
+      "next_validation": [
+        "Verify endpoint; document ERP/WUP/WCP separately; validate fields, paging, CRS and sample coverage."
+      ]
+    },
+    {
+      "id": "fdep-wms-monitoring",
+      "authority_id": "fdep",
+      "system": "DEP Watershed Monitoring Section GIS MapServer",
+      "source_url": "https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/WMS/MapServer",
+      "source_family": "environmental_monitoring_geospatial",
+      "source_catalog_id": null,
+      "rights_register_source_id": null,
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_service",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "Status Network Locations",
+        "private well locations",
+        "flowing waters",
+        "lakes",
+        "temporal variability stations",
+        "VISA project wells"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "Florida; layer-specific coverage.",
+      "date_coverage": "Source/layer/station/parameter-specific; no uniform complete period established.",
+      "update_cadence": "Not established uniformly; measure per source, layer, station, or parameter.",
+      "native_identifiers": [
+        "Native identifiers must be inventoried before integration."
+      ],
+      "native_crs": "Preserve native CRS; verify per layer or dataset before transformation.",
+      "interface_constraints": [
+        "Metadata discovery is not runtime validation.",
+        "No unlinked identifier enumeration."
+      ],
+      "known_exclusions": [
+        "Private household well points excluded from default parcel-level enrichment pending privacy review."
+      ],
+      "privacy_flags": [
+        "Private well location and parcel linkage create privacy/mosaic risks."
+      ],
+      "lineage_requirements": [
+        "Preserve source URL, authority, native IDs, source timestamps, retrieval method, query parameters, native CRS, provider, and capture time."
+      ],
+      "rights_status": "not_registered_blocked",
+      "rights_operations": "No matching source-rights record yet; all operations blocked until registered and reviewed.",
+      "qa_status": "Service discovered; layer metadata, rights and privacy assessment incomplete.",
+      "next_validation": [
+        "Inventory layer metadata only.",
+        "Separate agency monitoring stations from private wells.",
+        "Create rights entry and privacy review before collection."
+      ]
+    },
+    {
+      "id": "sjrwmd-hydrology",
+      "authority_id": "sjrwmd",
+      "system": "SJRWMD hydrologic conditions and data search",
+      "source_url": "https://www.sjrwmd.com/data/hydrologic/",
+      "source_family": "hydrologic_observations",
+      "source_catalog_id": null,
+      "rights_register_source_id": null,
+      "discovery_status": "official_source_documented",
+      "interface_status": "public_portal",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "Surface-water levels",
+        "groundwater levels",
+        "precipitation",
+        "partner station observations"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "SJRWMD region and partner networks; station distribution is not watershed completeness.",
+      "date_coverage": "Source/layer/station/parameter-specific; no uniform complete period established.",
+      "update_cadence": "Not established uniformly; measure per source, layer, station, or parameter.",
+      "native_identifiers": [
+        "Native identifiers must be inventoried before integration."
+      ],
+      "native_crs": "Preserve native CRS; verify per layer or dataset before transformation.",
+      "interface_constraints": [
+        "Metadata discovery is not runtime validation.",
+        "No unlinked identifier enumeration."
+      ],
+      "known_exclusions": [
+        "Partner measurements are not district-collected; no observation is not no activity."
+      ],
+      "privacy_flags": [
+        "Review sensitive ecological locations and station precision."
+      ],
+      "lineage_requirements": [
+        "Preserve source URL, authority, native IDs, source timestamps, retrieval method, query parameters, native CRS, provider, and capture time."
+      ],
+      "rights_status": "not_registered_blocked",
+      "rights_operations": "No matching source-rights record yet; all operations blocked until registered and reviewed.",
+      "qa_status": "Official portal documentation reviewed; API semantics and QA flags not runtime validated.",
+      "next_validation": [
+        "Document station metadata and query interface.",
+        "Verify units, parameter dictionaries, time zones, provisional/approved flags and revisions.",
+        "Measure station freshness by provider."
+      ]
+    },
+    {
+      "id": "swfwmd-edp",
+      "authority_id": "swfwmd",
+      "system": "SWFWMD Environmental Data Portal",
+      "source_url": "https://www.swfwmd.state.fl.us/resources/data-maps/environmental-data-portal",
+      "source_family": "hydrologic_observations",
+      "source_catalog_id": null,
+      "rights_register_source_id": null,
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_service",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "Groundwater/surface-water levels",
+        "flows",
+        "discrete water-quality samples",
+        "rainfall",
+        "wind",
+        "temperature",
+        "station metadata",
+        "well construction metadata"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "SWFWMD jurisdiction; station and partner coverage varies.",
+      "date_coverage": "Source/layer/station/parameter-specific; no uniform complete period established.",
+      "update_cadence": "Not established uniformly; measure per source, layer, station, or parameter.",
+      "native_identifiers": [
+        "Native identifiers must be inventoried before integration."
+      ],
+      "native_crs": "Preserve native CRS; verify per layer or dataset before transformation.",
+      "interface_constraints": [
+        "Metadata discovery is not runtime validation.",
+        "No unlinked identifier enumeration."
+      ],
+      "known_exclusions": [
+        "EDP is distinct from permit GIS and does not establish authorization or compliance."
+      ],
+      "privacy_flags": [
+        "Well construction and location need review before parcel joins."
+      ],
+      "lineage_requirements": [
+        "Preserve source URL, authority, native IDs, source timestamps, retrieval method, query parameters, native CRS, provider, and capture time."
+      ],
+      "rights_status": "not_registered_blocked",
+      "rights_operations": "No matching source-rights record yet; all operations blocked until registered and reviewed.",
+      "qa_status": "Official portal documented; generated URLs and response schema not runtime validated.",
+      "next_validation": [
+        "Capture documented URL examples and response schemas.",
+        "Verify units, qualifiers, time zones, sample methods and provisional flags.",
+        "Validate metadata and time-series queries only after rights review."
+      ]
+    },
+    {
+      "id": "sfwmd-dbHydro",
+      "authority_id": "sfwmd",
+      "system": "SFWMD DBHYDRO / DBHYDRO Insights",
+      "source_url": "https://www.sfwmd.gov/science-data/dbhydro",
+      "source_family": "hydrologic_observations",
+      "source_catalog_id": null,
+      "rights_register_source_id": null,
+      "discovery_status": "official_source_documented",
+      "interface_status": "public_portal",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "Surface-water levels",
+        "groundwater levels",
+        "meteorological data",
+        "hydrogeological data",
+        "water quality",
+        "water-control structure status"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "SFWMD 16-county region.",
+      "date_coverage": "Source/layer/station/parameter-specific; no uniform complete period established.",
+      "update_cadence": "Not established uniformly; measure per source, layer, station, or parameter.",
+      "native_identifiers": [
+        "Native identifiers must be inventoried before integration."
+      ],
+      "native_crs": "Preserve native CRS; verify per layer or dataset before transformation.",
+      "interface_constraints": [
+        "Metadata discovery is not runtime validation.",
+        "No unlinked identifier enumeration."
+      ],
+      "known_exclusions": [
+        "Not a permit registry; control-structure state and water observations are distinct."
+      ],
+      "privacy_flags": [
+        "Review well/facility location precision and personal data."
+      ],
+      "lineage_requirements": [
+        "Preserve source URL, authority, native IDs, source timestamps, retrieval method, query parameters, native CRS, provider, and capture time."
+      ],
+      "rights_status": "not_registered_blocked",
+      "rights_operations": "No matching source-rights record yet; all operations blocked until registered and reviewed.",
+      "qa_status": "Official portal reviewed; API/export semantics not runtime validated.",
+      "next_validation": [
+        "Identify documented API/export and terms.",
+        "Verify DBKEY, parameter dictionaries, units and provisional flags.",
+        "Establish station history and update cadence."
+      ]
     }
   ]
 }
