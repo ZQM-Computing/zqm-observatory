@@ -5020,6 +5020,510 @@
         "Do not redistribute the snapshot or its components as open data.",
         "Do not use the snapshot for product claims, marketing, or operational decisions without a separate rights review."
       ]
+    },
+    {
+      "id": "fdep-wms-monitoring",
+      "title": "FDEP Watershed Monitoring Section GIS MapServer",
+      "publisher": "Florida Department of Environmental Protection",
+      "service_url": "https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/WMS/MapServer",
+      "intended_product": "Florida environmental and water-management evidence research",
+      "decision": "BLOCKED_PENDING_REVIEW",
+      "layer_id": null,
+      "terms_url": null,
+      "terms_evidence": [],
+      "reviewed_at": "2026-12-15",
+      "reviewer": "ZQM Observatory source discovery inventory",
+      "permitted_uses": {
+        "automated_capture": null,
+        "transformation": null,
+        "spatial_join": null,
+        "public_display": null,
+        "raw_redistribution": null,
+        "derived_redistribution": null
+      },
+      "required_attribution": null,
+      "unresolved_questions": [
+        "Inventory layer IDs and exact fields without requesting feature records.",
+        "Separate public agency monitoring stations from private household well locations; private well points are excluded from default parcel enrichment.",
+        "Review source terms, public-record exemptions, sensitive-location risks, and allowed operations.",
+        "Verify native CRS, layer vintage, update cadence, station IDs, and quality semantics."
+      ],
+      "metadata_review_only": true,
+      "rights_assessment": {
+        "jurisdiction": {
+          "country": "US",
+          "state": "Florida",
+          "locality": null,
+          "level": "state"
+        },
+        "source_system": {
+          "type": "arcgis_rest_mapserver",
+          "authentication": "unknown",
+          "official_endpoint": true
+        },
+        "public_records": {
+          "status": "unknown",
+          "authority": [
+            "Florida public-records law and source-specific program statutes; applicability and exemptions require review"
+          ],
+          "exemptions_reviewed": false
+        },
+        "copyright": {
+          "status": "unknown",
+          "rights_holder": null,
+          "upstream_license": null,
+          "third_party_content_possible": true,
+          "commercial_reuse_assessed": false,
+          "notes": "Public-record status does not itself establish copyright ownership or redistribution permission."
+        },
+        "operations": {
+          "automated_capture": null,
+          "raw_storage": null,
+          "transformation": null,
+          "spatial_join": null,
+          "fact_extraction": null,
+          "public_display": null,
+          "raw_redistribution": null,
+          "derived_redistribution": null,
+          "commercial_use": null
+        },
+        "privacy": {
+          "classification": "unknown",
+          "protected_person_data": "unknown",
+          "sensitive_locations": "unknown",
+          "mosaic_risk_assessed": false,
+          "controls": []
+        },
+        "attachments": {
+          "availability": "unknown",
+          "classes": [
+            "unknown"
+          ],
+          "download_allowed": false,
+          "ephemeral_extraction_allowed": false,
+          "public_mirroring_allowed": false
+        },
+        "access": {
+          "captcha_present": null,
+          "authentication_required": null,
+          "explicit_block_or_objection": null,
+          "bypass_prohibited": true,
+          "unlinked_id_enumeration_prohibited": true,
+          "request_concurrency": 1,
+          "minimum_interval_seconds": 0.5,
+          "honor_retry_after": true,
+          "stop_on_sustained_latency": true,
+          "notes": "Official service discovery only. Private household well locations are not approved for collection, parcel joins, or public display."
+        },
+        "provenance": {
+          "source_record_id_required": true,
+          "source_url_required": true,
+          "retrieved_at_required": true,
+          "content_hash_required": true,
+          "source_vintage_required": true,
+          "transformation_lineage_required": true
+        },
+        "legal_review": {
+          "status": "not_reviewed",
+          "scope": [
+            "access",
+            "public_records",
+            "exemptions",
+            "copyright",
+            "license",
+            "commercial_use",
+            "privacy",
+            "sensitive_locations",
+            "attachments",
+            "retention",
+            "redistribution",
+            "terms"
+          ],
+          "reviewer": null,
+          "reviewed_at": null,
+          "next_review_at": null,
+          "notes": "Official service discovery only. Private household well locations are not approved for collection, parcel joins, or public display."
+        }
+      },
+      "source_vintage": "Portal/service discovery only; station/layer dataset vintage not established"
+    },
+    {
+      "id": "sjrwmd-hydrology",
+      "title": "SJRWMD Hydrologic Conditions and Data Search",
+      "publisher": "St. Johns River Water Management District",
+      "service_url": "https://www.sjrwmd.com/data/hydrologic/",
+      "intended_product": "Florida environmental and water-management evidence research",
+      "decision": "BLOCKED_PENDING_REVIEW",
+      "layer_id": null,
+      "terms_url": null,
+      "terms_evidence": [],
+      "reviewed_at": "2026-12-15",
+      "reviewer": "ZQM Observatory source discovery inventory",
+      "permitted_uses": {
+        "automated_capture": null,
+        "transformation": null,
+        "spatial_join": null,
+        "public_display": null,
+        "raw_redistribution": null,
+        "derived_redistribution": null
+      },
+      "required_attribution": null,
+      "unresolved_questions": [
+        "Document station and parameter query interfaces and published usage terms.",
+        "Preserve measurement provider and station operator; partner observations must not be attributed to SJRWMD as collector.",
+        "Verify units, parameter dictionaries, timestamps, time zones, provisional/approved flags, revisions, and station freshness.",
+        "Review sensitive ecological locations and location precision."
+      ],
+      "metadata_review_only": true,
+      "rights_assessment": {
+        "jurisdiction": {
+          "country": "US",
+          "state": "Florida",
+          "locality": null,
+          "level": "special_district"
+        },
+        "source_system": {
+          "type": "hydrologic_observations_portal",
+          "authentication": "unknown",
+          "official_endpoint": true
+        },
+        "public_records": {
+          "status": "unknown",
+          "authority": [
+            "Florida public-records law and source-specific program statutes; applicability and exemptions require review"
+          ],
+          "exemptions_reviewed": false
+        },
+        "copyright": {
+          "status": "unknown",
+          "rights_holder": null,
+          "upstream_license": null,
+          "third_party_content_possible": true,
+          "commercial_reuse_assessed": false,
+          "notes": "Public-record status does not itself establish copyright ownership or redistribution permission."
+        },
+        "operations": {
+          "automated_capture": null,
+          "raw_storage": null,
+          "transformation": null,
+          "spatial_join": null,
+          "fact_extraction": null,
+          "public_display": null,
+          "raw_redistribution": null,
+          "derived_redistribution": null,
+          "commercial_use": null
+        },
+        "privacy": {
+          "classification": "unknown",
+          "protected_person_data": "unknown",
+          "sensitive_locations": "unknown",
+          "mosaic_risk_assessed": false,
+          "controls": []
+        },
+        "attachments": {
+          "availability": "unknown",
+          "classes": [
+            "unknown"
+          ],
+          "download_allowed": false,
+          "ephemeral_extraction_allowed": false,
+          "public_mirroring_allowed": false
+        },
+        "access": {
+          "captcha_present": null,
+          "authentication_required": null,
+          "explicit_block_or_objection": null,
+          "bypass_prohibited": true,
+          "unlinked_id_enumeration_prohibited": true,
+          "request_concurrency": 1,
+          "minimum_interval_seconds": 0.5,
+          "honor_retry_after": true,
+          "stop_on_sustained_latency": true,
+          "notes": "Official hydrologic portal discovery only. Station counts and hourly update descriptions do not establish watershed completeness or blanket reuse permission."
+        },
+        "provenance": {
+          "source_record_id_required": true,
+          "source_url_required": true,
+          "retrieved_at_required": true,
+          "content_hash_required": true,
+          "source_vintage_required": true,
+          "transformation_lineage_required": true
+        },
+        "legal_review": {
+          "status": "not_reviewed",
+          "scope": [
+            "access",
+            "public_records",
+            "exemptions",
+            "copyright",
+            "license",
+            "commercial_use",
+            "privacy",
+            "sensitive_locations",
+            "attachments",
+            "retention",
+            "redistribution",
+            "terms"
+          ],
+          "reviewer": null,
+          "reviewed_at": null,
+          "next_review_at": null,
+          "notes": "Official hydrologic portal discovery only. Station counts and hourly update descriptions do not establish watershed completeness or blanket reuse permission."
+        }
+      },
+      "source_vintage": "Portal/service discovery only; station/layer dataset vintage not established"
+    },
+    {
+      "id": "swfwmd-edp",
+      "title": "SWFWMD Environmental Data Portal",
+      "publisher": "Southwest Florida Water Management District",
+      "service_url": "https://www.swfwmd.state.fl.us/resources/data-maps/environmental-data-portal",
+      "intended_product": "Florida environmental and water-management evidence research",
+      "decision": "BLOCKED_PENDING_REVIEW",
+      "layer_id": null,
+      "terms_url": null,
+      "terms_evidence": [],
+      "reviewed_at": "2026-12-15",
+      "reviewer": "ZQM Observatory source discovery inventory",
+      "permitted_uses": {
+        "automated_capture": null,
+        "transformation": null,
+        "spatial_join": null,
+        "public_display": null,
+        "raw_redistribution": null,
+        "derived_redistribution": null
+      },
+      "required_attribution": null,
+      "unresolved_questions": [
+        "Review terms and permitted use for metadata, time-series, and discrete water-quality retrieval separately.",
+        "Verify URL generator, request limits, parameter units, sample methods, qualifiers, time zones, and provisional/approved flags.",
+        "Assess well construction and station-location privacy before any parcel-level join.",
+        "Confirm update cadence and historical coverage by station and parameter."
+      ],
+      "metadata_review_only": true,
+      "rights_assessment": {
+        "jurisdiction": {
+          "country": "US",
+          "state": "Florida",
+          "locality": null,
+          "level": "special_district"
+        },
+        "source_system": {
+          "type": "hydrologic_data_portal",
+          "authentication": "unknown",
+          "official_endpoint": true
+        },
+        "public_records": {
+          "status": "unknown",
+          "authority": [
+            "Florida public-records law and source-specific program statutes; applicability and exemptions require review"
+          ],
+          "exemptions_reviewed": false
+        },
+        "copyright": {
+          "status": "unknown",
+          "rights_holder": null,
+          "upstream_license": null,
+          "third_party_content_possible": true,
+          "commercial_reuse_assessed": false,
+          "notes": "Public-record status does not itself establish copyright ownership or redistribution permission."
+        },
+        "operations": {
+          "automated_capture": null,
+          "raw_storage": null,
+          "transformation": null,
+          "spatial_join": null,
+          "fact_extraction": null,
+          "public_display": null,
+          "raw_redistribution": null,
+          "derived_redistribution": null,
+          "commercial_use": null
+        },
+        "privacy": {
+          "classification": "unknown",
+          "protected_person_data": "unknown",
+          "sensitive_locations": "unknown",
+          "mosaic_risk_assessed": false,
+          "controls": []
+        },
+        "attachments": {
+          "availability": "unknown",
+          "classes": [
+            "unknown"
+          ],
+          "download_allowed": false,
+          "ephemeral_extraction_allowed": false,
+          "public_mirroring_allowed": false
+        },
+        "access": {
+          "captcha_present": null,
+          "authentication_required": null,
+          "explicit_block_or_objection": null,
+          "bypass_prohibited": true,
+          "unlinked_id_enumeration_prohibited": true,
+          "request_concurrency": 1,
+          "minimum_interval_seconds": 0.5,
+          "honor_retry_after": true,
+          "stop_on_sustained_latency": true,
+          "notes": "Official EDP documentation discovery only. No automated capture, retention, transformation, display, or redistribution is authorized."
+        },
+        "provenance": {
+          "source_record_id_required": true,
+          "source_url_required": true,
+          "retrieved_at_required": true,
+          "content_hash_required": true,
+          "source_vintage_required": true,
+          "transformation_lineage_required": true
+        },
+        "legal_review": {
+          "status": "not_reviewed",
+          "scope": [
+            "access",
+            "public_records",
+            "exemptions",
+            "copyright",
+            "license",
+            "commercial_use",
+            "privacy",
+            "sensitive_locations",
+            "attachments",
+            "retention",
+            "redistribution",
+            "terms"
+          ],
+          "reviewer": null,
+          "reviewed_at": null,
+          "next_review_at": null,
+          "notes": "Official EDP documentation discovery only. No automated capture, retention, transformation, display, or redistribution is authorized."
+        }
+      },
+      "source_vintage": "Portal/service discovery only; station/layer dataset vintage not established"
+    },
+    {
+      "id": "sfwmd-dbHydro",
+      "title": "SFWMD DBHYDRO / DBHYDRO Insights",
+      "publisher": "South Florida Water Management District",
+      "service_url": "https://www.sfwmd.gov/science-data/dbhydro",
+      "intended_product": "Florida environmental and water-management evidence research",
+      "decision": "BLOCKED_PENDING_REVIEW",
+      "layer_id": null,
+      "terms_url": null,
+      "terms_evidence": [],
+      "reviewed_at": "2026-12-15",
+      "reviewer": "ZQM Observatory source discovery inventory",
+      "permitted_uses": {
+        "automated_capture": null,
+        "transformation": null,
+        "spatial_join": null,
+        "public_display": null,
+        "raw_redistribution": null,
+        "derived_redistribution": null
+      },
+      "required_attribution": null,
+      "unresolved_questions": [
+        "Identify the documented API/export interface and dataset-specific terms.",
+        "Verify DBKEY semantics, parameter dictionaries, units, time zones, quality/provisional flags, and revisions.",
+        "Establish station/parameter historical coverage and update cadence.",
+        "Review location precision and any personal or sensitive infrastructure data."
+      ],
+      "metadata_review_only": true,
+      "rights_assessment": {
+        "jurisdiction": {
+          "country": "US",
+          "state": "Florida",
+          "locality": null,
+          "level": "special_district"
+        },
+        "source_system": {
+          "type": "hydrologic_data_portal",
+          "authentication": "unknown",
+          "official_endpoint": true
+        },
+        "public_records": {
+          "status": "unknown",
+          "authority": [
+            "Florida public-records law and source-specific program statutes; applicability and exemptions require review"
+          ],
+          "exemptions_reviewed": false
+        },
+        "copyright": {
+          "status": "unknown",
+          "rights_holder": null,
+          "upstream_license": null,
+          "third_party_content_possible": true,
+          "commercial_reuse_assessed": false,
+          "notes": "Public-record status does not itself establish copyright ownership or redistribution permission."
+        },
+        "operations": {
+          "automated_capture": null,
+          "raw_storage": null,
+          "transformation": null,
+          "spatial_join": null,
+          "fact_extraction": null,
+          "public_display": null,
+          "raw_redistribution": null,
+          "derived_redistribution": null,
+          "commercial_use": null
+        },
+        "privacy": {
+          "classification": "unknown",
+          "protected_person_data": "unknown",
+          "sensitive_locations": "unknown",
+          "mosaic_risk_assessed": false,
+          "controls": []
+        },
+        "attachments": {
+          "availability": "unknown",
+          "classes": [
+            "unknown"
+          ],
+          "download_allowed": false,
+          "ephemeral_extraction_allowed": false,
+          "public_mirroring_allowed": false
+        },
+        "access": {
+          "captcha_present": null,
+          "authentication_required": null,
+          "explicit_block_or_objection": null,
+          "bypass_prohibited": true,
+          "unlinked_id_enumeration_prohibited": true,
+          "request_concurrency": 1,
+          "minimum_interval_seconds": 0.5,
+          "honor_retry_after": true,
+          "stop_on_sustained_latency": true,
+          "notes": "Official DBHYDRO Insights discovery only. The portal's public availability does not establish a stable API contract or redistribution permission."
+        },
+        "provenance": {
+          "source_record_id_required": true,
+          "source_url_required": true,
+          "retrieved_at_required": true,
+          "content_hash_required": true,
+          "source_vintage_required": true,
+          "transformation_lineage_required": true
+        },
+        "legal_review": {
+          "status": "not_reviewed",
+          "scope": [
+            "access",
+            "public_records",
+            "exemptions",
+            "copyright",
+            "license",
+            "commercial_use",
+            "privacy",
+            "sensitive_locations",
+            "attachments",
+            "retention",
+            "redistribution",
+            "terms"
+          ],
+          "reviewer": null,
+          "reviewed_at": null,
+          "next_review_at": null,
+          "notes": "Official DBHYDRO Insights discovery only. The portal's public availability does not establish a stable API contract or redistribution permission."
+        }
+      },
+      "source_vintage": "Portal/service discovery only; station/layer dataset vintage not established"
     }
   ]
 }
