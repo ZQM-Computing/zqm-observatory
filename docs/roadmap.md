@@ -103,3 +103,10 @@ Current inventory is a discovery register only. The 36 matrix rows do not imply 
 - Synthetic adversarial tests cover untrusted/revoked/expired keys, path/symlink/tampering, malformed registry data, multi-entry history and checkpoint key-role reuse. Exact-head CI remains pending; no Python test pass is claimed.
 - PR #133 remains draft/open/unmerged. No production trust roots, keys, checkpoint or external anchoring service are provisioned.
 - PR #118 external-resource inventory remains a separate draft. Its latest inspected head records 58 Florida matrix rows, 72 catalog entries, 84 rights records and 27 authorities; all 58 matrix rows remain blocked. These are inventory counts, not completeness measures.
+
+
+### Exact-head checkpoint — 2026-12-15
+
+- PR #133 current head: c1811ddfdd6e06e38ffd7ff2db3cf31a11691a9b. Product validation run 49720817968 and Prose run 49720817873 are queued. No test or CI pass is claimed.
+- PR #118 current inspected head: c3ed53e0560fd87d66a9d7022690cf8d59bf7a8a. Product validation run 49720653462 and Prose run 49720653423 are queued.
+- Both branches are draft/open/unmerged and synchronized with main at their last comparison. No production key, checkpoint, source query, external transparency submission, merge or deployment has occurred.
