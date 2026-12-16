@@ -189,7 +189,7 @@ def retry_after_seconds(value):
         return None
 
 
-def request_json(url, opener, params=None, pacer=None): 
+def request_json(url, opener, params=None, pacer=None, source=None): 
     body = urlencode(params).encode("ascii") if params is not None else None
     headers = {"Accept": "application/json", "User-Agent": USER_AGENT}
     if body is not None:
@@ -199,6 +199,11 @@ def request_json(url, opener, params=None, pacer=None):
         try:
             if pacer is not None:
                 pacer.wait()
+            if source is None:
+                raise PermissionError("source authorization context is required for every request")
+            authorized, reason = validate_authorization(source)
+            if not authorized:
+                raise PermissionError(reason)
             started = time.monotonic()
             with opener.open(request, timeout=TIMEOUT_SECONDS) as response:
                 status = response.status
@@ -229,9 +234,9 @@ def request_json(url, opener, params=None, pacer=None):
     raise RuntimeError("rate-limit retry budget exhausted")
 
 
-def request_with_event_log(url, opener, run_dir, stage, params=None, pacer=None):
+def request_with_event_log(url, opener, run_dir, stage, params=None, pacer=None, source=None):
     try:
-        return request_json(url, opener, params=params, pacer=pacer)
+        return request_json(url, opener, params=params, pacer=pacer, source=source)
     except Exception as exc:
         event_path = run_dir / "operator-events.json"
         try:
@@ -373,7 +378,7 @@ def collect(source, private_root, run_id, resume=False, opener=None, max_records
     interval = source.get("minimum_request_interval_seconds", 0.5)
     pacer = RequestPacer(interval)
     write_json(run_dir / "operator-events.json", [])
-    metadata, metadata_raw = request_with_event_log(url + "?f=pjson", opener, run_dir, "initial_metadata", pacer=pacer)
+    metadata, metadata_raw = request_with_event_log(url + "?f=pjson", opener, run_dir, "initial_metadata", pacer=pacer, source=source)
     facts = metadata_facts(metadata, source["layer_id"])
     metadata_sha = sha256(metadata_raw)
     if resume:
@@ -385,7 +390,7 @@ def collect(source, private_root, run_id, resume=False, opener=None, max_records
     else:
         ids_payload, _ = request_with_event_log(url + "/query", opener, run_dir, "object_id_snapshot", {
             "where": where_clause, "returnIdsOnly": "true", "returnGeometry": "false", "f": "json",
-        }, pacer=pacer)
+        }, pacer=pacer, source=source)
         object_ids = ids_payload.get("objectIds")
         if not isinstance(object_ids, list) or any(not isinstance(value, (int, str)) or isinstance(value, bool) or (isinstance(value, str) and not value.strip()) for value in object_ids):
             raise ValueError("ArcGIS did not return a valid scalar objectIds array")
@@ -428,7 +433,7 @@ def collect(source, private_root, run_id, resume=False, opener=None, max_records
             payload, raw = request_with_event_log(url + "/query", opener, run_dir, "feature_page_%06d" % page_number, {
                 "objectIds": ",".join(str(value) for value in batch),
                 "outFields": "*", "returnGeometry": "true", "f": "json",
-            }, pacer=pacer)
+            }, pacer=pacer, source=source)
             features = payload.get("features")
             if not isinstance(features, list) or payload.get("exceededTransferLimit") is True:
                 raise ValueError("page response is missing features or reports exceededTransferLimit")
@@ -460,7 +465,7 @@ def collect(source, private_root, run_id, resume=False, opener=None, max_records
             manifest["status"] = "interrupted"
             write_json(run_dir / "manifest.json", manifest)
             raise
-    final_metadata, final_raw = request_with_event_log(url + "?f=pjson", opener, run_dir, "final_metadata", pacer=pacer)
+    final_metadata, final_raw = request_with_event_log(url + "?f=pjson", opener, run_dir, "final_metadata", pacer=pacer, source=source)
     final_facts = metadata_facts(final_metadata, source["layer_id"])
     start_marker = facts.get("data_last_edit_date_ms") or facts.get("last_edit_date_ms")
     end_marker = final_facts.get("data_last_edit_date_ms") or final_facts.get("last_edit_date_ms")
