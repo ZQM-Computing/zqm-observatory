@@ -8,7 +8,9 @@ compare coverage gaps, and review maps with their sources and methods.
 implemented for local engineering review. They start with invented Providence
 records. This repository does not establish a live public service, a verified
 data product, or permission to publish imported records. ZQM Computing and
-ZQM Labs remain separate.
+ZQM Labs remain separate. Open-ended research and evidence synthesis is a
+proposed capability contract only; no research orchestrator or public Q&A
+service is implemented or enabled.
 
 ![ZQM Observatory with five connected spatial workspaces](apps/map-explain/docs/qa/workspaces-desktop.jpg)
 
@@ -95,6 +97,7 @@ Real-source collection and publication remain gated by the exact source's rights
 
 ## Planned outputs — not live services
 
+- **Evidence-backed research briefs** for open-ended questions, with a research plan, claim-level citations, counterevidence, uncertainty, and limitations; this capability remains specified, not implemented.
 - **Dated community briefs** with a defined question, geography, sources, methods, and limitations.
 - **Family guides** to sourced public places and activities, without inferring opening hours, safety, accessibility, or public access from geometry alone.
 - **Map layers and OGC/tiles delivery** only after data and service deployment are verified.
@@ -173,6 +176,7 @@ Every question travels the same cycle: **Direction → Collection → Processing
 
 - [Scope](docs/scope.md) — mission, intended users, and explicit boundaries.
 - [Methods](docs/methods.md) — evidence, repeatability, field verification, privacy, and corrections.
+- [Open-ended research and evidence synthesis](docs/open-ended-research-synthesis.md) — question planning, retrieval, evidence ledger, claim support, contradiction handling, answer contract, and evaluation gates; proposed, not implemented.
 - [First-product release gate](docs/first-product-release-gate.md) — operational checklist from question selection through independent review and publication decision.
 - [Release-history concurrency and external-anchor contract](docs/release-history-anchor-contract.md) — required writer locking, per-node trust roots, independent checkpoints, freshness/rollback handling, and fail-closed release behavior.
 - [Data product standard](docs/product-standard.md) — machine-checkable product-bundle contract.
