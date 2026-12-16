@@ -257,6 +257,39 @@ collection without separate explicit approval.
   tests, keys, or provisioning were touched by this decision; hardening is
   author work gated by the independent security review.
 
+### Review 7 — Registry custody: threshold approval before activation (Packet B)
+
+- **Decision:** changes to the trusted-attester registry — and, once built,
+  the dedicated anchor registry (Review 5) — require threshold/multi-party
+  approval before activation. The current `8c9bdc4` registry is unsigned
+  JSON (`schema_version`, `registry_type`, `keys` only), so this is a design
+  change, not a description of existing behaviour. Direction:
+  - a registry version activates only when the required threshold of
+    distinct, human-approved custodian signatures is present over the exact
+    canonical registry bytes, with distinct key fingerprints and no
+    self-approved or duplicate custody identities counted twice;
+  - monotonic registry versioning plus expiry/anti-rollback rules bind the
+    threshold to *which* registry is active, so a signed-but-stale registry
+    cannot be replayed;
+  - agents/Chiefs may propose registry changes and contribute evidence, but
+    never enroll a key alone; no threshold outcome may remove the human
+    override or break-glass (Reviews 1/3), and AI co-signing caps still apply
+    until separately approved if AI custodians are ever designated;
+  - urgent compromise response (Review 4) must not wait on ceremony: a
+    pre-authorized, narrowly scoped emergency path excludes the compromised
+    key immediately (fail-closed direction), with full threshold ratification
+    recorded afterwards.
+- **Consequences:** no single stolen key, device, agent, or filesystem write
+  can redefine trust — the strongest custody option, at the highest ceremony
+  cost: custodian key generation/storage, quorum availability, loss/recovery
+  of custodians, and amendment procedures must all be designed, tested, and
+  exercised before production provisioning (still deferred). Exact threshold
+  composition (m-of-n and who the custodians are) is the next decision.
+- **Recorded:** this entry only. PR #133 (`8c9bdc4`) is unchanged — no
+  signatures, custodians, schemas, keys, or provisioning were created by
+  this decision; threshold custody is author work under the independent
+  security review.
+
 ### Lint remediation (this session)
 
 - Fixed all 16 markdownlint errors in PR #134's three files (MD022/MD032/MD012) on
