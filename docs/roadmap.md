@@ -60,4 +60,5 @@ declined. See [Contributing](../CONTRIBUTING.md).
 
 - [Scope](scope.md): what the Observatory covers, and where it starts.
 - [Methods](methods.md): the verification standard.
+- [Development resource catalog](development-resource-catalog.md): dated source, standards, research, and document-processing references; discovery only, not source authorization.
 - [Data sources](data-sources.md): the public source categories.
