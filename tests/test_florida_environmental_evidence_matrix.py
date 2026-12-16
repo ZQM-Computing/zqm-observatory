@@ -87,5 +87,53 @@ class FloridaEnvironmentalEvidenceMatrixTests(unittest.TestCase):
         rights = next(item for item in RIGHTS["sources"] if item["id"] == "usgs-water-data-apis")
         self.assertEqual(rights["decision"], "BLOCKED_PENDING_REVIEW")
 
+    def test_pinellas_sources_are_separate_and_blocked(self):
+        access = next(item for item in MATRIX["sources"] if item["id"] == "pinellas-county-access-portal")
+        gis = next(item for item in MATRIX["sources"] if item["id"] == "pinellas-county-enterprise-gis-open-data")
+        self.assertEqual(access["authority_id"], "pinellas-county")
+        self.assertEqual(gis["authority_id"], "pinellas-county")
+        self.assertEqual(access["rights_status"], "blocked_pending_review")
+        self.assertEqual(gis["rights_status"], "blocked_pending_review")
+        self.assertIn("past two years", " ".join(access["interface_constraints"]))
+        self.assertIn("near-real-time", " ".join(gis["interface_constraints"]))
+        self.assertIn("not a permit or case register", " ".join(gis["known_exclusions"]).lower())
+
+
+    def test_fdep_district_assignment_is_not_erp_or_wmd_authority(self):
+        district = next(item for item in MATRIX["sources"] if item["id"] == "fdep-district-office-jurisdictions")
+        self.assertIn("2026-11-01", " ".join(district["interface_constraints"]))
+        self.assertIn("Pinellas County", district["geography"])
+        self.assertIn("not a wmd", " ".join(district["known_exclusions"]).lower())
+        self.assertEqual(district["rights_status"], "blocked_pending_review")
+
+
+    def test_swfwmd_appian_and_wmis_are_separate_program_sources(self):
+        appian = next(item for item in MATRIX["sources"] if item["id"] == "swfwmd-appian-erp-epermitting")
+        wmis = next(item for item in MATRIX["sources"] if item["id"] == "swfwmd-wmis-legacy-permit-search")
+        self.assertIn("2026-07-07", " ".join(appian["interface_constraints"]))
+        self.assertIn("WUP and WCP remain in", " ".join(appian["interface_constraints"]))
+        self.assertIn("WMIS", " ".join(appian["interface_constraints"]))
+        self.assertIn("Legacy ERP", " ".join(wmis["record_classes"]))
+        self.assertEqual(appian["rights_status"], "blocked_pending_review")
+        self.assertEqual(wmis["rights_status"], "blocked_pending_review")
+
+    def test_dep_shared_portal_has_explicit_coverage_gaps(self):
+        portal = next(item for item in MATRIX["sources"] if item["id"] == "fdep-water-permitting-portal")
+        self.assertIn("2007", " ".join(portal["interface_constraints"]))
+        self.assertIn("exempt", " ".join(portal["interface_constraints"]).lower())
+        self.assertEqual(portal["rights_status"], "blocked_pending_review")
+
+    def test_pinellas_water_atlas_retirement_and_successor_are_documented(self):
+        atlas = next(item for item in MATRIX["sources"] if item["id"] == "tampa-bay-water-atlas")
+        self.assertIn("2025-10-01", " ".join(atlas["interface_constraints"]))
+        self.assertIn("120 organizations", " ".join(atlas["interface_constraints"]))
+        self.assertEqual(atlas["rights_status"], "blocked_pending_review")
+
+    def test_pinellas_water_quality_dashboard_is_not_assumed_to_be_continuous(self):
+        dashboard = next(item for item in MATRIX["sources"] if item["id"] == "pinellas-water-quality-dashboard")
+        self.assertIn("1991", dashboard["date_coverage"])
+        self.assertIn("not continuous telemetry", " ".join(dashboard["known_exclusions"]).lower())
+        self.assertEqual(dashboard["rights_status"], "blocked_pending_review")
+
 if __name__ == "__main__":
     unittest.main()

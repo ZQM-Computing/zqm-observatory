@@ -1004,6 +1004,114 @@ Official reference: [SWFWMD Environmental Resource Permit and ePermitting transi
 
 The matrix now includes Broward ENVIROS as a distinct source. Current counts after this addition: 28 Florida matrix rows, 42 source-catalog entries, 54 rights-register records and 24 authority records. All matrix source operations remain blocked pending operation-specific review. These are discovery-inventory counts, not evidence of complete geographic, temporal or regulatory coverage.
 
+## 21. Pinellas County local environmental and permitting source discovery — 2026-12-15
+
+### Authority and program context
+
+Pinellas County Environmental Management identifies water and navigation permitting, docks/dredge/fill regulatory programs, coastal management, watershed information and water-quality monitoring. The County's Stormwater & Vegetation Division identifies watershed management, surface-water quality and county floodplain management responsibilities. These are separate program responsibilities and should not be collapsed into a single permit class.
+
+The County states that it and 23 municipalities operate under a single NPDES MS4 permit. This is a cooperative stormwater-permit relationship, not 24 independent county-issued NPDES permits. The statewide DEP NPDES permit list remains a distinct state source; the County program pages provide local implementation context, monitoring and outfall responsibilities.
+
+### Public permit and record search
+
+The Pinellas County Access Portal exposes public search/request categories for Environmental Service, Water/Nav, Dock/Dredge/Fill, Habitat, development review, site plans, surface-water assessment requests and related services. Unregistered visitors can access limited information; account login is required for account-associated information. A module-specific Development Review help page states that search results default to records created within the past two years unless the start date is changed. This limit must not be generalized to other Accela modules.
+
+The County's public-records page describes exemption review, possible staff-time/reproduction charges and custodian routing; it identifies some records as held by separate agencies. Therefore, the Accela portal is registered as a multi-module local discovery surface, not a complete environmental or permitting register. No API, bulk export, record search, or automated retrieval was established in this review.
+
+### County GIS open data
+
+Pinellas County describes its Enterprise GIS Open Data portal as a self-service site to explore, download and connect to county-managed GIS data, including environment and hydrology categories. County pages describe near-real-time public access at the portal level. This is not a portal-wide freshness guarantee: update cadence, vintage, CRS, scale, geometry, lineage, item owner and reuse terms must be reviewed per dataset.
+
+The GIS portal is not a permit case register and does not establish coverage of records held in Accela, municipal systems, DEP/WMD systems, or federal agency systems. Program pages do not prove that every monitoring, floodplain, coastal or stormwater program has a corresponding downloadable layer.
+
+### Architecture implications
+
+- Add Pinellas County as a local authority record, separate from SWFWMD and DEP.
+- Represent Accela permitting/search and Enterprise GIS as separate source systems with separate rights records.
+- Preserve module-level record scope and date behavior; do not use the Development Review two-year default as a portal-wide cutoff.
+- Model the NPDES MS4 permit as one cooperative permit covering the County and 23 municipalities, with local implementation/outfall/monitoring observations distinct from permit issuance.
+- Route public-record requests to the actual custodian; county portal absence is not evidence of no record.
+- Do not treat portal-level near-real-time language as dataset-level freshness.
+
+Official references:
+
+- [Pinellas Environmental Management](https://pinellas.gov/department/environmental-management/)
+- [Pinellas Regulatory Programs / NPDES and TMDL](https://pinellas.gov/regulatory-programs/)
+- [Pinellas Stormwater & Vegetation](https://pinellas.gov/department/stormwater-vegetation/)
+- [Pinellas County Access Portal](https://aca-prod.accela.com/Pinellas/Default.aspx)
+- [Pinellas County Enterprise GIS Open Data](https://new-pinellas-egis.opendata.arcgis.com/)
+- [Pinellas County public records](https://pinellas.gov/public-records/)
+
+### Inventory update
+
+The Florida evidence matrix now has 31 source rows, the source catalog 45 entries, the rights register 57 records and the authority registry 25 authorities. Both Pinellas sources remain `BLOCKED_PENDING_REVIEW`. Counts describe documented source discovery, not completeness or operational authorization.
+
+## 22. DEP district-office boundaries: effective-dated administrative geography
+
+DEP's current district page states that district-office boundaries changed effective **November 1, 2026**. Its current county assignment table places **Pinellas County in the Southwest District** and **Volusia County in the Central District**. The six district offices perform permit review, facility inspections, environmental-damage response, compliance assistance and enforcement.
+
+This source is now registered separately as an administrative jurisdiction reference. Its map/page does not itself establish WMD jurisdiction, local delegated ERP boundaries, or which agency processes every ERP application. DEP's separate ERP operating agreements allocate activity classes between DEP and WMDs; the page says DEP generally reviews listed special categories and WMDs review other ERP applications. Routing therefore needs effective-dated DEP district assignment plus activity type, WMD geography, delegated-local scope and retained jurisdiction.
+
+No downloadable district geometry, API, historical boundary series or machine-readable stable district IDs were established in this review. Do not digitize the embedded map as authoritative legal geometry without source and rights review.
+
+Official references:
+
+- [DEP District Offices and current county assignments](https://floridadep.gov/comm/comm/content/districts)
+- [DEP ERP coordination and operating agreements](https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/environmental-resource-permitting)
+
+## 23. SWFWMD Appian cutover, DEP shared portal coverage, and Pinellas water-quality sources — 2026-12-16
+
+### SWFWMD ERP migration: separate current and legacy systems
+
+SWFWMD's official ePermitting page states that ERP applications, permit modifications and pre-application scheduling moved to Appian beginning **2026-07-07**. Water Use Permits (WUP) and Well Construction Permits (WCP) continue in the legacy Water Management Information System (WMIS). The ERP program page repeats this split. The legacy WMIS ERP search page remains publicly reachable and presents permit/application search fields and a download-all-search-results control.
+
+This does **not** establish that legacy WMIS remains the complete historical ERP record, that Appian exposes an unauthenticated API, or that the export control authorizes automated or downstream reuse. Observatory now tracks Appian ERP and legacy WMIS as separate sources. The legacy source record explicitly distinguishes post-cutover ERP uncertainty from WUP/WCP continuing in WMIS.
+
+Operational implications:
+
+- Preserve the July 7, 2026 ERP cutover as an effective-dated source-system event.
+- Keep ERP, WUP and WCP as distinct regulatory program types.
+- Do not assume GIS permit layers reflect Appian case status or all newly submitted applications.
+- Resolve cross-system records through native application/permit identifiers and documented transition evidence, not spatial coincidence.
+- Do not automate portal login or use an export function until access and reuse rights are reviewed.
+
+Official references:
+
+- [SWFWMD ePermitting transition](https://www.swfwmd.state.fl.us/business/epermitting)
+- [SWFWMD ERP program](https://www.swfwmd.state.fl.us/business/epermitting/environmental-resource-permit)
+- [Legacy WMIS ERP search](https://www18.swfwmd.state.fl.us/Erp/Erp/Search/ErpSearch.aspx)
+
+### DEP shared Water Permitting Portal: known statewide coverage gap
+
+DEP documents the shared Water Permitting Portal as a search interface for WMD ERPs and Water Use Permits. DEP explicitly states its data dates back to **2007** and excludes projects exempt from permitting requirements. DEP separately points users to Map Direct for DEP-issued permits and verified exemptions/self-certifications, the PA system for applications currently under DEP review, and Nexus/EDMS for archival documents. DEP instructs users to identify the issuing agency and contact it for authoritative records.
+
+This means the shared portal is a useful discovery index, not a statewide complete case register. Pre-2007 records, exempt projects, DEP-issued records, delegated local programs, and archival documents require distinct source paths and coverage statements. A negative result must never be rendered as proof that no permit or exempt activity exists.
+
+Official references:
+
+- [DEP finding an ERP permit](https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/finding-erp-permit-dep-internet)
+- [Shared Water Permitting Portal](https://flwaterpermits.com/)
+- [DEP ERP operating agreements](https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/environmental-resource-permitting)
+
+### Pinellas County water-quality monitoring: source lineage and retirement correction
+
+Pinellas County states that surface-water monitoring began in **1991**, covering creeks, lakes, bays and intracoastal waters. Its ambient program measures pH, dissolved oxygen, conductivity, salinity, temperature and nutrients, and submits data periodically to DEP for Clean Water Act assessments. The County separately describes benthic, biological, phytoplankton and seagrass monitoring. These are distinct methods and should not be flattened into one generic water-quality time series.
+
+The County links a Water Quality dashboard and a Water Atlas. The linked legacy Pinellas Water Atlas now states that the standalone site was discontinued on **2025-10-01** and directs users to the Tampa Bay Water Atlas. The successor portal, presented by the USF Water Institute, states that 120 organizations supply data to the Tampa Bay Estuary Atlas and exposes data-download and mapping tools. This is a multi-provider data platform: each contributed dataset requires its own provenance, license, vintage, update cadence and QA review.
+
+The County Shiny dashboard was linked from the official monitoring page, but its runtime/data schema was not accessible to this review. Do not claim that the dashboard's full record history extends to 1991 merely because the monitoring program began then. Likewise, do not assume all historical Pinellas Water Atlas data migrated to the regional successor.
+
+Official references:
+
+- [Pinellas County water-quality monitoring programs](https://pinellas.gov/programs/water-quality-monitoring-program)
+- [Pinellas County watershed information](https://pinellas.gov/watershed-information/)
+- [Pinellas Water Atlas closure notice](https://pinellas.wateratlas.usf.edu/atlas-closed/)
+- [Tampa Bay Water Atlas](https://tampabay.wateratlas.usf.edu/)
+
+### Inventory update — Pinellas sources
+
+The Florida evidence matrix now has 36 rows, the source catalog 50 entries, the rights register 62 records and the authority registry 26 authorities. Five new source records were added: SWFWMD Appian ERP, SWFWMD legacy WMIS, DEP's shared Water Permitting Portal, Pinellas County's water-quality dashboard, and the Tampa Bay Water Atlas. All five are discovery-only and BLOCKED_PENDING_REVIEW. The USF Water Institute is registered separately as the operator/presenter of the multi-provider Water Atlas; contributing organizations remain dataset-level provenance.
+
 
 ## 24. Cryptographic transparency and external resource interoperability — 2026-12-16
 

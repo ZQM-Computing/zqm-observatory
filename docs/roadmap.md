@@ -61,11 +61,11 @@ declined. See [Contributing](../CONTRIBUTING.md).
 ## Current stage tracking — 2026-12-16
 
 - **Stage 0 — repository and direction:** complete as documented.
-- **Stage 1 — documentation and standards:** in progress. The source inventory and evidence matrix are expanding, but the verification standard, source-rights reviews, and research contract implementation/evaluation gates are not all complete. PR #116 has been superseded by subsequent work. PR #117 (Pinellas source inventory) remains open and draft; exact-head Prose and Product validation both passed on `5f86fa716583b229b8eea193361f1994e69db21e`. Human review and explicit merge approval remain outstanding. PR #118 (cryptographic trust and external connectors) is a separate draft PR; its latest exact-head Prose and Product workflows are queued. The cryptographic review identified a mismatch between the anchor contract and checkpoint tools: the issuer/verifier do not independently validate every referenced attestation's bytes and signature. External transparency anchoring and production connectors are not deployed.
+- **Stage 1 — documentation and standards:** in progress. The source inventory and evidence matrix are expanding, but the verification standard, source-rights reviews, and research contract implementation/evaluation gates are not all complete. PR #116 merged 2026-12-16; PR #117 (Pinellas source inventory) merged the same day (head `5f86fa7`, exact-head Prose and Product validation successful). PR #118 (cryptographic trust and external connectors) is this branch. The cryptographic review identified a mismatch between the anchor contract and checkpoint tools: the issuer/verifier do not independently validate every referenced attestation's bytes and signature. External transparency anchoring and production connectors are not deployed. The documentation gate still requires review of the complete verification standard, source-rights decisions, research contract implementation/evaluation, and execution evidence for the Python regression suite.
 - **Stage 2 — first data product:** not started. No source has been approved for collection/publication and no first dated product has passed the release gate.
 - **Stage 3 — recurring products:** not started; depends on a verified Stage 2 product.
 
-Current branch inventory as of 2026-12-15: 31 Florida evidence-matrix rows, 45 source-catalog entries, 57 rights-register records and 25 authority records. These are discovery counts, not proof of complete statewide source or record coverage. All source operations remain blocked pending operation-specific rights decisions. PR #117's separate unmerged branch reports 36 matrix rows, 50 catalog entries, 62 rights records and 26 authorities; do not represent those branch-only additions as merged.
+Current inventory after the merged PR #117 baseline plus this branch's additions: 39 Florida evidence-matrix rows, 53 source-catalog entries, 65 rights-register records and 27 authority records. These are discovery counts, not proof of complete statewide source or record coverage. All source operations remain blocked pending operation-specific rights decisions.
 
 ## Related documents
 
@@ -122,3 +122,21 @@ Current branch inventory as of 2026-12-15: 31 Florida evidence-matrix rows, 45 s
 - CO-OPS Data Retrieval and Metadata APIs are separate registered sources with independent rights records.
 - Datum metadata, station inventory, sensors, benchmarks and station lifecycle are handled by Metadata API; observations and predictions remain in Data Retrieval API.
 - Next gate: synthetic metadata fixtures, bounded station-list/expansion tests, and separate rights approval before any station query.
+## Research and roadmap checkpoint — 2026-12-15
+
+- PR #116 merged to main. Exact-head Product validation and Prose workflows succeeded. This confirms those CI workflows only; it does not establish that the Python test suite was executed or that source access is authorized.
+- Current discovery inventory as of 2026-12-16: 36 Florida matrix rows, 50 source-catalog entries, 62 rights records, 26 authority records. The DEP district-office jurisdiction reference records the 2026-11-01 boundary change; Pinellas is assigned to Southwest District and Volusia to Central District. All matrix sources remain blocked pending operation-specific rights review.
+- Added Pinellas County as a distinct local authority, with separate Accela public permit/records, Enterprise GIS, water-quality dashboard and watershed evidence sources. Added USF Water Institute as the presenter/operator authority for the multi-provider Tampa Bay Water Atlas.
+- Documented SWFWMD's 2026-07-07 Appian ERP cutover, continuing WMIS WUP/WCP workflows, legacy ERP search uncertainty, and DEP shared Water Permitting Portal's 2007 start and exempt-project omission.
+- Stage 0: complete.
+- Stage 1: in progress. PR #117 extends the catalog and matrix but remains unmerged. Remaining work includes source-specific rights decisions, full verification-standard review, research synthesis implementation/evaluation, Python test execution, exact-head CI and measured coverage gaps.
+- Stage 2: not started. No source has been approved for collection/publication and no first dated product has passed the release gate.
+- Stage 3: not started; depends on Stage 2.
+
+## Research checkpoint — 2026-12-16
+
+- New source discovery documents the SWFWMD Appian ERP cutover and WMIS program split, DEP shared Water Permitting Portal's 2007 coverage start and exemption omission, Pinellas County's surface-water monitoring programs, and retirement of the standalone Pinellas Water Atlas in favor of the Tampa Bay Water Atlas.
+- Inventory at PR #117 branch head: 36 matrix rows, 50 source-catalog entries, 62 rights records, 26 authority records. This is discovery inventory, not complete coverage.
+- All 36 matrix source rows remain blocked pending operation-specific rights review.
+- Stage 0 complete; Stage 1 in progress; Stage 2 not started; Stage 3 not started.
+- No data collection, feature download, transformation, public publication or deployment authorized or performed.
