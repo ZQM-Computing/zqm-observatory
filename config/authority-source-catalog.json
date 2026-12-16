@@ -1214,7 +1214,7 @@
       "data_classes": "continuous_values_daily_values_monitoring_locations_time_series_metadata_water_quality_samples",
       "access_model": "public_rest_and_ogc_apis_api_key_for_higher_rate_limits",
       "discovery_status": "official_source_page_found",
-      "endpoint_status": "documented_api_not_runtime_tested",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
       "notes": [
         "Modernized USGS Water Data APIs provide machine-readable continuous sensor measurements, daily values, monitoring-location metadata and time-series metadata.",
         "USGS documents OGC APIs, STAC endpoints, Water Quality API, Water Quality Portal APIs, Water Data Statistics and National Imagery Management System endpoints.",
