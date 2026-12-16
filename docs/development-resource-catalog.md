@@ -899,7 +899,7 @@ The source matrix now records these distinctions, field-level privacy concerns, 
 Four district endpoint candidates were independently resolved to official ArcGIS REST roots and inspected at the layer-metadata level. No feature queries or record retrieval occurred.
 
 | District | Verified endpoint | Confirmed layer structure | Metadata observations |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | SJRWMD | [EPermit ERP MapServer](https://permitting.sjrwmd.com/arcgis02/rest/services/SJRWMD/EPermit_ERP/MapServer) | Group 0; Pending 1; Currently Permitted 2 | EPSG:3857; max 2,000; pagination advertised. Applicant-supplied polygon boundaries have variable quality. Description includes a limited FDEP 10/2 subset, only when processed through SJRWMD E-Reg; describes nightly replacement from DEP FTP. |
 | NWFWMD | [EPermit ERP MapServer](https://permitting.sjrwmd.com/arcgis02/rest/services/NWFWMD/EPermit_ERP/MapServer) | Currently Permitted group 2; child feature 0 | EPSG:3857; max 2,000; pagination advertised. The root inventory exposes a current-permitted point layer only; no pending/historic layer confirmed in this service. Point is a site locator, not a boundary. |
 | SRWMD | [EPermit ERP MapServer](https://permitting.sjrwmd.com/arcgis02/rest/services/SRWMD/EPermit_ERP/MapServer) | Group 0; Pending 1; Currently Permitted 2 | EPSG:3857; max 2,000; pagination advertised. Polygon geometry and applicant/owner, permit IDs, status, waterbody and compliance attributes. Not survey-grade boundaries. |
