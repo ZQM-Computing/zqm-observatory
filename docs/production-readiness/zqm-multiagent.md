@@ -288,3 +288,43 @@ The source package itself now has passing tests and supply-chain validation on i
 2. Re-run the consumer supply-chain scan after that mechanism is implemented and pinned.
 3. Complete independent review of both draft PRs and then obtain explicit human merge/release approval.
 4. Resolve branch protection and production deployment architecture separately; neither is changed by these PRs.
+
+
+## Independent implementation review — 2026-12-16 (exact-head follow-up)
+
+The two security PRs were re-inspected at their recorded candidate heads using GitHub file patches, current file readback, review-thread queries, and workflow-run evidence.
+
+### Review coverage and status
+
+- Multiagent PR #16, head `c83369b885d076ef844a547481c327aae2b8100d`: seven changed files inspected, including API middleware, request models, remote tool policy, tests, CI, dependency metadata, and integration documentation.
+- Intel PR #18, head `2fe3cf079bdb49619380d6f80c502c4608d50756`: six changed files inspected, including Shodan logging, CLI credential handling, sink configuration tests, and both Python workflows.
+- GitHub reports no submitted PR reviews and no inline review threads on either PR. This inspection is an internal static review, not an independent reviewer approval.
+- Exact-head workflow runs were re-queried. Multiagent CI and Gitleaks pass; supply-chain audit fails at private package resolution. Intel CI, dedicated Tests, and supply-chain audit pass.
+
+### Findings requiring follow-up
+
+1. **Multiagent CI is a focused regression environment, not a full runtime-install validation.** The checked-in `requirements.txt` contains comments only. The PR's CI installs the `test` optional dependency list from `pyproject.toml`, but does not install the project or its complete declared runtime dependencies. The 52 passing tests are valid evidence for the tested code paths in that focused environment; they do not prove that a clean production installation resolves or imports every runtime dependency. This is separate from, and consistent with, the supply-chain failure on the private `zqm-intel-platforms>=0.1.0` dependency. Keep the full-install gate blocked until private distribution is approved and an install/smoke-test path is run against the complete manifest.
+
+2. **API key strength is a deployment convention, not an enforced invariant.** The middleware fails closed when `API_KEY` is empty and compares supplied values using `hmac.compare_digest`, but accepts any non-empty configured value, including a weak or short secret. Documentation says to use a high-entropy key, but the service does not enforce a minimum length or reject whitespace-only/low-entropy configuration. Add a configuration validation gate and tests before production deployment; do not treat the existing auth tests as proof of secret strength.
+
+3. **Remote documentation reads have a narrow filesystem boundary, with a residual local-filesystem race.** The endpoint rejects traversal, backslashes, non-Markdown paths, and symlink-resolved paths outside the intended documentation area. It then calls the existing `read_file` helper, which resolves and opens the path separately. If an actor with local write access can replace a path or parent between validation and open, a time-of-check/time-of-use race is theoretically possible. This is not remotely exploitable through the disabled write endpoint alone, but a hardened implementation should open via a directory file descriptor with no-follow semantics or otherwise eliminate the second path resolution before a production exposure.
+
+4. **Intel credential remediation is materially improved but remains a scoped fix.** Shodan now logs only the exception class instead of raw exception text that could contain its query-string API key. The CLI no longer accepts `--splunk-token`; the sink reads `SPLUNK_HEC_TOKEN` from the environment. Tests cover those changes. The Splunk sink still logs up to 200 characters of an external endpoint's error response and raw exception text; treat that response as untrusted log content and sanitize or reduce it in a later hardening pass. This is a defense-in-depth observation, not evidence that the current tests failed.
+
+5. **Dependency removal needs retained provenance.** PR #16 removes `localai-python-client` from the multiagent dependency list. Prior repository code search was recorded as finding no imports of that client, and the package was not resolvable from the configured index. Preserve that rationale in the dependency decision record and ensure the chosen runtime path does not depend on it indirectly.
+
+### Current disposition
+
+- Both PRs remain draft/open/unmerged; neither has an independent GitHub review recorded.
+- Multiagent #16: CI PASS (52 tests), Gitleaks PASS, supply-chain FAIL because pip cannot resolve the private package from the public index. The audit log explicitly reports no known vulnerabilities in the dependencies it could resolve before the install failure; this is not a clean full-manifest audit.
+- Intel #18: CI PASS (16 tests), dedicated Tests PASS (16 tests), supply-chain PASS.
+- Both repositories remain private and unarchived. Repository metadata confirms `main` as the default branch. Prior branch listing reported `protected=false`; the connected GitHub integration previously denied access to branch-protection administration, so protection settings have not been changed or newly verified in this pass.
+- No credentials were created or rotated, no private package was published, no PR was marked ready, no branch protection was altered, and no merge, release, or deployment occurred.
+
+### Remaining gates
+
+1. Human decision on private package distribution: immutable private Git dependency plus scoped read-only credential, or an approved private Python index. No credential or paid service without explicit approval.
+2. Complete-manifest install, package provenance audit, and runtime smoke test after the distribution mechanism is approved.
+3. Enforce API key quality and close the filesystem validation/open race before any network deployment.
+4. Sanitize external sink error logging and run security tests on the resulting exact candidate heads.
+5. Obtain an actual independent code review, configure required branch protections through an authorized owner path, and require explicit approval for any merge/release candidate.
