@@ -1,11 +1,13 @@
 import json
 import unittest
+from unittest.mock import patch
+from urllib.error import HTTPError
 import tempfile
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 from scripts.collect_arcgis_records import (
-    ALLOWED_ENDPOINTS, RequestPacer, build_where_clause, collect, metadata_facts, retry_after_seconds, stable_batches, validate_authorization, validate_private_root, validate_source,
+    ALLOWED_ENDPOINTS, RequestPacer, build_where_clause, collect, metadata_facts, retry_after_seconds, stable_batches, request_json, validate_authorization, validate_private_root, validate_source,
 )
 
 
@@ -61,6 +63,28 @@ class ArcgisRecordCollectorTests(unittest.TestCase):
         self.assertFalse(validate_authorization(source, now)[0])
         source["authorization_expires_utc"] = "2026-12-14T00:00:00Z"
         self.assertFalse(validate_authorization(source, now)[0])
+
+    def test_authorization_is_rechecked_before_each_http_attempt(self):
+        source = {
+            "feature_query_authorized": True, "raw_storage_authorized": True,
+            "personal_data_handling_authorized": True, "storage_encryption_verified": True,
+            "authorization_reference": "review-record", "approved_by": "reviewer",
+            "authorization_expires_utc": "2099-01-01T00:00:00Z",
+        }
+
+        class RateLimitedOnce:
+            calls = 0
+            def open(self, request, timeout=None):
+                self.calls += 1
+                raise HTTPError(request.full_url, 429, "Too Many Requests", {"Retry-After": "0"}, None)
+
+        opener = RateLimitedOnce()
+        checks = [(True, "authorized"), (False, "authorization has expired")]
+        with patch("scripts.collect_arcgis_records.validate_authorization", side_effect=checks):
+            with patch("scripts.collect_arcgis_records.time.sleep"):
+                with self.assertRaisesRegex(PermissionError, "authorization has expired"):
+                    request_json("https://example.invalid/records", opener, params={"f": "json"}, source=source)
+        self.assertEqual(opener.calls, 1)
 
     def test_mapserver_oid_field_is_discovered_from_real_arcgis_field_type(self):
         payload = {
