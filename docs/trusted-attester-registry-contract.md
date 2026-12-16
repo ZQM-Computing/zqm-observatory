@@ -33,7 +33,7 @@ Each key record has exactly:
 
 Retired keys require a `valid_until` value and may verify signatures created within their validity interval. Revoked keys are rejected for all history entries, including entries signed before the revocation timestamp. This conservative rule requires a separately reviewed re-attestation/recovery process rather than silently trusting a potentially compromised key. A key's issuer, attestation type and history scope must all match exactly.
 
-Unknown fields, duplicate key IDs, unsafe key filenames, symlinks, malformed timestamps, unsupported algorithms, fingerprint mismatches and invalid scopes fail closed.
+Unknown fields, duplicate key IDs, unsafe key filenames (including Windows device names and alternate data-stream syntax), symlinks/reparse points, malformed timestamps, unsupported algorithms, fingerprint mismatches and invalid scopes fail closed.
 
 ## Verification procedure
 
