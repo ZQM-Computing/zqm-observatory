@@ -2701,6 +2701,292 @@
         "Review each source's vintage, update cadence, attribution and operation-specific rights.",
         "Only after approval, run bounded metadata and feature requests with explicit limits, response-size caps and retry-after handling."
       ]
+    },
+    {
+      "id": "usgs-water-samples-api",
+      "authority_id": "usgs",
+      "system": "USGS Water Samples API",
+      "source_url": "https://api.waterdata.usgs.gov/samples-data/docs",
+      "source_family": "discrete_water_quality_samples",
+      "source_catalog_id": "usgs-water-samples-api",
+      "rights_register_source_id": "usgs-water-samples-api",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_service",
+      "technical_validation": "metadata_reviewed",
+      "record_classes": [
+        "USGS discrete water-quality sample observations from manual field collection and laboratory analyses"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "United States including Florida; no Florida-specific source coverage or record inventory performed.",
+      "date_coverage": "Provider-, station-, parameter- and product-specific; inspect native period-of-record and revision metadata before interpreting absence.",
+      "update_cadence": "Sample publication is provider- and program-specific; endpoint refresh/revision cadence not established.",
+      "native_identifiers": [
+        "USGS monitoring location ID",
+        "Time-series ID",
+        "Parameter code",
+        "Statistic/method code",
+        "Sample ID where supplied"
+      ],
+      "native_crs": "Endpoint-specific spatial reference; inspect each collection schema and preserve native coordinate/datum/accuracy metadata.",
+      "interface_constraints": [
+        "USGS identifies the Samples API as direct API access to USGS discrete water-quality observations; keep it distinct from continuous sensors and daily values.",
+        "Discrete samples are field/lab events, not continuous sensor time series. Preserve sample/activity ID, station ID, parameter/characteristic, sample medium/fraction, units, analytical method, detection limits, result qualifier and approval/revision metadata where available.",
+        "USGS API key documentation states keys enable higher request rates; exact endpoint-specific default and keyed quotas were not established in this review.",
+        "No API request, schema query, sample retrieval or Florida sample inventory performed."
+      ],
+      "known_exclusions": [],
+      "privacy_flags": [
+        "Preserve provisional/approved state and data-quality qualifiers; derived statistics are not raw measurements."
+      ],
+      "lineage_requirements": [
+        "Preserve publisher/provider, source URL, API version, native identifiers, query parameters, source vintage, retrieval time, units, methods, quality/approval status, correction history and content hash."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Dedicated source-rights record remains BLOCKED_PENDING_REVIEW; no collection, transformation, display or redistribution authorized.",
+      "qa_status": "Official API documentation reviewed; no runtime query, sample download, camera/image fetch or Florida record inventory performed.",
+      "next_validation": [
+        "Build synthetic response fixtures for every source product, including provider IDs, qualifiers, sample counts, timestamps and missing values.",
+        "Verify exact schemas, API versions, pagination, request limits and revision semantics using documentation and local fixtures only.",
+        "Inventory Florida coverage only after source-specific rights approval; never infer completeness from portal totals.",
+        "For WQP, reconcile contributing organization, source database, native Site ID and WQP MonitoringLocationIdentifier; review rights per provider/dataset.",
+        "For RTFI/NIMS, complete sensitive-infrastructure and imagery privacy review before any data retrieval or public display."
+      ]
+    },
+    {
+      "id": "water-quality-portal-wqx3-api",
+      "authority_id": "usgs",
+      "system": "Water Quality Portal WQX 3.0 Web Services",
+      "source_url": "https://www.waterqualitydata.us/beta/webservices_documentation/",
+      "source_family": "multi_provider_discrete_water_quality_observations",
+      "source_catalog_id": "water-quality-portal-wqx3-api",
+      "rights_register_source_id": "water-quality-portal-wqx3-api",
+      "discovery_status": "official_source_documented",
+      "interface_status": "public_portal",
+      "technical_validation": "metadata_reviewed",
+      "record_classes": [
+        "Monitoring-location/site metadata",
+        "Discrete sample activities and analytical results",
+        "Provider-specific WQX/NWIS observations",
+        "WQP OGC WMS/WFS site layers"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "United States including Florida; no Florida-specific source coverage or record inventory performed.",
+      "date_coverage": "Provider-, station-, parameter- and product-specific; inspect native period-of-record and revision metadata before interpreting absence.",
+      "update_cadence": "WQP FAQ: NWIS (USGS) refreshes every 24 hours; WQX (EPA) refreshes weekly on Thursday evening. Beta WQX3 service performance and change cadence require monitoring.",
+      "native_identifiers": [
+        "WQP MonitoringLocationIdentifier",
+        "Provider/organization ID",
+        "Provider-native Site ID",
+        "Sampling Activity ID",
+        "Result/characteristic identifier"
+      ],
+      "native_crs": "WQP bbox/radial queries use WGS84 coordinates where available; provider records may omit or use different coordinate references. Preserve provider-native CRS and coordinate-quality metadata.",
+      "interface_constraints": [
+        "WQP web services use HTTPS REST and expose WQX3 Station/search and Result/search endpoints; query filters include geography, HUC, site/provider, sample media, characteristic, parameter and date range.",
+        "WQP combines USGS NWIS and EPA WQX records; WQX includes states, tribes, watershed groups, other federal agencies, volunteer groups, universities and other contributors. The WQP page states 400+ contributing organizations.",
+        "NWIS and WQX source Site IDs are not harmonized; preserve provider/organization ID plus native Site ID and WQP MonitoringLocationIdentifier. Do not merge on Site ID alone.",
+        "WQP FAQ states NWIS refreshes every 24 hours and WQX weekly on Thursday evening. The WQX 3.0 interface is explicitly marked beta and may experience performance issues.",
+        "WQP OGC WMS/WFS services support site mapping and the documentation says requests can cover up to 250,000 sites; this is not a recommendation for large unbounded queries. Use narrow date/provider/geography filters.",
+        "WQP records carry contributor-level lineage; public portal availability does not grant uniform rights for every contributing dataset. Review each provider/dataset and its attribution/reuse terms separately.",
+        "No WQP query, sample download, OGC request or provider inventory performed."
+      ],
+      "known_exclusions": [
+        "WQX 3.0 is beta; contributor data have heterogeneous refresh and rights. Provider Site IDs are not harmonized."
+      ],
+      "privacy_flags": [
+        "Provider/site identifiers are not harmonized; preserve provider ID and MonitoringLocationIdentifier."
+      ],
+      "lineage_requirements": [
+        "Preserve publisher/provider, source URL, API version, native identifiers, query parameters, source vintage, retrieval time, units, methods, quality/approval status, correction history and content hash."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Dedicated source-rights record remains BLOCKED_PENDING_REVIEW; no collection, transformation, display or redistribution authorized.",
+      "qa_status": "Official API documentation reviewed; no runtime query, sample download, camera/image fetch or Florida record inventory performed.",
+      "next_validation": [
+        "Build synthetic response fixtures for every source product, including provider IDs, qualifiers, sample counts, timestamps and missing values.",
+        "Verify exact schemas, API versions, pagination, request limits and revision semantics using documentation and local fixtures only.",
+        "Inventory Florida coverage only after source-specific rights approval; never infer completeness from portal totals.",
+        "For WQP, reconcile contributing organization, source database, native Site ID and WQP MonitoringLocationIdentifier; review rights per provider/dataset.",
+        "For RTFI/NIMS, complete sensitive-infrastructure and imagery privacy review before any data retrieval or public display."
+      ]
+    },
+    {
+      "id": "usgs-water-data-statistics-api",
+      "authority_id": "usgs",
+      "system": "USGS Water Data Statistics API",
+      "source_url": "https://api.waterdata.usgs.gov/statistics/v0/docs",
+      "source_family": "derived_hydrologic_statistics",
+      "source_catalog_id": "usgs-water-data-statistics-api",
+      "rights_register_source_id": "usgs-water-data-statistics-api",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_service",
+      "technical_validation": "metadata_reviewed",
+      "record_classes": [
+        "Day-of-year and month-of-year historical statistics",
+        "Monthly and annual date-range statistics",
+        "Sample counts and period-of-record context"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "United States including Florida; no Florida-specific source coverage or record inventory performed.",
+      "date_coverage": "Provider-, station-, parameter- and product-specific; inspect native period-of-record and revision metadata before interpreting absence.",
+      "update_cadence": "Statistics are recalculated as new approved data becomes available or approved data are revised; API remains beta and may change.",
+      "native_identifiers": [
+        "USGS monitoring location ID",
+        "Time-series ID",
+        "Parameter code",
+        "Statistic/method code",
+        "Sample ID where supplied"
+      ],
+      "native_crs": "Endpoint-specific spatial reference; inspect each collection schema and preserve native coordinate/datum/accuracy metadata.",
+      "interface_constraints": [
+        "USGS describes this API as access to historical water-condition computations; current API docs identify it as beta.",
+        "Statistics are computed from approved daily values; provisional observations are not included. Preserve approved-data status, parameter/statistic codes, period-of-record, calculation type, sample_count and revision time.",
+        "USGS documentation says there is no minimum period-of-record requirement; sample_count indicates how many observations support each statistic.",
+        "The documented method does not check incorrect, missing or negative values. Tidal-influenced negative flows, regulated/unregulated transitions and watershed changes can skew results.",
+        "The UI may use daily means for some statistics while API endpoints can return multiple daily value types. Do not mix statistic definitions or infer that a mean represents all daily measures.",
+        "No statistics request or Florida station/parameter coverage inventory performed."
+      ],
+      "known_exclusions": [
+        "Statistics use approved daily data and may omit provisional data; no minimum sample count is guaranteed, and tidal/regulated/watershed conditions can bias results."
+      ],
+      "privacy_flags": [
+        "Preserve provisional/approved state and data-quality qualifiers; derived statistics are not raw measurements."
+      ],
+      "lineage_requirements": [
+        "Preserve publisher/provider, source URL, API version, native identifiers, query parameters, source vintage, retrieval time, units, methods, quality/approval status, correction history and content hash."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Dedicated source-rights record remains BLOCKED_PENDING_REVIEW; no collection, transformation, display or redistribution authorized.",
+      "qa_status": "Official API documentation reviewed; no runtime query, sample download, camera/image fetch or Florida record inventory performed.",
+      "next_validation": [
+        "Build synthetic response fixtures for every source product, including provider IDs, qualifiers, sample counts, timestamps and missing values.",
+        "Verify exact schemas, API versions, pagination, request limits and revision semantics using documentation and local fixtures only.",
+        "Inventory Florida coverage only after source-specific rights approval; never infer completeness from portal totals.",
+        "For WQP, reconcile contributing organization, source database, native Site ID and WQP MonitoringLocationIdentifier; review rights per provider/dataset.",
+        "For RTFI/NIMS, complete sensitive-infrastructure and imagery privacy review before any data retrieval or public display."
+      ]
+    },
+    {
+      "id": "usgs-real-time-flood-impacts-api",
+      "authority_id": "usgs",
+      "system": "USGS Real-Time Flood Impacts API",
+      "source_url": "https://api.waterdata.usgs.gov/rtfi-api/docs",
+      "source_family": "surveyed_flood_impact_reference_locations",
+      "source_catalog_id": "usgs-real-time-flood-impacts-api",
+      "rights_register_source_id": "usgs-real-time-flood-impacts-api",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_service",
+      "technical_validation": "metadata_reviewed",
+      "record_classes": [
+        "Active/inactive/flooding Flood Impact Locations",
+        "Surveyed feature elevations/heights and nearby streamgage associations",
+        "Reference point GeoJSON",
+        "County/state lookup and NWS-USGS gage crosswalk"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "United States including Florida; no Florida-specific source coverage or record inventory performed.",
+      "date_coverage": "Provider-, station-, parameter- and product-specific; inspect native period-of-record and revision metadata before interpreting absence.",
+      "update_cadence": "Current status depends on nearby streamgage observations and USGS reference-point updates; provisional data may be revised.",
+      "native_identifiers": [
+        "Flood Impact Location ID",
+        "USGS NWIS gage ID",
+        "NWS gage ID",
+        "County/state ID"
+      ],
+      "native_crs": "Endpoint-specific spatial reference; inspect each collection schema and preserve native coordinate/datum/accuracy metadata.",
+      "interface_constraints": [
+        "USGS describes Flood Impact Locations as surveyed heights of infrastructure or safety features potentially vulnerable to flooding, including embankments, roads, bridges, pedestrian paths and buildings.",
+        "Reference points are associated with a nearby USGS real-time streamgage; status compares gage height with surveyed impact height. Some points are deliberately measured below actual flood level as early warning thresholds.",
+        "Documented endpoints include /referencepoints, /referencepoints/flooding, /referencepoints/inactive, GeoJSON variants, state/county lookups and NWS-USGS crosswalks.",
+        "USGS provisional-data statement says information is preliminary, not finally approved and subject to revision; do not use alone for public safety, business or operational decisions.",
+        "Treat precise infrastructure coordinates, surveyed thresholds and cross-system joins as sensitive. Require source-level privacy/security review and restrict map precision/display; public availability is not automatic approval for republication or asset-level aggregation.",
+        "A Flood Impact Location is a surveyed threshold reference, not a parcel flood boundary, inundation polygon, damage report or agency violation/finding.",
+        "No API request, location inventory, Florida coverage assessment or feature download performed."
+      ],
+      "known_exclusions": [
+        "USGS explicitly labels RTFI information preliminary/provisional and subject to revision; not final approval or stand-alone safety/business decision support."
+      ],
+      "privacy_flags": [
+        "Surveyed critical infrastructure locations and thresholds require sensitive-location review; no automatic detailed public map."
+      ],
+      "lineage_requirements": [
+        "Preserve publisher/provider, source URL, API version, native identifiers, query parameters, source vintage, retrieval time, units, methods, quality/approval status, correction history and content hash."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Dedicated source-rights record remains BLOCKED_PENDING_REVIEW; no collection, transformation, display or redistribution authorized.",
+      "qa_status": "Official API documentation reviewed; no runtime query, sample download, camera/image fetch or Florida record inventory performed.",
+      "next_validation": [
+        "Build synthetic response fixtures for every source product, including provider IDs, qualifiers, sample counts, timestamps and missing values.",
+        "Verify exact schemas, API versions, pagination, request limits and revision semantics using documentation and local fixtures only.",
+        "Inventory Florida coverage only after source-specific rights approval; never infer completeness from portal totals.",
+        "For WQP, reconcile contributing organization, source database, native Site ID and WQP MonitoringLocationIdentifier; review rights per provider/dataset.",
+        "For RTFI/NIMS, complete sensitive-infrastructure and imagery privacy review before any data retrieval or public display."
+      ]
+    },
+    {
+      "id": "usgs-nims-imagery-api",
+      "authority_id": "usgs",
+      "system": "USGS National Imagery Management System (NIMS) API",
+      "source_url": "https://api.waterdata.usgs.gov/docs/nims",
+      "source_family": "gaging_station_imagery_metadata",
+      "source_catalog_id": "usgs-nims-imagery-api",
+      "rights_register_source_id": "usgs-nims-imagery-api",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_service",
+      "technical_validation": "metadata_reviewed",
+      "record_classes": [
+        "Camera metadata and camera/site associations",
+        "Image filename/time listings",
+        "Image and thumbnail references",
+        "Per-camera time-lapse video references"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "United States including Florida; no Florida-specific source coverage or record inventory performed.",
+      "date_coverage": "Provider-, station-, parameter- and product-specific; inspect native period-of-record and revision metadata before interpreting absence.",
+      "update_cadence": "Camera- and station-specific; newest image timestamp is exposed in metadata. No network-wide completeness or capture cadence inventory performed.",
+      "native_identifiers": [
+        "USGS site ID",
+        "NIMS camera ID",
+        "Image filename/timestamp"
+      ],
+      "native_crs": "Imagery is linked to USGS gaging-station/camera metadata; no image geometry or georeferencing accuracy claim is made.",
+      "interface_constraints": [
+        "NIMS provides camera metadata and image filename listings for USGS gaging stations; image URLs are assembled from returned camera base paths and filenames.",
+        "Documented v0 endpoints include /cameras and /listFiles. The guide says v0 is fully supported but legacy; future v1+ endpoints are expected to follow REST conventions.",
+        "/listFiles defaults to 1000 items and allows up to 50000; use bounded time windows and small limits. API keys provide higher hourly rate limits and 429 responses indicate throttling.",
+        "The service also exposes thumbnail/720px/full-size image paths and a per-camera time-lapse reference. Do not mirror entire camera archives by default.",
+        "Images may incidentally capture identifiable people, vehicles, homes, sensitive facilities or ecological/cultural locations. Apply privacy, sensitive-location and retention review before image retrieval, display or derived computer-vision analysis.",
+        "No camera query, image URL fetch, image download, or Florida camera inventory performed."
+      ],
+      "known_exclusions": [
+        "NIMS v0 is documented as fully supported but legacy; image URLs are built from returned camera paths and filenames and must not be fetched or mirrored by default."
+      ],
+      "privacy_flags": [
+        "Imagery may capture people, private property, vehicles or sensitive facilities; no automatic image mirroring or publication."
+      ],
+      "lineage_requirements": [
+        "Preserve publisher/provider, source URL, API version, native identifiers, query parameters, source vintage, retrieval time, units, methods, quality/approval status, correction history and content hash."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Dedicated source-rights record remains BLOCKED_PENDING_REVIEW; no collection, transformation, display or redistribution authorized.",
+      "qa_status": "Official API documentation reviewed; no runtime query, sample download, camera/image fetch or Florida record inventory performed.",
+      "next_validation": [
+        "Build synthetic response fixtures for every source product, including provider IDs, qualifiers, sample counts, timestamps and missing values.",
+        "Verify exact schemas, API versions, pagination, request limits and revision semantics using documentation and local fixtures only.",
+        "Inventory Florida coverage only after source-specific rights approval; never infer completeness from portal totals.",
+        "For WQP, reconcile contributing organization, source database, native Site ID and WQP MonitoringLocationIdentifier; review rights per provider/dataset.",
+        "For RTFI/NIMS, complete sensitive-infrastructure and imagery privacy review before any data retrieval or public display."
+      ]
     }
   ]
 }
