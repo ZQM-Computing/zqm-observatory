@@ -18,6 +18,11 @@ class FloridaEnvironmentalEvidenceMatrixTests(unittest.TestCase):
     def test_matrix_resolves_to_authority_catalog_and_rights_registers(self):
         self.assertEqual(validate_matrix(MATRIX, AUTHORITIES, CATALOG, RIGHTS), [])
 
+    def test_all_catalog_sources_resolve_to_registered_authorities(self):
+        authority_ids = {item["id"] for item in AUTHORITIES["authorities"]}
+        for source in CATALOG["sources"]:
+            self.assertIn(source["authority_id"], authority_ids, source["id"])
+
     def test_matrix_is_discovery_only_and_fails_closed(self):
         self.assertFalse(MATRIX["policy"]["collection_authorized"])
         self.assertFalse(MATRIX["policy"]["publication_authorized"])
