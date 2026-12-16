@@ -224,3 +224,19 @@ The CO-OPS Metadata API (`/mdapi/prod/`) must not be conflated with the Data Ret
 Station collection types include active water-level, historic water-level, meteorological, tide-prediction, current, historic-current and current-prediction station classes. Preserve station type and lifecycle dates; a station listing is not evidence of a complete time series or product availability. Treat benchmarks as reference metadata, not survey control for parcel boundaries.
 
 Use bounded station lists and bounded resource expansion. The Observatory's proposed 10-second minimum interval is a conservative internal default, not a NOAA quota. No station list or datum endpoint has been queried.
+
+
+## 15. EPA ECHO service-family adapter boundaries
+
+EPA's official service index documents multiple distinct GET/query-only REST-like families (XML, JSON or JSONP): All Media Programs facility search, air, drinking water, hazardous waste, wastewater/stormwater/biosolids (ICIS-NPDES), enforcement case search/reports, corporate compliance screener, NPDES noncompliance reports, detailed facility reports, effluent charts and pollutant-loading tools.
+
+Do not build one generic "EPA facility" connector that merges all these program semantics. Bind each adapter to its documented service, underlying EPA system, program, native facility/permit/case identifiers, query parameters and source refresh behavior. EPA directs large-volume access to official ECHO Data Downloads; use those instead of repeated API calls where appropriate.
+
+Interpretation controls:
+- All Media Programs search is a broad discovery service, not a complete register of all state-delegated permits.
+- ICIS-NPDES DMR values are permittee-reported measurements; calculated exceedance is not automatically a final agency violation.
+- Enforcement case records, noncompliance reports, compliance screener outputs and final agency actions are distinct.
+- Corporate Compliance Screener results are not beneficial-ownership evidence.
+- ECHO aggregates records from underlying EPA systems; preserve the actual system/program and reporting period.
+
+No ECHO API call or bulk download was performed. Rights remain blocked pending endpoint- and operation-specific review.
