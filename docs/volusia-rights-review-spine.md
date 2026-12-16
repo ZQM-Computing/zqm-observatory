@@ -1,0 +1,145 @@
+# Volusia brief — per-operation rights review, spine sources (pass 1)
+
+**Status:** Research/documentation only (2026-12-16). No operation is
+approved by this document. Clearance requires a separate recorded
+decision per source × operation after the open evidence items below
+close. All five sources remain `BLOCKED_PENDING_REVIEW` / `unapproved`
+in the registries until then.
+
+**Scope:** spine candidates from Review 21 — `usgs-water-data-apis`,
+`water-quality-portal-wqx3-api`, `usgs-water-samples-api`,
+`fdep-wms-monitoring`, `epa-echo-web-services`. Registry state verified
+2026-12-16: on `main` only ECHO + FDEP WMS exist (catalog `unapproved`,
+matrix `blocked_pending_review`); the three USGS/WQP entries exist only
+on the PR #118 branch (`a0e472c`). This pass reviews the #118-branch
+inventory, which Review 11 approved directionally.
+
+**Verdict key:** `clearable` = official terms on record support the
+operation pending the standard clearance decision; `conditional` =
+supported only within stated limits (keys, rate limits, attribution);
+`unknown` = no explicit term found yet — must resolve before clearance;
+`blocked` = explicit prohibition found (none found in pass 1).
+
+## 1. `usgs-water-data-apis` (api.waterdata.usgs.gov, OGC API)
+
+Evidence: service landing page (fetched 2026-12-16) states *"Data
+provided by this service is US Government work in the public domain.
+If you use our data in a publication, please cite your usage"* and that
+an API key is required *"to access higher rate limits and make more
+calls per hour"* (key signup linked; anonymous lower limits implied,
+not stated — see open items).
+
+| Operation | Verdict | Basis |
+| --- | --- | --- |
+| query | conditional | public-domain statement; obtain API key for sustained/bulk use |
+| download | clearable | same |
+| retain | clearable | same; keep provenance + citation metadata |
+| transform | clearable | same |
+| display | clearable | same, with citation |
+| redistribute | clearable | same, with citation |
+| commercial use | clearable-pending | public-domain statement covers it; confirm no endpoint-specific rider during clearance |
+
+Open items: (a) exact anonymous vs keyed rate limits; (b) citation
+template URL target (linked, not fetched); (c) legacy NWIS services
+vs modern API coverage differences for pre-2021 context data.
+
+## 2. `usgs-water-samples-api` (api.waterdata.usgs.gov/samples-data)
+
+Evidence: cataloged on #118 as `official_endpoint_confirmed`,
+`documented_service`; no separate terms page fetched in pass 1. Same
+USGS platform family as §1.
+
+| Operation | Verdict | Basis |
+| --- | --- | --- |
+| query/download/retain/transform/display/redistribute | conditional | inherits §1 analysis only if the samples service carries the same public-domain statement — **must verify on its own docs page before clearance** |
+
+Open items: fetch samples-data landing/docs; confirm public-domain +
+key/rate terms identical to §1.
+
+## 3. `water-quality-portal-wqx3-api` (WQP / WQX 3.0)
+
+Evidence: WQP Web Services Guide (fetched 2026-12-16) — programmatic
+access to NWIS + WQX (STORET) data via form-equivalent web services;
+beta WQX 3.0 profiles; status page with 10-minute test queries; OGC
+WMS/WFS site services up to 250,000 sites. **No explicit reuse/redistribution
+terms were present on the fetched guide pages** — data are a federation
+of contributing organizations (USGS NWIS + EPA WQX + state/tribal
+providers), so rights may vary by provider record.
+
+| Operation | Verdict | Basis |
+| --- | --- | --- |
+| query | conditional | public web services documented; respect status-page health + fair use |
+| download | unknown | per-provider terms not yet extracted |
+| retain | unknown | same |
+| transform | unknown | same |
+| display | unknown | same; attribution fields exist in payloads — confirm display attribution rule |
+| redistribute | unknown | same; bulk redistribution of federated records needs provider-term check |
+| commercial use | unknown | same |
+
+Open items: (a) locate WQP data-use/attribution policy page; (b) determine
+whether rights attach per contributing organization; (c) beta-status
+risk for WQX 3.0 vs legacy 2.2 endpoints.
+
+## 4. `fdep-wms-monitoring` (FDEP OpenData/WMS ArcGIS REST)
+
+Evidence: live service directory (fetched 2026-12-16):
+`ags.dep.state.fl.us/arcgis/rest/services/OpenData/WMS/MapServer`,
+Subject: *"contains publicly available data published by the Watershed
+Monitoring Section"*; Copyright Text: *"FDEP, DEAR, WMS"*; layers incl.
+Status Network Locations, Lakes Resource 2017/2018, Flowing Waters
+Resource, Temporal Variability Network stations; Supported Operations:
+Export Map, Identify, Query; MaxRecordCount 2000. **No explicit reuse
+license/disclaimer text was present on the fetched service page.**
+
+| Operation | Verdict | Basis |
+| --- | --- | --- |
+| query | conditional | public REST service, Query operation advertised; respect MaxRecordCount/pagination |
+| download | conditional | Query/Export advertised; record-level bulk needs pagination discipline |
+| retain | unknown | no retention terms on page |
+| transform | unknown | same |
+| display | conditional | map export advertised; attribution "FDEP, DEAR, WMS" should be carried |
+| redistribute | unknown | no redistribution statement found |
+| commercial use | unknown | same |
+
+Open items: (a) FDEP GIS Open Data general terms/disclaimer page;
+(b) Florida public-records vs license distinction for derived products;
+(c) layer-level attribution/caveats (2017/2018 resource layers are dated).
+
+## 5. `epa-echo-web-services` (ECHO REST)
+
+Evidence: ECHO Web Services page (fetched 2026-12-16): public
+query-only REST-like GET services in XML/JSON/JSONP supporting the
+ECHO website; large-volume downloads directed to ECHO Data Downloads;
+separate ECHO Map Services. Explicit API-key/rate-limit/reuse terms
+were **not** present on the fetched page (help URL 404 in pass 1).
+
+| Operation | Verdict | Basis |
+| --- | --- | --- |
+| query | conditional | public services documented; confirm key/rate terms from service docs |
+| download | conditional | bulk via ECHO Data Downloads per page guidance — confirm terms |
+| retain | unknown | no retention terms fetched |
+| transform | unknown | same |
+| display | unknown | same |
+| redistribute | unknown | same |
+| commercial use | unknown | same |
+
+Open items: (a) ECHO API documentation set (per-service docs linked from
+the hub page) for key/rate/reuse terms; (b) ECHO data disclaimer text;
+(c) whether discharge-theme queries should prefer ECHO Download
+artefacts over live services for reproducibility.
+
+## Pass-1 summary
+
+- **Strongest position:** USGS Water Data APIs — explicit public-domain
+  statement on the service's own landing page; remaining work is
+  limits/citation confirmation at clearance.
+- **Blocked ≠ prohibited:** nothing in pass 1 found an explicit
+  prohibition; every `unknown` is an evidence gap, not a finding of
+  restriction. Unknowns must close before the corresponding operation
+  can be recorded as cleared.
+- **Next evidence pulls (pass 2):** USGS samples-data docs + citation
+  templates; WQP data-use policy; ECHO per-service docs + downloads
+  terms; FDEP GIS Open Data terms page. All research-only fetches of
+  public documentation pages; no data collection queries.
+- **No clearance decisions taken.** These assessments feed the recorded
+  per-operation clearance decisions required by Reviews 17/21.
