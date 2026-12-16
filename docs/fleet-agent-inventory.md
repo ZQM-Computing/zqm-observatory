@@ -81,6 +81,20 @@ Wally is one candidate canonical participant at most. Connected clients, session
 
 **Current status:** Human-confirmed name/product mapping and ownership; stable canonical registry binding, runtime/account identifier, authentication boundary, execution inventory, and current deployment remain unverified. Wally remains advisory-only and excluded from weighted tallies and fleet-wide unanimity until the binding is evidenced, validated, and explicitly approved. The user cannot send the verification request until the Muse.ai usage limit resets Wednesday around noon Eastern; do not retry before then.
 
+### 2.5 ZQM Labs game-development AI and agent workflows
+
+The [ZQM-Computing/zqm-labs](https://github.com/ZQM-Computing/zqm-labs) monorepo documents an AI-assisted content and live-operations workflow:
+- `docs/GAME_LAB.md` (blob `40891f82209d4cad8319b1db9f7f1bc9ad6b9ea1`) describes a content/live-ops AI bridge for pack generation/validation, scare-level rewrites, and hint-ladder audits. It explicitly says outputs are candidates for Twine approval.
+- The same document describes playtest and organizer agents with validators for six stops, three-hint ladders, answer uniqueness, coordinate sanity, fallback presence, kit configuration, and idempotent seeding.
+- `lantern-content/README.md` (blob `929e2a501cb2a6bafbfd679c0b6c2005e5445325`) identifies an AI prompt pack for narrative, puzzle variants, reskins, social copy, and playtest QA, run against the local Ollama fleet. It requires human review before publication.
+- The monorepo README (blob `f2b161aa4f6e7e0af24f08218d4deb9367b13f08`) says Alex/Hermes agents contribute to content and kit workflows and identifies `zqm-hermes-skills` as the agent modules used to build/test games.
+
+The monorepo's capability map references `ZQM-Labs/ollama-bridge` and `ZQM-Labs/zqm-hermes-skills`, but accessible repository discovery located the corresponding repositories under `ZQM-Computing` instead: [ollama-bridge](https://github.com/ZQM-Computing/ollama-bridge) and [zqm-hermes-skills](https://github.com/ZQM-Computing/zqm-hermes-skills). Treat this as an owner/path documentation discrepancy pending confirmation; do not assume there are additional duplicate repositories.
+
+The actual `zqm-hermes-skills` README (blob `37d486beba05fdcb83a2d32f73afccb4adacc1cd`) describes an active deployment source for 224+ Hermes skills; its `docs/SKILLS.md` (blob `a36ba392b60e5c987a60c3d277f5883210b5bea2`) reports 225 skills. Skills are capabilities/instructions, not 225 agents or votes. The published inventory contains no `lantern`, `lantern-playtest`, or `lantern-seed` entries, and the guessed skill paths `skills/lantern-playtest/SKILL.md` and `skills/lantern-seed/SKILL.md` were not found. Thus the game-lab documentation's named agent modules are not yet reconciled to the current skill repository.
+
+**Classification:** This establishes a real AI-assisted workflow and claims of Hermes-based playtest/organizer agents, but not a complete set of distinct canonical agent identities. The local Ollama model fleet, prompt pack, validators, skill modules, and bridge are not separate voters. Any persistent Hermes agents or separately owned game agents must be enumerated from actual deployed configuration and runtime state, then mapped to canonical identities. The output-approval boundary (candidate → human/Twine approval) must be preserved.
+
 ## 3. Shared runtimes, execution infrastructure, and historical systems — not additional voters by default
 
 | System / repository | Evidence and role | Governance classification |
@@ -98,7 +112,7 @@ Wally is one candidate canonical participant at most. Connected clients, session
 
 The following Labs repositories were identified in the accessible GitHub organization search and their README files inspected at a high level: `zqmlabs-leaders`, `zqmlabs-software`, `zs-watchful-eye`, `quest-player`, `quest-analytics`, `quest-authoring`, `organizer-toolkit`, `mischief-portal`, `zqmlabs-crawl`, `docs`, `zqmlabs-site`, and the shared `.github-private` template.
 
-The reviewed README material describes game delivery, organizer tools, analytics, website publishing, monitoring, and repository governance. It did not establish a separate canonical AI-agent registry in those README files. This is **not** a code-level finding that no agents exist in ZQM Labs: source trees, workflows, issue/PR history, deployment configuration, and connected runtime state still need targeted inspection. In particular, automation, crawlers, analytics, and monitoring jobs are not agents merely because they execute code; classify them as deterministic systems unless they expose an LLM/agent identity and accountable owner.
+The reviewed README material describes game delivery, organizer tools, analytics, website publishing, monitoring, and repository governance. A deeper check of the ZQM-Computing/zqm-labs monorepo then identified the AI-assisted content/live-ops workflow and the documented playtest/organizer agent capability map described in section 2.5. The Labs repositories inspected at README level still do not establish a separate canonical AI-agent registry. This is **not** a code-level finding that no further agents exist in ZQM Labs: source trees, workflows, issue/PR history, deployment configuration, and connected runtime state still need targeted inspection. In particular, automation, crawlers, analytics, and monitoring jobs are not agents merely because they execute code; classify them as deterministic systems unless they expose an LLM/agent identity and accountable owner.
 
 Other relevant Labs repositories were discovered but not yet inspected at source level. A complete Labs code/workflow census remains open.
 
