@@ -77,4 +77,4 @@ These are implementation prerequisites, not reasons to delay documentation, synt
 
 ## Weighted AI governance model
 
-The human-primacy multilateral direction is being translated into a separate review proposal: [Weighted AI governance model proposal](weighted-ai-governance-model-proposal.md). Its participant inventory and proposed 51/8/8/8/25 influence allocation are **not approved or active** until the human operator reviews and explicitly approves them. No voting weights or permissions have been changed.
+The human-primacy multilateral direction is being translated into a separate review proposal: [Weighted AI governance model proposal](weighted-ai-governance-model-proposal.md). The human operator approved the 51/8/8/8/25 allocation as the starting model on 2026-12-16. The participant inventory, detailed voting rules, and implementation remain subject to review; no voting weights or permissions have been activated or changed.
