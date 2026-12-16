@@ -114,7 +114,7 @@ A successful HTTP response is not equivalent to a valid, complete, authorized da
 Recommended order, subject to rights review:
 
 1. **Metadata/catalog discovery:** OGC API Records, STAC API, ArcGIS service/layer metadata and official dataset catalogs. Build identity, freshness and coverage inventory first.
-2. **Low-risk public reference APIs:** USGS NWIS and NOAA CO-OPS documentation and schema preflight, then selected metadata-only fixtures.
+2. **Low-risk public reference APIs:** USGS modern Water Data APIs (not legacy WaterServices/NWIS endpoints) and NOAA CO-OPS documentation and schema preflight, then selected metadata-only fixtures.
 3. **Regulatory records:** EPA ECHO documented services, DEP/WMD portals and local authority systems, with program-specific lifecycle and cutover semantics.
 4. **Earth observation:** STAC discovery for Sentinel, Landsat and elevation products; inspect each collection and asset license, quality metadata and vintage.
 5. **Local monitoring and GIS:** Pinellas dashboard, Tampa Bay Water Atlas and Enterprise GIS dataset-level metadata, with partner-level rights.
@@ -140,3 +140,39 @@ Do not turn this sequence into a collection schedule. Every source remains subje
 The repository has a source catalog, rights register, source metadata preflight, provenance and product-validation tooling. This review did not verify a production connector runtime for OGC API Records, STAC API, OGC API Features, ArcGIS REST, or the listed agency APIs. The protocol adapters above are architecture targets, not claimed live integrations.
 
 No feature records, bulk archives, credentials, or private release evidence were sent to external services during this review.
+
+## 11. Verified agency API transitions and request constraints
+
+### USGS modern Water Data APIs
+
+USGS's January 29, 2026 API overview documents modern machine-readable services for continuous sensor values, daily values, monitoring locations and time-series metadata. Its API documentation also lists OGC APIs, STAC endpoints, the USGS Samples API, Water Quality Portal APIs, statistics and gaging-station imagery services.
+
+USGS states that the legacy WaterServices API family will be decommissioned in **Q1 2027**. Systems calling `waterservices.usgs.gov`, legacy NWIS interfaces, or the corresponding legacy R/Python dataRetrieval paths must migrate. The Observatory should not build a new adapter against the retiring endpoint family.
+
+The Water Quality Portal exposes discrete observations contributed by USGS, EPA and more than 400 state, federal, tribal and local agencies. Preserve the actual contributing organization, program, method, result qualifiers and dataset lineage; do not label every observation as collected or quality-controlled by USGS.
+
+Official references:
+- [USGS Water Data APIs overview](https://www.usgs.gov/tools/usgs-water-data-apis)
+- [USGS Water Data API documentation](https://api.waterdata.usgs.gov/docs/)
+- [USGS WaterServices decommission notice](https://waterdata.usgs.gov/blog/api-waterservices-decom)
+
+### NOAA CO-OPS
+
+NOAA states that its data services moved to updated cloud-hosted URLs and publishes separate Data API, Metadata API and Derived Product API services. The documented per-request limits vary by product interval: six-minute data is limited to one month per request; hourly and high/low data to one year; monthly means to 200 years.
+
+A connector must therefore use interval-aware request planning and preserve station metadata, datum, units, time zone, product type, preliminary/verified status and retrieval period. Do not treat preliminary observations, verified observations, predictions and derived products as interchangeable.
+
+Official references:
+- [NOAA CO-OPS web services](https://www.co-ops.nos.noaa.gov/web_services_info.html)
+- [NOAA CO-OPS Data API documentation](https://api.tidesandcurrents.noaa.gov/api/dev/)
+
+### EPA ECHO
+
+EPA documents query-only GET/REST-like web services for facility and program searches, reports and compliance data. For large-volume requests EPA directs users to ECHO data downloads. The connector should use the documented program-specific search or official bulk route, not crawl the web interface or assume that one facility search covers every environmental program.
+
+A source response is not itself an agency determination. Preserve the program, underlying data system, reporting period, permit identifiers, source timestamps and EPA's data-quality/limitation statements.
+
+Official reference:
+- [EPA ECHO web services](https://echo.epa.gov/tools/web-services)
+
+These agency documentation pages establish interface families and selected lifecycle/limit facts. They do not grant permission for Observatory collection, retention, transformation or redistribution. The USGS source record is registered in the Florida matrix with all rights operations blocked pending review.
