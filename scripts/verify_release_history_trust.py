@@ -229,7 +229,7 @@ def verify_release_history(
     copied into a private temporary snapshot before cryptographic verification.
     """
     errors: list[str] = []
-    summary: dict[str, Any] = {"history_id": expected_history_id, "verified_entries": 0, "sequence": 0, "entry_sha256": None}
+    summary: dict[str, Any] = {"history_id": expected_history_id, "verified_entries": 0, "sequence": 0, "entry_sha256": None, "entry_hashes": []}
     if Ed25519PublicKey is None or serialization is None:
         return ["cryptography is required; install requirements-security.txt"], summary
     if not isinstance(expected_history_id, str) or not expected_history_id.strip():
@@ -276,6 +276,7 @@ def verify_release_history(
                 return errors, summary
             if not entries:
                 return ["history is empty; complete-history verification requires at least one entry"], summary
+            summary["entry_hashes"] = [entry["entry_sha256"] for entry in entries]
 
             for entry in entries:
                 sequence = entry["sequence"]
