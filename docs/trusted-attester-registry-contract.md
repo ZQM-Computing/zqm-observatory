@@ -182,3 +182,19 @@ For Observatory, treat this as a cryptographic inventory and design requirement,
 
 Reference: [NIST IR 8547 — Transition to Post-Quantum Cryptography Standards](https://csrc.nist.gov/pubs/ir/8547/final).
 
+
+
+## NIST IR 8547 transition dates and Observatory policy
+
+NIST IR 8547 (October 2026) explicitly includes EdDSA among the quantum-vulnerable digital-signature families in FIPS 186. NIST's general transition table says these signature families are deprecated after 2030 and disallowed under NIST standards/guidelines after 2035. The report separately identifies accelerated federal milestones: high-value/high-impact systems must adopt post-quantum key establishment by 2030-12-31 and post-quantum digital signatures by 2031-12-31. These federal system deadlines are not automatically a mandate on this project or a private organization.
+
+For Observatory:
+- Treat Ed25519 v1 as a historical verification profile. Do not rewrite historical signatures.
+- Establish a target to stop issuing new Ed25519 attestations before the general 2030 deprecation boundary, subject to a tested migration plan.
+- Keep legacy Ed25519 verification available for retained historical records, with clear algorithm status and archival policy.
+- Evaluate ML-DSA (FIPS 204) and SLH-DSA (FIPS 205) as primary post-quantum signature candidates. Include LMS/XMSS only if their stateful one-time-key operational requirements can be safely controlled; NIST notes their state management makes them unsuitable for general use.
+- Do not conflate signature migration with key-establishment migration. Observatory's present Ed25519 signing/checkpoint flow does not itself establish a need for ML-KEM; assess TLS, API credentials and any encrypted transport separately.
+
+NIST IR 8547 also says high-value/high-impact federal systems have an earlier 2031 signature deadline, and its overall federal migration goal remains 2035. Treat these as useful planning reference points, not Observatory compliance claims.
+
+Reference: [NIST IR 8547, §§4.1.1–4.1.2](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf).
