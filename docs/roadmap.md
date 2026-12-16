@@ -61,7 +61,7 @@ declined. See [Contributing](../CONTRIBUTING.md).
 ## Current stage tracking — 2026-12-15
 
 - **Stage 0 — repository and direction:** complete as documented.
-- **Stage 1 — documentation and standards:** in progress. The source inventory and evidence matrix are expanding, but the verification standard, source-rights reviews, and research contract implementation/evaluation gates are not all complete. Exact-head Prose and Product validation checks for PR #116 are queued; do not mark this stage complete until they pass and the documentation gate is reviewed.
+- **Stage 1 — documentation and standards:** in progress. The source inventory and evidence matrix are expanding, but the verification standard, source-rights reviews, and research contract implementation/evaluation gates are not all complete. PR #116 has merged; exact-head Product validation and Prose workflows completed successfully. The documentation gate still requires review of the complete verification standard, source-rights decisions, research contract implementation/evaluation, and execution evidence for the Python regression suite.
 - **Stage 2 — first data product:** not started. No source has been approved for collection/publication and no first dated product has passed the release gate.
 - **Stage 3 — recurring products:** not started; depends on a verified Stage 2 product.
 
@@ -75,3 +75,14 @@ Current inventory is a discovery register only. The 28 matrix rows do not imply 
 - [Development resource catalog](development-resource-catalog.md): dated source, standards, research, and document-processing references; discovery only, not source authorization.
 - [Open-ended research and evidence synthesis](open-ended-research-synthesis.md): proposed question-planning, evidence, synthesis, and evaluation contract.
 - [Data sources](data-sources.md): the public source categories.
+
+
+## Research and roadmap checkpoint — 2026-12-15
+
+- PR #116 merged to main. Exact-head Product validation and Prose workflows succeeded. This confirms those CI workflows only; it does not establish that the Python test suite was executed or that source access is authorized.
+- Current discovery inventory: 30 Florida matrix rows, 44 source-catalog entries, 56 rights records, 25 authority records. All matrix sources remain blocked pending operation-specific rights review.
+- Added Pinellas County as a distinct local authority, with separate Accela public permit/records discovery and Enterprise GIS Open Data source records.
+- Stage 0: complete.
+- Stage 1: in progress. Catalog and matrix are merged; remaining work includes source-specific rights decisions, full verification-standard review, research synthesis implementation/evaluation, Python test execution, and a measured coverage-gap inventory.
+- Stage 2: not started. No source has been approved for collection/publication and no first dated product has passed the release gate.
+- Stage 3: not started; depends on Stage 2.
