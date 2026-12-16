@@ -1637,6 +1637,59 @@
         "Assess whether each item is suitable for screening versus regulatory/legal/engineering claims.",
         "Obtain rights approval for each intended operation before download, transformation, spatial joining or public display."
       ]
+    },
+    {
+      "id": "fdep-district-office-jurisdictions",
+      "authority_id": "fdep",
+      "system": "FDEP District Office Jurisdiction Map and County Assignments",
+      "source_url": "https://floridadep.gov/comm/comm/content/districts",
+      "source_family": "authority_jurisdiction_reference",
+      "source_catalog_id": "fdep-district-office-jurisdictions",
+      "rights_register_source_id": "fdep-district-office-jurisdictions",
+      "discovery_status": "official_source_documented",
+      "interface_status": "landing_page",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "Six DEP district-office county assignment lists",
+        "DEP district-office administrative service-area map"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "Florida statewide; Pinellas County is assigned to Southwest District and Volusia County to Central District in the current table.",
+      "date_coverage": "Current table observed 2026-12-15; DEP states district-office boundaries changed effective 2026-11-01. Historical boundary series not established.",
+      "update_cadence": "Not published; effective-date changes must be monitored.",
+      "native_identifiers": [
+        "District name and county assignment; no stable district or geometry identifier established."
+      ],
+      "native_crs": "No downloadable boundary geometry or CRS established.",
+      "interface_constraints": [
+        "Official DEP page lists six district offices and county assignments; effective change date is 2026-11-01.",
+        "Current county table places Pinellas in Southwest District and Volusia in Central District.",
+        "Page includes an interactive map but no downloadable geometry, API, machine-readable boundary service or version history was established in this review.",
+        "DEP district-office boundaries are separate from WMD boundaries and local delegated-program boundaries.",
+        "ERP case routing also depends on activity class and DEP/WMD operating agreements; district assignment alone does not determine issuing authority."
+      ],
+      "known_exclusions": [
+        "Not a WMD jurisdiction boundary or local delegated authority boundary.",
+        "Not an ERP operating-agreement matrix; does not by itself assign every application to DEP or a WMD.",
+        "No historical boundary version series or downloadable boundary geometry established."
+      ],
+      "privacy_flags": [
+        "Administrative county-to-district routing data; no personal data identified in the page review."
+      ],
+      "lineage_requirements": [
+        "Preserve DEP source URL, page revision/capture time, stated effective date, district name, county assignment and any separately licensed boundary geometry metadata."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Linked rights record blocks boundary extraction, transformation, spatial join, display and redistribution pending review.",
+      "qa_status": "Official DEP district page reviewed; effective date and county assignments confirmed from current HTML table. Embedded map geometry not downloaded or inspected.",
+      "next_validation": [
+        "Identify a machine-readable official boundary dataset and its CRS, vintage, stable IDs and license, if available.",
+        "Verify prior boundary versions for historical permit routing.",
+        "Add regression tests preventing DEP district office assignment from being treated as WMD or ERP issuer assignment.",
+        "Review reuse rights before any geometry extraction or publication."
+      ]
     }
   ]
 }
