@@ -307,7 +307,7 @@ Unknown values stay unknown. A source remains blocked for operations not express
 
 ## 8. Cross-document relationships
 
-- [Open-ended research and evidence synthesis](open-ended-research-synthesis.md) — question planning, evidence ledger, claim support, synthesis, and evaluation contract.
+- [Open-ended research and evidence synthesis PR #115](https://github.com/ZQM-Computing/zqm-observatory/pull/115) — proposed question planning, evidence ledger, claim support, synthesis, and evaluation contract.
 - [Multi-domain regulatory and environmental intelligence architecture](architecture/multi-domain-regulatory-intelligence.md) — canonical graph and source-domain architecture.
 - [Florida environmental and water-management proving ground](florida-environmental-water-management-proving-ground.md) — domain-specific questions and milestones.
 - [Source rights and provenance contract](source-rights-provenance-contract.md) — authoritative rights/operation control.
