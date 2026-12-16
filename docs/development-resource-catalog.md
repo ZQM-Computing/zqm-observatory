@@ -856,7 +856,6 @@ Validation is implemented in [validate_florida_environmental_evidence_matrix.py]
 
 This document is a dated research index, not a completeness claim. Resource pages, APIs, terms, and data vintages change. Re-check the underlying source and its current metadata when onboarding or running a collection. The strongest sources in the document are official state, district, federal, standards-body, and publisher documentation; academic papers and open-source project documents are used for design/evaluation references, not as authority for source access rights.
 
-
 ## 14. DEP ERP MapServer metadata validation — 2026-12-15
 
 A read-only metadata review was completed against the official [DEP ERP MapServer root](https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer?f=pjson) and child-layer metadata for [layer 0 (SPGP)](https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/0?f=pjson), [layer 1 (issued ERP)](https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/1?f=pjson), and [layer 3 (PA ERP/Beaches and Coastal Systems)](https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/3?f=pjson). No feature query, record retrieval, attachment access, or collection was performed.
@@ -882,7 +881,6 @@ The inspected field dictionaries include applicant/permittee names, company fiel
 ### Remaining validation
 
 The metadata review did not test feature retrieval, pagination, record counts, refresh cadence, full schemas for layers 2 and 4–7, or document access. Those remain blocked by the source-rights register and require separate authorization before any record-level test. The machine-readable matrix records the inspected layers, CRS distinction, advertised pagination ceiling, privacy flags, and outstanding checks.
-
 
 ## 15. DEP ERP child-layer review completed — 2026-12-15
 
@@ -919,13 +917,11 @@ A second SFWMD ERP service, [RegulationFloridaPermitsERP](https://geoweb.sfwmd.g
 
 All endpoint verification was limited to official service-root and child-layer metadata. Pagination support and MaxRecordCount values are advertised capabilities, not evidence that a production collection process has been tested or authorized. Applicant names, owners, addresses, permit IDs, staff/reviewer identifiers, project descriptions, and document links require source-specific privacy and rights review. No collection, transformation, publication, or redistribution is authorized by these findings. The new SWFWMD combined service has its own blocked rights record; the four district matrix rows remain blocked as well.
 
-
 ## 17. SFWMD ERP portal source registered — 2026-12-15
 
 The separate SFWMD [RegulationFloridaPermitsERP MapServer](https://geoweb.sfwmd.gov/agsext1/rest/services/RegulationApplicationPermitsApp/RegulationFloridaPermitsERP/MapServer) is now represented independently in the authority source catalog, rights register, and Florida environmental evidence matrix. It exposes a group layer with Pending and Currently Permitted polygon feature layers (IDs 1 and 2), EPSG:3857, MaxRecordCount 2,000, and advertised pagination. Its service description states that source data refresh daily beginning at 18:30. The child fields include application/permit number, project name, permittee, issue date, status, rule type and document link. Refresh completion/timezone, geometry lineage, historical coverage and overlap with other WMD services remain unverified. The rights record is blocked pending review.
 
 The current evidence inventory now contains 26 Florida environmental matrix rows, 40 catalog sources, 52 rights records and 22 authority records. These are inventory counts, not completeness claims. Every matrix row remains blocked for source operations until the linked rights review approves the specific operation.
-
 
 ## 18. SWFWMD layer-level semantic review
 

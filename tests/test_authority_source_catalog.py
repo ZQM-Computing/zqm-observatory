@@ -9,7 +9,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from validate_authority_source_catalog import validate_documents
 
 CATALOG = json.loads((ROOT / "config" / "authority-source-catalog.json").read_text(encoding="utf-8"))
-AUTHORITIES = json.loads((ROOT / "config" / "authority-registry.json").read_text(encoding="utf-8"))
+AUTHORITIES = json.loads((ROOT / "config" / "florida-authority-source-registry.json").read_text(encoding="utf-8"))
 RIGHTS = json.loads((ROOT / "config" / "source-rights.json").read_text(encoding="utf-8"))
 SCHEMA = json.loads((ROOT / "schemas" / "authority-source-catalog.schema.json").read_text(encoding="utf-8"))
 RIGHTS_SCHEMA = json.loads((ROOT / "schemas" / "source-rights-provenance.schema.json").read_text(encoding="utf-8"))
@@ -46,16 +46,27 @@ class AuthoritySourceCatalogTests(unittest.TestCase):
 
     def test_user_supplied_candidates_are_not_misrepresented_as_verified(self):
         for source in CATALOG["sources"]:
-            if source["id"] in {"sjrwmd-erp-mapserver", "srwmd-erp-mapserver", "nwfwmd-erp-mapserver", "swfwmd-regulation-mapserver", "fdep-ogc-api-records", "fwc-open-data-rest", "volusia-county-zoning-mapserver", "nsb-development-activity-dashboards"}:
+            if source["id"] in {"fdep-ogc-api-records", "fwc-open-data-rest", "volusia-county-zoning-mapserver", "nsb-development-activity-dashboards"}:
                 self.assertEqual(source["discovery_status"], "user_supplied_candidate_not_verified")
                 self.assertEqual(source["endpoint_status"], "user_supplied_candidate_not_verified")
 
+    def test_inspected_wmd_services_carry_verified_metadata_posture(self):
+        for source in CATALOG["sources"]:
+            if source["id"] in {"sjrwmd-erp-mapserver", "srwmd-erp-mapserver", "nwfwmd-erp-mapserver", "swfwmd-regulation-mapserver", "swfwmd-permits-mapserver", "sfwmd-erp-permitting-portal-mapserver"}:
+                self.assertEqual(source["discovery_status"], "official_source_page_found")
+                self.assertEqual(source["endpoint_status"], "documented_or_visible_endpoint_not_runtime_tested")
+                self.assertEqual(source["claims_verification_status"], "official_metadata_verified")
+
     def test_wmd_service_metadata_claims_remain_unverified(self):
+        # SWFWMD RegulationLayers layer 1 (Environmental Resource Permits) was
+        # inspected live on 2026-12-16: sourceSpatialReference wkid 2882,
+        # maxRecordCount 10000, supportsPagination true. The catalog claims
+        # must continue to match that verified metadata exactly.
         swfwmd = next(s for s in CATALOG["sources"] if s["id"] == "swfwmd-regulation-mapserver")
         self.assertEqual(swfwmd["native_srid_claim"], 2882)
-        self.assertEqual(swfwmd["max_record_count_claim"], 1000)
-        self.assertFalse(swfwmd["supports_pagination_claim"])
-        self.assertEqual(swfwmd["claims_verification_status"], "unverified_user_supplied")
+        self.assertEqual(swfwmd["max_record_count_claim"], 10000)
+        self.assertTrue(swfwmd["supports_pagination_claim"])
+        self.assertEqual(swfwmd["claims_verification_status"], "official_metadata_verified")
 
     def test_shared_wmd_endpoints_share_host_limit_group(self):
         ids = {"sjrwmd-erp-mapserver", "srwmd-erp-mapserver", "nwfwmd-erp-mapserver"}

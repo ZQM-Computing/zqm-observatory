@@ -10,7 +10,7 @@
     "unlinked_identifier_enumeration_allowed": false,
     "bulk_download_preferred_when_officially_provided": true
   },
-  "source_count": 38,
+  "source_count": 40,
   "sources": [
     {
       "id": "usace-saj-public-notices",
@@ -520,8 +520,8 @@
       "source_kind": "arcgis_mapserver",
       "data_classes": "environmental_resource_permits",
       "access_model": "public_rest_metadata_documented",
-      "discovery_status": "official_source_documented",
-      "endpoint_status": "metadata_verified",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
       "rights_register_source_id": "sjrwmd-erp-mapserver",
       "collection_authorized": false,
       "host_group": "permitting.sjrwmd.com",
@@ -542,7 +542,8 @@
         "Official REST root and child feature layers 1 and 2 inspected; pending/currently permitted ERP polygon layers.",
         "Applicant-supplied location maps can vary in scale and quality; polygons are not survey-grade legal boundaries.",
         "10/2 FDEP self-certification subset is included only when processed through SJRWMD E-Reg; source description says nightly replacement from DEP FTP.",
-        "No feature queries or records retrieved; rights/privacy review remains required."
+        "No feature queries or records retrieved; rights/privacy review remains required.",
+        "Endpoint metadata verified against official service root (see claims_verification_status=official_metadata_verified); endpoint itself not runtime-tested."
       ],
       "layer_names_claim": [
         "Pending",
@@ -560,8 +561,8 @@
       "source_kind": "arcgis_mapserver",
       "data_classes": "environmental_resource_permits",
       "access_model": "public_rest_metadata_documented",
-      "discovery_status": "official_source_documented",
-      "endpoint_status": "metadata_verified",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
       "rights_register_source_id": "srwmd-erp-mapserver",
       "collection_authorized": false,
       "host_group": "permitting.sjrwmd.com",
@@ -582,7 +583,8 @@
         "Official REST root and child feature layers 1 and 2 inspected; pending/currently permitted ERP polygon layers.",
         "Fields include district permit ID, FDEP ID, applicant/owner, status and waterbody attributes.",
         "Applicant-supplied polygons are not survey-grade legal boundaries.",
-        "No feature queries or records retrieved; rights/privacy review remains required."
+        "No feature queries or records retrieved; rights/privacy review remains required.",
+        "Endpoint metadata verified against official service root (see claims_verification_status=official_metadata_verified); endpoint itself not runtime-tested."
       ],
       "layer_names_claim": [
         "ERP Boundaries",
@@ -601,8 +603,8 @@
       "source_kind": "arcgis_mapserver",
       "data_classes": "environmental_resource_permits",
       "access_model": "public_rest_metadata_documented",
-      "discovery_status": "official_source_documented",
-      "endpoint_status": "metadata_verified",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
       "rights_register_source_id": "nwfwmd-erp-mapserver",
       "collection_authorized": false,
       "host_group": "permitting.sjrwmd.com",
@@ -622,7 +624,8 @@
         "Official REST root and child feature layer 0 inspected; root exposes only Currently Permitted group/point layer in its layer inventory.",
         "Applicant/owner and permit status fields exist; point geometry is a locator, not a project boundary.",
         "No pending or historical layer was identified in this service root; alternate official records may exist elsewhere.",
-        "No feature queries or records retrieved; rights/privacy review remains required."
+        "No feature queries or records retrieved; rights/privacy review remains required.",
+        "Endpoint metadata verified against official service root (see claims_verification_status=official_metadata_verified); endpoint itself not runtime-tested."
       ],
       "claims_verification_status": "official_metadata_verified",
       "supports_pagination_claim": true,
@@ -636,8 +639,8 @@
       "source_kind": "arcgis_mapserver",
       "data_classes": "environmental_resource_permits_wup_well_compliance_exemptions",
       "access_model": "public_rest_metadata_documented",
-      "discovery_status": "official_source_documented",
-      "endpoint_status": "metadata_verified",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
       "rights_register_source_id": "swfwmd-regulation-mapserver",
       "collection_authorized": false,
       "host_group": "www25.swfwmd.state.fl.us",
@@ -671,7 +674,8 @@
         "Service metadata states daily availability 06:00–22:00 and disclaims surveyor/mapper certification; data are as-is and intended for resource-management use.",
         "ERP layer 1 is polygon geometry, MaxRecordCount 10,000, with pagination advertised.",
         "A separate Permits/Permits service and OpenData/Regulatory service also exist; keep these source records distinct until overlap and lineage are evaluated.",
-        "No feature queries or records retrieved; rights/privacy review remains required."
+        "No feature queries or records retrieved; rights/privacy review remains required.",
+        "Endpoint metadata verified against official service root (see claims_verification_status=official_metadata_verified); endpoint itself not runtime-tested."
       ],
       "supports_pagination_claim": true,
       "max_record_count_claim": 10000,
@@ -1066,8 +1070,8 @@
       "source_kind": "arcgis_mapserver",
       "data_classes": "well_construction_self_certification_exemptions_erp_wup_applications_wup_issued_conservation_easements",
       "access_model": "public_rest_metadata_documented",
-      "discovery_status": "official_source_documented",
-      "endpoint_status": "metadata_verified",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
       "rights_register_source_id": "swfwmd-permits-mapserver",
       "collection_authorized": false,
       "host_group": "www25.swfwmd.state.fl.us",
@@ -1097,7 +1101,8 @@
         "Public use is allowed only insofar as it does not hinder district business requirements; district reserves right to block use/remove service without notice.",
         "Service is available daily 06:00–22:00; data are as-is and not certified by Florida-registered Surveyor and Mapper.",
         "This is distinct from RegulationLayers and OpenData/Regulatory services; compare coverage and lineage before deduplication.",
-        "No feature queries or records retrieved; rights/privacy review remains required."
+        "No feature queries or records retrieved; rights/privacy review remains required.",
+        "Endpoint metadata verified against official service root (see claims_verification_status=official_metadata_verified); endpoint itself not runtime-tested."
       ],
       "supports_pagination_claim": true,
       "max_record_count_claim": 1000,
@@ -1111,8 +1116,8 @@
       "source_kind": "arcgis_mapserver",
       "data_classes": "environmental_resource_permits_pending_and_currently_permitted",
       "access_model": "public_rest_metadata_documented",
-      "discovery_status": "official_source_documented",
-      "endpoint_status": "metadata_verified",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
       "rights_register_source_id": "sfwmd-erp-permitting-portal-mapserver",
       "collection_authorized": false,
       "host_group": "geoweb.sfwmd.gov",
@@ -1137,7 +1142,8 @@
         "Service root and children 1 and 2 use EPSG:3857; child features are polygons and advertise MaxRecordCount 2,000 with pagination support.",
         "Service metadata states source data refresh daily beginning at 18:30; verify observed refresh and field date semantics before operational scheduling.",
         "Child fields include application/permit number, project name, permittee, issue date, status, rule type and document link.",
-        "No feature queries or records retrieved; rights/privacy review remains required."
+        "No feature queries or records retrieved; rights/privacy review remains required.",
+        "Endpoint metadata verified against official service root (see claims_verification_status=official_metadata_verified); endpoint itself not runtime-tested."
       ]
     }
   ]
