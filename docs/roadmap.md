@@ -80,7 +80,7 @@ Current inventory is a discovery register only. The 28 matrix rows do not imply 
 ## Research and roadmap checkpoint — 2026-12-15
 
 - PR #116 merged to main. Exact-head Product validation and Prose workflows succeeded. This confirms those CI workflows only; it does not establish that the Python test suite was executed or that source access is authorized.
-- Current discovery inventory: 30 Florida matrix rows, 44 source-catalog entries, 56 rights records, 25 authority records. All matrix sources remain blocked pending operation-specific rights review.
+- Current discovery inventory: 31 Florida matrix rows, 45 source-catalog entries, 57 rights records, 25 authority records. The DEP district-office jurisdiction reference records the 2026-11-01 boundary change; Pinellas is assigned to Southwest District and Volusia to Central District. All matrix sources remain blocked pending operation-specific rights review.
 - Added Pinellas County as a distinct local authority, with separate Accela public permit/records discovery and Enterprise GIS Open Data source records.
 - Stage 0: complete.
 - Stage 1: in progress. Catalog and matrix are merged; remaining work includes source-specific rights decisions, full verification-standard review, research synthesis implementation/evaluation, Python test execution, and a measured coverage-gap inventory.
