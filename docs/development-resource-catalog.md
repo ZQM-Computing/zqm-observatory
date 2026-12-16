@@ -974,3 +974,32 @@ Broward County is represented as a delegated ERP authority, but a current permit
 ### Current inventory interpretation
 
 The catalog now contains 41 sources, 24 authority records, 53 rights records and 27 Florida environmental matrix rows. These counts describe the current documented inventory only; they do not demonstrate statewide completeness, source currency, or record-level coverage. The newly added Hillsborough EPC source and all previously tracked sources remain blocked for collection and publication pending operation-specific rights review.
+
+
+## 20. Broward delegated ERP and ENVIROS discovery; SWFWMD Appian cutover — 2026-12-15
+
+### Broward County delegated program and public search
+
+DEP's current local-program delegation index lists Broward ERP delegation as adopted and effective 2001-07-19. The underlying executed agreement is between DEP, SFWMD and Broward County; it delegates only a portion of the program. Its geographic scope excludes specified special taxing districts, independent drainage/water-control districts, community-development districts, the Everglades Buffer Strip, Water Conservation Areas and Seminole Tribe lands, with retained DEP/SFWMD responsibilities. The 2016 DEP delegation polygon is not a substitute for the agreement's detailed exclusions or current legal routing.
+
+Broward's ENVIROS portal is a separate public search surface for environmental permits, licenses and regulatory enforcement. Its own disclaimer says the information is limited, results may not include all available records, and search fields vary by activity; missing optional fields can suppress results. It directs environmental complaint/emergency-notification inquiries received after 2019-03-31 to the county call center. No documented API or bulk export was established in this review.
+
+**Architecture consequence:** represent ENVIROS as a limited discovery source, not a complete delegated ERP or enforcement register. Keep authority routing effective-dated and activity-specific; do not infer that every Broward ERP record is in ENVIROS or that every county location is within the delegated program. No record-level search, scraping, attachment retrieval or feature collection occurred.
+
+Official references:
+- [DEP ERP local-program delegation index](https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/erp-local-program-delegation)
+- [DEP Broward ERP Delegation Agreement](https://floridadep.gov/sites/default/files/BrowardCoDeleg_0.pdf)
+- [Broward County ENVIROS](https://dpep.broward.org/Enviros/Default.aspx)
+- [DEP operating agreements index](https://floridadep.gov/ogc/ogc/content/operating-agreements)
+
+### SWFWMD ERP application-system cutover
+
+SWFWMD's current ERP page states that new ERP applications, permit modifications and pre-application scheduling moved to the Appian ePermitting system beginning 2026-07-07. Well Construction Permitting and Water Use Permitting remain on the legacy WMIS system. Existing RegulationLayers, combined Permits MapServer, and other GIS sources must therefore be treated as separate discovery/visualization products until their post-cutover refresh, record lifecycle, historical coverage and Appian linkage are independently verified.
+
+This is a material source-freshness risk: a GIS layer may remain publicly reachable while the agency's application workflow has moved to another platform. No Appian API, export, or public record endpoint was established by this review. Do not automate authenticated access or reverse-engineer browser calls.
+
+Official reference: [SWFWMD Environmental Resource Permit and ePermitting transition](https://www.swfwmd.state.fl.us/business/epermitting/environmental-resource-permit).
+
+### Inventory and rights state
+
+The matrix now includes Broward ENVIROS as a distinct source. Current counts after this addition: 28 Florida matrix rows, 42 source-catalog entries, 54 rights-register records and 24 authority records. All matrix source operations remain blocked pending operation-specific review. These are discovery-inventory counts, not evidence of complete geographic, temporal or regulatory coverage.
