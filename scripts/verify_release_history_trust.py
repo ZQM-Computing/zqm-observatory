@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import os
+import re
 import shutil
 import stat
 import sys
@@ -48,13 +49,12 @@ MAX_TOTAL_ARTIFACT_BYTES = 1024 * 1024 * 1024
 
 
 def _safe_basename(value: object) -> bool:
-    return (
-        isinstance(value, str)
-        and value not in {"", ".", ".."}
-        and "/" not in value
-        and "\\" not in value
-        and Path(value).name == value
-    )
+    if not isinstance(value, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}", value):
+        return False
+    if value.endswith("."):
+        return False
+    reserved = {"CON", "PRN", "AUX", "NUL", *(f"COM{i}" for i in range(1, 10)), *(f"LPT{i}" for i in range(1, 10))}
+    return value.split(".", 1)[0].upper() not in reserved
 
 
 def _parse_time(value: object) -> datetime | None:
@@ -427,7 +427,8 @@ def verify_release_history(
                     continue
 
                 manifest_name = payload.get("manifest_file")
-                if not _safe_basename(manifest_name) or manifest_name in {attestation_name, "trusted-public-key.pem"} or attestation_name == "trusted-public-key.pem":
+                reserved_names = {attestation_name.casefold(), "trusted-public-key.pem"}
+                if not _safe_basename(manifest_name) or manifest_name.casefold() in reserved_names or attestation_name.casefold() == "trusted-public-key.pem":
                     errors.append(f"entry {sequence}: manifest_file or attestation filename is unsafe or reserved")
                     continue
                 manifest_bytes, manifest_errors = _read_at(attestation_root_fd, manifest_name, f"entry {sequence} manifest", max_bytes=16 * 1024 * 1024)
@@ -452,6 +453,7 @@ def verify_release_history(
                 (snapshot_dir / attestation_name).write_bytes(attestation_bytes)
                 (snapshot_dir / manifest_name).write_bytes(manifest_bytes)
                 artifact_names: set[str] = set()
+                reserved_names = {attestation_name.casefold(), manifest_name.casefold(), "trusted-public-key.pem"}
                 artifact_read_failed = False
                 total_artifact_bytes = 0
                 for role, item in artifacts.items():
@@ -464,11 +466,11 @@ def verify_release_history(
                         errors.append(f"entry {sequence}: artifact {role} filename is unsafe")
                         artifact_read_failed = True
                         continue
-                    if filename in artifact_names or filename in {attestation_name, manifest_name, "trusted-public-key.pem"}:
+                    if filename.casefold() in artifact_names or filename.casefold() in reserved_names:
                         errors.append(f"entry {sequence}: duplicate/colliding evidence filename {filename!r}")
                         artifact_read_failed = True
                         continue
-                    artifact_names.add(filename)
+                    artifact_names.add(filename.casefold())
                     artifact_errors = _copy_at(
                         attestation_root_fd, filename, snapshot_dir / filename,
                         f"entry {sequence} artifact {role}",
