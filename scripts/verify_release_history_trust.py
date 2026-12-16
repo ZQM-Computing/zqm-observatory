@@ -95,7 +95,7 @@ def _open_directory(path: Path, label: str) -> tuple[int | Path | None, list[str
         # Windows and other platforms without dir_fd/O_NOFOLLOW use the resolved
         # root path plus lstat/fstat identity checks in the child-file helpers.
         return resolved, []
-    except OSError as exc:
+    except (OSError, RuntimeError) as exc:
         return None, [f"{label} directory cannot be opened safely: {exc}"]
 
 
@@ -160,7 +160,7 @@ def _read_at(directory_fd: int | Path, filename: object, label: str, *, max_byte
             return b"".join(chunks), []
         finally:
             os.close(fd)
-    except OSError as exc:
+    except (OSError, RuntimeError) as exc:
         return None, [f"{label} cannot be read safely: {exc}"]
 
 
@@ -190,7 +190,7 @@ def _copy_at(directory_fd: int | Path, filename: object, destination: Path, labe
             os.close(fd)
     except FileExistsError:
         return [f"{label} snapshot destination already exists"]
-    except OSError as exc:
+    except (OSError, RuntimeError) as exc:
         try:
             destination.unlink(missing_ok=True)
         except OSError:
