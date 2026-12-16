@@ -842,11 +842,11 @@ The matrix intentionally distinguishes:
 - official documented services from candidate endpoints that have not been runtime validated;
 - registered source-rights records (still blocked) from sources that do not yet have a dedicated rights-register entry (also blocked).
 
-**Current baseline:** 11 source rows; 7 reference existing source-rights records and remain `BLOCKED_PENDING_REVIEW`; 4 have no dedicated rights-register entry and remain `not_registered_blocked`. No source is approved for collection, transformation, display, or redistribution. These counts describe this matrix only, not statewide source completeness.
+**Current baseline:** 11 source rows; all 11 now resolve to dedicated authority-source catalog and source-rights register entries. All 11 remain `BLOCKED_PENDING_REVIEW`; no source is approved for collection, transformation, display, or redistribution. These counts describe this matrix only, not statewide source completeness.
 
 Validation is implemented in [validate_florida_environmental_evidence_matrix.py](../scripts/validate_florida_environmental_evidence_matrix.py), with regression tests in [test_florida_environmental_evidence_matrix.py](../tests/test_florida_environmental_evidence_matrix.py) and a machine-readable [JSON Schema](../schemas/florida-environmental-evidence-matrix.schema.json).
 
-**P0 next work:** create rights-register entries for the four currently unregistered sources; verify DEP ERP layer metadata and pagination; verify the four district permit endpoint candidates; then add station-level hydrology source profiles and tests for provider, units, timestamps, and provisional/approved quality flags. Metadata review must precede any authorized record retrieval.
+**P0 next work:** verify DEP ERP layer metadata and pagination; resolve and validate the four district permit endpoint candidates; then add station-level hydrology source profiles and tests for provider, units, timestamps, and provisional/approved quality flags. All 11 matrix sources now have blocked rights records; metadata review must precede any authorized record retrieval.
 
 ## Source review notes
 
