@@ -404,7 +404,8 @@
         "Layer 2 ERP Mitigation Areas is explicitly an approximation digitized from aerial imagery with construction plans; it excludes ERP-required conservation easements.",
         "Layer 10 Well Construction Permits is point geometry and includes well/permit numbers, owner/contractor, address, well depth/casing/static water level, coordinates and update dates.",
         "Layer 11 Active Compliance is point geometry with compliance number and type description; it is not a full case history or a violation adjudication dataset.",
-        "Layer 12 Exemptions contains ERP project activity areas, total land areas when project activity areas are unavailable, and exemptions; geometry meaning can vary by record."
+        "Layer 12 Exemptions contains ERP project activity areas, total land areas when project activity areas are unavailable, and exemptions; geometry meaning can vary by record.",
+        "SWFWMD states ERP applications, modifications and pre-application scheduling moved to its new Appian ePermitting system beginning 2026-07-07; well-construction and water-use permitting continue in legacy WMIS. Existing GIS services must not be assumed to represent the new application workflow or full current case universe."
       ],
       "known_exclusions": [
         "Do not treat WUP, WCP, exemption, active compliance, ERP, and mitigation layers as interchangeable permit records.",
@@ -412,7 +413,8 @@
         "Spatial data are not surveyor/mapper-certified.",
         "ERP Mitigation Areas layer is approximate, heads-up digitized from aerials/construction plans, and does not include ERP-required Conservation Easements.",
         "Active Compliance layer schema is limited to compliance number and type description; it is not a complete enforcement case or adjudication record.",
-        "Exemption layer may represent project activity area or total land area when activity area unavailable; polygon semantics are not uniform."
+        "Exemption layer may represent project activity area or total land area when activity area unavailable; polygon semantics are not uniform.",
+        "The district's July 2026 Appian ERP transition means legacy GIS service freshness, lifecycle coverage, and links to the new application system require revalidation; GIS visibility is not proof of current workflow completeness."
       ],
       "privacy_flags": [
         "ERP layer exposes permittee name, application/permit numbers, engineering/inspection staff names, project attributes, and external URLs.",
@@ -425,8 +427,9 @@
       ],
       "rights_status": "blocked_pending_review",
       "rights_operations": "Linked source-rights record remains blocked pending operation-specific review.",
-      "qa_status": "Official root, ERP layer 1, mitigation layer 2, well construction layer 10, active compliance layer 11 and exemptions layer 12 inspected. Service/layer metadata confirm EPSG:2882, per-layer MaxRecordCount 10,000, advertised pagination, geometry, fields and documented non-surveyor-certified/as-is limits; no features queried.",
+      "qa_status": "Official root, ERP layer 1, mitigation layer 2, well construction layer 10, active compliance layer 11 and exemptions layer 12 inspected. Service/layer metadata confirm EPSG:2882, per-layer MaxRecordCount 10,000, advertised pagination, geometry, fields and documented non-surveyor-certified/as-is limits; no features queried. Official SWFWMD ERP page reviewed 2026-12-15: Appian transition effective 2026-07-07 confirmed; no Appian data endpoint or public API established.",
       "next_validation": [
+        "Identify official public-facing Appian record-search/export capabilities and transition/cutover treatment for pre- and post-2026-07-07 ERP records; do not automate authenticated portal access.",
         "Inspect remaining WUP withdrawal/irrigation/boundary child layers and compare permitted vs application views.",
         "Inspect full field schemas for mitigation and exemption layers and determine how polygon representation is chosen.",
         "Confirm whether conservation easements are represented by another official source; layer 2 explicitly excludes ERP-required conservation easements.",
@@ -1467,6 +1470,62 @@
         "Identify a documented API or bulk export if one exists; otherwise use manual public-record process.",
         "Determine records custodian and cross-agency referral rules.",
         "Rights, privacy, retention and attachment review before any record retrieval."
+      ]
+    },
+    {
+      "id": "broward-enviros-public-search",
+      "authority_id": "broward-county-erp-delegated-program",
+      "system": "Broward County ENVIROS public search",
+      "source_url": "https://dpep.broward.org/Enviros/Default.aspx",
+      "source_family": "regulatory_public_records",
+      "source_catalog_id": "broward-enviros-public-search",
+      "rights_register_source_id": "broward-enviros-public-search",
+      "discovery_status": "official_source_documented",
+      "interface_status": "public_search_portal",
+      "technical_validation": "metadata_reviewed",
+      "record_classes": [
+        "Environmental permits and licenses (activity-specific search categories)",
+        "Regulatory enforcement inquiry records (coverage and lifecycle not established)"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "Broward County; delegated ERP scope subject to agreement boundaries, excluded special districts/areas, and retained DEP/SFWMD jurisdiction.",
+      "date_coverage": "Not established; portal explicitly warns results may not include all available information. Environmental complaint/emergency notification inquiries received after 2019-03-31 are directed to county call center rather than this search portal.",
+      "update_cadence": "Not published or established.",
+      "native_identifiers": [
+        "Project/complaint IDs and data-source-specific identifiers; native ERP identifiers not yet inventoried."
+      ],
+      "native_crs": "Not established; portal supports address, folio and location search but no GIS service verified.",
+      "interface_constraints": [
+        "Official portal is a public interactive search page; JavaScript and session cookies are required.",
+        "Portal states its information is limited and query results may not constitute all available data.",
+        "Search criteria vary by activity; optional or absent fields can cause otherwise relevant records to be omitted. Multiple appropriate search criteria may be needed.",
+        "Post-2019-03-31 environmental complaint/emergency-notification inquiries are directed to the Broward County Call Center.",
+        "DEP lists Broward ERP delegation as adopted effective 2001-07-19; agreement scope includes geographic exclusions and retained DEP/SFWMD jurisdiction.",
+        "No documented API or bulk export was established in this review; do not automate browser/session behavior without a separately approved access and terms review."
+      ],
+      "known_exclusions": [
+        "ENVIROS is not a complete ERP/permit/license/enforcement register; the portal itself warns of limited coverage.",
+        "Search results depend on activity-specific field requirements; missing optional fields can prevent a record from appearing.",
+        "Post-2019-03-31 environmental complaint/emergency notification information is directed to a separate county contact channel.",
+        "Broward delegated ERP authority does not cover all county geography or every activity; special districts, water control districts, tribal lands, water conservation areas and retained DEP/SFWMD functions are excluded or separately regulated under the agreement."
+      ],
+      "privacy_flags": [
+        "Searchable records may contain business, facility, location, contact, complaint or enforcement details; assess protected-person information and sensitive locations before retention or display.",
+        "Public search visibility does not authorize automated collection, document mirroring, or redistribution."
+      ],
+      "lineage_requirements": [
+        "Preserve portal source, authority, native case ID, data source, capture time, query parameters, record vintage and official custodian."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Linked rights record blocks all collection, transformation, display and redistribution pending review.",
+      "qa_status": "Official ENVIROS landing page and DEP delegation index reviewed. Portal limitations and search-field caveats documented; no record-level searches, feature retrieval, or attachments accessed.",
+      "next_validation": [
+        "Inventory activity-specific search categories and exact field requirements using published portal help only.",
+        "Determine whether official documented API, export or bulk access exists; otherwise use the county public-records process.",
+        "Verify current executed Broward ERP agreement, amendments, exclusions and retained DEP/SFWMD responsibilities.",
+        "Obtain source-specific terms/privacy/copyright/attachment/retention/redistribution review before any record access."
       ]
     }
   ]
