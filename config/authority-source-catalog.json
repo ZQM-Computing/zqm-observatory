@@ -10,7 +10,7 @@
     "unlinked_identifier_enumeration_allowed": false,
     "bulk_download_preferred_when_officially_provided": true
   },
-  "source_count": 44,
+  "source_count": 45,
   "sources": [
     {
       "id": "usace-saj-public-notices",
@@ -1240,7 +1240,7 @@
       "name": "NOAA CO-OPS Data Retrieval API",
       "source_url": "https://api.tidesandcurrents.noaa.gov/api/dev",
       "source_kind": "rest_api_documentation",
-      "data_classes": "water_level_meteorological_currents_tide_predictions_currents_predictions_operational_forecast_guidance_station_metadata_datum_metadata",
+      "data_classes": "water_level_meteorological_currents_tide_predictions_currents_predictions_operational_forecast_guidance",
       "access_model": "public_get_api_with_published_request_constraints_and_throttling",
       "discovery_status": "official_source_page_found",
       "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
@@ -1250,7 +1250,8 @@
         "Water-level requests require an explicit datum except Air Gap. Units and timezone are explicit parameters; local standard time and daylight-adjusted local time are different.",
         "Preliminary and verified observations are distinct; NOAA verifies prior-month water-level data monthly. Tide predictions and OFS model guidance are not observations.",
         "NOAA advises spacing successive requests and retrieving only needed data; it throttles heavy single-customer query volume. Observatory's 0.1 requests/second limit is a conservative internal default, not a NOAA-published quota.",
-        "No live API request, station inventory, data retrieval, or runtime schema test was performed."
+        "No live API request, station inventory, data retrieval, or runtime schema test was performed.",
+        "Station inventory, datum definitions, sensors, benchmarks, deployments and related metadata are served separately by the CO-OPS Metadata API; do not treat this Data Retrieval API as the metadata catalog."
       ],
       "rights_register_source_id": "noaa-coops-data-api",
       "collection_authorized": false,
@@ -1260,6 +1261,35 @@
         "max_requests_per_second": 0.1,
         "concurrency": 1,
         "pagination_strategy": "station_product_time-window-bounded-requests",
+        "availability_window": null
+      }
+    },
+    {
+      "id": "noaa-coops-metadata-api",
+      "authority_id": "noaa-nos-coops",
+      "name": "NOAA CO-OPS Metadata API",
+      "source_url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/",
+      "source_kind": "rest_api_documentation",
+      "data_classes": "station_catalog_station_details_station_status_datums_sensors_benchmarks_flood_thresholds_tide_offsets_current_bins_deployments",
+      "access_model": "public_get_metadata_api",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
+      "notes": [
+        "Official CO-OPS Metadata API documents station collections and per-station resources including datums, superseded datums, sensors, installation/removal details, notices, benchmarks, tide prediction offsets, flood thresholds, current bins and deployments.",
+        "Station identifiers are alphanumeric; metadata supports historical stations and exposes station removed dates where available.",
+        "Station list types represent different station/product classes (waterlevels, historicwl, met, tidepredictions, currents, historiccurrents, currentpredictions and others); do not assume a station supports every data product.",
+        "Metadata API is distinct from the Data Retrieval API. The Data API's datums product is no longer available; datum definitions are obtained from the Metadata API.",
+        "NOAA documents JSON and XML responses. Observatory proposes a conservative 10-second internal request interval; this is not an NOAA published quota.",
+        "No live API request or station inventory was performed."
+      ],
+      "rights_register_source_id": "noaa-coops-metadata-api",
+      "collection_authorized": false,
+      "approval_status": "unapproved",
+      "host_group": "api.tidesandcurrents.noaa.gov",
+      "operational_constraints": {
+        "max_requests_per_second": 0.1,
+        "concurrency": 1,
+        "pagination_strategy": "metadata_collection_then_station_resource_detail",
         "availability_window": null
       }
     }
