@@ -1,0 +1,51 @@
+# Dependabot configuration for ZQM Observatory.
+#
+# Why this exists: Dependabot alerts #1 and #2 (geopandas 1.1.1 < 1.1.2,
+# high severity) sat open with no PR because this repo had alerting enabled
+# but no dependabot.yml -- alerts without an update mechanism. This file
+# turns those alerts into weekly, reviewable PRs for the three update
+# surfaces that carry pinned dependencies:
+#
+#   1. pip -- services/observatory/requirements.txt (+ lockfile companion)
+#   2. pip -- repo-root requirements-security.txt (cryptography)
+#   3. github-actions -- .github/workflows/*.yml (SHA-pinned actions)
+#
+# npm (apps/map-explain) is intentionally not enabled here: its lockfile
+# already records sha512 integrity hashes and exact-pinned deps, and a
+# separate npm PR surface can be added when that app gains CI coverage.
+
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directory: "/services/observatory"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+    commit-message:
+      prefix: "chore(deps):"
+
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+    commit-message:
+      prefix: "chore(deps):"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "ci"
+    commit-message:
+      prefix: "chore(ci):"
