@@ -40,9 +40,9 @@ The 25-point agent/assistant pool is shared by all eligible registered AI identi
 
 ## 3. Eligibility, identity, and anti-inflation rules
 
-Every voting participant must have a stable registry identity with:
+Every voting participant must have a stable, human-approved registry identity with:
 - canonical participant ID and aliases;
-- owner/maintainer and originating repository;
+- accountable owner/maintainer and originating repository or runtime;
 - role, declared capabilities, and decision domains;
 - runtime/provider/model and version where known;
 - tool, filesystem, network, and repository scope;
@@ -50,14 +50,15 @@ Every voting participant must have a stable registry identity with:
 - evidence lineage and run identifiers;
 - assigned weight class and effective policy version.
 
-Apply these rules:
-1. One canonical identity may cast at most one position per decision, regardless of how many times it runs.
-2. A subagent, spawned worker, retry, session, or model call inherits its registered parent identity unless separately reviewed and explicitly registered as an independent participant.
-3. Duplicate role profiles and aliases across the three Chief repositories must be reconciled before weights are assigned. A model name or provider is not itself a voter.
-4. Deterministic scripts and validators contribute evidence and machine findings; they do not cast subjective votes.
-5. Unregistered, unknown, stale, disabled, or identity-ambiguous participants may submit evidence for review but have no voting weight.
-6. No participant may register itself, approve its own identity/weight, change its own permissions, or alter the voting policy.
-7. A participant's contribution must identify the exact decision, evidence considered, position, rationale, uncertainty, and conflicts of interest.
+Apply these human-approved identity and duplicate-prevention rules:
+1. One canonical identity may cast at most one position per decision, regardless of how many times it runs. Aliases and duplicate role profiles resolve to that identity; they do not create additional votes.
+2. A subagent, spawned worker, retry, session, or model call inherits its registered parent identity unless the human operator explicitly approves a separately registered independent participant.
+3. Duplicate role profiles and aliases across the three Chief repositories must be reconciled before weights are assigned. Matching role labels across repositories are not automatically separate independent voters.
+4. Deterministic scripts and validators contribute evidence and machine findings; they do not cast subjective votes. A model, model provider, or execution backend is not itself a voter.
+5. Unregistered, unknown, stale, disabled, or identity-ambiguous participants may submit clearly attributed evidence for review but have no voting weight.
+6. No participant may register itself, approve its own identity or weight, change its own permissions, or alter the voting policy. Registry admission and identity separation remain under human control.
+7. A separately registered specialist may cast its own position only when its identity, owner, capabilities, and scope have been reviewed and approved by the human operator.
+8. A participant's contribution must identify the exact decision, evidence considered, position, rationale, uncertainty, and conflicts of interest.
 
 ## 4. Repository-level Chief representation
 
@@ -164,10 +165,10 @@ The human override is not a substitute for authentication. Enforce it through ow
 
 ## 9. Unresolved human decisions
 
-The human operator approved the proposed 51 / 8 / 8 / 8 / 25 allocation as the starting governance model on 2026-12-16 and approved the participation structure on 2026-12-16: Chief-local specialists may submit independently attributable positions in the shared 25-point pool when separately registered and eligible; each Chief office retains its distinct 8-point seat; Chief synthesis does not duplicate or absorb specialist pool weight. This approval does not activate voting, change repository permissions, or authorize production trust-root provisioning. The following items remain for explicit human review:
+The human operator approved the proposed 51 / 8 / 8 / 8 / 25 allocation as the starting governance model on 2026-12-16; approved the participation structure on 2026-12-16; and approved the identity and duplicate-prevention policy on 2026-12-16. The approved identity policy requires one human-approved canonical identity per participant, alias/profile reconciliation, inherited identity for child processes by default, human approval for separately registered specialists, and advisory-only status for unknown or ambiguous identities. This approval does not activate voting, change repository permissions, or authorize production trust-root provisioning. The following items remain for explicit human review:
 - identify Wally's canonical runtime, owner, and repository/ledger identity;
 - decide which additional external assistants/providers are currently in scope;
-- approve the identity de-duplication rules and eligible-voter quorum;
+- define eligible-voter quorum;
 - define tie, abstention, unavailable-agent, and stale-vote behavior;
 - decide which low-risk decisions may use an AI recommendation without waiting for the human, while preserving the reserved-action list above.
 
