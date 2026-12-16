@@ -7048,8 +7048,139 @@
           "notes": "Discovery and API-constraint review only. No live request, station inventory or record retrieval. No automated collection, retention, transformation, display or redistribution is authorized."
         }
       }
+    },
+    {
+      "id": "noaa-coops-metadata-api",
+      "title": "NOAA CO-OPS Metadata API",
+      "publisher": "NOAA National Ocean Service — Center for Operational Oceanographic Products and Services",
+      "service_url": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/",
+      "layer_id": null,
+      "source_vintage": "Official Metadata API documentation reviewed 2026-12-15; Florida station/resource inventory not performed.",
+      "intended_product": "Florida coastal station inventory, datum/sensor metadata, station lifecycle, benchmarks and flood thresholds",
+      "decision": "BLOCKED_PENDING_REVIEW",
+      "terms_url": "https://www.co-ops.nos.noaa.gov/web_services_info.html",
+      "terms_evidence": [
+        "Official Metadata API documentation describes station collection queries and station-specific resource types including datums, sensors, benchmarks, flood thresholds, deployments and bins.",
+        "The Data Retrieval API documentation directs users to the Metadata API for datum metadata.",
+        "No source-specific permission decision has been made for capture, retention, transformation, spatial join, display or redistribution."
+      ],
+      "reviewed_at": "2026-12-15",
+      "reviewer": "ZQM Observatory source discovery inventory",
+      "permitted_uses": {
+        "automated_capture": null,
+        "transformation": null,
+        "spatial_join": null,
+        "public_display": null,
+        "raw_redistribution": null,
+        "derived_redistribution": null
+      },
+      "required_attribution": null,
+      "unresolved_questions": [
+        "Determine terms, attribution, permitted operations and any authentication or rate-limit policy for the Metadata API separately from the Data Retrieval API.",
+        "Inventory Florida active and historic stations by type, removed date, sensors, datums, benchmarks, flood thresholds and product availability.",
+        "Validate station coordinate reference, datum epoch, station lifecycle fields, benchmark semantics and data corrections.",
+        "Review sensitive ecological/infrastructure location risks before spatial joins or public display.",
+        "Confirm whether metadata expansions produce bounded responses and define response-size/pagination limits."
+      ],
+      "metadata_review_only": true,
+      "rights_assessment": {
+        "jurisdiction": {
+          "country": "US",
+          "state": "Florida",
+          "locality": null,
+          "level": "federal"
+        },
+        "source_system": {
+          "type": "NOAA CO-OPS Metadata API",
+          "authentication": "Public GET metadata documentation; key/authentication requirements not established by this review",
+          "official_endpoint": true
+        },
+        "public_records": {
+          "status": "unknown",
+          "authority": [
+            "Federal public-records and program-specific rules; applicability requires review"
+          ],
+          "exemptions_reviewed": false
+        },
+        "copyright": {
+          "status": "unknown",
+          "rights_holder": null,
+          "upstream_license": null,
+          "third_party_content_possible": true,
+          "commercial_reuse_assessed": false,
+          "notes": "Public availability does not itself establish rights to retain, transform, display, or redistribute source content."
+        },
+        "operations": {
+          "automated_capture": null,
+          "raw_storage": null,
+          "transformation": null,
+          "spatial_join": null,
+          "fact_extraction": null,
+          "public_display": null,
+          "raw_redistribution": null,
+          "derived_redistribution": null,
+          "commercial_use": null
+        },
+        "privacy": {
+          "classification": "unknown",
+          "protected_person_data": "unknown",
+          "sensitive_locations": "unknown",
+          "mosaic_risk_assessed": false,
+          "controls": []
+        },
+        "attachments": {
+          "availability": "unknown",
+          "classes": [
+            "unknown"
+          ],
+          "download_allowed": false,
+          "ephemeral_extraction_allowed": false,
+          "public_mirroring_allowed": false
+        },
+        "access": {
+          "captcha_present": null,
+          "authentication_required": null,
+          "explicit_block_or_objection": null,
+          "bypass_prohibited": true,
+          "unlinked_id_enumeration_prohibited": true,
+          "request_concurrency": 1,
+          "minimum_interval_seconds": 10,
+          "honor_retry_after": true,
+          "stop_on_sustained_latency": true,
+          "notes": "Metadata-only discovery. Observatory proposes a conservative 10-second internal request interval; this is not an NOAA-published quota. Do not expand station lists into nested resources without bounded response controls."
+        },
+        "provenance": {
+          "source_record_id_required": true,
+          "source_url_required": true,
+          "retrieved_at_required": true,
+          "content_hash_required": true,
+          "source_vintage_required": true,
+          "transformation_lineage_required": true
+        },
+        "legal_review": {
+          "status": "not_reviewed",
+          "scope": [
+            "access",
+            "public_records",
+            "exemptions",
+            "copyright",
+            "license",
+            "commercial_use",
+            "privacy",
+            "sensitive_locations",
+            "attachments",
+            "retention",
+            "redistribution",
+            "terms"
+          ],
+          "reviewer": null,
+          "reviewed_at": null,
+          "next_review_at": null,
+          "notes": "Metadata discovery only. No API request or station inventory performed. No automated collection, retention, transformation, display or redistribution is authorized."
+        }
+      }
     }
   ],
-  "source_count": 56,
+  "source_count": 57,
   "inventory_as_of": "2026-12-15"
 }
