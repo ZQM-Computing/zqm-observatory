@@ -171,7 +171,7 @@ Current inventory after the merged PR #117 baseline plus this branch's additions
 - Reviewed USGS OGC API v1 collection catalog and official documentation for Water Samples, Water Quality Portal WQX3, Water Data Statistics, Real-Time Flood Impacts and NIMS. Registered five distinct source families, rights records and Florida evidence-matrix rows on PR #118.
 - WQP has multi-provider lineage and differing NWIS/WQX refresh cadence; WQX3 is beta. RTFI locations are surveyed infrastructure thresholds and explicitly provisional. Water Data Statistics is beta and has documented statistical limitations. NIMS v0 is supported but legacy and exposes image listings with bounded limits.
 - All five new sources remain blocked pending operation-specific rights/privacy review. No API key, query, sample, RTFI location, camera or image was retrieved.
-- PR #118 branch inventory: 58 matrix rows, 72 catalog entries, 84 rights records, 27 authorities; all 58 matrix rows remain blocked. This is discovery inventory, not a completeness denominator.
+- PR #118 branch inventory: 58 matrix rows, 72 catalog entries, 84 rights records, 27 authorities; all 58 matrix rows remain blocked. The 84-record rights register currently has 82 BLOCKED_PENDING_REVIEW, one REJECTED (Volusia trail features), and one APPROVED_WITH_CONDITIONS (snapshot-history public display only; no capture, transformation, spatial join or redistribution). All 72 catalog sources remain collection-disabled. This is discovery inventory, not a completeness denominator.
 
 
 ### Florida DEP MapDirect source-family inventory — 2026-12-16
