@@ -11,6 +11,7 @@ import base64
 import hashlib
 import os
 import shutil
+import stat
 import sys
 import tempfile
 from datetime import datetime, timezone
@@ -76,7 +77,7 @@ def _open_directory(path: Path, label: str) -> tuple[int | None, list[str]]:
         flags |= os.O_NOFOLLOW
     try:
         fd = os.open(path, flags)
-        if not os.path.isdir(path):
+        if not stat.S_ISDIR(os.fstat(fd).st_mode):
             os.close(fd)
             return None, [f"{label} path must be a directory"]
         return fd, []
@@ -84,7 +85,7 @@ def _open_directory(path: Path, label: str) -> tuple[int | None, list[str]]:
         return None, [f"{label} directory cannot be opened safely: {exc}"]
 
 
-def _read_at(directory_fd: int, filename: object, label: str) -> tuple[bytes | None, list[str]]:
+def _read_at(directory_fd: int, filename: object, label: str, *, max_bytes: int = 16 * 1024 * 1024) -> tuple[bytes | None, list[str]]:
     if not _safe_basename(filename):
         return None, [f"{label} filename is unsafe"]
     flags = os.O_RDONLY
@@ -94,8 +95,10 @@ def _read_at(directory_fd: int, filename: object, label: str) -> tuple[bytes | N
         fd = os.open(filename, flags, dir_fd=directory_fd)
         try:
             info = os.fstat(fd)
-            if not __import__("stat").S_ISREG(info.st_mode):
+            if not stat.S_ISREG(info.st_mode):
                 return None, [f"{label} must be a regular file"]
+            if info.st_size > max_bytes:
+                return None, [f"{label} exceeds the {max_bytes}-byte read limit"]
             chunks: list[bytes] = []
             while True:
                 chunk = os.read(fd, 1024 * 1024)
@@ -107,6 +110,44 @@ def _read_at(directory_fd: int, filename: object, label: str) -> tuple[bytes | N
             os.close(fd)
     except OSError as exc:
         return None, [f"{label} cannot be read safely: {exc}"]
+
+
+
+def _copy_at(directory_fd: int, filename: object, destination: Path, label: str) -> list[str]:
+    """Copy a potentially large evidence artifact from one no-follow file descriptor."""
+    if not _safe_basename(filename):
+        return [f"{label} filename is unsafe"]
+    flags = os.O_RDONLY
+    if hasattr(os, "O_NOFOLLOW"):
+        flags |= os.O_NOFOLLOW
+    try:
+        fd = os.open(filename, flags, dir_fd=directory_fd)
+        try:
+            before = os.fstat(fd)
+            if not stat.S_ISREG(before.st_mode):
+                return [f"{label} must be a regular file"]
+            with os.fdopen(fd, "rb", closefd=False) as source, destination.open("xb") as target:
+                shutil.copyfileobj(source, target, length=1024 * 1024)
+                target.flush()
+                os.fsync(target.fileno())
+            after = os.fstat(fd)
+            if (before.st_size, before.st_mtime_ns, before.st_ctime_ns) != (after.st_size, after.st_mtime_ns, after.st_ctime_ns):
+                destination.unlink(missing_ok=True)
+                return [f"{label} changed while being snapshotted"]
+            if destination.stat().st_size != before.st_size:
+                destination.unlink(missing_ok=True)
+                return [f"{label} snapshot size does not match the opened file"]
+            return []
+        finally:
+            os.close(fd)
+    except FileExistsError:
+        return [f"{label} snapshot destination already exists"]
+    except OSError as exc:
+        try:
+            destination.unlink(missing_ok=True)
+        except OSError:
+            pass
+        return [f"{label} cannot be snapshotted safely: {exc}"]
 
 
 def _parse_json_bytes(data: bytes, label: str) -> tuple[Any | None, list[str]]:
@@ -123,7 +164,7 @@ def _load_registry(registry_path: Path) -> tuple[dict[str, dict[str, Any]], dict
     if root_fd is None:
         return {}, {}, errors
     try:
-        raw, read_errors = _read_at(root_fd, registry_path.name, "trust registry")
+        raw, read_errors = _read_at(root_fd, registry_path.name, "trust registry", max_bytes=4 * 1024 * 1024)
         errors.extend(read_errors)
         if raw is None:
             return {}, {}, errors
@@ -189,7 +230,7 @@ def _load_registry(registry_path: Path) -> tuple[dict[str, dict[str, Any]], dict
                 errors.append(f"{label} revoked_at is required for revoked keys")
             if status != "revoked" and revoked_at_value is not None:
                 errors.append(f"{label} revoked_at must be null unless status is revoked")
-            public_bytes, key_errors = _read_at(root_fd, record.get("public_key_file"), f"{label} public key")
+            public_bytes, key_errors = _read_at(root_fd, record.get("public_key_file"), f"{label} public key", max_bytes=64 * 1024)
             errors.extend(key_errors)
             if public_bytes is None:
                 continue
@@ -250,7 +291,7 @@ def verify_release_history(
     if history_parent_fd is None:
         return errors, summary
     try:
-        history_bytes, read_errors = _read_at(history_parent_fd, history_path.name, "history file")
+        history_bytes, read_errors = _read_at(history_parent_fd, history_path.name, "history file", max_bytes=128 * 1024 * 1024)
         errors.extend(read_errors)
     finally:
         os.close(history_parent_fd)
@@ -283,7 +324,7 @@ def verify_release_history(
             for entry in entries:
                 sequence = entry["sequence"]
                 attestation_name = entry["attestation_file"]
-                attestation_bytes, file_errors = _read_at(attestation_root_fd, attestation_name, f"entry {sequence} attestation")
+                attestation_bytes, file_errors = _read_at(attestation_root_fd, attestation_name, f"entry {sequence} attestation", max_bytes=4 * 1024 * 1024)
                 errors.extend(file_errors)
                 if attestation_bytes is None:
                     continue
@@ -334,7 +375,7 @@ def verify_release_history(
                 if not _safe_basename(manifest_name):
                     errors.append(f"entry {sequence}: manifest_file is unsafe")
                     continue
-                manifest_bytes, manifest_errors = _read_at(attestation_root_fd, manifest_name, f"entry {sequence} manifest")
+                manifest_bytes, manifest_errors = _read_at(attestation_root_fd, manifest_name, f"entry {sequence} manifest", max_bytes=16 * 1024 * 1024)
                 errors.extend(manifest_errors)
                 if manifest_bytes is None:
                     continue
@@ -369,12 +410,14 @@ def verify_release_history(
                         artifact_read_failed = True
                         continue
                     artifact_names.add(filename)
-                    artifact_bytes, artifact_errors = _read_at(attestation_root_fd, filename, f"entry {sequence} artifact {role}")
+                    artifact_errors = _copy_at(
+                        attestation_root_fd, filename, snapshot_dir / filename,
+                        f"entry {sequence} artifact {role}",
+                    )
                     errors.extend(artifact_errors)
-                    if artifact_bytes is None:
+                    if artifact_errors:
                         artifact_read_failed = True
                         continue
-                    (snapshot_dir / filename).write_bytes(artifact_bytes)
                 if artifact_read_failed:
                     continue
                 public_key_path = snapshot_dir / "trusted-public-key.pem"
