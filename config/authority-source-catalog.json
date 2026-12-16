@@ -1218,11 +1218,12 @@
       "notes": [
         "Modernized USGS Water Data APIs provide machine-readable continuous sensor measurements, daily values, monitoring-location metadata and time-series metadata.",
         "USGS documents OGC APIs, STAC endpoints, Water Quality API, Water Quality Portal APIs, Water Data Statistics and National Imagery Management System endpoints.",
-        "USGS states legacy WaterServices APIs will be decommissioned in Q1 2027; downstream applications using waterservices.usgs.gov and legacy NWIS methods must migrate.",
+        "USGS states legacy WaterServices APIs will be decommissioned on 2027-02-22. Intentional degradation began 2026-11-16, with further delays/outages before decommissioning; new integrations must target modern APIs.",
         "Water Quality Portal aggregates discrete observations from USGS, EPA and 400+ state, federal, tribal and local agencies; preserve contributor/provider lineage and do not attribute every record to USGS.",
-        "No live request, API-key registration, endpoint schema test or data retrieval was performed in this review."
+        "No live request, API-key registration, endpoint schema test or data retrieval was performed in this review.",
+        "Official migration guide maps legacy latest continuous, historical continuous and daily endpoints to modern OGC API collections. Python dataretrieval users should migrate to the modern waterdata module; R users to read_waterdata()."
       ],
-      "rights_register_source_id": "usgs-landsat-c2-dswe",
+      "rights_register_source_id": "usgs-water-data-apis",
       "collection_authorized": false,
       "approval_status": "unapproved",
       "host_group": "api.waterdata.usgs.gov",
