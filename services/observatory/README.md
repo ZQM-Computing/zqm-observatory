@@ -124,5 +124,9 @@ and an official-host allowlist exist. Coordinates are withheld until location re
 Both endpoints always report publication as blocked. This is a private integration
 seam, not a public records API or a source-rights approval.
 
+This service does not provide open-ended research, model inference, arbitrary URL
+fetching, arbitrary SQL, or source collection. Observatory's proposed research
+and evidence-synthesis capability is specified separately in [PR #115](https://github.com/ZQM-Computing/zqm-observatory/pull/115). Any future research orchestration must call typed, allowlisted, rights-checked adapters and keep analytical claims separate from source records. It must not widen this API's loopback-only or read-only boundary.
+
 All documents and exports remain drafts with publication blocked. The service
 cannot grant source rights or approve an Observatory data product.
