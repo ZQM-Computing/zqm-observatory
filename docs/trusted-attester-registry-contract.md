@@ -64,27 +64,27 @@ Checkpoint issuance refuses to sign a history unless every attestation, signer, 
 Example verification:
 
 ```sh
-python scripts/verify_history_checkpoint.py \\
-  --history data/release-history.jsonl \\
-  --checkpoint /securely-delivered/checkpoint.json \\
-  --public-key /etc/zqm/trust/anchor-ed25519-public.pem \\
-  --history-id zqm-observatory-production \\
-  --attestation-dir data/release-evidence \\
-  --trust-registry /etc/zqm/trust/trusted-attesters.json \\
-  --max-age-seconds 86400 \\
+python scripts/verify_history_checkpoint.py \
+  --history data/release-history.jsonl \
+  --checkpoint /securely-delivered/checkpoint.json \
+  --public-key /etc/zqm/trust/anchor-ed25519-public.pem \
+  --history-id zqm-observatory-production \
+  --attestation-dir data/release-evidence \
+  --trust-registry /etc/zqm/trust/trusted-attesters.json \
+  --max-age-seconds 86400 \
   --state-file /var/lib/zqm/rollback-state.json
 ```
 
 Example checkpoint issuance (only inside the separately controlled anchor trust domain):
 
 ```sh
-python scripts/create_history_checkpoint.py \\
-  --history /trusted-ingest/release-history.jsonl \\
-  --private-key /secure/anchor/ed25519-private.pem \\
-  --output /checkpoint-export/checkpoint-000042.json \\
-  --history-id zqm-observatory-production \\
-  --issuer zqm-independent-anchor-01 \\
-  --attestation-dir /trusted-ingest/release-evidence \\
+python scripts/create_history_checkpoint.py \
+  --history /trusted-ingest/release-history.jsonl \
+  --private-key /secure/anchor/ed25519-private.pem \
+  --output /checkpoint-export/checkpoint-000042.json \
+  --history-id zqm-observatory-production \
+  --issuer zqm-independent-anchor-01 \
+  --attestation-dir /trusted-ingest/release-evidence \
   --trust-registry /secure/anchor/trusted-attesters.json
 ```
 
