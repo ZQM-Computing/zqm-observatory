@@ -831,6 +831,23 @@ DEP's [OpenData/WMS MapServer](https://ags.dep.state.fl.us/arcgis/rest/services/
 | P1 | Review DEP WMS well-related layers | Private household well points excluded by default; agency monitoring networks reviewed separately. |
 | P1 | Verify rehearing and Supreme Court proceedings from primary dockets | Court orders and docket events retained with filing dates and exact procedural status. |
 
+
+## 13. Florida Environmental Evidence Matrix — initial source coverage baseline
+
+The machine-readable [Florida Environmental Evidence Matrix](../config/florida-environmental-evidence-matrix.json) converts the source research into 11 explicit source-system records across DEP, SJRWMD, NWFWMD, SRWMD, SWFWMD, and SFWMD. It records authority, source family, native identifiers and CRS status, record classes, lifecycle semantics, known exclusions, privacy flags, provenance requirements, rights-register linkage, QA state, and next validation.
+
+The matrix intentionally distinguishes:
+- DEP ERP OpenData MapServer from the FWPP DEP feature layer and Map Direct/PA discovery;
+- district regulatory permitting systems from district hydrologic observation portals;
+- official documented services from candidate endpoints that have not been runtime validated;
+- registered source-rights records (still blocked) from sources that do not yet have a dedicated rights-register entry (also blocked).
+
+**Current baseline:** 11 source rows; 7 reference existing source-rights records and remain `BLOCKED_PENDING_REVIEW`; 4 have no dedicated rights-register entry and remain `not_registered_blocked`. No source is approved for collection, transformation, display, or redistribution. These counts describe this matrix only, not statewide source completeness.
+
+Validation is implemented in [validate_florida_environmental_evidence_matrix.py](../scripts/validate_florida_environmental_evidence_matrix.py), with regression tests in [test_florida_environmental_evidence_matrix.py](../tests/test_florida_environmental_evidence_matrix.py) and a machine-readable [JSON Schema](../schemas/florida-environmental-evidence-matrix.schema.json).
+
+**P0 next work:** create rights-register entries for the four currently unregistered sources; verify DEP ERP layer metadata and pagination; verify the four district permit endpoint candidates; then add station-level hydrology source profiles and tests for provider, units, timestamps, and provisional/approved quality flags. Metadata review must precede any authorized record retrieval.
+
 ## Source review notes
 
 This document is a dated research index, not a completeness claim. Resource pages, APIs, terms, and data vintages change. Re-check the underlying source and its current metadata when onboarding or running a collection. The strongest sources in the document are official state, district, federal, standards-body, and publisher documentation; academic papers and open-source project documents are used for design/evaluation references, not as authority for source access rights.
