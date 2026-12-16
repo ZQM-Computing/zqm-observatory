@@ -7718,7 +7718,7 @@
           "country": "US",
           "state": "Florida",
           "locality": "Tampa Bay region; multi-provider data with Pinellas County waterbodies represented",
-          "level": "university"
+          "level": "other"
         },
         "source_system": {
           "type": "public_records_search_portal",
@@ -7804,7 +7804,7 @@
           "reviewer": null,
           "reviewed_at": null,
           "next_review_at": null,
-          "notes": "Official discovery and documentation only. No collection, storage, transformation, spatial joining, display or redistribution authorized. Assess each record class, contributing dataset and operation separately."
+          "notes": "Official discovery and documentation only. No collection, storage, transformation, spatial joining, display or redistribution authorized. Assess each record class, contributing dataset and operation separately. Publisher/operator is a university research institute; the rights-register jurisdiction enum uses 'other' because 'university' is not a jurisdiction level."
         }
       }
     }
