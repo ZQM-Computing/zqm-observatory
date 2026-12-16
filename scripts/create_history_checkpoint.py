@@ -60,8 +60,13 @@ def create_checkpoint(
     if errors or not history_summary.get("complete"):
         return ["complete trusted history verification failed; checkpoint not created", *errors]
     entry_hashes = history_summary.get("entry_hashes")
-    if not isinstance(entry_hashes, list) or not entry_hashes:
-        return ["complete trusted history verifier returned no verified entries"]
+    if (
+        not isinstance(entry_hashes, list)
+        or not entry_hashes
+        or history_summary.get("sequence") != len(entry_hashes)
+        or history_summary.get("entry_sha256") != entry_hashes[-1]
+    ):
+        return ["complete trusted history verifier returned an inconsistent verified head"]
     try:
         key_data = private_key_path.read_bytes()
         private_key = serialization.load_pem_private_key(key_data, password=None)
