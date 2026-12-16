@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "catalog_status": "endpoint_inventory_in_progress",
-  "inventory_as_of": "2026-12-15",
+  "inventory_as_of": "2026-12-16",
   "policy": {
     "collection_authorized": false,
     "publication_authorized": false,
@@ -10,7 +10,7 @@
     "unlinked_identifier_enumeration_allowed": false,
     "bulk_download_preferred_when_officially_provided": true
   },
-  "source_count": 45,
+  "source_count": 50,
   "sources": [
     {
       "id": "usace-saj-public-notices",
@@ -1286,6 +1286,141 @@
         "max_requests_per_second": 1,
         "concurrency": 1,
         "pagination_strategy": "manual_official_reference_only_until_boundary_dataset_and_terms_are_verified",
+        "availability_window": null
+      }
+    },
+    {
+      "id": "swfwmd-appian-erp-epermitting",
+      "authority_id": "swfwmd",
+      "name": "SWFWMD Appian ERP ePermitting",
+      "source_url": "https://www.swfwmd.state.fl.us/business/epermitting/environmental-resource-permit",
+      "source_kind": "public_regulatory_application_portal",
+      "data_classes": "new ERP applications, permit modifications and pre-application scheduling from 2026-07-07 onward",
+      "access_model": "public_web_portal",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "landing_page_only",
+      "rights_register_source_id": "swfwmd-appian-erp-epermitting",
+      "collection_authorized": false,
+      "notes": [
+        "SWFWMD states ERP applications, permit modifications and pre-application scheduling moved to the Appian ePermitting system effective 2026-07-07.",
+        "SWFWMD states Water Use Permits and Well Construction Permits continue in legacy WMIS; those programs must not be inferred to have migrated with ERP.",
+        "The official page links to ERP application/search and training resources but the exact public search endpoint, export behavior, stable IDs, historical cutover handling and terms were not established in this review.",
+        "Do not use authenticated account workflows or infer an API from the public landing page."
+      ],
+      "approval_status": "unapproved",
+      "host_group": "swfwmd.state.fl.us",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "official_documentation_and_manual_metadata_review_only_until_rights_review",
+        "availability_window": null
+      }
+    },
+    {
+      "id": "swfwmd-wmis-legacy-permit-search",
+      "authority_id": "swfwmd",
+      "name": "SWFWMD Legacy WMIS Permit Search",
+      "source_url": "https://www18.swfwmd.state.fl.us/Erp/Erp/Search/ErpSearch.aspx",
+      "source_kind": "legacy_regulatory_permit_search",
+      "data_classes": "legacy ERP search and continuing Water Use Permit and Well Construction Permit workflows",
+      "access_model": "public_web_portal",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "landing_page_only",
+      "rights_register_source_id": "swfwmd-wmis-legacy-permit-search",
+      "collection_authorized": false,
+      "notes": [
+        "SWFWMD states ERP moved to Appian effective 2026-07-07 while Water Use Permits and Well Construction Permits remain in WMIS.",
+        "The legacy ERP search page remains publicly reachable and exposes permit/application filters and a download-all-search-results control; its post-cutover completeness and historical coverage are not established.",
+        "WMIS is not one homogeneous permit class: ERP legacy records, WUP and WCP must retain separate program and lifecycle semantics.",
+        "No feature or record query was run; no automated access permission was established."
+      ],
+      "approval_status": "unapproved",
+      "host_group": "www18.swfwmd.state.fl.us",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "official_documentation_and_manual_metadata_review_only_until_rights_review",
+        "availability_window": null
+      }
+    },
+    {
+      "id": "fdep-water-permitting-portal",
+      "authority_id": "fdep",
+      "name": "Florida Water Permitting Portal — shared WMD ERP/WUP search",
+      "source_url": "https://flwaterpermits.com/",
+      "source_kind": "shared_statewide_water_permitting_search",
+      "data_classes": "WMD environmental resource permits and consumptive/water use permits, with portal history stated from 2007",
+      "access_model": "public_web_portal",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "landing_page_only",
+      "rights_register_source_id": "fdep-water-permitting-portal",
+      "collection_authorized": false,
+      "notes": [
+        "DEP describes this as a shared portal for WMD ERPs and Consumptive Use/Water Use Permits.",
+        "DEP states portal data dates back to 2007 only and excludes projects exempt from permitting requirements.",
+        "Portal coverage is not complete for pre-2007 activity, exempt projects, DEP-only Map Direct records, current DEP applications under review, delegated local programs or EDMS/Nexus archival documents.",
+        "DEP states the issuing agency must be identified and contacted for authoritative records; portal search is not a substitute for source-owner records."
+      ],
+      "approval_status": "unapproved",
+      "host_group": "flwaterpermits.com",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "official_documentation_and_manual_metadata_review_only_until_rights_review",
+        "availability_window": null
+      }
+    },
+    {
+      "id": "pinellas-water-quality-dashboard",
+      "authority_id": "pinellas-county",
+      "name": "Pinellas County Water Quality Dashboard",
+      "source_url": "https://pcdem.shinyapps.io/dashboard/",
+      "source_kind": "county_environmental_monitoring_dashboard",
+      "data_classes": "Pinellas County water quality monitoring dashboard for creeks, lakes, bays and intracoastal waters",
+      "access_model": "public_web_portal",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "landing_page_only",
+      "rights_register_source_id": "pinellas-water-quality-dashboard",
+      "collection_authorized": false,
+      "notes": [
+        "Pinellas County states it has monitored surface-water quality since 1991 and directs users to this dashboard for more detailed monitoring data.",
+        "County monitoring includes ambient samples and parameters such as pH, dissolved oxygen, conductivity, salinity, temperature and nutrients; biological, benthic, phytoplankton and seagrass programs are separate monitoring components.",
+        "The dashboard's underlying data schema, station identifiers, units, sample methods, QA qualifiers, publication lag, export/API behavior and item-level rights were not inspected.",
+        "Do not treat monitoring results as regulatory determinations, continuous sensor telemetry, or complete waterbody condition assessments."
+      ],
+      "approval_status": "unapproved",
+      "host_group": "pcdem.shinyapps.io",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "official_documentation_and_manual_metadata_review_only_until_rights_review",
+        "availability_window": null
+      }
+    },
+    {
+      "id": "tampa-bay-water-atlas",
+      "authority_id": "usf-water-institute",
+      "name": "Tampa Bay Water Atlas",
+      "source_url": "https://tampabay.wateratlas.usf.edu/",
+      "source_kind": "multi_partner_waterbody_information_portal",
+      "data_classes": "waterbody information, water quality, hydrologic and ecological data and tools for Tampa Bay region",
+      "access_model": "public_web_portal",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "landing_page_only",
+      "rights_register_source_id": "tampa-bay-water-atlas",
+      "collection_authorized": false,
+      "notes": [
+        "USF Water Institute presents the Tampa Bay Water Atlas and states 120 organizations supply data to the Tampa Bay Estuary Atlas.",
+        "Pinellas County's former standalone Water Atlas was discontinued on 2025-10-01; its official closure page directs users to the Tampa Bay Water Atlas for waterbody information.",
+        "Because the portal aggregates partner data, provenance, license, update cadence, coverage and permitted downstream use must be checked per contributing dataset and publisher.",
+        "Portal discovery does not establish an API, complete download inventory, or permission to mirror all partner datasets."
+      ],
+      "approval_status": "unapproved",
+      "host_group": "tampabay.wateratlas.usf.edu",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "official_documentation_and_manual_metadata_review_only_until_rights_review",
         "availability_window": null
       }
     }
