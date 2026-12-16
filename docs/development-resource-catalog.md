@@ -1045,3 +1045,14 @@ These are protocol and implementation references only. Standards do not grant so
 - [EPA ECHO web services](https://echo.epa.gov/tools/web-services): documents query-only GET/REST-like services for program-specific facility searches and reports; EPA directs large-volume users to official ECHO data downloads. Keep program scope and underlying data system explicit.
 
 The USGS Water Data API is now registered as a discovery-only source in the Florida catalog, rights register and evidence matrix. Its rights decision remains `BLOCKED_PENDING_REVIEW`; no API key was registered and no data endpoint was queried.
+
+
+## 26. USGS migration schedule correction and cryptographic trust-domain findings — 2026-12-15
+
+- [USGS decommissioning schedule update](https://waterdata.usgs.gov/blog/wdfn-waterservices-degradation/): final WaterServices decommissioning is scheduled for 2027-02-22; service degradation began 2026-11-16. Further delays and temporary redirects are scheduled before shutdown. Treat published dates as current operational guidance and recheck before any migration release.
+- [USGS API migration guide](https://api.waterdata.usgs.gov/docs/ogcapi/migration/): maps latest continuous, historical continuous, daily values and field measurements to modern OGC API collections. Use the modern \`waterdata\` Python module or \`read_waterdata()\` R functions.
+- [Rekor specification](https://github.com/sigstore/architecture-docs/blob/main/rekor-spec.md): transparency services are witnesses, not trusted storage. Trust log keys out of band; verify inclusion and consistency proofs; monitor split views with independent witnesses. The log's own public-key endpoint is informational.
+- [RFC 8785 JCS](https://www.rfc-editor.org/rfc/rfc8785.html): requires I-JSON-compatible input and ECMAScript-compatible serialization; the existing Observatory serializer is not conformant and must remain version-frozen.
+- [TUF specification](https://theupdateframework.github.io/specification/latest/): software update trust metadata with threshold roles, root rotation, rollback checks and expiry. Complementary to, not a replacement for, evidence attestation and transparency.
+
+No USGS records were queried. No Rekor submission or TUF repository was created.
