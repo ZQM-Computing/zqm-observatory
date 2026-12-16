@@ -905,11 +905,12 @@
       "data_classes": "permit_limits_permittee_reported_discharge_measurements",
       "access_model": "public_bulk_download",
       "discovery_status": "official_source_page_found",
-      "endpoint_status": "documented_bulk_download",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
       "notes": [
         "Annual CSV/ZIP datasets are available by fiscal year, with jurisdiction-level downloads.",
         "FY2023-present datasets refreshed weekly; FY2010-2022 monthly; FY2009 and earlier quarterly, subject to current page confirmation.",
-        "DMR actual values are permittee-identified reports compared with permit limits; exceedance is not itself an agency-confirmed violation."
+        "DMR actual values are permittee-identified reports compared with permit limits; exceedance is not itself an agency-confirmed violation.",
+        "Catalog endpoint_status normalized to documented_or_visible_endpoint_not_runtime_tested; underlying interface type: bulk-download interface (documented, not runtime tested)."
       ],
       "rights_register_source_id": "epa-icis-npdes-dmr",
       "collection_authorized": false,
@@ -931,11 +932,12 @@
       "data_classes": "waterbody_assessments_impairments_tmdl_geospatial_catchment_index",
       "access_model": "public_geospatial_service_and_download",
       "discovery_status": "official_source_page_found",
-      "endpoint_status": "documented_service",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
       "notes": [
         "Geospatial data refresh twice per state assessment cycle: state submission and EPA final action.",
         "State-submitted waterbody geometry and EPA NHDPlus catchment associations are separate data elements.",
-        "Legacy ATTAINS archive retired; use current services and exports."
+        "Legacy ATTAINS archive retired; use current services and exports.",
+        "Catalog endpoint_status normalized to documented_or_visible_endpoint_not_runtime_tested; underlying interface type: web service interface (documented, not runtime tested)."
       ],
       "rights_register_source_id": "epa-attains-geospatial",
       "collection_authorized": false,
@@ -957,11 +959,12 @@
       "data_classes": "wetlands_riparian_historic_map_project_metadata",
       "access_model": "public_web_services_and_bulk_download",
       "discovery_status": "official_source_page_found",
-      "endpoint_status": "documented_service_and_bulk_download",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
       "notes": [
         "Mapper and download products are updated biannually, typically May and October.",
         "State/HUC8 downloads may include wetlands polygons, project metadata/imagery dates, historical map information and riparian layers where available.",
-        "NWI mapping is not a jurisdictional determination, wetland delineation, or field verification."
+        "NWI mapping is not a jurisdictional determination, wetland delineation, or field verification.",
+        "Catalog endpoint_status normalized to documented_or_visible_endpoint_not_runtime_tested; underlying interface type: web service and bulk download interfaces (documented, not runtime tested)."
       ],
       "rights_register_source_id": "usfws-nwi",
       "collection_authorized": false,
@@ -983,11 +986,12 @@
       "data_classes": "acquisition_based_surface_water_extent_quality_masks",
       "access_model": "public_download",
       "discovery_status": "official_source_page_found",
-      "endpoint_status": "documented_bulk_download",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
       "notes": [
         "Six acquisition-based raster products; 30 m Albers Equal Area/WGS84 ARD grid; use QA_PIXEL cloud, shadow and snow masks.",
         "Available for Landsat 4-9 over CONUS and other listed regions; sensor-specific date coverage differs.",
-        "An acquisition-based observation is not a continuous daily record, flood forecast, legal wetland boundary or proof of inundation between scenes."
+        "An acquisition-based observation is not a continuous daily record, flood forecast, legal wetland boundary or proof of inundation between scenes.",
+        "Catalog endpoint_status normalized to documented_or_visible_endpoint_not_runtime_tested; underlying interface type: bulk download interface (documented, not runtime tested)."
       ],
       "rights_register_source_id": "usgs-landsat-c2-dswe",
       "collection_authorized": false,
@@ -1009,11 +1013,12 @@
       "data_classes": "coastal_land_cover_and_change",
       "access_model": "public_bulk_download",
       "discovery_status": "official_source_page_found",
-      "endpoint_status": "documented_bulk_download",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
       "notes": [
         "Regional land-cover time series includes 30 m products with reported vintages 1975-2021 and updates on a five-year cycle.",
         "Nationally consistent coastal screening context; not parcel-scale permit history or causal evidence.",
-        "NOAA says products are not jurisdictional or intended for litigation; verify small/local changes with higher-resolution data."
+        "NOAA says products are not jurisdictional or intended for litigation; verify small/local changes with higher-resolution data.",
+        "Catalog endpoint_status normalized to documented_or_visible_endpoint_not_runtime_tested; underlying interface type: bulk download interface (documented, not runtime tested)."
       ],
       "rights_register_source_id": "noaa-ccap-regional-land-cover",
       "collection_authorized": false,
