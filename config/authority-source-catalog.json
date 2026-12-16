@@ -14,7 +14,7 @@
   "sources": [
     {
       "id": "usace-saj-public-notices",
-      "authority_id": "usace-saj",
+      "authority_id": "usace-jacksonville-district",
       "name": "USACE Jacksonville District regulatory public notices",
       "source_url": "https://www.saj.usace.army.mil/Missions/Regulatory/Public-Notices/",
       "source_kind": "public_notice_web_page",
