@@ -126,14 +126,22 @@ Current inventory after the merged PR #117 baseline plus this branch's additions
 - Added Pinellas County as a distinct local authority, with separate Accela public permit/records, Enterprise GIS, water-quality dashboard and watershed evidence sources. Added USF Water Institute as the presenter/operator authority for the multi-provider Tampa Bay Water Atlas.
 - Documented SWFWMD's 2026-07-07 Appian ERP cutover, continuing WMIS WUP/WCP workflows, legacy ERP search uncertainty, and DEP shared Water Permitting Portal's 2007 start and exempt-project omission.
 - Stage 0: complete.
-- Stage 1: in progress. PR #117 extends the catalog and matrix but remains unmerged. Remaining work includes source-specific rights decisions, full verification-standard review, research synthesis implementation/evaluation, Python test execution, exact-head CI and measured coverage gaps.
+- Stage 1: in progress. PR #117 is merged. Remaining work includes source-specific rights decisions, full verification-standard review, research synthesis implementation/evaluation, Python test execution, exact-head CI and measured coverage gaps.
 - Stage 2: not started. No source has been approved for collection/publication and no first dated product has passed the release gate.
 - Stage 3: not started; depends on Stage 2.
 
 ## Research checkpoint — 2026-12-16
 
 - New source discovery documents the SWFWMD Appian ERP cutover and WMIS program split, DEP shared Water Permitting Portal's 2007 coverage start and exemption omission, Pinellas County's surface-water monitoring programs, and retirement of the standalone Pinellas Water Atlas in favor of the Tampa Bay Water Atlas.
-- Inventory at PR #117 branch head: 36 matrix rows, 50 source-catalog entries, 62 rights records, 26 authority records. This is discovery inventory, not complete coverage.
+- Merged main inventory after PR #117: 36 matrix rows, 50 source-catalog entries, 62 rights records, 26 authority records. PR #118 branch inventory after USGS and NOAA Data/Metadata additions: 39 matrix rows, 53 catalog entries, 65 rights records, 27 authorities; counts are branch-local until PR #118 merges. This is discovery inventory, not complete coverage.
 - All 36 matrix source rows remain blocked pending operation-specific rights review.
 - Stage 0 complete; Stage 1 in progress; Stage 2 not started; Stage 3 not started.
 - No data collection, feature download, transformation, public publication or deployment authorized or performed.
+
+
+### NOAA CO-OPS Derived Product API — 2026-12-16
+
+- NOAA's service overview distinguishes Data Retrieval, Metadata and Derived Product APIs; the Derived Product API adds event, extreme-water-level, sea-level-trend and high-tide-flooding products.
+- PR #118 branch registers DPAPI separately in the catalog, rights register and evidence matrix. Its source rights remain blocked.
+- The CO-OPS GIS Data Portal is identified but not yet inventoried at service/layer level.
+- No live API request, station inventory or data retrieval was performed.
