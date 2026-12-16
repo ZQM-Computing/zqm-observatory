@@ -132,6 +132,7 @@ The numbers below are different kinds of records and **must not be added togethe
 - 22 Void Council named default definitions (candidate identities; deployment and independence unverified).
 - 32 multi-council slots (README-described; repository archive-status conflict and identity names unresolved).
 - 1 Wally agent (human-confirmed identity/product mapping; technical binding pending).
+- 1 ChatGPT dot personal assistant (known from prior user context; distinct from Wally; canonical platform/runtime binding and formal governance admission not yet verified).
 - Hermes and other local runtimes, model backends, connectors, and automation systems (execution infrastructure unless separately instantiated, owned, and approved as participants).
 
 No defensible total count of canonical fleet identities can yet be stated. The current evidence shows several overlapping configuration systems, not one authoritative fleet-wide registry.
