@@ -66,10 +66,21 @@ def _parse_time(value: object) -> datetime | None:
     return parsed.astimezone(timezone.utc)
 
 
+def _is_link_or_reparse(info: os.stat_result) -> bool:
+    if stat.S_ISLNK(info.st_mode):
+        return True
+    reparse_flag = getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0)
+    attributes = getattr(info, "st_file_attributes", 0)
+    return bool(reparse_flag and attributes & reparse_flag)
+
+
 def _open_directory(path: Path, label: str) -> tuple[int | Path | None, list[str]]:
     """Open a trusted root; use directory descriptors where the platform supports them."""
-    if path.is_symlink():
-        return None, [f"{label} directory must not be a symlink"]
+    try:
+        if _is_link_or_reparse(path.lstat()):
+            return None, [f"{label} directory must not be a symlink or reparse point"]
+    except OSError as exc:
+        return None, [f"{label} directory cannot be inspected safely: {exc}"]
     try:
         resolved = path.resolve(strict=True)
         if not resolved.is_dir():
@@ -99,13 +110,13 @@ def _open_child(directory: int | Path, filename: str) -> int:
     root = directory.resolve(strict=True)
     candidate = root / filename
     before_path = candidate.lstat()
-    if stat.S_ISLNK(before_path.st_mode):
+    if _is_link_or_reparse(before_path):
         raise OSError("symlinked file is not permitted")
     fd = os.open(candidate, flags)
     try:
         opened = os.fstat(fd)
         after_path = candidate.lstat()
-        if stat.S_ISLNK(after_path.st_mode):
+        if _is_link_or_reparse(after_path):
             raise OSError("file became a symlink while opening")
         if (opened.st_dev, opened.st_ino) != (after_path.st_dev, after_path.st_ino):
             raise OSError("file identity changed while opening")
