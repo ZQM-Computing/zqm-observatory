@@ -76,7 +76,6 @@ Current inventory is a discovery register only. The 36 matrix rows do not imply 
 - [Open-ended research and evidence synthesis](open-ended-research-synthesis.md): proposed question-planning, evidence, synthesis, and evaluation contract.
 - [Data sources](data-sources.md): the public source categories.
 
-
 ## Research and roadmap checkpoint — 2026-12-15
 
 - PR #116 merged to main. Exact-head Product validation and Prose workflows succeeded. This confirms those CI workflows only; it does not establish that the Python test suite was executed or that source access is authorized.
@@ -87,7 +86,6 @@ Current inventory is a discovery register only. The 36 matrix rows do not imply 
 - Stage 1: in progress. PR #117 extends the catalog and matrix but remains unmerged. Remaining work includes source-specific rights decisions, full verification-standard review, research synthesis implementation/evaluation, Python test execution, exact-head CI and measured coverage gaps.
 - Stage 2: not started. No source has been approved for collection/publication and no first dated product has passed the release gate.
 - Stage 3: not started; depends on Stage 2.
-
 
 ## Research checkpoint — 2026-12-16
 
