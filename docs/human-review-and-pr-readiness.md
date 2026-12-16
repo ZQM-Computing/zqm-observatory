@@ -191,6 +191,41 @@ collection without separate explicit approval.
   decision (`8c9bdc4`, product-structure still failing on the 3 known assertions);
   implementation is an author follow-up under security review.
 
+### Review 5 — Anchor/release key separation: dedicated anchor registry (Packet B)
+
+- **Decision (production-ward):** build a dedicated anchor registry/role
+  (Option 3) rather than relying on a fingerprint comparison. Today PR #133
+  trusts a single out-of-band anchor public-key PEM (`--public-key`), pins the
+  checkpoint `key_fingerprint` to it, binds rollback state to that fingerprint,
+  and only then rejects reuse against keys that signed the verified history.
+  The production direction replaces that with:
+  - a separate anchor-trust registry with its own schema, scope
+    (checkpoint signing only), validity windows, and revocation semantics —
+    including Review 4's routine-vs-compromised distinction;
+  - structural disjointness: no key enrolled in the release-attestation
+    registry may be enrolled as an anchor, and vice versa, enforced at
+    enrollment/provisioning time under human-authorized registry control
+    (Reviews 1/3);
+  - its own custodian procedure, distribution/authentication channel,
+    rotation/overlap, recovery, and rollback-state binding; the current
+    single PEM is treated as the bootstrap seed to be migrated, not as the
+    production mechanism;
+  - checkpoint acceptance fails closed on any registry mismatch, unknown or
+    revoked anchor signer, out-of-scope history, or cross-registry enrollment.
+- **Consequences:** strongest separation and the clearest production audit
+  story, at the cost of the largest build (schema, provisioning, migration,
+  dual-registry enrollment checks, adversarial tests). An unsigned anchor
+  registry would merely relocate the trust question, so its provisioning must
+  sit in the same human-controlled out-of-band channel as the release registry
+  until an authenticated distribution mechanism (e.g. TUF, still deferred) is
+  approved. Interim fingerprint checks stay fail-closed but are not the
+  production design.
+- **Recorded:** this entry only. **Design direction only — no anchor registry,
+  keys, shares, or provisioning were created**, and PR #133 (`8c9bdc4`) is
+  unchanged: implementing the anchor registry is author work under the
+  independent security review, ahead of any production provisioning (still
+  deferred).
+
 ### Lint remediation (this session)
 
 - Fixed all 16 markdownlint errors in PR #134's three files (MD022/MD032/MD012) on
