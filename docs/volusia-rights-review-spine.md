@@ -216,6 +216,44 @@ Followed actual linked targets from fetched pages (no guessed URLs).
   service's "Getting Started"/parameters documentation content, not
   the page chrome.
 
+### Pass 3b addendum (2026-12-16) — OpenAPI evidence; USGS items (a)/(b) disposition
+
+Fetched the machine-readable OpenAPI definitions (the landing pages'
+linked `service-desc` documents) and the linked API-keys doc.
+
+- **OGC API license (machine-readable):** the OpenAPI `info.license`
+  is `{name: "US Government work in the public domain", url:
+  "https://creativecommons.org/publicdomain/zero/1.0/"}` — the
+  public-domain basis is now evidenced in the service definition
+  itself, not only in landing-page prose.
+- **Item (a) rate limits — substantially closed:** the keys doc
+  (linked from the OpenAPI security schemes) states keys are managed
+  by api.data.gov, passed via `api_key` query param or `X-Api-Key`
+  header; per-endpoint ceilings are runtime-observable via
+  `X-RateLimit-Limit` / `X-RateLimit-Remaining` response headers
+  (worked example: 1000); exceeding returns 429. Static published
+  numbers do not exist to copy — the mechanism is the evidence.
+  Query remains `conditional` (obtain key for sustained use).
+- **Item (b) citation templates — still open:** no template text was
+  obtained in pass 3/3b (the OGC landing page links templates; the
+  target was not surfaced by extraction). This is now the **sole**
+  blocker named by Review 22 for the USGS clearance decision.
+- **Samples API:** its OpenAPI definition has **no license block and
+  no securitySchemes**; description confirms read-only historical
+  access via WQX-standard profiles and defers interpretation guidance
+  to the WQP User Guide. Terms inheritance from §1 remains
+  unverified → all operations stay `conditional` pending its own
+  terms evidence.
+- **ECHO (§5):** the facility-search-water page body is script-rendered;
+  static extraction yields navigation/footer only ("Getting Started"
+  content absent from HTML). Terms remain unextracted; pass 3c needs a
+  rendered fetch. Verdicts unchanged.
+
+**Review 22 status:** hold stands. The only named blockers now are
+(b) USGS citation-template text and the Samples/ECHO/SJRWMD evidence
+gaps. When (b) closes, the USGS clearance decision can be re-presented
+(item (a) having closed mechanistically in pass 3b).
+
 ### FDEP WMS monitoring (§4)
 
 - FDEP GIS program page (fetched 2026-12-16) advertises an Open Data

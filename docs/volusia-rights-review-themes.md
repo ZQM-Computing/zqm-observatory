@@ -247,3 +247,15 @@ stated; "used freely by the public" — confirm at clearance). Raw-data
 caution condition applies to preliminary products.
 Per Review 22, **no clearance is recorded yet** — this upgrades the
 evidence position only.
+
+## Pass 3b addendum (2026-12-16) — SJRWMD alternate access
+
+- Both alternate district pages (`sjrwmd.com/data/hydrologic/` and
+  `sjrwmd.com/data/gis/`) return HTTP 403 to the fetcher, same as the
+  `ra.sjrwmd.com` portal in pass 1. No circumvention attempted (no
+  login/paywall bypass; fetcher-only access).
+- **SJRWMD data-use policy remains the largest single evidence gap**
+  for the discharge theme (A2/B1). Lawful closure paths (scheduled
+  work): district public-records/data request, or terms obtained
+  through a human browser session and recorded with provenance.
+- Verdicts unchanged across A2/B1.
