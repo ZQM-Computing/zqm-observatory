@@ -1189,3 +1189,13 @@ No live metadata request or station inventory was performed.
 - Preserve each returned record's underlying source system and program. DMR values are permittee-reported observations; noncompliance flags and calculated exceedances are not automatically final agency violation determinations. Corporate compliance screener results do not establish beneficial ownership or corporate control.
 
 The ECHO catalog host group is now resolved to `echo.epa.gov`. Endpoint-specific rights and access decisions remain blocked; no API request or bulk download was performed.
+
+
+## 30. NOAA CO-OPS Derived Product API — separate derived coastal products — 2026-12-16
+
+- [NOAA CO-OPS service overview](https://www.co-ops.nos.noaa.gov/web_services_info.html) identifies three distinct interfaces: Data Retrieval API, Metadata API and Derived Product API. It also links a separate CO-OPS GIS Data Portal; its service/layer inventory and rights have not been inspected.
+- [CO-OPS Derived Product API](https://api.tidesandcurrents.noaa.gov/dpapi/prod) documents top-ten water levels, peak water-level events and station peaks, extreme water levels, observed sea-level trends, and high-tide-flooding historical and decadal projection products.
+- Register DPAPI separately from raw observations and station metadata. Preserve station/event IDs, product, datum, units, trend type, flood threshold, decade/scenario, event source and method. Do not flatten derived trends or scenario projections into observations.
+- The general CO-OPS overview states request limits vary by interval, but this review did not establish DPAPI-specific request limits. The Observatory's 10-second internal interval remains a conservative internal default, not an NOAA quota.
+
+The DPAPI is registered as a distinct source, rights record and Florida evidence-matrix row. Its decision remains `BLOCKED_PENDING_REVIEW`. No API request, station inventory or product retrieval was performed.
