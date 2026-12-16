@@ -6789,6 +6789,261 @@
           "notes": "Limited public search discovery only; no automated collection, retention, processing, display or redistribution authorized."
         }
       }
+    },
+    {
+      "id": "pinellas-county-access-portal",
+      "title": "Pinellas County Access Portal",
+      "publisher": "Pinellas County Government",
+      "service_url": "https://aca-prod.accela.com/Pinellas/Default.aspx",
+      "layer_id": null,
+      "source_vintage": "Current official portal state observed 2026-12-15; record vintages and completeness are source/module-specific and not established.",
+      "intended_product": "Local environmental, water-navigation, dock/dredge/fill, habitat, development-review and related permit/application discovery",
+      "decision": "BLOCKED_PENDING_REVIEW",
+      "terms_url": "https://pinellas.gov/public-records/",
+      "terms_evidence": [
+        "Official Pinellas Access Portal lists public searches and requests for Environmental Service, Water/Nav, Dock/Dredge/Fill, Habitat and other record types; unregistered visitors have limited access and account-associated information requires login.",
+        "Development Review search instructions state results include records created within the past two years unless the start date is changed; this is specific to that module.",
+        "County public-records page explains records requests, exemptions and custodian routing, including records held by separate agencies."
+      ],
+      "reviewed_at": "2026-12-15",
+      "reviewer": "ZQM Observatory source discovery inventory",
+      "permitted_uses": {
+        "automated_capture": null,
+        "transformation": null,
+        "spatial_join": null,
+        "public_display": null,
+        "raw_redistribution": null,
+        "derived_redistribution": null
+      },
+      "required_attribution": null,
+      "unresolved_questions": [
+        "Confirm current module-specific terms, authentication requirements, rate limits, record retention and whether any documented API/export is supported.",
+        "Determine the full record classes, search filters, date limits, paging, historical coverage and completeness separately for Environmental Service, Water/Nav, Dock/Dredge/Fill and Habitat modules.",
+        "Review public-record exemptions, protected-person data, residential addresses, third-party plans/reports, attachments, copyright and commercial redistribution.",
+        "Determine which permit and complaint records are county-held versus held by municipal, state, WMD or federal custodians."
+      ],
+      "metadata_review_only": true,
+      "rights_assessment": {
+        "jurisdiction": {
+          "country": "US",
+          "state": "Florida",
+          "locality": "Pinellas County",
+          "level": "county"
+        },
+        "source_system": {
+          "type": "public_records_search_portal",
+          "authentication": "not_established",
+          "official_endpoint": "https://aca-prod.accela.com/Pinellas/Default.aspx"
+        },
+        "public_records": {
+          "status": "unknown",
+          "authority": [
+            "Florida Statutes Chapter 119; source-specific exemptions require review"
+          ],
+          "exemptions_reviewed": false
+        },
+        "copyright": {
+          "status": "unknown",
+          "rights_holder": null,
+          "upstream_license": null,
+          "third_party_content_possible": true,
+          "commercial_reuse_assessed": false,
+          "notes": "Public-record availability does not establish copyright ownership or redistribution permission."
+        },
+        "operations": {
+          "automated_capture": null,
+          "raw_storage": null,
+          "transformation": null,
+          "fact_extraction": null,
+          "public_display": null,
+          "raw_redistribution": null,
+          "derived_redistribution": null,
+          "commercial_use": null,
+          "spatial_join": null
+        },
+        "privacy": {
+          "classification": "unknown",
+          "protected_person_data": "unknown",
+          "sensitive_locations": "unknown",
+          "mosaic_risk_assessed": false,
+          "controls": []
+        },
+        "attachments": {
+          "availability": "unknown",
+          "classes": [
+            "unknown"
+          ],
+          "download_allowed": false,
+          "ephemeral_extraction_allowed": false,
+          "public_mirroring_allowed": false
+        },
+        "access": {
+          "captcha_present": null,
+          "authentication_required": null,
+          "explicit_block_or_objection": null,
+          "bypass_prohibited": true,
+          "unlinked_id_enumeration_prohibited": true,
+          "request_concurrency": 1,
+          "minimum_interval_seconds": 1,
+          "honor_retry_after": true,
+          "stop_on_sustained_latency": true
+        },
+        "provenance": {
+          "source_record_id_required": true,
+          "source_url_required": true,
+          "retrieved_at_required": true,
+          "content_hash_required": true,
+          "source_vintage_required": true,
+          "transformation_lineage_required": true
+        },
+        "legal_review": {
+          "status": "not_reviewed",
+          "scope": [
+            "access",
+            "public_records",
+            "exemptions",
+            "copyright",
+            "license",
+            "commercial_use",
+            "privacy",
+            "attachments",
+            "retention",
+            "redistribution",
+            "terms"
+          ],
+          "reviewer": null,
+          "reviewed_at": null,
+          "next_review_at": null,
+          "notes": "Official portal discovery only; no automated collection, retention, processing, display or redistribution authorized. Assess each module/dataset and operation separately."
+        }
+      }
+    },
+    {
+      "id": "pinellas-county-enterprise-gis-open-data",
+      "title": "Pinellas County Enterprise GIS Open Data",
+      "publisher": "Pinellas County Government",
+      "service_url": "https://new-pinellas-egis.opendata.arcgis.com/",
+      "layer_id": null,
+      "source_vintage": "Current official portal state observed 2026-12-15; record vintages and completeness are source/module-specific and not established.",
+      "intended_product": "Public GIS context for environmental, hydrology, stormwater, floodplain, infrastructure and planning analysis",
+      "decision": "BLOCKED_PENDING_REVIEW",
+      "terms_url": "https://pinellas.gov/public-records/",
+      "terms_evidence": [
+        "Official county GIS pages identify the Enterprise GIS/Open Data portal as a public self-service platform for exploring and downloading county-managed GIS data, including environmental and hydrology categories.",
+        "County describes near-real-time public access at the portal level; item-specific update cadence and metadata must be inspected before use."
+      ],
+      "reviewed_at": "2026-12-15",
+      "reviewer": "ZQM Observatory source discovery inventory",
+      "permitted_uses": {
+        "automated_capture": null,
+        "transformation": null,
+        "spatial_join": null,
+        "public_display": null,
+        "raw_redistribution": null,
+        "derived_redistribution": null
+      },
+      "required_attribution": null,
+      "unresolved_questions": [
+        "Inventory candidate environmental, hydrology, stormwater, floodplain and coastal datasets by item ID and owner.",
+        "Review item-level license, attribution, access, update cadence, vintage, CRS, geometry, scale, quality, lineage and restrictions before any download.",
+        "Screen sensitive ecological, infrastructure, household and protected-person attributes; do not assume every publicly visible layer is suitable for parcel-level publication.",
+        "Determine whether ArcGIS item APIs, feature services or downloads have documented access and reuse terms for each item."
+      ],
+      "metadata_review_only": true,
+      "rights_assessment": {
+        "jurisdiction": {
+          "country": "US",
+          "state": "Florida",
+          "locality": "Pinellas County",
+          "level": "county"
+        },
+        "source_system": {
+          "type": "public_records_search_portal",
+          "authentication": "not_established",
+          "official_endpoint": "https://new-pinellas-egis.opendata.arcgis.com/"
+        },
+        "public_records": {
+          "status": "unknown",
+          "authority": [
+            "Florida Statutes Chapter 119; source-specific exemptions require review"
+          ],
+          "exemptions_reviewed": false
+        },
+        "copyright": {
+          "status": "unknown",
+          "rights_holder": null,
+          "upstream_license": null,
+          "third_party_content_possible": true,
+          "commercial_reuse_assessed": false,
+          "notes": "Public-record availability does not establish copyright ownership or redistribution permission."
+        },
+        "operations": {
+          "automated_capture": null,
+          "raw_storage": null,
+          "transformation": null,
+          "fact_extraction": null,
+          "public_display": null,
+          "raw_redistribution": null,
+          "derived_redistribution": null,
+          "commercial_use": null,
+          "spatial_join": null
+        },
+        "privacy": {
+          "classification": "unknown",
+          "protected_person_data": "unknown",
+          "sensitive_locations": "unknown",
+          "mosaic_risk_assessed": false,
+          "controls": []
+        },
+        "attachments": {
+          "availability": "unknown",
+          "classes": [
+            "unknown"
+          ],
+          "download_allowed": false,
+          "ephemeral_extraction_allowed": false,
+          "public_mirroring_allowed": false
+        },
+        "access": {
+          "captcha_present": null,
+          "authentication_required": null,
+          "explicit_block_or_objection": null,
+          "bypass_prohibited": true,
+          "unlinked_id_enumeration_prohibited": true,
+          "request_concurrency": 1,
+          "minimum_interval_seconds": 1,
+          "honor_retry_after": true,
+          "stop_on_sustained_latency": true
+        },
+        "provenance": {
+          "source_record_id_required": true,
+          "source_url_required": true,
+          "retrieved_at_required": true,
+          "content_hash_required": true,
+          "source_vintage_required": true,
+          "transformation_lineage_required": true
+        },
+        "legal_review": {
+          "status": "not_reviewed",
+          "scope": [
+            "access",
+            "public_records",
+            "exemptions",
+            "copyright",
+            "license",
+            "commercial_use",
+            "privacy",
+            "attachments",
+            "retention",
+            "redistribution",
+            "terms"
+          ],
+          "reviewer": null,
+          "reviewed_at": null,
+          "next_review_at": null,
+          "notes": "Official portal discovery only; no automated collection, retention, processing, display or redistribution authorized. Assess each module/dataset and operation separately."
+        }
+      }
     }
   ]
 }
