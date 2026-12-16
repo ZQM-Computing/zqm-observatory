@@ -169,18 +169,22 @@ The current main branch has a conservative source-rights register and validator.
 - The branch's authority inventory is explicitly non-exhaustive and does not authorize collection, retention, transformation, display or publication.
 - Its only observed check on the exact head is product-structure success; CodeRabbit was skipped. No full test/security/release validation or independent human review was established.
 
-**Public-branch data exposure:** the following six publicly accessible Observatory branches contain the same real SJRWMD application-form fixture blob (SHA 628408e4153acd48df06bcffbd51cec476457dfd):
+**Current main and branch exposure:** the real SJRWMD application-form fixture is present on the current public `main` branch and on **42 of the repository's 66 branch references**. The same blob SHA (628408e4153acd48df06bcffbd51cec476457dfd) was independently confirmed across multiple development branches. The file first appeared on the public `developing/permit-intelligence` branch at 2026-12-15 04:50 UTC and was merged to main by PR #104 at 2026-12-15 15:21 UTC. The repository currently reports zero forks; external clones and caches are unknown.
 
-- developing/permit-intelligence
-- feat/source-rights-provenance-contract-2026-12-15
-- feat/resumable-florida-permit-collector-2026-12-15
-- feat/florida-authority-registry-regulatory-model-2026-12-15
-- feat/florida-authority-source-registry-2026-12-15
-- fix/florida-registry-validator-hardening-2026-12-15
+The fixture manifest identifies the documents as real public-record excerpts. Pattern scanning confirmed populated home-telephone, email, street-address, applicant and representative fields in the application and hearing documents. A separate live NWF Water project-details fixture contains applicant and owner name fields. Values are intentionally not reproduced here. The permit-intelligence README acknowledges redaction of one private-citizen contact excerpt, but other documents still contain populated contact fields. Public-record availability does not itself resolve privacy, license, or redistribution rights. This is not evidence that Project Volusia was published; it is a separate SJRWMD record-data exposure.
 
-The fixture manifest identifies the documents as real public-record excerpts. Pattern scanning confirmed contact fields in the application form and petition: home telephone, email, street-address, and applicant/representative identity fields. A separate live NWF Water project-details fixture includes applicant and owner name fields. Values are intentionally not reproduced here. Public-record availability does not itself resolve privacy, license, or redistribution rights. This is not evidence that Project Volusia was published; it is a separate SJRWMD record-data exposure in a public repository's branches.
+The current main snapshot `permit-intelligence/data/observatory/snapshots/2026-12-14/snapshot.json` explicitly records:
+- `license=UNDECIDED`
+- `public_consumption=false`
+- `redistribution_allowed=false`
+- `owner_decision=not for public consumption`
+- 6 permit records, 233 document-metadata records, and 20 RAI items.
 
-Do not merge these branches. Before any further public distribution, a human must determine whether the exposed records contain personal information requiring redaction, whether their source terms permit redistribution, and whether branch visibility/history containment is required. No branch was deleted, no history rewritten, and no repository visibility changed during this review.
+The current main `config/source-rights.json` has 62 source entries: 60 blocked, one rejected and one approved with conditions. The six water-management source entries associated with this product are blocked; their privacy classifications remain unknown, with no terms URL/evidence or privacy controls. The rights validator checks register structure and permissions but does not scan fixture contents for contact data or enforce that blocked-source records are absent from public assets.
+
+PR #104 merged 136 files and 49,192 additions. Its review endpoint contains only a bot comment, with no recorded approving human review. Recorded checks were product-structure, link check and markdownlint; CodeRabbit was skipped. No Python test, source-rights validation or PII scan was recorded for that merge. Observatory main reported protected=false at the time. The file was therefore published to a public default branch without an observed human approval or data-content gate.
+
+Do not merge the large unassociated authority-registry branches. Before further public distribution, a human must determine whether the exposed records require redaction, whether their source terms permit redistribution, and what repository/history containment is required. No branch was deleted, no history rewritten, and no repository visibility changed during this review.
 
 The separate feat/private-permit-intelligence-read-api branch is 40 commits ahead and 10 behind main. Its observed validate, link-check and markdownlint checks passed; CodeRabbit was neutral. Its README describes a private, loopback-only, read-only integration using a shared bearer token, with no per-user or per-record authorization. It is a candidate for a separately reviewed local/private integration, not an Internet-facing production gateway. It remains unassociated with an open PR.
 
@@ -217,3 +221,20 @@ The unassociated Mischief Portal fix-sales-banner-paused branch claims that the 
 - Contain and review the public Observatory permit-record fixture exposure.
 - Complete effective branch-protection/ruleset inspection and release-control verification across all repositories.
 - Complete remaining Cloudflare, origin, backup, monitoring, Access, DNS, source-rights and commercial end-to-end checks.
+
+## 12. Public Observatory site and containment release path
+
+The public site is not merely exposing source-control files. The canonical `ZQM-Labs/zqmlabs-site` main branch contains `content/observatory.md` and static map assets. The page says no bulk data is published, while the static assets contain live permit boundaries, points and summary metadata. The publisher workflow copies `static/observatory/data/{districts,permits,permit-points}.geojson` and `summary.json` into the production artifact. Its live acceptance checks explicitly require the map assets and old map markers, including `20 open (demo)`.
+
+The publisher's 2026-12-15 verification record confirms production deployment run 49507429304 completed and `/observatory/` returned HTTP 200 with the map dashboard and expected markers. The published page and static map therefore contradict the snapshot's explicit `public_consumption=false` and `redistribution_allowed=false` decision.
+
+Canonical-site containment candidate: [ZQM-Labs/zqmlabs-site PR #208](https://github.com/ZQM-Labs/zqmlabs-site/pull/208).
+- Replaces the public permit GeoJSON collections with empty FeatureCollections, sets publication status to withheld, removes permit-level copy and data-fetching behavior, and adds a recursive fail-closed public-asset gate.
+- The initial containment commit's self-test and generated-output gate passed. The latest hardening commit adds generic email, phone, street-address and sensitive JSON-key detection; its CI was queued at the latest check.
+- The PR remains draft with no human reviews. It changes canonical source only; it does not alter the live site.
+- The publisher monorepo currently pins `SITE_SOURCE_SHA=1ddf1088533f44247935387b6400f9fe6370ed02`, the pre-containment site source. A separate publisher PR must update that pin and replace the old live-map assertions before a manual production deployment can succeed.
+- The source Observatory repository remains public and still contains the real record files. This site PR does not remove source-control exposure or historical Git objects.
+
+**Release dependency:** the site containment PR is directionally correct, but not yet a complete release. The next safe sequence is human review of PR #208; merge only after its latest CI and content review; a separate publisher PR that pins the merged canonical source and enforces the withheld-state gate on the assembled artifact and live route; then a separately approved manual production deployment with post-deploy verification. Do not dispatch production while the old source pin and old live-map checks remain.
+
+The public source repository's visibility, removal/redaction of current files, branch cleanup, and historical Git-object containment are separate high-impact actions requiring explicit owner authorization. No visibility, data, branch, history, publisher pin, or deployment change was made here.
