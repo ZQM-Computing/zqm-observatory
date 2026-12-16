@@ -58,14 +58,14 @@ retrieval date, and method. If a proposed product cannot meet the
 standard, the roadmap does not bend for it; the proposal waits or is
 declined. See [Contributing](../CONTRIBUTING.md).
 
-## Current stage tracking — 2026-12-15
+## Current stage tracking — 2026-12-16
 
 - **Stage 0 — repository and direction:** complete as documented.
-- **Stage 1 — documentation and standards:** in progress. The source inventory and evidence matrix are expanding, but the verification standard, source-rights reviews, and research contract implementation/evaluation gates are not all complete. Exact-head Prose and Product validation checks for PR #116 are queued; do not mark this stage complete until they pass and the documentation gate is reviewed.
+- **Stage 1 — documentation and standards:** in progress. The source inventory and evidence matrix are expanding, but the verification standard, source-rights reviews, and research contract implementation/evaluation gates are not all complete. PR #116 has been superseded by subsequent work. PR #117 (Pinellas source inventory) remains open and draft; its latest Prose and Product validation workflows are queued, not passed. This new documentation work is in a separate draft PR. The cryptographic review identified a mismatch between the anchor contract and checkpoint tools: the issuer/verifier do not independently validate every referenced attestation's bytes and signature. External transparency anchoring and production connectors are not deployed.
 - **Stage 2 — first data product:** not started. No source has been approved for collection/publication and no first dated product has passed the release gate.
 - **Stage 3 — recurring products:** not started; depends on a verified Stage 2 product.
 
-Current inventory is a discovery register only. The 28 matrix rows do not imply complete statewide source or record coverage. All source operations remain blocked pending operation-specific rights decisions.
+Current main-branch inventory as of 2026-12-16: 28 Florida evidence-matrix rows, 42 source-catalog entries, 54 rights-register records and 24 authority records. These are discovery counts, not proof of complete statewide source or record coverage. All source operations remain blocked pending operation-specific rights decisions. PR #117's unmerged branch separately reports 36 matrix rows, 50 catalog entries, 62 rights records and 26 authorities; do not represent those branch-only additions as merged.
 
 ## Related documents
 
@@ -75,3 +75,28 @@ Current inventory is a discovery register only. The 28 matrix rows do not imply 
 - [Development resource catalog](development-resource-catalog.md): dated source, standards, research, and document-processing references; discovery only, not source authorization.
 - [Open-ended research and evidence synthesis](open-ended-research-synthesis.md): proposed question-planning, evidence, synthesis, and evaluation contract.
 - [Data sources](data-sources.md): the public source categories.
+- [Cryptographic trust and transparency review](cryptographic-trust-and-transparency-review.md): Ed25519 checkpoint tooling, history-validation gaps, canonicalization versioning, and external transparency options.
+- [External resource connector contract](external-resource-connector-contract.md): typed protocol adapters, rights gates, network controls, provenance and connector acceptance tests.
+
+
+## Additional roadmap workstreams — 2026-12-16
+
+### Cryptographic trust and transparency
+
+- Local SHA-256 history, Ed25519 attestation/checkpoint tools, and local high-water state exist.
+- The checkpoint issuer and verifier currently call `load_entries`; that validates the chain structure but does not verify referenced attestation bytes, Ed25519 attestation signatures, or every evidence manifest. The standalone history CLI checks attestation-file hashes; the attestation CLI verifies one signature/manifest at a time. These checks are not yet integrated into a history-wide trusted-key verification path.
+- The repository's canonical JSON serializer is a repository-specific format with a trailing LF; it is not RFC 8785 JCS. Existing history/signatures must not be silently reserialized.
+- Next gate: reusable complete-history verifier, trusted-attester registry, versioned canonicalization/test vectors, and only then an external transparency service with independently verified inclusion/consistency proofs and separate trust roots.
+- Status: **local tools present; end-to-end independent anchoring not implemented or deployed**.
+
+### External resource connections
+
+- The source catalog and rights register exist, and metadata preflight tooling is present.
+- Typed production adapters for OGC API Records, STAC API, OGC API Features, ArcGIS REST and agency-specific services were not verified as deployed by this review.
+- Next gate: implement one adapter at a time behind source registry and per-operation rights checks; start with metadata-only discovery and synthetic fixtures, then add authorized query/collection only after source-specific approval.
+- Status: **architecture documented; live connector coverage unverified**.
+
+### Research capability
+
+- Open-ended research and evidence synthesis remains a proposed capability contract, not a verified production orchestrator or Q&A service.
+- Next gate: claim/evidence data model, retrieval adapter integration, citation verification, contradiction review, and evaluation corpus including conflicting and unanswerable questions.
