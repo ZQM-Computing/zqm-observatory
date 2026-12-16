@@ -89,5 +89,13 @@ class FloridaEnvironmentalEvidenceMatrixTests(unittest.TestCase):
         self.assertIn("near-real-time", " ".join(gis["interface_constraints"]))
         self.assertIn("not a permit or case register", " ".join(gis["known_exclusions"]).lower())
 
+
+    def test_fdep_district_assignment_is_not_erp_or_wmd_authority(self):
+        district = next(item for item in MATRIX["sources"] if item["id"] == "fdep-district-office-jurisdictions")
+        self.assertIn("2026-11-01", " ".join(district["interface_constraints"]))
+        self.assertIn("Pinellas County", district["geography"])
+        self.assertIn("not a WMD", " ".join(district["known_exclusions"]).lower())
+        self.assertEqual(district["rights_status"], "blocked_pending_review")
+
 if __name__ == "__main__":
     unittest.main()
