@@ -1,6 +1,7 @@
 import json
 import sqlite3
 import sys
+from contextlib import closing
 import tempfile
 import threading
 import unittest
@@ -22,7 +23,7 @@ class PermitApiHttpTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         self.project_db = Store(self.root / "projects.sqlite")
         self.permit_db = self.root / "permits.sqlite"
-        with sqlite3.connect(self.permit_db) as db:
+        with closing(sqlite3.connect(self.permit_db)) as db, db:
             db.execute("""
                 CREATE TABLE permits (
                     id TEXT PRIMARY KEY, agency TEXT, permit_no TEXT, sequence TEXT,

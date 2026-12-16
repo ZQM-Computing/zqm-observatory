@@ -11,7 +11,7 @@ class PermitReadStoreTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.path = Path(self.temp.name) / "permit-intel.sqlite"
-        with sqlite3.connect(self.path) as db:
+        with closing(sqlite3.connect(self.path)) as db, db:
             db.execute("""
                 CREATE TABLE permits (
                     id TEXT PRIMARY KEY, agency TEXT, permit_no TEXT, sequence TEXT,
