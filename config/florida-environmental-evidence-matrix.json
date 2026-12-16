@@ -1050,16 +1050,19 @@
       "known_exclusions": [
         "Assessment status is not a permit or direct water-quality measurement; state and EPA action stages must remain separate."
       ],
-      "privacy_flags": "Official EPA access page documents geospatial service/export and refresh process; API schema not runtime tested.",
+      "privacy_flags": [
+        "Public geospatial assessment data; no household-level personal data expected in the core product. Confirm layer attributes and any sensitive site details before display."
+      ],
       "lineage_requirements": [
         "Preserve publisher, authority, source URL, native IDs, source vintage, acquisition/publication time, retrieval method, query/download parameters, native CRS, quality metadata, and capture time."
       ],
       "rights_status": "blocked_pending_review",
       "rights_operations": "Dedicated source-rights record remains BLOCKED_PENDING_REVIEW; no collection, transformation, display, or redistribution authorized.",
-      "qa_status": [
-        "Inventory service layers, attributes, identifiers, and query limits.",
-        "Capture assessment cycle, submission date, EPA action date and data vintage.",
-        "Validate waterbody-to-catchment crosswalk and keep it as a derived relationship."
+      "qa_status": "Official EPA access and refresh documentation reviewed; current service schema, query limits, and crosswalk behavior not runtime tested.",
+      "next_validation": [
+        "Inspect current ATTAINS geospatial service layers, fields, identifiers, and query limits.",
+        "Capture state submission date, EPA final-action date, assessment cycle, and source vintage for representative Florida records.",
+        "Validate waterbody-to-NHDPlus catchment associations as derived relationships; do not treat the two geometries as interchangeable."
       ]
     },
     {
