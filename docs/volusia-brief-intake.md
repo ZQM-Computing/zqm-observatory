@@ -95,6 +95,31 @@ copies never count as independent corroboration; every added source
 names the claim(s) it corroborates or qualifies. All candidates remain
 `BLOCKED_PENDING_REVIEW` / `unapproved` until their operations clear.
 
+## Review 22 — Clearances held pending pass-2 evidence
+
+**Decision (2026-12-16):** hold **all** per-operation clearances —
+including the otherwise clearable USGS Water Data operations — until
+pass 2 closes the citation-template and rate-limit open items (and the
+other pass-2 evidence pulls below). A proposed clearance table for
+`usgs-water-data-apis` was presented and deliberately not adopted yet.
+Nothing is cleared, nothing is collected; every source remains
+`BLOCKED_PENDING_REVIEW` / `unapproved`.
+
+Pass-2 evidence pulls (research-only documentation fetches):
+
+- USGS: citation templates; anonymous vs keyed rate limits;
+  samples-data landing-page terms.
+- WQP: data-use/attribution policy (federated-provider rights).
+- ECHO: per-service documentation for key/rate/reuse terms.
+- FDEP: GIS Open Data general terms page.
+- SJRWMD: district data-use policy (portal 403'd in pass 1).
+- USFWS NWI: Disclaimer + Data Limitations pages.
+- NOAA CO-OPS: data-policy/reuse page.
+
+Pass-2 verdicts will be appended to `volusia-rights-review-spine.md`
+and `volusia-rights-review-themes.md`; clearances are re-presented only
+after the relevant open items close.
+
 ## Still to fix in intake
 
 - Stamped publication date at evidence freeze.

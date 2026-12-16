@@ -181,3 +181,23 @@ canonical STAC site; per-asset license extraction tooling.
   policy, WQP data-use policy, ECHO per-service terms, USGS
   samples/citation confirmation.
 - **No clearance decisions taken.**
+
+## Pass 2 addendum (2026-12-16)
+
+Research-only fetches; no data queries. Review 22 holds all clearances.
+
+- **SJRWMD (A2/B1):** district GIS portal still returns HTTP 403 to the
+  fetcher; data-use policy remains unobtained. Verdicts unchanged —
+  this is the single largest evidence blocker for the discharge theme.
+- **FDEP portals (A1/B2):** GIS program page confirms a public Open
+  Data Portal (search/analyze/download publicly available DEP GIS
+  data) but carries no reuse terms text. Verdicts unchanged; the
+  portal's own terms page is the pass-3 target.
+- **USFWS NWI (B3):** guessed Disclaimer URL 404'd; the download page's
+  linked Disclaimer/Data-Limitations pages remain unfetched. Verdicts
+  unchanged (conditional set stands; redistribute/commercial unknown).
+- **NOAA CO-OPS (C1):** guessed about/policy URL 404'd; no federal
+  reuse statement yet evidenced from CO-OPS' own pages. Verdicts
+  unchanged (query/download conditional on documented limits/throttling).
+- **STAC (C2):** unchanged — no catalog nominated; spec mechanics still
+  unverified from canonical sources.

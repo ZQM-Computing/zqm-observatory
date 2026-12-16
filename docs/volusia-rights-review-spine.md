@@ -143,3 +143,63 @@ artefacts over live services for reproducibility.
   public documentation pages; no data collection queries.
 - **No clearance decisions taken.** These assessments feed the recorded
   per-operation clearance decisions required by Reviews 17/21.
+
+## Pass 2 addendum (2026-12-16)
+
+Research-only fetches; no data queries. Review 22 holds all clearances
+until these items close.
+
+### USGS Water Data APIs — citation/limits items (§1 open items a/b)
+
+- The hub page `api.waterdata.usgs.gov` (fetched 2026-12-16) confirms
+  service families (Continuous, Daily, Monitoring Locations, Time
+  Series Metadata, OGC-compliant APIs, Water Quality Services incl.
+  WQP + USGS Samples API links, Statistics, RTFI, NIMS) and a
+  "Get an API Key" nav item, but **no numeric anonymous/keyed rate
+  limits and no citation-template text were present on the fetched hub
+  page**. The OGC landing page (pass 1) still carries the strongest
+  evidence: public-domain statement + citation request + key-for-higher-
+  limits sentence.
+- **Updated verdicts:** download/retain/transform/display/redistribute
+  remain `clearable` (unchanged); query remains `conditional`.
+  Open items (a) limits numerics and (b) citation-template target stay
+  **open** — guessed citation URL 404'd; must follow the actual linked
+  template from the OGC page at clearance time. Per Review 22, no
+  clearance is recorded until they close.
+
+### USGS Samples API (§2)
+
+- Hub page confirms a distinct "USGS Samples API" providing "direct API
+  access to USGS discrete water quality observations," linked in the
+  Water Quality Services section. The guessed `samples-data/` URL
+  404'd; the service's own landing/docs (and its public-domain/key
+  statement) must be fetched via the hub link in pass 3.
+- **Verdict unchanged:** `conditional` for all operations pending its
+  own terms page.
+
+### WQP / WQX 3.0 (§3)
+
+- User Guide (fetched 2026-12-16) includes a *"Cite the Water Quality
+  Portal"* section (attribution expectation exists) and a material
+  currency caveat: **WQX 2.2 profiles do not contain USGS data added
+  after 2024-03-11; newer USGS data lives in WQX 3.0 profiles** — endpoint
+  choice affects evidence completeness for the 2021–2026 window.
+- **Updated verdicts:** query `conditional` (unchanged); display moves
+  `unknown → conditional-on-attribution` (cite WQP + contributing org
+  per record); download/retain/transform/redistribute/commercial remain
+  `unknown` (per-provider variation for 400+ contributing organizations
+  still unextracted).
+
+### ECHO (§5)
+
+- Pass-2 pull of ECHO help/per-service terms **not completed** in this
+  pass (hub help URL 404 in pass 1; per-service doc links identified
+  but not yet fetched). Verdicts unchanged; item carries to pass 3.
+
+### FDEP WMS monitoring (§4)
+
+- FDEP GIS program page (fetched 2026-12-16) advertises an Open Data
+  Portal to *"search, analyze and download publicly available DEP GIS
+  data"* and MapDirect public mapping — supportive of query/download/
+  display **conditionals** already recorded, but **no reuse/redistribution
+  terms text was present** on the fetched page. Verdicts unchanged.
