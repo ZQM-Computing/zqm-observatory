@@ -43,7 +43,7 @@ Unknown fields, duplicate key IDs, unsafe key filenames, symlinks, malformed tim
 2. Loads the explicit trust registry and verifies each registered public-key fingerprint.
 3. Reads every attestation by its history basename without following symlinks and checks its recorded SHA-256.
 4. Resolves the exact registered signer, issuer, attestation type, history scope and key-validity interval.
-5. Reads the manifest and every artifact by safe basename from the configured evidence directory; rejects symlinks, path traversal, non-regular files and filename collisions.
+5. Reads the manifest and every artifact by safe basename from the configured evidence directory; rejects symlinks/reparse points, path traversal, non-regular files and filename collisions.
 6. Copies the captured bytes into a private temporary snapshot and invokes the existing version-1 Ed25519 attestation and evidence-manifest verifier against that snapshot.
 7. Returns the complete verified sequence and per-entry hashes for checkpoint binding. Any missing, malformed, untrusted or unverifiable entry blocks completion.
 
