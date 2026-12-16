@@ -109,3 +109,43 @@ The suite must cover valid multi-entry histories; missing/tampered attestations;
 - Run exact-head CI and human security review before merge or deployment.
 
 Until those deployment steps are separately approved and exercised, the verifier is offline tooling only.
+
+
+## Long-lived signatures and algorithm agility
+
+Version 1 remains Ed25519-only and uses the repository's existing canonical JSON bytes. This is an intentional compatibility boundary, not a claim that Ed25519 is the only suitable long-term algorithm.
+
+- Freeze version-1 verification exactly. Do not reinterpret old signatures, key IDs, fingerprints or canonical bytes under a new algorithm.
+- A future signature profile must carry an explicit immutable suite identifier, canonicalization identifier, key encoding, signature encoding and domain-separation context. Reject unknown suites; do not negotiate down to a weaker algorithm based on untrusted envelope input.
+- NIST finalized FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA) in 2024 as post-quantum digital-signature standards. Record both as candidates for a separately versioned profile; select only after implementation maturity, library support, key custody, signature-size, performance, interoperability and recovery testing.
+- For a transition period, evaluate a dual-signature/hybrid profile that requires both the existing classical signature and a post-quantum signature, rather than silently replacing one with the other. Define downgrade resistance and signer policy before implementation.
+- Publish cross-language golden vectors for every version: canonical bytes, digest, public-key fingerprint, signature, malformed input and negative cases. Include Unicode, duplicate JSON keys, large integers, floating-point edge cases, negative zero, ordering and timestamp boundaries.
+
+References:
+- [NIST Digital Signatures and approved post-quantum standards](https://csrc.nist.gov/Projects/Digital-Signatures)
+- [FIPS 204 — ML-DSA](https://nvlpubs.nist.gov/nistpubs/fips/NIST.FIPS.204.pdf)
+- [FIPS 205 — SLH-DSA](https://www.nist.gov/publications/stateless-hash-based-digital-signature-standard)
+- [RFC 8785 — JSON Canonicalization Scheme](https://www.rfc-editor.org/rfc/rfc8785)
+
+## External transparency architecture: SCITT
+
+IETF RFC 9943 (June 2026) defines the Supply Chain Integrity, Transparency, and Trust (SCITT) architecture: issuers sign statements, a Transparency Service applies registration policy and records them in a verifiable data structure, and the service returns a COSE receipt proving inclusion. A statement may be registered with multiple independent services.
+
+Potential Observatory application:
+1. Define a minimal, versioned release-history checkpoint statement with stable history ID, sequence, chain-head digest, canonicalization/suite identifiers and issuer identity.
+2. Keep the full evidence bundle private; do not submit source records, permit identifiers, personal information, sensitive locations, restricted URLs or private repository metadata.
+3. Verify the signed statement, service identity, receipt and inclusion proof independently; where supported, verify consistency proofs from the previously accepted tree size.
+4. Use more than one independently administered transparency service only if their trust roots and operating domains are genuinely independent.
+5. Treat an unavailable, stale, inconsistent or unverifiable service as ANCHOR_PENDING / BLOCKED.
+
+SCITT is a transparency architecture, not a backup service or a truth oracle. Inclusion proves that an issuer's statement was recorded under a service's rules; it does not prove the statement is true, complete, lawful or authorized. Issuers may selectively submit statements. A public log is append-only and may expose even predictable digests through correlation or guessing. No Observatory statement or digest may be registered without a separate explicit approval.
+
+Reference: [RFC 9943 — An Architecture for Trustworthy and Transparent Digital Supply Chains](https://www.rfc-editor.org/rfc/rfc9943).
+
+## Trust metadata distribution: TUF
+
+TUF is complementary to the release-history verifier and a transparency log. Its Root, Targets, Snapshot and Timestamp roles provide threshold trust delegation, versioned metadata, expiry/freeze detection and rollback/mix-and-match protections. A future Observatory deployment could use TUF to distribute verifier software, trust-registry updates and signed checkpoint metadata. TUF does not replace the independently bootstrapped root of trust, complete-history signature verification, source provenance or external transparency receipts.
+
+Do not introduce a new TUF service until the deployment model, root-key custody, threshold policy, metadata expiration, offline recovery and client update behavior are specified and tested.
+
+Reference: [The Update Framework specification](https://theupdateframework.org/specification/latest/).
