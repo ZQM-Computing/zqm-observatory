@@ -1277,6 +1277,64 @@
         "Validate class dictionary and accuracy metadata.",
         "Use with independent hydrology, permits and higher-resolution imagery; do not infer causation."
       ]
+    },
+    {
+      "id": "swfwmd-permits-combined",
+      "authority_id": "swfwmd",
+      "system": "SWFWMD Permits combined GIS MapServer",
+      "source_url": "https://www25.swfwmd.state.fl.us/arcgis10/rest/services/Permits/Permits/MapServer",
+      "source_family": "regulatory_geospatial",
+      "source_catalog_id": "swfwmd-permits-mapserver",
+      "rights_register_source_id": "swfwmd-permits-mapserver",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_service",
+      "technical_validation": "metadata_reviewed",
+      "record_classes": [
+        "Layer 0 Well Construction Permits",
+        "Layer 1 Self Certification Permits",
+        "Layer 2 Exemptions",
+        "Layer 3 Environmental Resource Permits",
+        "Layer 4 Water Use Permit Applications",
+        "Layer 5 Water Use Permits Issued",
+        "Layer 6 Conservation Easements"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "SWFWMD jurisdiction; ERP, WUP and WCP are distinct programs.",
+      "date_coverage": "Source/layer/station/parameter-specific; no uniform complete period established.",
+      "update_cadence": "Not established uniformly; measure per source, layer, station, or parameter.",
+      "native_identifiers": [
+        "Native identifiers must be inventoried before integration."
+      ],
+      "native_crs": "EPSG:3857 (WKID 102100) at service root.",
+      "interface_constraints": [
+        "Root metadata advertises MaxRecordCount 1,000 and JSON/GeoJSON/PBF.",
+        "Service is explicitly available 06:00–22:00 daily.",
+        "Public use is allowed only if it does not hinder district business requirements; district reserves right to block use or remove service without notice.",
+        "District describes data as-is and not certified by a Florida-registered Surveyor and Mapper.",
+        "ERP, WUP applications, WUP issued, well construction, self-certification, exemptions and conservation easements are separate record classes."
+      ],
+      "known_exclusions": [
+        "No guarantee of uninterrupted availability; district may block or remove service without notice.",
+        "Spatial records are not surveyor/mapper-certified.",
+        "No completeness, refresh cadence or historic coverage established."
+      ],
+      "privacy_flags": [
+        "Permit records may include permittee/applicant and property attributes; child-layer schemas not yet inspected.",
+        "Conservation-easement geometry and attributes may create parcel/legal-record linkage risk; review before use."
+      ],
+      "lineage_requirements": [
+        "Preserve source URL, authority, native IDs, source timestamps, retrieval method, query parameters, native CRS, provider, and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Linked source-rights record remains blocked pending operation-specific review.",
+      "qa_status": "Official SWFWMD REST root inspected. Seven child layers, EPSG:3857, MaxRecordCount 1,000 and service-use conditions documented; child schemas and feature behavior not inspected; no features queried.",
+      "next_validation": [
+        "Inspect child layer schemas, geometry, IDs, pagination and max record limits independently.",
+        "Compare ERP and WUP content with RegulationLayers and OpenData/Regulatory to determine overlaps and lineage.",
+        "Review rights and operational non-interference condition before any record-level request."
+      ]
     }
   ]
 }
