@@ -100,11 +100,15 @@ collection without separate explicit approval.
   work at lesser weight; no agent vote can transfer ultimate root control, alter its
   own weight/permissions, or remove the override; dissent stays visible.
 
-- **Recorded:** PR #134 commit `52e5610` (verified on GitHub), plus the weighted
-
-  chief-agent model, verified participant inventory, decision classes, and self-
-  modification ban in `approved-working-governance-direction.md` (proposed weights
-  await explicit human approval).
+- **Recorded:** PR #134 commit `52e5610` (verified on GitHub). A parallel weighted
+  governance proposal (`docs/weighted-ai-governance-model-proposal.md`) landed on
+  this branch during this session and is canonical: the human-approved starting
+  allocation is **51 / 8 / 8 / 8 / 25** (human / CoS / COO / CoI / shared pool),
+  with Chief-local specialists eligible for independently attributable positions
+  in the shared pool. This session's independent 14-system inventory (incl. the
+  `zqm-local-tools` enforcement plane and bot seats; AI Council archived; Wally
+  unverified) corroborates that proposal and is retained in the session record.
+  No voting or permissions have been activated.
 
 - **Consequences:** human primacy is structural (51 > 49 maximum agent bloc);
 
