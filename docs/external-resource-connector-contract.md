@@ -304,3 +304,18 @@ Five additional services are registered independently:
 USGS states API keys provide higher rate limits and documents the OGC water data as US Government work in the public domain with citation templates. That does not erase RTFI's provisional-data caveat or NIMS privacy risks. WQP contributor data remain a separate, heterogeneous rights problem.
 
 All five new source IDs have separate blocked rights records. No API keys were requested, no live query was performed, and no sample, statistics, RTFI location, camera or image data were retrieved.
+
+## 18. Florida DEP Geospatial Open Data and MapDirect connector boundaries
+
+DEP identifies the Open Data Portal and MapDirect as separate resources. The Open Data Portal is a dataset discovery/download surface; MapDirect is a map application aggregating DEP and dozens of agency layers. MapDirect layer properties expose underlying ArcGIS REST and ArcGIS Online item links. Therefore, do not treat MapDirect service names or FDEP copyright text as proof that DEP is the original data owner or rights holder.
+
+PR #118 registers four distinct MapServer services:
+
+- **Boundaries:** mixed-vintage county/place/ZIP/PLSS/cadastral/flight-date layers. The parcel layer is Cadastral 2023 public view; not survey/legal parcel geometry.
+- **Environment:** cleanup/STCM/ERP permit/state land/NHD/conservation layers. Some child-layer metadata includes site names, addresses and status.
+- **ESSA Support:** species habitat, exclusion, seagrass, manatee and navigation layers. Treat precise ecological/sensitive locations as restricted until reviewed.
+- **Program Support:** wetlands, SSURGO, CERP, retained waters, conservation easements, shoreline and program context. Exclude items explicitly marked removed; their presence in the service listing is not current availability.
+
+All services declare native service WKID 102967/latestWkid 6439 and distinct service-level MaxRecordCount values (1,000; 1,000; 2,000; 4,000 respectively). Child layers can have different source CRS, fields, pagination and upstream ownership. Resolve and register each original provider endpoint before any data adapter is enabled.
+
+FDEP's GIS disclaimer is a no-warranty/user-responsibility disclaimer, not a blanket reuse license. Every service and upstream item remains BLOCKED_PENDING_REVIEW. No feature query or download is authorized by this inventory.
