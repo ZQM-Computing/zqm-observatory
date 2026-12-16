@@ -1003,3 +1003,45 @@ Official reference: [SWFWMD Environmental Resource Permit and ePermitting transi
 ### Inventory and rights state
 
 The matrix now includes Broward ENVIROS as a distinct source. Current counts after this addition: 28 Florida matrix rows, 42 source-catalog entries, 54 rights-register records and 24 authority records. All matrix source operations remain blocked pending operation-specific review. These are discovery-inventory counts, not evidence of complete geographic, temporal or regulatory coverage.
+
+
+## 21. Pinellas County local environmental and permitting source discovery — 2026-12-15
+
+### Authority and program context
+
+Pinellas County Environmental Management identifies water and navigation permitting, docks/dredge/fill regulatory programs, coastal management, watershed information and water-quality monitoring. The County's Stormwater & Vegetation Division identifies watershed management, surface-water quality and county floodplain management responsibilities. These are separate program responsibilities and should not be collapsed into a single permit class.
+
+The County states that it and 23 municipalities operate under a single NPDES MS4 permit. This is a cooperative stormwater-permit relationship, not 24 independent county-issued NPDES permits. The statewide DEP NPDES permit list remains a distinct state source; the County program pages provide local implementation context, monitoring and outfall responsibilities.
+
+### Public permit and record search
+
+The Pinellas County Access Portal exposes public search/request categories for Environmental Service, Water/Nav, Dock/Dredge/Fill, Habitat, development review, site plans, surface-water assessment requests and related services. Unregistered visitors can access limited information; account login is required for account-associated information. A module-specific Development Review help page states that search results default to records created within the past two years unless the start date is changed. This limit must not be generalized to other Accela modules.
+
+The County's public-records page describes exemption review, possible staff-time/reproduction charges and custodian routing; it identifies some records as held by separate agencies. Therefore, the Accela portal is registered as a multi-module local discovery surface, not a complete environmental or permitting register. No API, bulk export, record search, or automated retrieval was established in this review.
+
+### County GIS open data
+
+Pinellas County describes its Enterprise GIS Open Data portal as a self-service site to explore, download and connect to county-managed GIS data, including environment and hydrology categories. County pages describe near-real-time public access at the portal level. This is not a portal-wide freshness guarantee: update cadence, vintage, CRS, scale, geometry, lineage, item owner and reuse terms must be reviewed per dataset.
+
+The GIS portal is not a permit case register and does not establish coverage of records held in Accela, municipal systems, DEP/WMD systems, or federal agency systems. Program pages do not prove that every monitoring, floodplain, coastal or stormwater program has a corresponding downloadable layer.
+
+### Architecture implications
+
+- Add Pinellas County as a local authority record, separate from SWFWMD and DEP.
+- Represent Accela permitting/search and Enterprise GIS as separate source systems with separate rights records.
+- Preserve module-level record scope and date behavior; do not use the Development Review two-year default as a portal-wide cutoff.
+- Model the NPDES MS4 permit as one cooperative permit covering the County and 23 municipalities, with local implementation/outfall/monitoring observations distinct from permit issuance.
+- Route public-record requests to the actual custodian; county portal absence is not evidence of no record.
+- Do not treat portal-level near-real-time language as dataset-level freshness.
+
+Official references:
+- [Pinellas Environmental Management](https://pinellas.gov/department/environmental-management/)
+- [Pinellas Regulatory Programs / NPDES and TMDL](https://pinellas.gov/regulatory-programs/)
+- [Pinellas Stormwater & Vegetation](https://pinellas.gov/department/stormwater-vegetation/)
+- [Pinellas County Access Portal](https://aca-prod.accela.com/Pinellas/Default.aspx)
+- [Pinellas County Enterprise GIS Open Data](https://new-pinellas-egis.opendata.arcgis.com/)
+- [Pinellas County public records](https://pinellas.gov/public-records/)
+
+### Inventory update
+
+The Florida evidence matrix now has 30 source rows, the source catalog 44 entries, the rights register 56 records and the authority registry 25 authorities. Both Pinellas sources remain `BLOCKED_PENDING_REVIEW`. Counts describe documented source discovery, not completeness or operational authorization.
