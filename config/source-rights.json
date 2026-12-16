@@ -3892,7 +3892,7 @@
       "publisher": "sjrwmd",
       "service_url": "https://permitting.sjrwmd.com/arcgis02/rest/services/SJRWMD/EPermit_ERP/MapServer",
       "layer_id": null,
-      "source_vintage": "Not established; user-supplied candidate endpoint",
+      "source_vintage": "Not established; root/child metadata inspected only.",
       "intended_product": "Candidate source inventory only; no production use authorized",
       "decision": "BLOCKED_PENDING_REVIEW",
       "terms_url": null,
@@ -3909,10 +3909,10 @@
       },
       "required_attribution": null,
       "unresolved_questions": [
-        "Independently verify official publisher and endpoint identity.",
-        "Verify service metadata, layer IDs, native CRS, pagination and availability claims.",
-        "Review access conditions, terms, public-record exemptions, copyright, privacy, sensitive locations, retention and each operation right.",
-        "Confirm source-specific update cadence and deletion/version semantics."
+        "Review source-specific terms, access conditions and whether automated use is permitted.",
+        "Assess public-record exemptions, protected-person information, privacy, sensitive locations and mosaic risk.",
+        "Determine copyright, third-party content, attachment/document rights and commercial/derived redistribution rights.",
+        "Confirm source coverage, update cadence, version/deletion semantics, and permitted retention."
       ],
       "metadata_review_only": true,
       "rights_assessment": {
@@ -3923,9 +3923,9 @@
           "level": "regional"
         },
         "source_system": {
-          "type": "arcgis_mapserver_candidate",
+          "type": "arcgis_mapserver",
           "authentication": null,
-          "official_endpoint": null
+          "official_endpoint": "https://permitting.sjrwmd.com/arcgis02/rest/services/SJRWMD/EPermit_ERP/MapServer"
         },
         "public_records": {
           "status": "unknown",
@@ -4007,7 +4007,7 @@
           "reviewer": null,
           "reviewed_at": null,
           "next_review_at": null,
-          "notes": "Candidate endpoint supplied for discovery; no source rights or collection permission inferred."
+          "notes": "Official REST metadata confirms EPSG:3857, 2,000 max records, pending/current polygon layers; applicant-supplied boundaries may vary in quality. This is not blanket permission to collect, transform, display, retain or redistribute. All operation rights remain unknown and blocked."
         }
       }
     },
@@ -4017,7 +4017,7 @@
       "publisher": "srwmd",
       "service_url": "https://permitting.sjrwmd.com/arcgis02/rest/services/SRWMD/EPermit_ERP/MapServer",
       "layer_id": null,
-      "source_vintage": "Not established; user-supplied candidate endpoint",
+      "source_vintage": "Not established; root/child metadata inspected only.",
       "intended_product": "Candidate source inventory only; no production use authorized",
       "decision": "BLOCKED_PENDING_REVIEW",
       "terms_url": null,
@@ -4034,10 +4034,10 @@
       },
       "required_attribution": null,
       "unresolved_questions": [
-        "Independently verify official publisher and endpoint identity.",
-        "Verify service metadata, layer IDs, native CRS, pagination and availability claims.",
-        "Review access conditions, terms, public-record exemptions, copyright, privacy, sensitive locations, retention and each operation right.",
-        "Confirm source-specific update cadence and deletion/version semantics."
+        "Review source-specific terms, access conditions and whether automated use is permitted.",
+        "Assess public-record exemptions, protected-person information, privacy, sensitive locations and mosaic risk.",
+        "Determine copyright, third-party content, attachment/document rights and commercial/derived redistribution rights.",
+        "Confirm source coverage, update cadence, version/deletion semantics, and permitted retention."
       ],
       "metadata_review_only": true,
       "rights_assessment": {
@@ -4048,9 +4048,9 @@
           "level": "regional"
         },
         "source_system": {
-          "type": "arcgis_mapserver_candidate",
+          "type": "arcgis_mapserver",
           "authentication": null,
-          "official_endpoint": null
+          "official_endpoint": "https://permitting.sjrwmd.com/arcgis02/rest/services/SRWMD/EPermit_ERP/MapServer"
         },
         "public_records": {
           "status": "unknown",
@@ -4132,7 +4132,7 @@
           "reviewer": null,
           "reviewed_at": null,
           "next_review_at": null,
-          "notes": "Candidate endpoint supplied for discovery; no source rights or collection permission inferred."
+          "notes": "Official REST metadata confirms EPSG:3857, 2,000 max records, pending/current polygon layers; applicant-supplied boundaries are not survey-grade. This is not blanket permission to collect, transform, display, retain or redistribute. All operation rights remain unknown and blocked."
         }
       }
     },
@@ -4142,7 +4142,7 @@
       "publisher": "nwfwmd",
       "service_url": "https://permitting.sjrwmd.com/arcgis02/rest/services/NWFWMD/EPermit_ERP/MapServer",
       "layer_id": null,
-      "source_vintage": "Not established; user-supplied candidate endpoint",
+      "source_vintage": "Not established; root/child metadata inspected only.",
       "intended_product": "Candidate source inventory only; no production use authorized",
       "decision": "BLOCKED_PENDING_REVIEW",
       "terms_url": null,
@@ -4159,10 +4159,10 @@
       },
       "required_attribution": null,
       "unresolved_questions": [
-        "Independently verify official publisher and endpoint identity.",
-        "Verify service metadata, layer IDs, native CRS, pagination and availability claims.",
-        "Review access conditions, terms, public-record exemptions, copyright, privacy, sensitive locations, retention and each operation right.",
-        "Confirm source-specific update cadence and deletion/version semantics."
+        "Review source-specific terms, access conditions and whether automated use is permitted.",
+        "Assess public-record exemptions, protected-person information, privacy, sensitive locations and mosaic risk.",
+        "Determine copyright, third-party content, attachment/document rights and commercial/derived redistribution rights.",
+        "Confirm source coverage, update cadence, version/deletion semantics, and permitted retention."
       ],
       "metadata_review_only": true,
       "rights_assessment": {
@@ -4173,9 +4173,9 @@
           "level": "regional"
         },
         "source_system": {
-          "type": "arcgis_mapserver_candidate",
+          "type": "arcgis_mapserver",
           "authentication": null,
-          "official_endpoint": null
+          "official_endpoint": "https://permitting.sjrwmd.com/arcgis02/rest/services/NWFWMD/EPermit_ERP/MapServer"
         },
         "public_records": {
           "status": "unknown",
@@ -4257,7 +4257,7 @@
           "reviewer": null,
           "reviewed_at": null,
           "next_review_at": null,
-          "notes": "Candidate endpoint supplied for discovery; no source rights or collection permission inferred."
+          "notes": "Official REST metadata confirms EPSG:3857, 2,000 max records, currently permitted point layer only; no pending/historic layer in root inventory. This is not blanket permission to collect, transform, display, retain or redistribute. All operation rights remain unknown and blocked."
         }
       }
     },
@@ -4267,7 +4267,7 @@
       "publisher": "swfwmd",
       "service_url": "https://www25.swfwmd.state.fl.us/arcgis10/rest/services/Permits/RegulationLayers/MapServer",
       "layer_id": null,
-      "source_vintage": "Not established; user-supplied candidate endpoint",
+      "source_vintage": "Not established; root and ERP layer 1 metadata inspected only.",
       "intended_product": "Candidate source inventory only; no production use authorized",
       "decision": "BLOCKED_PENDING_REVIEW",
       "terms_url": null,
@@ -4284,10 +4284,10 @@
       },
       "required_attribution": null,
       "unresolved_questions": [
-        "Independently verify official publisher and endpoint identity.",
-        "Verify service metadata, layer IDs, native CRS, pagination and availability claims.",
-        "Review access conditions, terms, public-record exemptions, copyright, privacy, sensitive locations, retention and each operation right.",
-        "Confirm source-specific update cadence and deletion/version semantics."
+        "Review source-specific terms, access conditions and whether automated use is permitted.",
+        "Assess public-record exemptions, protected-person information, privacy, sensitive locations and mosaic risk.",
+        "Determine copyright, third-party content, attachment/document rights and commercial/derived redistribution rights.",
+        "Confirm source coverage, update cadence, version/deletion semantics, and permitted retention."
       ],
       "metadata_review_only": true,
       "rights_assessment": {
@@ -4298,9 +4298,9 @@
           "level": "regional"
         },
         "source_system": {
-          "type": "arcgis_mapserver_candidate",
+          "type": "arcgis_mapserver",
           "authentication": null,
-          "official_endpoint": null
+          "official_endpoint": "https://www25.swfwmd.state.fl.us/arcgis10/rest/services/Permits/RegulationLayers/MapServer"
         },
         "public_records": {
           "status": "unknown",
@@ -4382,7 +4382,7 @@
           "reviewer": null,
           "reviewed_at": null,
           "next_review_at": null,
-          "notes": "Candidate endpoint supplied for discovery; no source rights or collection permission inferred."
+          "notes": "Official REST metadata confirms EPSG:2882, ERP polygon layer, 10,000 max records, daily 06:00–22:00 availability and as-is/non-surveyor-certified disclaimer. This is not blanket permission to collect, transform, display, retain or redistribute. All operation rights remain unknown and blocked."
         }
       }
     },
@@ -6287,7 +6287,7 @@
       "publisher": "swfwmd",
       "service_url": "https://www25.swfwmd.state.fl.us/arcgis10/rest/services/Permits/Permits/MapServer",
       "layer_id": null,
-      "source_vintage": "Not established; user-supplied candidate endpoint",
+      "source_vintage": "Not established; root metadata inspected only.",
       "intended_product": "Candidate source inventory only; no production use authorized",
       "decision": "BLOCKED_PENDING_REVIEW",
       "terms_url": null,
@@ -6304,10 +6304,10 @@
       },
       "required_attribution": null,
       "unresolved_questions": [
-        "Verify all layer metadata and field dictionaries; identify ERP/WUP/WCP/self-certification/exemption/easement record semantics.",
-        "Review the district's service-use condition: public use must not hinder district business requirements; service may be blocked or removed without notice.",
-        "Review copyright, privacy, sensitive locations, retention, redistribution and commercial-use rights per operation.",
-        "Confirm availability window and source-specific refresh/update behavior."
+        "Review source-specific terms, access conditions and whether automated use is permitted.",
+        "Assess public-record exemptions, protected-person information, privacy, sensitive locations and mosaic risk.",
+        "Determine copyright, third-party content, attachment/document rights and commercial/derived redistribution rights.",
+        "Confirm source coverage, update cadence, version/deletion semantics, and permitted retention."
       ],
       "metadata_review_only": true,
       "rights_assessment": {
@@ -6402,7 +6402,7 @@
           "reviewer": null,
           "reviewed_at": null,
           "next_review_at": null,
-          "notes": "Official service metadata confirms public use subject to non-interference with district business requirements; this is not a blanket data license or permission to collect, transform, display or redistribute."
+          "notes": "Official REST metadata confirms combined permit service and public use subject to non-interference with district business requirements; district may block/remove service. This is not blanket permission to collect, transform, display, retain or redistribute. All operation rights remain unknown and blocked."
         }
       }
     },
