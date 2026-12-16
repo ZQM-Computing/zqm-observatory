@@ -124,6 +124,11 @@ def connect_history(path: str | Path | None = None) -> sqlite3.Connection:
             parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(path)
     conn.row_factory = sqlite3.Row
+    # WAL + generous busy timeout: the long-running doc-index sweep
+    # commits per sequence; concurrent status/read probes must not
+    # lock it out (crash 2026-12-15: OperationalError at commit).
+    conn.execute("PRAGMA journal_mode=WAL")
+    conn.execute("PRAGMA busy_timeout=30000")
     conn.executescript(SCHEMA)
     conn.commit()
     return conn
@@ -505,6 +510,9 @@ CREATE TABLE IF NOT EXISTS doc_index_queue (
 );
 """
 
+#: Total tries per sequence (initial + retries) before it stays failed.
+MAX_ATTEMPTS = 3
+
 
 def ensure_doc_queue(conn) -> None:
     conn.executescript(DOC_QUEUE_SCHEMA)
@@ -535,16 +543,26 @@ def doc_queue_status(conn) -> list[dict]:
 
 def run_doc_index_batch(conn, district: str, fetch_index,
                         batch_size: int = 100) -> dict:
-    """Process up to batch_size pending sequences.
+    """Process up to batch_size sequences (pending, then retries).
 
     ``fetch_index(permit_no, sequence)`` returns (source_url, rows)
     where rows are dicts with doc_id/title/doc_date/attributes.
     """
     ensure_doc_queue(conn)
+    # Pending first; failed rows with attempts left are retried after,
+    # so a transient server error never permanently strands a sequence.
+    # Policy: at most MAX_ATTEMPTS tries total, then the row stays
+    # 'failed' with its last_error visible for manual review.
     pending = conn.execute(
         "SELECT permit_no, sequence FROM doc_index_queue WHERE "
         "district=? AND status='pending' ORDER BY permit_no, sequence "
         "LIMIT ?", (district, batch_size)).fetchall()
+    if len(pending) < batch_size:
+        pending += conn.execute(
+            "SELECT permit_no, sequence FROM doc_index_queue WHERE "
+            "district=? AND status='failed' AND attempts < ? ORDER BY "
+            "permit_no, sequence LIMIT ?",
+            (district, MAX_ATTEMPTS, batch_size - len(pending))).fetchall()
     done = failed = docs = 0
     for item in pending:
         permit_no, sequence = item["permit_no"], item["sequence"]
