@@ -882,3 +882,39 @@ The inspected field dictionaries include applicant/permittee names, company fiel
 ### Remaining validation
 
 The metadata review did not test feature retrieval, pagination, record counts, refresh cadence, full schemas for layers 2 and 4–7, or document access. Those remain blocked by the source-rights register and require separate authorization before any record-level test. The machine-readable matrix records the inspected layers, CRS distinction, advertised pagination ceiling, privacy flags, and outstanding checks.
+
+
+## 15. DEP ERP child-layer review completed — 2026-12-15
+
+The official [DEP ERP MapServer layer inventory](https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/layers) was reviewed for child layers 0–7. This was metadata-only; no feature queries, record retrieval, or attachment access occurred.
+
+- **Layer 2 — Historic ERP:** multipoint geometry; schema includes applicant, agent, project, county, status date, address, phone and coordinate components. It is not a legal boundary layer.
+- **Layer 4 — ERP compliance/enforcement facilities:** a subset of DEP's Compliance and Enforcement Tracking System (COMET), not the full COMET universe. Fields include site/facility identity, ownership type, address, waterbody/basin, appraisal/details, determination date, and document/report references.
+- **Layer 5 — Conservation easement points:** point coverage only. DEP's own description says it should be used with an ERP Conservation Easements (Areas) companion. That companion is not listed among this service's eight child layers and needs its own source and rights record.
+- **Layer 6 — Site inspection status:** a scheduling/workflow layer with Overdue, Due, Pending and Completed categories. These are inspection timing states, not proof of a violation or noncompliance. Fields include processor user ID and site address.
+- **Layer 7 — Delegation areas:** polygon description specifically identifies Broward County delegation, retained DEP/SFWMD areas and exceptions. The source says boundaries were compiled/published in 2016. It is not a statewide, current WMD jurisdiction register.
+
+The source matrix now records these distinctions, field-level privacy concerns, and follow-up checks. All DEP rights decisions remain blocked.
+
+## 16. Water management district ERP endpoints — metadata verification
+
+Four district endpoint candidates were independently resolved to official ArcGIS REST roots and inspected at the layer-metadata level. No feature queries or record retrieval occurred.
+
+| District | Verified endpoint | Confirmed layer structure | Metadata observations |
+|---|---|---|---|
+| SJRWMD | [EPermit ERP MapServer](https://permitting.sjrwmd.com/arcgis02/rest/services/SJRWMD/EPermit_ERP/MapServer) | Group 0; Pending 1; Currently Permitted 2 | EPSG:3857; max 2,000; pagination advertised. Applicant-supplied polygon boundaries have variable quality. Description includes a limited FDEP 10/2 subset, only when processed through SJRWMD E-Reg; describes nightly replacement from DEP FTP. |
+| NWFWMD | [EPermit ERP MapServer](https://permitting.sjrwmd.com/arcgis02/rest/services/NWFWMD/EPermit_ERP/MapServer) | Currently Permitted group 2; child feature 0 | EPSG:3857; max 2,000; pagination advertised. The root inventory exposes a current-permitted point layer only; no pending/historic layer confirmed in this service. Point is a site locator, not a boundary. |
+| SRWMD | [EPermit ERP MapServer](https://permitting.sjrwmd.com/arcgis02/rest/services/SRWMD/EPermit_ERP/MapServer) | Group 0; Pending 1; Currently Permitted 2 | EPSG:3857; max 2,000; pagination advertised. Polygon geometry and applicant/owner, permit IDs, status, waterbody and compliance attributes. Not survey-grade boundaries. |
+| SWFWMD | [Permits/RegulationLayers MapServer](https://www25.swfwmd.state.fl.us/arcgis10/rest/services/Permits/RegulationLayers/MapServer) | ERP, mitigation, WUP withdrawals/irrigation/boundaries, WCP, active compliance, exemptions | EPSG:2882 feet; root max 10,000; ERP layer 1 is polygon with pagination advertised. Service states 06:00–22:00 daily, as-is use, and no Florida-registered Surveyor/Mapper certification. |
+
+SJRWMD, NWFWMD and SRWMD share a REST host but their layer structures and schemas are not interchangeable. In particular, NWFWMD's root exposes a different point-based current-permitted layer and does not show a pending layer. Preserve each district's native permit IDs, status fields, geometry type, and lineage independently.
+
+### Additional SWFWMD service discovered
+
+A separate [SWFWMD Permits/Permits MapServer](https://www25.swfwmd.state.fl.us/arcgis10/rest/services/Permits/Permits/MapServer) exposes seven top-level permit categories: well construction, self-certification, exemptions, ERP, WUP applications, WUP issued, and conservation easements. The service states public use is allowed only when it does not hinder district business requirements; the district reserves the right to block use or remove the service without notice. It also states daily 06:00–22:00 availability and an as-is/non-surveyor-certified disclaimer. This service is tracked separately from RegulationLayers; overlap and lineage are not yet evaluated.
+
+A second SFWMD ERP service, [RegulationFloridaPermitsERP](https://geoweb.sfwmd.gov/agsext1/rest/services/RegulationApplicationPermitsApp/RegulationFloridaPermitsERP/MapServer), contains Pending and Currently Permitted polygon layers, uses EPSG:3857, advertises a 2,000-record maximum, and states that its source data refresh daily beginning at 18:30. Its child schemas expose permit/application numbers, project name, permittee, issue date, status, and document link. It is documented as a distinct candidate source; overlap with other SFWMD services remains untested.
+
+### Access and rights boundary
+
+All endpoint verification was limited to official service-root and child-layer metadata. Pagination support and MaxRecordCount values are advertised capabilities, not evidence that a production collection process has been tested or authorized. Applicant names, owners, addresses, permit IDs, staff/reviewer identifiers, project descriptions, and document links require source-specific privacy and rights review. No collection, transformation, publication, or redistribution is authorized by these findings. The new SWFWMD combined service has its own blocked rights record; the four district matrix rows remain blocked as well.
