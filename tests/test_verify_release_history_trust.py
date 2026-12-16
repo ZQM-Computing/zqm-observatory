@@ -111,6 +111,15 @@ class CompleteHistoryTrustTests(unittest.TestCase):
                 expected_history_id=self.history_id, now=self.now,
             )
 
+    def test_missing_attestation_directory_fails_closed(self):
+        errors, summary = verify_release_history(
+            self.history, self.root / "missing-evidence",
+            self.trust / "registry.json",
+            expected_history_id=self.history_id, now=self.now,
+        )
+        self.assertTrue(any("directory cannot be opened safely" in item for item in errors), errors)
+        self.assertFalse(summary.get("complete", False))
+
     def test_portable_path_handle_rejects_symlinked_root(self):
         alias = self.root / "bundle-alias"
         try:
