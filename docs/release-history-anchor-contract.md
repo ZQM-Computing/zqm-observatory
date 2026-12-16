@@ -92,3 +92,8 @@ python scripts/create_history_checkpoint.py \
 ```
 
 Deliver the resulting checkpoint and the corresponding public key through independently controlled channels. Verify it on the consuming node with `scripts/verify_history_checkpoint.py`, using that node's separately provisioned trust root and persisted high-water mark. This issuer is a CLI, not a hosted service; running it on the same machine and under the same administrator as the mutable history does not establish independence. Private-key custody, independent delivery, durable high-water storage, key rotation/revocation, and clean-host restoration still require deployment-specific implementation and tests.
+
+
+## Complete history trust gate (implemented in branch)
+
+Checkpoint creation and acceptance now require `scripts/verify_release_history_trust.py` to verify every chain entry against an out-of-band trusted-attester registry, exact issuer/type/history scope, key validity/revocation state, Ed25519 signature, manifest and all evidence artifacts. See [trusted-attester-registry-contract.md](trusted-attester-registry-contract.md) and [trusted-attester-registry.schema.json](../schemas/trusted-attester-registry.schema.json). This offline gate does not deploy independent anchoring or create production keys.
