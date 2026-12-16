@@ -88,7 +88,7 @@ python scripts/create_history_checkpoint.py \\
   --trust-registry /secure/anchor/trusted-attesters.json
 ```
 
-The checkpoint-signing key is a different trust role from release-attestation keys. Its public key must be delivered out-of-band to verifiers. The example is documentation only; no production key or checkpoint was created.
+The checkpoint-signing key is a different trust role from release-attestation keys. The checkpoint issuer and verifier reject reuse of any release-attestation key as the checkpoint key. Its public key must be delivered out-of-band to verifiers. The example is documentation only; no production key or checkpoint was created.
 
 ## Versioning and canonicalization
 
