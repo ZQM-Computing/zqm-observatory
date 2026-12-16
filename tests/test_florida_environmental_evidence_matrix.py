@@ -40,7 +40,8 @@ class FloridaEnvironmentalEvidenceMatrixTests(unittest.TestCase):
 
     def test_unregistered_source_remains_blocked(self):
         matrix = copy.deepcopy(MATRIX)
-        source = next(item for item in matrix["sources"] if item["rights_register_source_id"] is None)
+        source = matrix["sources"][0]
+        source["rights_register_source_id"] = None
         source["rights_status"] = "blocked_pending_review"
         self.assertTrue(any("not_registered_blocked" in error for error in validate_matrix(matrix, AUTHORITIES, CATALOG, RIGHTS)))
 
