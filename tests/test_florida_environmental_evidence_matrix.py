@@ -68,3 +68,11 @@ class FloridaEnvironmentalEvidenceMatrixTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+    def test_broward_enviros_is_limited_discovery_and_swfwmd_cutover_is_recorded(self):
+        matrix = self.load_json("config/florida-environmental-evidence-matrix.json")
+        broward = next(item for item in matrix["sources"] if item["id"] == "broward-enviros-public-search")
+        self.assertIn("limited", " ".join(broward["known_exclusions"]).lower())
+        self.assertIn("2019-03-31", " ".join(broward["interface_constraints"]))
+        swfwmd = next(item for item in matrix["sources"] if item["id"] == "swfwmd-regulatory")
+        self.assertIn("2026-07-07", " ".join(swfwmd["interface_constraints"]))
+
