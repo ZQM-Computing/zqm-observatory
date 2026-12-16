@@ -61,7 +61,7 @@ declined. See [Contributing](../CONTRIBUTING.md).
 ## Current stage tracking — 2026-12-16
 
 - **Stage 0 — repository and direction:** complete as documented.
-- **Stage 1 — documentation and standards:** in progress. The source inventory and evidence matrix are expanding, but the verification standard, source-rights reviews, and research contract implementation/evaluation gates are not all complete. PR #116 merged 2026-12-16; PR #117 (Pinellas source inventory) merged the same day (head `5f86fa7`, exact-head Prose and Product validation successful). PR #118 (cryptographic trust and external connectors) is this branch. The cryptographic review identified a mismatch between the anchor contract and checkpoint tools: the issuer/verifier do not independently validate every referenced attestation's bytes and signature. External transparency anchoring and production connectors are not deployed. The documentation gate still requires review of the complete verification standard, source-rights decisions, research contract implementation/evaluation, and execution evidence for the Python regression suite.
+- **Stage 1 — documentation and standards:** in progress. The source inventory and evidence matrix are expanding, but the verification standard, source-rights reviews, and research contract implementation/evaluation gates are not all complete. PR #116 merged 2026-12-16; PR #117 (Pinellas source inventory) merged the same day (head `5f86fa7`, exact-head Prose and Product validation successful). PR #118 (cryptographic trust and external connectors) is this branch. The cryptographic review identified a mismatch between the anchor contract and checkpoint tools: the issuer/verifier do not independently validate every referenced attestation's bytes and signature. External transparency anchoring and production connectors are not deployed. The documentation gate still requires review of the complete verification standard, source-rights decisions, research contract implementation/evaluation, and exact-head Python regression evidence.
 - **Stage 2 — first data product:** not started. No source has been approved for collection/publication and no first dated product has passed the release gate.
 - **Stage 3 — recurring products:** not started; depends on a verified Stage 2 product.
 
@@ -145,3 +145,14 @@ Current inventory after the merged PR #117 baseline plus this branch's additions
 - PR #118 branch registers DPAPI separately in the catalog, rights register and evidence matrix. Its source rights remain blocked.
 - The CO-OPS GIS Data Portal is identified but not yet inventoried at service/layer level.
 - No live API request, station inventory or data retrieval was performed.
+
+
+### Exact-head implementation checkpoint — 2026-12-16
+
+- PR #117 is merged to main at `b5a6547aff20b278aa73c6fccbc6c82b65a02824`.
+- PR #118 is synchronized with main and remains draft/open/unmerged. Latest recorded head: `f2ef5deea8755cca2abd75cff4fae424b4b26511`; GitHub reports it mergeable.
+- Exact-head Prose run `49713105333` and Product validation run `49713105386` are queued. Product validation runs `python -m unittest discover -s tests -v` plus source-rights and registry validators. No pass is claimed until completed.
+- PR #118 branch inventory: 40 matrix rows, 54 catalog entries, 66 rights records, 27 authorities. Cross-register reference inspection found zero missing links; all 40 matrix rows remain blocked.
+- P0 crypto remains open under Issue #119: history-wide attestation, manifest and trusted-key verification must be integrated before checkpoint issuance or acceptance.
+- External connector implementation remains open under Issue #120. NOAA CO-OPS Data Retrieval, Metadata and Derived Product APIs are distinct blocked sources; CO-OPS GIS Data Portal service/layer inventory remains unreviewed.
+- Stage 0 complete; Stage 1 in progress; Stage 2 not started; Stage 3 not started. No source collection, public release, key creation, transparency submission or deployment is authorized by this roadmap update.
