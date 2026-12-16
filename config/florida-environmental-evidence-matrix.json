@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "matrix_id": "florida-environmental-evidence",
-  "reviewed_on": "2026-12-15",
+  "reviewed_on": "2026-12-16",
   "status": "research_inventory_not_source_validation",
   "scope": {
     "geography": "Florida statewide; environmental and water-management proving ground",
@@ -1689,6 +1689,272 @@
         "Verify prior boundary versions for historical permit routing.",
         "Add regression tests preventing DEP district office assignment from being treated as WMD or ERP issuer assignment.",
         "Review reuse rights before any geometry extraction or publication."
+      ]
+    },
+    {
+      "id": "swfwmd-appian-erp-epermitting",
+      "authority_id": "swfwmd",
+      "system": "SWFWMD Appian ERP ePermitting",
+      "source_url": "https://www.swfwmd.state.fl.us/business/epermitting/environmental-resource-permit",
+      "source_family": "regulatory_application_portal",
+      "source_catalog_id": "swfwmd-appian-erp-epermitting",
+      "rights_register_source_id": "swfwmd-appian-erp-epermitting",
+      "discovery_status": "official_source_documented",
+      "interface_status": "landing_page",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "New ERP applications",
+        "ERP permit modifications",
+        "Pre-application scheduling requests"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "SWFWMD jurisdiction; distinguish SWFWMD from DEP and other WMD ERP authority by activity and operating agreement.",
+      "date_coverage": "New ERP application workflow from 2026-07-07; treatment of pre-cutover and migrated records not established.",
+      "update_cadence": "Not established; portal-specific publication/update cadence must be measured.",
+      "native_identifiers": [
+        "Source-native identifiers must be inspected and preserved; do not invent or infer stable IDs."
+      ],
+      "native_crs": "Not established at portal level; inspect source layer or dataset metadata separately.",
+      "interface_constraints": [
+        "SWFWMD states ERP applications, modifications and pre-application scheduling transitioned to Appian effective 2026-07-07.",
+        "WUP and WCP remain in legacy WMIS; they are not included in the Appian ERP cutover.",
+        "Official public page identifies ERP search/apply/login links, but exact public search endpoint, unauthenticated fields, stable IDs, export, API and historic migration rules were not verified."
+      ],
+      "known_exclusions": [
+        "Not a single portal for all SWFWMD regulatory programs.",
+        "Does not by itself establish complete historical ERP case coverage or migrated records.",
+        "Do not treat account-only submission or compliance features as public search APIs.",
+        "GIS service presence does not prove Appian application status or completeness."
+      ],
+      "privacy_flags": [
+        "Application/project/permittee and attached engineering/environmental documents may contain personal, property or third-party copyrighted content."
+      ],
+      "lineage_requirements": [
+        "Preserve authority, exact source URL, source/system and dataset ID, native record/station ID, source timestamps, retrieval method, query parameters, source vintage, units/CRS where relevant, provider/custodian and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Linked rights record blocks collection, transformation, spatial join, display and redistribution pending operation-specific review.",
+      "qa_status": "Official SWFWMD transition documentation inspected; cutover date and program split confirmed. Public Appian interface and record-level data not inspected.",
+      "next_validation": [
+        "Identify exact public search endpoint and allowed unauthenticated query behavior.",
+        "Map Appian native identifiers and lifecycle events to legacy WMIS and SWFWMD GIS records.",
+        "Validate cutover and migrated record coverage with published agency documentation or authorized records request.",
+        "Complete terms, privacy, attachments, rate-limit and reuse review before any retrieval."
+      ]
+    },
+    {
+      "id": "swfwmd-wmis-legacy-permit-search",
+      "authority_id": "swfwmd",
+      "system": "SWFWMD Legacy WMIS Permit Search",
+      "source_url": "https://www18.swfwmd.state.fl.us/Erp/Erp/Search/ErpSearch.aspx",
+      "source_family": "legacy_regulatory_search",
+      "source_catalog_id": "swfwmd-wmis-legacy-permit-search",
+      "rights_register_source_id": "swfwmd-wmis-legacy-permit-search",
+      "discovery_status": "official_source_documented",
+      "interface_status": "public_portal",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "Legacy ERP search records",
+        "Water Use Permit applications/records",
+        "Well Construction Permit records"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "SWFWMD jurisdiction; ERP, WUP and WCP remain separate programs and record classes.",
+      "date_coverage": "Legacy ERP search page remains reachable; complete pre/post-2026-07-07 ERP coverage not established. WUP/WCP continue in WMIS per current SWFWMD page.",
+      "update_cadence": "Not established by source documentation.",
+      "native_identifiers": [
+        "Source-native identifiers must be inspected and preserved; do not invent or infer stable IDs."
+      ],
+      "native_crs": "Not established at portal level; inspect source layer or dataset metadata separately.",
+      "interface_constraints": [
+        "SWFWMD states ERP transitioned to Appian 2026-07-07, while WUP and WCP remain in WMIS.",
+        "Legacy ERP search page remains publicly reachable and displays search filters and a download-all-search-results control.",
+        "Public reachability and an export control do not establish completeness, reuse permission, automated-access authorization or post-cutover update behavior."
+      ],
+      "known_exclusions": [
+        "Not a reliable current ERP application workflow after the Appian transition without cutover reconciliation.",
+        "Does not establish that every historical ERP record or lifecycle event is retained in WMIS.",
+        "WUP and WCP must not be merged into ERP records."
+      ],
+      "privacy_flags": [
+        "Search fields may expose applicant/permittee, engineer, contractor, project name and permit identifiers; inspect before public display."
+      ],
+      "lineage_requirements": [
+        "Preserve authority, exact source URL, source/system and dataset ID, native record/station ID, source timestamps, retrieval method, query parameters, source vintage, units/CRS where relevant, provider/custodian and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Linked rights record blocks collection, transformation, spatial join, display and redistribution pending operation-specific review.",
+      "qa_status": "Official current SWFWMD transition page and legacy WMIS search interface reviewed; no search executed and no results downloaded.",
+      "next_validation": [
+        "Establish exact record populations retained in WMIS by program and date.",
+        "Inspect public documentation for WUP and WCP search interfaces and export limits.",
+        "Reconcile legacy ERP IDs with Appian and GIS references using explicit identifiers and source evidence.",
+        "Rights and privacy review before any query or download."
+      ]
+    },
+    {
+      "id": "fdep-water-permitting-portal",
+      "authority_id": "fdep",
+      "system": "Florida Water Permitting Portal — shared WMD ERP/WUP search",
+      "source_url": "https://flwaterpermits.com/",
+      "source_family": "shared_regulatory_permit_search",
+      "source_catalog_id": "fdep-water-permitting-portal",
+      "rights_register_source_id": "fdep-water-permitting-portal",
+      "discovery_status": "official_source_documented",
+      "interface_status": "landing_page",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "Water Management District Environmental Resource Permits",
+        "Consumptive Use / Water Use Permits"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "Florida statewide across five WMD jurisdictions; DEP and delegated local program records require separate source discovery.",
+      "date_coverage": "DEP states portal history dates back to 2007; older records and exempt projects are excluded. Confirm current data freshness separately.",
+      "update_cadence": "Not established by DEP guidance; portal refresh and WMD ingestion lag not established.",
+      "native_identifiers": [
+        "Source-native identifiers must be inspected and preserved; do not invent or infer stable IDs."
+      ],
+      "native_crs": "Not established at portal level; inspect source layer or dataset metadata separately.",
+      "interface_constraints": [
+        "DEP documents this shared portal as a discovery interface for WMD ERPs and Water Use Permits.",
+        "DEP states data dates back to 2007 only and excludes projects exempt from permitting requirements.",
+        "DEP separately documents Map Direct for DEP-issued permits and verified exemptions/self-certifications, PA search for applications currently under DEP review, and Nexus/EDMS for archival documents.",
+        "DEP directs users to identify the issuing agency and contact that office for authoritative records."
+      ],
+      "known_exclusions": [
+        "Not a complete statewide ERP register: pre-2007 records and exempt projects are explicitly excluded.",
+        "Does not replace DEP Map Direct, PA, Nexus/EDMS, WMD-specific portals or delegated local programs.",
+        "Absence of a portal result does not establish absence of a permit, exemption, or regulatory activity."
+      ],
+      "privacy_flags": [
+        "Project and permittee identifiers, project location and linked documents require privacy, protected-person and copyright review."
+      ],
+      "lineage_requirements": [
+        "Preserve authority, exact source URL, source/system and dataset ID, native record/station ID, source timestamps, retrieval method, query parameters, source vintage, units/CRS where relevant, provider/custodian and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Linked rights record blocks collection, transformation, spatial join, display and redistribution pending operation-specific review.",
+      "qa_status": "DEP guidance inspected and portal link confirmed; portal host did not expose page content to this research tool. No search or record retrieval performed.",
+      "next_validation": [
+        "Verify exact record coverage and freshness by WMD and permit class.",
+        "Reconcile 2007 cutoff, exemptions, DEP-issued records, delegated local programs and legacy source gaps.",
+        "Inspect terms, privacy, API/export behavior and source attribution requirements.",
+        "Create cross-source duplicate and case-link rules based on native IDs and explicit evidence."
+      ]
+    },
+    {
+      "id": "pinellas-water-quality-dashboard",
+      "authority_id": "pinellas-county",
+      "system": "Pinellas County Water Quality Dashboard",
+      "source_url": "https://pcdem.shinyapps.io/dashboard/",
+      "source_family": "environmental_monitoring_dashboard",
+      "source_catalog_id": "pinellas-water-quality-dashboard",
+      "rights_register_source_id": "pinellas-water-quality-dashboard",
+      "discovery_status": "official_source_documented",
+      "interface_status": "landing_page",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "Ambient water-quality sample observations",
+        "Water-quality parameters including pH, dissolved oxygen, conductivity, salinity, temperature and nutrients"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "Pinellas County surface waters: creeks, lakes, bays and intracoastal waters.",
+      "date_coverage": "County states monitoring began in 1991; actual dashboard record date coverage and continuity not inspected.",
+      "update_cadence": "County collects samples throughout the year; dashboard refresh/publication lag not established.",
+      "native_identifiers": [
+        "Source-native identifiers must be inspected and preserved; do not invent or infer stable IDs."
+      ],
+      "native_crs": "Not established at portal level; inspect source layer or dataset metadata separately.",
+      "interface_constraints": [
+        "County monitoring page links dashboard for detailed water-quality monitoring data.",
+        "County states ambient sampling covers creeks, lakes, bays and intracoastal waters and measures pH, dissolved oxygen, conductivity, salinity, temperature and nutrients.",
+        "Monitoring observations are submitted periodically to DEP for Clean Water Act assessments; dashboard observations are not automatically equivalent to DEP assessment determinations.",
+        "County also describes separate biological, benthic, phytoplankton and seagrass monitoring programs; do not assume all appear in this dashboard."
+      ],
+      "known_exclusions": [
+        "Not continuous telemetry or a real-time sensor feed.",
+        "Monitoring since 1991 does not establish that every parameter or station has an uninterrupted time series back to 1991.",
+        "Not a regulatory violation or waterbody impairment determination by itself.",
+        "Underlying data schema, QA qualifiers, units, detection limits, station history and export/API remain unverified."
+      ],
+      "privacy_flags": [
+        "Water sampling site coordinates may be environmentally sensitive at fine scale; evaluate habitat and access restrictions before publishing.",
+        "Water quality observations require method, lab, detection-limit and QA context to avoid misleading interpretation."
+      ],
+      "lineage_requirements": [
+        "Preserve authority, exact source URL, source/system and dataset ID, native record/station ID, source timestamps, retrieval method, query parameters, source vintage, units/CRS where relevant, provider/custodian and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Linked rights record blocks collection, transformation, spatial join, display and redistribution pending operation-specific review.",
+      "qa_status": "County monitoring program page and dashboard link reviewed; Shiny dashboard runtime and underlying records were not accessible through the research browser.",
+      "next_validation": [
+        "Inspect dashboard data dictionary, station IDs, units, sample methods, QA flags, detection limits, date ranges and publication lag.",
+        "Determine download/API and source-specific reuse terms.",
+        "Compare selected samples with DEP submissions and independent regional monitoring without assuming identical methods.",
+        "Separate ambient, biological, benthic, phytoplankton and seagrass program data."
+      ]
+    },
+    {
+      "id": "tampa-bay-water-atlas",
+      "authority_id": "usf-water-institute",
+      "system": "Tampa Bay Water Atlas",
+      "source_url": "https://tampabay.wateratlas.usf.edu/",
+      "source_family": "multi_provider_waterbody_information",
+      "source_catalog_id": "tampa-bay-water-atlas",
+      "rights_register_source_id": "tampa-bay-water-atlas",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_service",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "Waterbody information",
+        "Water quality data",
+        "Hydrologic data",
+        "Ecological data",
+        "Educational content and tools"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "Tampa Bay region, including Pinellas County waterbodies; individual data-provider coverage varies.",
+      "date_coverage": "Provider- and dataset-specific; no single portal-wide historical period established.",
+      "update_cadence": "Provider- and dataset-specific; no single portal-wide update cadence established.",
+      "native_identifiers": [
+        "Source-native identifiers must be inspected and preserved; do not invent or infer stable IDs."
+      ],
+      "native_crs": "Not established at portal level; inspect source layer or dataset metadata separately.",
+      "interface_constraints": [
+        "USF Water Institute presents the Tampa Bay Water Atlas; portal reports 120 organizations supply data to the Tampa Bay Estuary Atlas.",
+        "Pinellas County's former standalone Pinellas Water Atlas was discontinued 2025-10-01; the official closure page directs users to Tampa Bay Water Atlas for waterbody information.",
+        "Water Atlas offers data download, realtime data/map, advanced mapping and water-quality contour tools; those UI labels do not establish a single standardized API or uniform licensing."
+      ],
+      "known_exclusions": [
+        "Not a single-source dataset; contributor provenance and rights differ by dataset.",
+        "Does not replace the County's own water-quality monitoring dashboard or establish that all historical Pinellas Atlas data were migrated.",
+        "Portal-wide counts and tools do not establish complete coverage, update cadence, data quality or legal suitability for any specific contributed dataset."
+      ],
+      "privacy_flags": [
+        "Partner datasets may include precise ecological, habitat or waterbody observations; evaluate sensitive species and location exposure.",
+        "Do not attribute observations to USF or Pinellas County without provider-level lineage."
+      ],
+      "lineage_requirements": [
+        "Preserve authority, exact source URL, source/system and dataset ID, native record/station ID, source timestamps, retrieval method, query parameters, source vintage, units/CRS where relevant, provider/custodian and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Linked rights record blocks collection, transformation, spatial join, display and redistribution pending operation-specific review.",
+      "qa_status": "Portal and closure page inspected. WaterAtlas closure date and successor portal confirmed; no dataset download or API query performed.",
+      "next_validation": [
+        "Inventory Tampa Bay Atlas dataset/provider records and stable IDs for Pinellas waterbodies.",
+        "Inspect provider-level data dictionaries, licenses, timestamps, units, QA and update cadence.",
+        "Confirm whether historical Pinellas Water Atlas content was migrated, and identify gaps.",
+        "Review terms separately for download, transformation, joins, display and redistribution."
       ]
     }
   ]
