@@ -111,6 +111,18 @@ class CompleteHistoryTrustTests(unittest.TestCase):
                 expected_history_id=self.history_id, now=self.now,
             )
 
+    def test_portable_path_handle_rejects_symlinked_root(self):
+        alias = self.root / "bundle-alias"
+        try:
+            alias.symlink_to(self.bundle, target_is_directory=True)
+        except (OSError, NotImplementedError):
+            self.skipTest("directory symlink creation is unavailable on this platform")
+        errors = verify_release_history(
+            self.history, alias, self.trust / "registry.json",
+            expected_history_id=self.history_id, now=self.now,
+        )[0]
+        self.assertTrue(any("directory must not be a symlink or reparse point" in item for item in errors), errors)
+
     def test_portable_path_handle_reads_and_snapshots_regular_files(self):
         data, errors = _read_at(self.bundle, "manifest.json", "manifest")
         self.assertEqual(errors, [])
