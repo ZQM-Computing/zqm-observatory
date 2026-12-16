@@ -46,6 +46,8 @@ stylesheets. The former Vite/Picomatch dependency chain is absent from the lockf
 
 ## Five connected workspaces
 
+Permit Intelligence is a regulatory-data feature within Observatory, surfaced in the navigation alongside the five spatial workspaces. It is not a separate product or a sixth spatial workspace. Its current interface is a private review client for the optional authenticated service; it does not create a public permit feed.
+
 | Workspace | Working behavior |
 | --- | --- |
 | MapExplain | Exact layer-name questions: show a layer, within/beyond distance, nearest/farthest ranking, Point counts in Polygon zones; calculated records, map, methods, and exports |
