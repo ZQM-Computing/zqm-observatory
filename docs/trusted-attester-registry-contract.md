@@ -59,7 +59,7 @@ Both `scripts/create_history_checkpoint.py` and `scripts/verify_history_checkpoi
 - `--trust-registry`
 - `--history-id`
 
-Checkpoint issuance refuses to sign a history unless every attestation, signer, manifest and artifact verifies. Checkpoint acceptance verifies the complete history before comparing the checkpointed sequence/hash. The high-water state still requires independent protection and backup; a local file alone is not an external anchor.
+Checkpoint issuance refuses to sign a history unless every attestation, signer, manifest and artifact verifies. Checkpoint acceptance verifies the complete history and requires the checkpoint sequence/hash to equal the current fully verified history head. A checkpoint behind the local head leaves an unanchored tail and is rejected. The high-water state still requires independent protection and backup; a local file alone is not an external anchor.
 
 Example verification:
 
