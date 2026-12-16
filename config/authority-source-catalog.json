@@ -10,7 +10,7 @@
     "unlinked_identifier_enumeration_allowed": false,
     "bulk_download_preferred_when_officially_provided": true
   },
-  "source_count": 44,
+  "source_count": 45,
   "sources": [
     {
       "id": "usace-saj-public-notices",
@@ -1258,6 +1258,34 @@
         "max_requests_per_second": 1,
         "concurrency": 1,
         "pagination_strategy": "manual_or_documented_portal_search_only_until_terms_review",
+        "availability_window": null
+      }
+    },
+    {
+      "id": "fdep-district-office-jurisdictions",
+      "authority_id": "fdep",
+      "name": "FDEP District Office Jurisdiction Map and County Assignments",
+      "source_url": "https://floridadep.gov/comm/comm/content/districts",
+      "source_kind": "administrative_jurisdiction_reference",
+      "data_classes": "effective_dated_DEP_district_office_service_areas_and_county_assignments",
+      "access_model": "public_official_web_page_and_map",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "landing_page_with_embedded_map",
+      "rights_register_source_id": "fdep-district-office-jurisdictions",
+      "collection_authorized": false,
+      "notes": [
+        "DEP identifies six district offices and states district office boundaries changed effective 2026-11-01.",
+        "The current county assignment table places Pinellas County in the Southwest District and Volusia County in the Central District.",
+        "These are DEP district-office administrative service areas. They are not WMD boundaries, delegated local ERP boundaries, or a replacement for activity-specific DEP/WMD operating agreements.",
+        "The page is a county-assignment reference with an embedded map; no downloadable boundary layer, API, version history or machine-readable geometry was established in this review.",
+        "Use effective-dated county assignment for DEP office routing only after validating activity and operating-agreement allocation; do not infer which agency issues every ERP from district assignment alone."
+      ],
+      "approval_status": "unapproved",
+      "host_group": "floridadep.gov",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "manual_official_reference_only_until_boundary_dataset_and_terms_are_verified",
         "availability_window": null
       }
     }
