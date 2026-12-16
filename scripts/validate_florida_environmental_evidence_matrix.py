@@ -57,6 +57,9 @@ def validate_matrix(matrix: object, authorities: object, source_catalog: object,
     catalog_ids = {item.get("id") for item in catalog_items if isinstance(item, dict)}
     catalog_by_id = {item.get("id"): item for item in catalog_items if isinstance(item, dict)}
     rights_by_id = {item.get("id"): item for item in rights_items if isinstance(item, dict)}
+    for index, catalog_source in enumerate(catalog_items):
+        if not isinstance(catalog_source, dict) or catalog_source.get("authority_id") not in authority_ids:
+            errors.append(f"catalog.sources[{index}].authority_id does not resolve to an authority")
     seen: set[str] = set()
 
     for index, source in enumerate(sources):
