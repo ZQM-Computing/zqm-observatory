@@ -10,7 +10,7 @@
     "unlinked_identifier_enumeration_allowed": false,
     "bulk_download_preferred_when_officially_provided": true
   },
-  "source_count": 42,
+  "source_count": 44,
   "sources": [
     {
       "id": "usace-saj-public-notices",
@@ -1198,6 +1198,62 @@
       ],
       "approval_status": "unapproved",
       "host_group": "dpep.broward.org",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "manual_or_documented_portal_search_only_until_terms_review",
+        "availability_window": null
+      }
+    },
+    {
+      "id": "pinellas-county-access-portal",
+      "authority_id": "pinellas-county",
+      "name": "Pinellas County Access Portal",
+      "source_url": "https://aca-prod.accela.com/Pinellas/Default.aspx",
+      "source_kind": "public_permitting_and_records_search_portal",
+      "data_classes": "county environmental service, water/navigation, dock/dredge/fill, habitat, development review and related permit/application search categories",
+      "access_model": "public_web_portal",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "portal_landing_page",
+      "rights_register_source_id": "pinellas-county-access-portal",
+      "collection_authorized": false,
+      "notes": [
+        "Official portal provides public access to permitting, inspection scheduling, complaint submission and other services; account login is required for account-associated information and unregistered visitors have limited access.",
+        "Public portal categories include Dock, Dredge and Fill; Habitat; Environmental Service; Water/Nav; Surface Water Assessment request; drainage complaints and other county records.",
+        "The Development Review Service search help states its results include records created within the past two years unless the search start date is changed. This limitation is specific to that search workflow and must not be generalized to all portal modules.",
+        "Portal exposes application search and request workflows but this review did not establish a documented API, bulk export, complete record inventory or automated-access authorization.",
+        "Pinellas County Public Records page directs records requests to the responsible custodian and identifies some categories as held by separate agencies; use the proper custodian rather than treating the county portal as universal."
+      ],
+      "approval_status": "unapproved",
+      "host_group": "aca-prod.accela.com",
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "manual_or_documented_portal_search_only_until_terms_review",
+        "availability_window": null
+      }
+    },
+    {
+      "id": "pinellas-county-enterprise-gis-open-data",
+      "authority_id": "pinellas-county",
+      "name": "Pinellas County Enterprise GIS Open Data",
+      "source_url": "https://new-pinellas-egis.opendata.arcgis.com/",
+      "source_kind": "public_gis_open_data_portal",
+      "data_classes": "county-managed public GIS layers including environment, hydrology, infrastructure, planning, imagery and emergency management",
+      "access_model": "public_web_portal",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "portal_landing_page",
+      "rights_register_source_id": "pinellas-county-enterprise-gis-open-data",
+      "collection_authorized": false,
+      "notes": [
+        "Official county GIS pages describe the Open Data Portal as self-service access to download, explore and connect to county-managed GIS data; county describes near-real-time public access to Enterprise GIS data.",
+        "Only publicly available layers managed in the county Enterprise GIS are represented; the portal is not a permit case register and does not include all records held by county departments, municipalities, state agencies or federal agencies.",
+        "Update cadence, geometry, attributes, scale, CRS, vintage, privacy classification and reuse terms must be evaluated per dataset item; do not apply a portal-wide freshness or license claim.",
+        "County Environmental Management and Stormwater & Vegetation program pages identify water quality, watershed, coastal, floodplain and stormwater functions; their existence does not prove that every program has a downloadable GIS layer.",
+        "No layer-level feature retrieval or download was performed in this review."
+      ],
+      "approval_status": "unapproved",
+      "host_group": "new-pinellas-egis.opendata.arcgis.com",
       "operational_constraints": {
         "max_requests_per_second": 1,
         "concurrency": 1,
