@@ -462,6 +462,26 @@ collection without separate explicit approval.
   query, or publication by this decision; all sources remain blocked
   pending operation-specific rights review (Review 11).
 
+### Review 14 — Volusia brief geography: one bounded watershed/sub-basin (Packet D)
+
+- **Decision:** the first brief's geography is **one Volusia
+  watershed/sub-basin**, not county-wide. The exact watershed is selected
+  during product intake against three criteria: (a) evidence density
+  (USGS monitoring/discharge points inside the basin), (b) impairment
+  relevance to the Review 13 primary question, and (c) rights readiness
+  of the specific operations needed. County-wide coverage is deferred to
+  a later product once the bounded pattern passes its release gate.
+- **Consequences:** impairment, discharge/compliance, and land-pressure
+  evidence can be joined inside one hydrologic unit with defensible
+  upstream/downstream logic, instead of a county-wide inventory that
+  could not support causal qualification. Cost: findings do not
+  generalize across Volusia County, and the intake must resist scope
+  creep toward "just add the neighbouring basin."
+- **Recorded:** direction only. No watershed was named, no source was
+  approved for collection, and no publication was authorized; the release
+  gate, source-rights checks, privacy review, independent factual/method
+  review, and exact-head validation remain prerequisites.
+
 ### Lint remediation (this session)
 
 - Fixed all 16 markdownlint errors in PR #134's three files (MD022/MD032/MD012) on
