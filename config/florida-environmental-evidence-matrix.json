@@ -2191,7 +2191,7 @@
         "Reference datum",
         "Units"
       ],
-      "native_crs": "Station latitude/longitude in decimal degrees; coordinate reference details and survey accuracy must be verified from the station metadata before transformation or parcel-level use.",
+      "native_crs": "Product-specific; preserve station coordinate and reference metadata when supplied. Do not infer survey-grade or parcel-level positional accuracy from derived-product coordinates.",
       "interface_constraints": [
         "NOAA lists DPAPI as a separate service from Data Retrieval API and Metadata API; register and govern it independently.",
         "Documented products include top-ten water levels, peak events and event station peaks, extreme water levels, observed sea-level trends, and high-tide-flooding historical and decadal projection products.",
