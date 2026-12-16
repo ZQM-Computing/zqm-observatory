@@ -23,6 +23,7 @@ from scripts.verify_release_history_trust import (
     REGISTRY_TYPE,
     _copy_at,
     _read_at,
+    _safe_basename,
     verify_release_history,
 )
 
@@ -131,6 +132,11 @@ class CompleteHistoryTrustTests(unittest.TestCase):
             expected_history_id=self.history_id, now=self.now,
         )[0]
         self.assertTrue(any("directory must not be a symlink or reparse point" in item for item in errors), errors)
+
+    def test_safe_basename_rejects_windows_reserved_and_stream_names(self):
+        for name in ["CON", "con.txt", "NUL.json", "file.json:stream", "trailing.", "../escape.json", "nested\\path.json"]:
+            self.assertFalse(_safe_basename(name), name)
+        self.assertTrue(_safe_basename("release-evidence-0001.json"))
 
     def test_portable_path_handle_reads_and_snapshots_regular_files(self):
         data, errors = _read_at(self.bundle, "manifest.json", "manifest")
