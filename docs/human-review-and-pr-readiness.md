@@ -527,6 +527,32 @@ collection without separate explicit approval.
   privacy review, independent factual/method review, and exact-head
   validation remain prerequisites for both layers.
 
+### Review 17 — Volusia brief sources: broader corroborating set (Packet D)
+
+- **Decision:** adopt a **broader corroborating source set** rather than a
+  minimal spine. The USGS + EPA/FDEP primary spine (Reviews 12–13) stands,
+  and additional inventoried families — NOAA CO-OPS water-level/coastal
+  context, STAC imagery/catalog evidence (item-level license review), and
+  others — are included **where genuinely relevant** to a brief theme.
+  Relevance, not availability, admits a source: each source/operation
+  still requires its own rights review before any query, download,
+  retention, transformation, display, or redistribution, and syndicated
+  copies of one origin never count as independent corroboration. The
+  human accepts the longer intake and larger rights-review load this
+  implies.
+- **Acceptance bar (unchanged, applies to both audience layers):**
+  first-product release gate, methods standard, source-specific rights
+  checks, privacy review, independent factual/method review, and
+  exact-head validation on the final brief artifact.
+- **Consequences:** stronger triangulation across the three themes
+  (impairment → discharge/compliance → land pressure) and more chances to
+  catch contradictions early — at the cost of intake scope discipline:
+  every added source must name the claim(s) it corroborates or qualifies,
+  or it stays out.
+- **Recorded:** direction only. No source list was frozen, no operation
+  was approved, and no collection/publication was authorized; all sources
+  remain blocked pending operation-specific review (Review 11).
+
 ### Lint remediation (this session)
 
 - Fixed all 16 markdownlint errors in PR #134's three files (MD022/MD032/MD012) on
