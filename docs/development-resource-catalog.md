@@ -337,7 +337,7 @@ https://floridadep.gov/dear/watershed-information-network/content/win-informatio
 **Florida STORET Public Access**  
 https://prodapps.dep.state.fl.us/
 
-DEP describes WIN as its centralized system for non-regulatory discrete water-quality data. WIN replaced Florida STORET in 2017; STORET remains as a legacy system. DEP identifies WIN Reports and STORET Public Access as the corresponding browse/download paths. WIN data are also reported to EPA's Water Quality Exchange (WQX).
+DEP describes WIN as its centralized system for non-regulatory discrete water-quality data. WIN replaced Florida STORET in 2017; STORET remains as a legacy system. DEP identifies WIN Reports and STORET Public Access as the corresponding browse/download paths. WIN data are also reported to EPA's Water Quality Exchange (WQX). A DEP Watershed Monitoring SOP updated 2026-06-25 states that surface-water data collected before July 2017 are stored in Florida STORET and data collected from July 2017 forward are in WIN; it also describes groundwater history split across EPA STORET legacy (pre-2000), DEP-requested data (2000–2017), and WIN (July 2017 onward). Treat those historical windows as source-specific coverage facts to validate against the native portals, not as a statewide completeness guarantee.
 
 The WIN data model and quality controls are useful semantic references:
 - Projects, surface-water and groundwater monitoring locations, activities, and results are distinct data classes.
