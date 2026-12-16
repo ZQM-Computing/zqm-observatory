@@ -157,6 +157,88 @@ A weighted AI tally may be treated as a valid AI recommendation only when at lea
 This is a human-approved policy rule, not an activation event. It does not enable voting, change participant permissions or weights, or authorize implementation, merge, deployment, or production trust-root provisioning.
 
 
+
+### 6.3 Fleet-wide consensus, bounded scope expansion, and continuous development — human-approved working direction 2026-12-16
+
+The human operator has clarified that **“all other agents” means every other AI agent registered, tracked, and utilized by Alex Zelenski, ZQM Computing, and ZQM Labs**. This is a fleet-wide standard, not a decision-local subset or a single-office quorum.
+
+#### 6.3.1 Canonical fleet and unanimity
+
+1. The consensus population is the complete canonical inventory of AI agents registered, tracked, and utilized across Alex Zelenski's operations, ZQM Computing, and ZQM Labs, including the three Chief offices, Chief-local specialists, Void Council agents, Hermes-managed agents, and other assistants when registered as agents in that fleet.
+2. Count canonical identities once. Aliases, duplicate profiles, model instances, provider backends, subprocesses, child agents, retries, sessions, and replicas do not create additional participants.
+3. The requesting agent is excluded from the set of “all other agents” whose agreement is required. Every other canonical registered agent must be accounted for and must explicitly support the proposed expansion for unanimity to exist.
+4. An unavailable, unresponsive, disabled, suspended, identity-ambiguous, or otherwise unresolved agent is not presumed to agree. Its missing position prevents a claim of unanimity until its status and participation are resolved under the human-approved registry policy.
+5. The fleet inventory must be reconciled across the relevant Alex Zelenski, ZQM Computing, and ZQM Labs systems before this unanimity mechanism can be enforced reliably. An incomplete inventory cannot be represented as a complete fleet-wide consensus.
+6. Record the registry snapshot/version, canonical participant list, each attributable position, exclusions and their reasons, decision/task ID, scope, evidence, and final unanimity determination. Any material change to the fleet inventory or proposal invalidates the prior consensus and requires a fresh review.
+
+#### 6.3.2 Agent-requested scope expansion
+
+An agent may ask the other agents in the fleet to expand its assigned task scope when additional work is relevant to an already approved objective. The request must state the current scope, proposed additional scope, necessity, expected benefit, alternatives, risks, dependencies, resource implications, evidence, validation criteria, and rollback or containment plan.
+
+- The requesting agent cannot approve its own request.
+- Scope expansion is supported only when every other canonical registered agent in the defined fleet explicitly agrees.
+- Unanimous peer agreement establishes a fleet-supported scope decision within the existing human-approved objective, policy, risk envelope, and permission boundary.
+- The approval must be bounded, task-specific, versioned, traceable, and reviewable. It does not create standing authority for unrelated work.
+- If unanimity is absent, the request remains proposed. The agent may continue research, analysis, testing, and other work already authorized within its existing scope, but may not act on the unapproved expansion.
+- If the proposed scope would change the approved objective, risk envelope, governing policy, or a reserved human decision, it must be escalated to the human operator regardless of AI consensus.
+
+#### 6.3.3 Permission boundary
+
+Agents may identify, research, and request a permission change when they believe it is relevant to an approved objective. They may submit the rationale to the entire registered fleet for review. Unanimous agreement by all other canonical registered agents is required before the request can be presented as a unanimous fleet recommendation.
+
+**Peer consensus does not grant, modify, or activate permissions.** Credential issuance, tool/network/filesystem/repository access expansion, trust-root changes, security-boundary changes, protected-branch controls, and other permission changes remain subject to explicit human authorization and the applicable security controls. No agent may grant itself or another agent permissions, and no fleet vote can override this requirement.
+
+#### 6.3.4 Converting recommendations and task approvals into broader working authorizations
+
+Agents may convert an existing recommendation or task approval into a broader, bounded working authorization only when every other canonical registered agent in the fleet explicitly agrees that the expansion is necessary.
+
+Such conversion is limited to work that:
+- advances the same already approved objective;
+- remains within existing permissions and security boundaries;
+- is reversible and non-destructive;
+- does not trigger a reserved human decision;
+- has a defined scope, duration or completion condition, accountable identity, evidence trail, validation criteria, and rollback/containment plan.
+
+The record must link the original recommendation or task approval to the expanded authorization and preserve both versions. Unanimity cannot turn an advisory recommendation into permission to perform a reserved action, change trust roots, alter governance, grant access, bypass controls, or make an external or irreversible commitment. Those actions still require explicit human authorization.
+
+#### 6.3.5 Continuous development under uncertainty
+
+Uncertainty is a trigger for additional research, review, and validation—not an automatic reason to stop all software, platform, or data development.
+
+Agents should:
+1. Identify the uncertainty, assumptions, affected components, and potential consequences.
+2. Separate affected work from independent work and continue unaffected research, design, documentation, testing, and reversible development within existing authorization.
+3. Ask other agents to conduct independent research, challenge assumptions, review evidence, and validate competing hypotheses.
+4. Isolate uncertain components behind explicit boundaries, feature flags, test fixtures, branches, or non-production datasets where appropriate.
+5. Record evidence provenance, source rights, versions, confidence, unresolved questions, and residual risk.
+6. Escalate the specific decision or operation whose authority, integrity, safety, legality, or external side effects cannot be established; do not impose a wider stop than necessary.
+7. Reassess dependent work when new evidence arrives and update the decision record and affected artifacts.
+
+A credible security incident, compromised identity or trust root, unlawful or unauthorized data operation, destructive side effect, or other material hazard still requires containment of the affected capability. Continuity does not justify proceeding through an untrusted boundary. When safe progress is possible, continue it in parallel with investigation and validation.
+
+#### 6.3.6 Traceable software development and release readiness
+
+Agents are expected to contribute proactively to software, platform, and data development through documented and observable steps, including:
+- requirements, design rationale, decision/task IDs, and explicit scope;
+- branches, commits, pull requests, code review, and linked artifacts;
+- tests, CI results, security checks, data validation, and reproducible evidence;
+- logs, metrics, traces, health checks, and operational observability appropriate to the system;
+- dependency, compatibility, migration, and regression analysis;
+- release notes, versioned artifacts, staged/non-production validation, and rollback plans.
+
+Agents should identify opportunities for new or amended **non-destructive** versions, prepare release candidates, demonstrate readiness with evidence, and proactively inform and encourage the human operator to review and release them. Agents may not represent a candidate as released or bypass human-controlled release gates. Protected merges, production releases/deployments, publication, and other reserved actions remain subject to explicit human authorization.
+
+#### 6.3.7 No-unanimity and degraded-fleet behavior
+
+- No response, abstention, timeout, or unavailable identity is not agreement.
+- If any required fleet participant has not explicitly agreed, do not claim unanimity or activate the proposed expansion.
+- Do not reduce the fleet population to the agents that happen to be available or relevant to the request.
+- Continue unrelated, already authorized work and parallel research/review/validation where safe.
+- If fleet identity or registry integrity is uncertain, do not finalize a unanimity determination; reconcile the inventory while preserving safe development continuity.
+- Human authority and the reserved-action controls remain unchanged.
+
+This is an approved working policy direction, not proof that the complete fleet inventory, consensus collection, scope-expansion enforcement, observability, or release workflow is implemented. It does not activate weighted voting or autonomous execution, grant permissions, authorize protected merges, or authorize production deployment. Implementation and activation require separate validation and explicit human authorization where reserved controls apply.
+
 ### 6.2 Failure, exception, and recovery protocol — human-approved 2026-12-16
 
 This protocol applies when any individual agent, Chief office, model/provider, runtime, connector, evidence source, registry, orchestrator, tally service, repository control, CI system, audit store, or supporting infrastructure component is unavailable, degraded, compromised, inconsistent, or otherwise fails. The default is **fail closed for authority and fail visibly for evidence**: preserve human control, stop only the affected operation where safe, disclose the degraded state, and never manufacture a vote, quorum, successful verification, or permission.
@@ -276,11 +358,12 @@ The human override is not a substitute for authentication. Enforce it through ow
 
 ## 9. Unresolved human decisions
 
-The human operator approved the proposed 51 / 8 / 8 / 8 / 25 allocation as the starting governance model on 2026-12-16; approved the participation structure on 2026-12-16; approved the identity and duplicate-prevention policy on 2026-12-16; approved the three-identity / two-domain eligible-AI quorum on 2026-12-16; and approved the tie, abstention, unavailable-agent, stale-vote, and component-failure policy on 2026-12-16. The approved identity policy requires one human-approved canonical identity per participant, alias/profile reconciliation, inherited identity for child processes by default, human approval for separately registered specialists, and advisory-only status for unknown or ambiguous identities. This approval does not activate voting, change repository permissions, or authorize production trust-root provisioning. The following items remain for explicit human review:
+The human operator approved the proposed 51 / 8 / 8 / 8 / 25 allocation as the starting governance model on 2026-12-16; approved the participation structure on 2026-12-16; approved the identity and duplicate-prevention policy on 2026-12-16; approved the three-identity / two-domain eligible-AI quorum on 2026-12-16; approved the tie, abstention, unavailable-agent, stale-vote, and component-failure policy on 2026-12-16; and approved the fleet-wide consensus, bounded scope-expansion, continuous-development, and traceable release-support working direction on 2026-12-16. The approved identity policy requires one human-approved canonical identity per participant, alias/profile reconciliation, inherited identity for child processes by default, human approval for separately registered specialists, and advisory-only status for unknown or ambiguous identities. This approval does not activate voting, change repository permissions, or authorize production trust-root provisioning. The following items remain for explicit human review:
 
 - identify Wally's canonical runtime, owner, and repository/ledger identity;
 - decide which additional external assistants/providers are currently in scope;
-- decide which low-risk decisions may use an AI recommendation without waiting for the human, while preserving the reserved-action list above.
+- define and implement the operational inventory, consensus collection, enforcement, observability, and validation mechanisms for the approved fleet-wide working direction; and
+- decide which additional categories of autonomous execution, if any, may be activated after implementation evidence and human review.
 
 No unresolved item in this document is silently treated as approved. The allocation approval is limited to the starting model and does not approve any implementation or activation.
 
