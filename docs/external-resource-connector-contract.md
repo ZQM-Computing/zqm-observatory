@@ -319,3 +319,35 @@ PR #118 registers four distinct MapServer services:
 All services declare native service WKID 102967/latestWkid 6439 and distinct service-level MaxRecordCount values (1,000; 1,000; 2,000; 4,000 respectively). Child layers can have different source CRS, fields, pagination and upstream ownership. Resolve and register each original provider endpoint before any data adapter is enabled.
 
 FDEP's GIS disclaimer is a no-warranty/user-responsibility disclaimer, not a blanket reuse license. Every service and upstream item remains BLOCKED_PENDING_REVIEW. No feature query or download is authorized by this inventory.
+
+
+## 19. Standards maturity and adapter compatibility matrix
+
+Do not implement a single generic "OGC connector" against an unpinned set of capabilities. Pin protocol parts and versions; inspect the target service's conformance declaration and OpenAPI document; then test the actual provider's behavior.
+
+| Family | Published baseline reviewed | Adapter implications |
+|---|---|---|
+| OGC API - Records | Part 1: Core 1.0.0 standard; Parts 2 and 3 remain drafts | Discovery/metadata first. Do not assume facets or write/harvest operations are standardized/stable. |
+| OGC API - Features | Part 1: Core 1.0.1; Part 2: CRS by Reference 1.0.1; Part 3: Filtering 1.0.0 | Core GET access uses WGS 84 longitude/latitude. CRS-by-reference and filtering are separate conformance classes; negotiate/test explicitly. |
+| STAC API | Community Standard 1.0.0; STAC Catalog/Item 1.1.0 | Separate API conformance, item/catalog schemas and extension maturity. Unknown extensions must be preserved or explicitly marked unsupported, not silently discarded. |
+| OGC API - Environmental Data Retrieval | Part 1: Core 1.2 published 2026-09-08 | Add as a candidate protocol family for environmental query patterns; version-pin 1.2 and test each query pattern/collection. |
+
+The standards do not grant rights to the underlying datasets. A conformant API can expose third-party, restricted, provisional or mixed-license data. Registry rights remain operation- and dataset-specific.
+
+Official references:
+- [OGC API - Records](https://ogcapi.ogc.org/records/)
+- [OGC API - Features](https://ogcapi.ogc.org/features/)
+- [OGC STAC standards](https://www.ogc.org/standards/stac/)
+- [STAC API 1.0.0 standard](https://docs.ogc.org/cs/25-005/25-005.html)
+- [OGC API - EDR 1.2 repository and release history](https://github.com/opengeospatial/ogcapi-environmental-data-retrieval)
+
+## 20. SCITT implementation maturity — architecture is stable; API profile is not yet final
+
+RFC 9943 is the published SCITT architecture. The SCITT Reference APIs (SCRAPI) remain an Internet-Draft, draft-ietf-scitt-scrapi-11, intended for Proposed Standard; as inspected 2026-12-15, it is in the RFC Editor queue/final review, with draft expiry 2026-12-28. The SCITT working group also lists evolving receipt profiles, including an MMR profile draft and a CCF profile under IESG evaluation. These are not interchangeable finalized service contracts.
+
+**Decision:** document the future adapter as a version-pinned experimental integration only. Do not hard-code a provider-specific SCRAPI contract or submit any Observatory statement until the API RFC is published, a provider's conformance and trust policy are independently reviewed, receipt verification is implemented, and a data-minimization/privacy approval is granted. Pin the RFC/draft version and provider profile in any test fixture; monitor the Datatracker for changes.
+
+References:
+- [RFC 9943](https://www.rfc-editor.org/rfc/rfc9943)
+- [SCITT working-group document status](https://datatracker.ietf.org/wg/scitt/documents/)
+- [SCRAPI draft-11](https://datatracker.ietf.org/doc/html/draft-ietf-scitt-scrapi-11)
