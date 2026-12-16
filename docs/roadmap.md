@@ -121,3 +121,14 @@ Current inventory is a discovery register only. The 36 matrix rows do not imply 
 - Checkpoint creation/acceptance invoke complete-history verification. Residual path-based checkpoint/key/state reads and state-lock race/reparse-point protections remain pre-production hardening items.
 - PR #133 head: 0a114c8b2dedfd765b482f9432b8aeb5400feafc (73 ahead, 0 behind). Exact-head Product validation run 49721648350 and Prose run 49721648424 are queued; no pass claimed.
 
+
+
+
+### Current verified execution checkpoint — 2026-12-15
+
+- PR #133 head: 9a3df9ffd129e435909a103aba31e8eb31fc889a; open/draft/unmerged; 73 commits ahead and 0 behind its base; GitHub reports mergeable.
+- No workflow runs were returned for this exact head. Earlier queued workflow runs belong to earlier commits and do not validate it.
+- Implementation files are present: complete-history verifier, checkpoint issuer/acceptor integration, trusted-attester schema and focused tests. Tests have not been executed in this environment; do not infer pass status from file presence.
+- Remaining P0 gates: full Python suite and exact-head CI; independent review of registry/key filesystem permissions and trust bootstrap; checkpoint/key/state no-follow and reparse-point hardening; state rollback/restore exercise; independent anchor and key custody; human security sign-off.
+- PR #118 remains separate and unmerged. No production trust roots, keys, checkpoints, public transparency receipts or deployments.
+
