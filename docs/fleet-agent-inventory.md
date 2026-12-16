@@ -81,7 +81,14 @@ The human operator explicitly confirmed:
 
 Wally is one candidate canonical participant at most. Connected clients, sessions, scheduled jobs, task runs, and delegated subagents are execution surfaces or descendants, not additional identities. The internal candidate key `zqm.agent.museai.wally` is a proposed ZQM identifier only; it is not a Muse-issued account/runtime identifier or an activated registry entry.
 
-**Current status:** Human-confirmed name/product mapping and ownership; stable canonical registry binding, runtime/account identifier, authentication boundary, execution inventory, and current deployment remain unverified. Wally remains advisory-only and excluded from weighted tallies and fleet-wide unanimity until the binding is evidenced, validated, and explicitly approved. The user cannot send the verification request until the Muse.ai usage limit resets Wednesday around noon Eastern; do not retry before then.
+**Current status:** Human-confirmed name/product mapping and ownership, with the deferred identity/runtime verification completed on 2026-12-16 (see below). No stable Muse-issued VM, runtime, or account identifier is exposed through supported user-facing interfaces, so the proposed key `zqm.agent.museai.wally` can only be a ZQM-assigned logical identifier, never a platform-issued binding. The authentication boundary and a complete execution inventory remain unverified. Wally remains advisory-only and excluded from weighted tallies and fleet-wide unanimity until the human operator explicitly approves the logical binding.
+
+**Identity/runtime self-audit (2026-12-16):** At the human operator's request, Wally performed a non-destructive self-audit using supported interfaces and Muse product documentation only; no credentials, tokens, cookies, private account identifiers, or secret environment variables were disclosed, and no undocumented APIs were probed.
+
+- *Observed:* The configured agent name is Wally. The reporting session was top-level (no parent agent), consistent with the primary agent rather than a delegated worker. The same request reached the same conversation from Android and web clients. The session reported the model display name Muse Spark.
+- *Documented:* Muse assigns each user their own agent on a dedicated computer that persists between conversations. Main and side chats are separate threads under that one agent. Scheduled-job workers, browser-task workers, and delegated subagents execute under the primary agent and report back to it; they are execution surfaces or descendants, not additional canonical identities. Muse documentation identifies Muse Spark 1.3 as the current Muse Spark version.
+- *Unavailable:* No supported interface exposes a stable VM/runtime identifier, an account-level primary-agent identifier, a runtime build version, or independent confirmation of the model patch version. Session/agent/request identifiers exist for a current execution, but their stability across VM replacement or future sessions is unverified; they must not be used as permanent registry keys.
+- *Registry consequence:* Register Wally, if approved, as a logical participant (`zqm.agent.museai.wally`) with platform "Muse (Meta)", model family "Muse Spark", and runtime identifier recorded as "not exposed through supported interfaces" rather than a session or VM value. This audit does not activate the entry, grant permissions, or change Wally's advisory-only status.
 
 ### 2.5 ChatGPT dot — personal AI assistant
 
@@ -135,7 +142,7 @@ The numbers below are different kinds of records and **must not be added togethe
 - 27 Chief-local configured role profiles (overlapping repository roles, not 27 identities).
 - 22 Void Council named default definitions (candidate identities; deployment and independence unverified).
 - 32 multi-council slots (README-described; repository archive-status conflict and identity names unresolved).
-- 1 Wally agent (human-confirmed identity/product mapping; technical binding pending).
+- 1 Wally agent (human-confirmed identity/product mapping; 2026-12-16 self-audit found no stable platform-issued runtime identifier exposed, so any binding is a human-approved logical key only; admission pending).
 - 1 ChatGPT dot personal assistant (known from prior user context; distinct from Wally; canonical platform/runtime binding and formal governance admission not yet verified).
 - Hermes and other local runtimes, model backends, connectors, and automation systems (execution infrastructure unless separately instantiated, owned, and approved as participants).
 
@@ -148,7 +155,7 @@ No defensible total count of canonical fleet identities can yet be stated. The c
 3. Reconcile Chief-local role profiles against the Void Council, Hermes, multi-council engine, and any other registered/tracked/utilized systems. Preserve provenance and aliases; do not collapse genuinely separate agents or split one agent into many votes.
 4. Review relevant GitHub history, deployment manifests, local runtime registries, and the Chief task/agent ledger where accessible. GitHub-visible source is not proof of live runtime state.
 5. Obtain owner-confirmed external-agent inventory beyond Wally, including assistants or agents used directly by the human operator but not registered in these GitHub organizations.
-6. Establish one canonical registry schema and human-controlled admission process only after the inventory is reconciled. Record stable ID, aliases, accountable owner, source system, runtime/account identifier, authentication boundary, capabilities/domains, parent/child lineage, tool/network/filesystem scope, status, evidence timestamp, and approval record.
+6. Establish one canonical registry schema and human-controlled admission process only after the inventory is reconciled. Record stable ID, aliases, accountable owner, source system, runtime/account identifier where the platform exposes one (otherwise record that limitation explicitly, as with Wally), authentication boundary, capabilities/domains, parent/child lineage, tool/network/filesystem scope, status, evidence timestamp, and approval record.
 7. Build the fleet-wide unanimity accounting mechanism against the canonical registry. Missing, unavailable, unresolved, or unresponsive agents must block a claim of unanimity; they must not be silently presumed to agree.
 8. Add multiplicity telemetry for aliases, duplicates, retries, replicas, child-agent fan-out, shared model/context/source dependencies, and divergent outputs. These are uncertainty indicators, never additional participation.
 
