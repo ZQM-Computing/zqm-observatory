@@ -99,12 +99,19 @@ def _read_at(directory_fd: int, filename: object, label: str, *, max_bytes: int 
                 return None, [f"{label} must be a regular file"]
             if info.st_size > max_bytes:
                 return None, [f"{label} exceeds the {max_bytes}-byte read limit"]
-            chunks: list[bytes] = []
+                    chunks: list[bytes] = []
+            total = 0
             while True:
                 chunk = os.read(fd, 1024 * 1024)
                 if not chunk:
                     break
+                total += len(chunk)
+                if total > max_bytes:
+                    return None, [f"{label} exceeds the {max_bytes}-byte read limit"]
                 chunks.append(chunk)
+            after = os.fstat(fd)
+            if (info.st_size, info.st_mtime_ns, info.st_ctime_ns) != (after.st_size, after.st_mtime_ns, after.st_ctime_ns):
+                return None, [f"{label} changed while being read"]
             return b"".join(chunks), []
         finally:
             os.close(fd)
@@ -206,8 +213,8 @@ def _load_registry(registry_path: Path) -> tuple[dict[str, dict[str, Any]], dict
                 continue
             attestation_types = record.get("attestation_types")
             history_ids = record.get("history_ids")
-            if not isinstance(attestation_types, list) or not attestation_types or not all(isinstance(x, str) and x.strip() for x in attestation_types) or len(set(attestation_types)) != len(attestation_types):
-                errors.append(f"{label} attestation_types must be a non-empty unique string array")
+            if not isinstance(attestation_types, list) or not attestation_types or not all(isinstance(x, str) and x.strip() for x in attestation_types) or len(set(attestation_types)) != len(attestation_types) or any(x != ATTESTATION_TYPE for x in attestation_types):
+                errors.append(f"{label} attestation_types must contain only supported version-1 attestation types")
             if not isinstance(history_ids, list) or not history_ids or not all(isinstance(x, str) and x.strip() for x in history_ids) or len(set(history_ids)) != len(history_ids):
                 errors.append(f"{label} history_ids must be a non-empty unique string array")
             status = record.get("status")
@@ -228,6 +235,8 @@ def _load_registry(registry_path: Path) -> tuple[dict[str, dict[str, Any]], dict
                 errors.append(f"{label} valid_until is required for retired keys")
             if status == "revoked" and revoked_at is None:
                 errors.append(f"{label} revoked_at is required for revoked keys")
+            if revoked_at is not None and valid_from is not None and revoked_at < valid_from:
+                errors.append(f"{label} revoked_at must not predate valid_from")
             if status != "revoked" and revoked_at_value is not None:
                 errors.append(f"{label} revoked_at must be null unless status is revoked")
             public_bytes, key_errors = _read_at(root_fd, record.get("public_key_file"), f"{label} public key", max_bytes=64 * 1024)
