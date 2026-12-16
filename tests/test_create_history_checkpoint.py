@@ -89,6 +89,22 @@ class CreateHistoryCheckpointTests(unittest.TestCase):
             now=self.now, expected_history_id="test-history",
         ), [])
 
+    def test_checkpoint_creation_blocks_when_any_attestation_is_untrusted(self):
+        self.assertEqual(append_entry(self.history, self.attestation), [])
+        with patch("scripts.create_history_checkpoint.verify_release_history", return_value=(
+            ["entry 1: signer key is revoked"],
+            {"complete": False, "sequence": 0, "entry_sha256": None, "entry_hashes": []},
+        )):
+            errors = _create_checkpoint(
+                self.history, self.private_path, self.output,
+                history_id="test-history", issuer="test-anchor",
+                attestation_dir=self.root,
+                trust_registry_path=self.root / "trust-registry.json",
+                issued_at=self.now,
+            )
+        self.assertTrue(any("complete trusted history verification failed" in error for error in errors))
+        self.assertFalse(self.output.exists())
+
     def test_empty_history_is_rejected(self):
         errors = create_checkpoint(
             self.history, self.private_path, self.output,
