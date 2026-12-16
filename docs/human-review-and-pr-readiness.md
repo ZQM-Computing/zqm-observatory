@@ -318,6 +318,31 @@ collection without separate explicit approval.
   operator, no keys/signatures/schemas were created, and PR #133 (`8c9bdc4`)
   is unchanged. Custodian expansion remains a future human decision.
 
+### Review 9 — Security review ownership: AI-assisted now, external before production (Packet B)
+
+- **Decision:** security review of PR #133 proceeds in two tiers:
+  - **Tier 1 (now):** AI-assisted self-review in this human review session,
+    with limitations disclosed in the record. Scope: the amended revocation
+    semantics (Review 4), dedicated anchor registry (Review 5), pre-merge
+    filesystem hardening (Review 6), threshold custody and sole-human
+    composition (Reviews 7–8), the anchor/release key-separation scope gap,
+    and the 3 drifted test assertions. Findings feed author fixes; they do
+    **not** constitute independent assurance.
+  - **Tier 2 (before production provisioning):** an external independent
+    security review (reviewer designated by the human) is required before
+    any production trust roots, custodian keys, or anchor provisioning.
+    Tier 1 cannot substitute for Tier 2, and Tier 2 remains a hard gate
+    regardless of merge state.
+- **Consequences:** author fixes can proceed immediately under Tier 1 without
+  pretending the result is independently verified — consistent with
+  Review 1's recusal-by-scope rule (this session's reviewers are not
+  independent of the work they reviewed). The cost is discipline: every
+  Packet B claim in this log is labelled self-reviewed until Tier 2 closes,
+  and production provisioning stays deferred (already the standing boundary).
+- **Recorded:** this entry only. No reviewer was designated, no review was
+  performed beyond this session's evidence reads, and PR #133 (`8c9bdc4`)
+  is unchanged.
+
 ### Lint remediation (this session)
 
 - Fixed all 16 markdownlint errors in PR #134's three files (MD022/MD032/MD012) on
