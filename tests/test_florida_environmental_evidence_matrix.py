@@ -77,5 +77,14 @@ class FloridaEnvironmentalEvidenceMatrixTests(unittest.TestCase):
         self.assertIn("2026-07-07", " ".join(swfwmd["interface_constraints"]))
 
 
+
+    def test_usgs_modern_water_data_api_and_legacy_migration_are_registered(self):
+        source = next(item for item in MATRIX["sources"] if item["id"] == "usgs-water-data-apis")
+        self.assertIn("Q1 2027", " ".join(source["interface_constraints"]))
+        self.assertIn("Water Quality Portal", " ".join(source["record_classes"]))
+        self.assertEqual(source["rights_status"], "blocked_pending_review")
+        rights = next(item for item in RIGHTS["sources"] if item["id"] == "usgs-water-data-apis")
+        self.assertEqual(rights["decision"], "BLOCKED_PENDING_REVIEW")
+
 if __name__ == "__main__":
     unittest.main()
