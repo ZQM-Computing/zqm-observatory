@@ -13,3 +13,17 @@ venv/
 # Editor and OS files
 .DS_Store
 Thumbs.db
+
+# Local databases and live sweep artifacts (never commit runtimes)
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+permit-intelligence/data/
+permit-intelligence/logs/
+data/*.db*
+
+# Local scratch / backups / junk
+.tmp-logs/
+*.bak
+nul
