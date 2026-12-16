@@ -9,7 +9,7 @@
 
 | Area | Approved direction | Operational interpretation |
 |---|---|---|
-| Trust-root governance | Independent | Trust-root policy and authorization must be controlled by an authority independent of the routine application/release operators. The actual independent authority and named custodians remain to be designated; no organization or person is presumed appointed. |
+| Trust-root governance | Multilateral, human-primacy governance | The user is the sole human operator and retains the highest decision weight, permanent access to overarching trust roots, and explicit override authority. The three ZQM Chiefs and other authorized AI agents may independently research, propose, vote, review, and advance scoped platform/data work, but carry lesser decision weight and cannot override the human or expand their own authority. Exact weights, quorum, named agents, and enforcement remain to be specified and tested. |
 | Signing-key rotation | Controlled overlap | Support a bounded transition in which old and new keys coexist for explicitly defined validity windows and scopes. Revocation remains immediate for compromised keys; overlap is not a grace period for revoked keys. |
 | Verification failures | Block / fail closed | Unknown, invalid, incomplete, stale, revoked, tampered, or unverifiable trust evidence blocks checkpoint acceptance and downstream release decisions. Preserve diagnostic evidence separately; do not downgrade to warning-only acceptance. |
 | Production provisioning | Deferred | Do not provision production trust roots, production signing keys, or external anchors until an independent security review and documented recovery/governance procedure are complete. Any later provisioning requires explicit human authorization and multi-party controls. |
@@ -25,7 +25,7 @@
 3. Require explicit signer identity, key fingerprint, issuer, attestation type, history scope, validity interval, and revocation state.
 4. Define a controlled overlap window for rotation, with exact start/end timestamps and allowed scopes. Reject signatures outside the applicable key validity interval.
 5. Treat compromise as revocation, not retirement: compromised keys are rejected regardless of overlap.
-6. Require independent authorization for trust-root changes, with multi-party approval, auditable change records, recovery testing, and a documented rollback/revocation path.
+6. Require human authorization for trust-root changes. AI agents may prepare and review proposals and contribute weighted votes, but cannot authorize a root change, alter their own weights/permissions, remove the human override, or transfer ultimate root control. Record proposals, votes, rationale, dissent, approvals, and resulting changes. Define recovery testing and a documented rollback/revocation path.
 7. Fail closed on missing registry, unknown signer, invalid signature, inconsistent history, unanchored history tail, invalid manifest, tampered evidence, unsafe path, or incomplete verification.
 8. Keep production provisioning deferred pending independent security review. Synthetic test keys and offline test registries remain acceptable for isolated tests only.
 
@@ -63,8 +63,10 @@ This record does **not**:
 - authorize production deployment or changes to production infrastructure.
 
 Still to be designated or decided before production trust provisioning:
-- the actual independent trust authority and its authorized custodians;
-- multi-party threshold and recovery quorum;
+- the exact human/AI decision weights, quorum, tie and abstention rules, and the scope of the human override;
+- the identity and authorization boundaries of the three ZQM Chiefs and any additional participating agents;
+- the technical enforcement mechanism that keeps overarching trust roots under permanent human control and prevents agents from self-escalating;
+- recovery quorum and emergency access procedures;
 - key custody and hardware-backed storage requirements;
 - exact rotation overlap duration and emergency-revocation runbook;
 - independent security reviewer and audit scope;
