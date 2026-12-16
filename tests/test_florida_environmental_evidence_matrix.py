@@ -94,7 +94,7 @@ class FloridaEnvironmentalEvidenceMatrixTests(unittest.TestCase):
         district = next(item for item in MATRIX["sources"] if item["id"] == "fdep-district-office-jurisdictions")
         self.assertIn("2026-11-01", " ".join(district["interface_constraints"]))
         self.assertIn("Pinellas County", district["geography"])
-        self.assertIn("not a WMD", " ".join(district["known_exclusions"]).lower())
+        self.assertIn("not a wmd", " ".join(district["known_exclusions"]).lower())
         self.assertEqual(district["rights_status"], "blocked_pending_review")
 
 
