@@ -833,7 +833,7 @@ DEP's [OpenData/WMS MapServer](https://ags.dep.state.fl.us/arcgis/rest/services/
 
 ## 13. Florida Environmental Evidence Matrix — initial source coverage baseline
 
-The machine-readable [Florida Environmental Evidence Matrix](../config/florida-environmental-evidence-matrix.json) converts the source research into 11 explicit source-system records across DEP, SJRWMD, NWFWMD, SRWMD, SWFWMD, and SFWMD. It records authority, source family, native identifiers and CRS status, record classes, lifecycle semantics, known exclusions, privacy flags, provenance requirements, rights-register linkage, QA state, and next validation.
+The machine-readable [Florida Environmental Evidence Matrix](../config/florida-environmental-evidence-matrix.json) converts the source research into 13 explicit source-system records across DEP, SJRWMD, NWFWMD, SRWMD, SWFWMD, and SFWMD. It records authority, source family, native identifiers and CRS status, record classes, lifecycle semantics, known exclusions, privacy flags, provenance requirements, rights-register linkage, QA state, and next validation.
 
 The matrix intentionally distinguishes:
 
