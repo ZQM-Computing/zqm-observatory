@@ -88,3 +88,31 @@ The checked-in release workflow is a placeholder. No Dockerfile or Compose manif
 ## Non-actions
 
 No code was changed in `zqm-multiagent`. No workflow was run or modified. No infrastructure, credentials, secrets, model runtime, network exposure, release, or production deployment was changed or activated by this assessment.
+
+
+## Remediation work opened — 2026-12-16
+
+A bounded security remediation branch and draft PR were created in the target repository:
+
+- Branch: `security/deny-by-default-api-auth-2026-12-16`
+- Draft PR: [#16 — enforce API authentication and restrict remote tools](https://github.com/ZQM-Computing/zqm-multiagent/pull/16)
+- PR head at last readback: `514e65c6e3e36bc5682e128feda2699974deccf9`
+- State: open, draft, unmerged.
+
+Changes on the PR branch:
+- API key authentication is required for all routes except low-disclosure `/health` and CORS preflight.
+- Protected routes fail closed if no API key is configured; missing/invalid credentials are rejected.
+- Health output no longer discloses model inventory, cache state, or limiter internals.
+- Remote tool endpoint is limited to document search and safe-root reads; remote writes, directory listing, and code execution are disabled.
+- Default service bind changed to loopback.
+- Prompt/query lengths, RAG document count, similarity range, council rounds/context/timeouts, and summary length are bounded.
+- Existing in-process API limiter is now applied to authenticated requests (100 requests per 60 seconds).
+- Added security regression tests, test dependencies, CI test-dependency installation, README guidance, and `docs/API_SECURITY.md`.
+
+Validation status:
+- GitHub content API readback confirmed the branch changes and PR metadata.
+- GitHub Actions run lookup and combined commit-status lookup returned no runs/status checks for the inspected PR head. CI is **unverified**, not passed.
+- The repository's historical security workflow failures remain unresolved until current-head scans execute successfully.
+- No local execution of the test suite was available through the connected GitHub integration; the tests are authored but not proven passing.
+
+The original production blockers remain open: deployment architecture, dependency provenance, immutable action pins, branch protection, hardened ASGI ingress/TLS, secret lifecycle, durable state, observability, backup/restore, rollback, independent review, and human release approval. This remediation PR does not authorize merge or deployment.
