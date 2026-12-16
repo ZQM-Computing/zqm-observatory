@@ -101,10 +101,12 @@
       "evidence_urls": [
         "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/environmental-resource-permitting",
         "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/finding-erp-permit-dep-internet",
-        "https://floridadep.gov/central/central/content/public-records"
+        "https://floridadep.gov/central/central/content/public-records",
+        "https://floridadep.gov/comm/comm/content/districts",
+        "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/environmental-resource-permitting"
       ],
       "inventory_state": "verified",
-      "notes": "DEP administers statewide programs and coordinates ERP responsibilities with five WMDs and delegated local governments. Six DEP district offices process activities assigned under current operating agreements. For OSTDS, DEP's current FAQ enumerates 17 counties (the 16 Panhandle counties plus Marion), although the FAQ text calls this 16; the DOH statewide summary still lists only the 16 Panhandle counties, while the Marion County DOH page confirms that DEP now manages Marion permitting. DEP's transition report records Marion coming online in July 2025. Treat Marion as transferred to DEP, retain the published count inconsistency as a source-quality issue, and do not infer historical record migration."
+      "notes": "DEP administers statewide programs and coordinates ERP responsibilities with five WMDs and delegated local governments. Six DEP district offices process activities assigned under current operating agreements. For OSTDS, DEP's current FAQ enumerates 17 counties (the 16 Panhandle counties plus Marion), although the FAQ text calls this 16; the DOH statewide summary still lists only the 16 Panhandle counties, while the Marion County DOH page confirms that DEP now manages Marion permitting. DEP's transition report records Marion coming online in July 2025. Treat Marion as transferred to DEP, retain the published count inconsistency as a source-quality issue, and do not infer historical record migration. ERP responsibility is not assigned by WMD polygon alone: DEP/WMD operating agreements allocate activity types; two delegated local programs are identified in the 2024 Applicant's Handbook (Broward County and Hillsborough EPC). DEP district-office boundaries are a separate administrative geography; DEP states those boundaries changed effective 2026-11-01. Never substitute DEP district office geography for WMD boundaries or ERP operating-agreement responsibility."
     },
     {
       "id": "nwfwmd",
@@ -462,6 +464,40 @@
       ],
       "inventory_state": "inventory_incomplete",
       "notes": "Municipal authority and public permit/parcel inquiry entry point are documented. The public inquiry surface is distinct from authenticated applications and contractor workflows; municipal records do not establish county, state, or federal environmental authorization."
+    },
+    {
+      "id": "broward-county-erp-delegated-program",
+      "name": "Broward County delegated ERP program",
+      "authority_level": "delegated_local_government",
+      "jurisdiction": "Broward County; exact retained DEP/SFWMD jurisdiction and activity exceptions require current operating/delegation agreement review.",
+      "programs": [
+        "environmental_resource_permitting",
+        "permit_compliance_and_enforcement"
+      ],
+      "evidence_urls": [
+        "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/environmental-resource-permitting",
+        "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/erp-local-program-delegation"
+      ],
+      "inventory_state": "partially_verified",
+      "notes": "DEP's ERP page and 2024 Applicant's Handbook identify Broward County as a delegated local ERP program. The DEP ERP service layer 7 describes a Broward delegation-area representation compiled/published in 2016; this is not sufficient to establish current boundaries or all retained DEP/SFWMD exceptions. No current Broward permit dataset endpoint validated in this review."
+    },
+    {
+      "id": "hillsborough-epc-delegated-program",
+      "name": "Environmental Protection Commission of Hillsborough County",
+      "authority_level": "delegated_local_government",
+      "jurisdiction": "Hillsborough County; program scope and retained DEP/WMD jurisdiction require current delegation agreement review.",
+      "programs": [
+        "environmental_resource_permitting",
+        "permit_compliance_and_enforcement",
+        "environmental_public_records"
+      ],
+      "evidence_urls": [
+        "https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/environmental-resource-permitting",
+        "https://portal.epchc.org/search",
+        "https://www.epchc.org/I-Want-To/Request-a-Public-Record"
+      ],
+      "inventory_state": "partially_verified",
+      "notes": "Identified by DEP and the 2024 Applicant's Handbook as a delegated local ERP program. EPC public portal provides general electronic records search but warns that not all records are accessible online and some are held by other agencies or only on paper. Portal is not yet proven to be a complete ERP-specific register."
     }
   ],
   "source_systems": [
