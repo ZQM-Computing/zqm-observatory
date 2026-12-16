@@ -79,6 +79,7 @@ Candidate design:
 Rekor is a candidate, not a selected production dependency. Public transparency entries are public and may be difficult or impossible to remove. Verify current service policy, data exposure, retention, operational dependency, key-distribution and availability before any live submission. Do not test by publishing Observatory hashes without explicit authorization.
 
 Official references:
+
 - [Sigstore Rekor overview](https://docs.sigstore.dev/logging/overview/)
 - [Sigstore security model](https://docs.sigstore.dev/about/security/)
 - [Rekor specification](https://github.com/sigstore/architecture-docs/blob/main/rekor-spec.md)
@@ -91,6 +92,7 @@ Evaluate The Update Framework (TUF) for versioned, expiring trust-root metadata 
 TUF adoption is a design option, not a requirement to introduce a new service immediately. Keep initial trust roots out-of-band until a complete update and recovery design is approved.
 
 References:
+
 - [The Update Framework specification](https://theupdateframework.github.io/specification/latest/)
 - [TUF roles and metadata](https://theupdateframework.org/docs/metadata/)
 
@@ -121,7 +123,6 @@ References:
 ## 6. Current status
 
 Local Ed25519 signing and offline checkpoint verification tools exist. The complete history-wide signature/trust-policy integration and external transparency connection are not verified as implemented. No independent anchor service, production key, trust-root distribution service, or live Rekor submission is deployed by this review. Release and publication gates remain unchanged.
-
 
 ## 7. Independent trust-domain and transparency-log threat model — 2026-12-15
 

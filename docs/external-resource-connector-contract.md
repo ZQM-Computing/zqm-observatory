@@ -36,6 +36,7 @@ A model, user-supplied URL, search result or connector response cannot add itsel
 | Official bulk downloads | Obtain a publisher-provided archive or data package | Manifest/download adapter; verify URL, version, checksum, file size, archive paths and item-level rights before processing |
 
 Standards and primary documentation:
+
 - [OGC API - Records](https://ogcapi.ogc.org/records/)
 - [OGC API - Features](https://www.ogc.org/standards/ogcapi-features/)
 - [STAC standards](https://www.ogc.org/standards/stac/)
@@ -152,6 +153,7 @@ USGS states that the legacy WaterServices API family will be decommissioned in *
 The Water Quality Portal exposes discrete observations contributed by USGS, EPA and more than 400 state, federal, tribal and local agencies. Preserve the actual contributing organization, program, method, result qualifiers and dataset lineage; do not label every observation as collected or quality-controlled by USGS.
 
 Official references:
+
 - [USGS Water Data APIs overview](https://www.usgs.gov/tools/usgs-water-data-apis)
 - [USGS Water Data API documentation](https://api.waterdata.usgs.gov/docs/)
 - [USGS WaterServices decommission notice](https://waterdata.usgs.gov/blog/api-waterservices-decom)
@@ -163,6 +165,7 @@ NOAA states that its data services moved to updated cloud-hosted URLs and publis
 A connector must therefore use interval-aware request planning and preserve station metadata, datum, units, time zone, product type, preliminary/verified status and retrieval period. Do not treat preliminary observations, verified observations, predictions and derived products as interchangeable.
 
 Official references:
+
 - [NOAA CO-OPS web services](https://www.co-ops.nos.noaa.gov/web_services_info.html)
 - [NOAA CO-OPS Data API documentation](https://api.tidesandcurrents.noaa.gov/api/dev/)
 
@@ -173,6 +176,7 @@ EPA documents query-only GET/REST-like web services for facility and program sea
 A source response is not itself an agency determination. Preserve the program, underlying data system, reporting period, permit identifiers, source timestamps and EPA's data-quality/limitation statements.
 
 Official reference:
+
 - [EPA ECHO web services](https://echo.epa.gov/tools/web-services)
 
 These agency documentation pages establish interface families and selected lifecycle/limit facts. They do not grant permission for Observatory collection, retention, transformation or redistribution. The USGS source record is registered in the Florida matrix with all rights operations blocked pending review.
@@ -184,6 +188,7 @@ These agency documentation pages establish interface families and selected lifec
 The updated USGS notice specifies final WaterServices decommissioning on **2027-02-22**. Intentional degradation began on **2026-11-16**. Announced further delays are 10 seconds per request on 2027-01-11, 30 seconds on 2027-01-25, and 60 seconds on 2027-02-01. Temporary redirects are scheduled for 2027-01-27 and 2027-02-15. Dates may be adjusted by USGS.
 
 The official [migration guide](https://api.waterdata.usgs.gov/docs/ogcapi/migration/) maps:
+
 - Latest automated measurements (\`/nwis/iv/\`) to \`/ogcapi/v1/collections/latest-continuous\`.
 - Historical automated measurements (\`/nwis/iv/\`) to \`/ogcapi/v1/collections/continuous\`.
 - Daily values (\`/nwis/dv/\`) to \`/ogcapi/v1/collections/daily\`.

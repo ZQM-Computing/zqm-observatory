@@ -1112,7 +1112,6 @@ Official references:
 
 The Florida evidence matrix now has 36 rows, the source catalog 50 entries, the rights register 62 records and the authority registry 26 authorities. Five new source records were added: SWFWMD Appian ERP, SWFWMD legacy WMIS, DEP's shared Water Permitting Portal, Pinellas County's water-quality dashboard, and the Tampa Bay Water Atlas. All five are discovery-only and BLOCKED_PENDING_REVIEW. The USF Water Institute is registered separately as the operator/presenter of the multi-provider Water Atlas; contributing organizations remain dataset-level provenance.
 
-
 ## 24. Cryptographic transparency and external resource interoperability — 2026-12-16
 
 ### Cryptographic trust and external checkpoints
@@ -1132,7 +1131,6 @@ The Florida evidence matrix now has 36 rows, the source catalog 50 entries, the 
 - [ArcGIS REST layer query](https://developers.arcgis.com/rest/services-reference/enterprise/query-map-service-layer-/) and [ArcGIS metadata reference](https://developers.arcgis.com/rest/users-groups-and-items/metadata-reference/): source-specific metadata and query operations; validate service/layer identity before any data request.
 
 These are protocol and implementation references only. Standards do not grant source-data rights. Connector onboarding remains subject to exact source identity, per-operation rights, privacy, rate limits, network controls and provenance requirements. No live connector or external transparency submission was performed during this review.
-
 
 ## 25. Agency API migration and external-service limits — 2026-12-16
 
@@ -1154,7 +1152,6 @@ These are protocol and implementation references only. Standards do not grant so
 
 The USGS Water Data API is now registered as a discovery-only source in the Florida catalog, rights register and evidence matrix. Its rights decision remains `BLOCKED_PENDING_REVIEW`; no API key was registered and no data endpoint was queried.
 
-
 ## 26. USGS migration schedule correction and cryptographic trust-domain findings — 2026-12-15
 
 - [USGS decommissioning schedule update](https://waterdata.usgs.gov/blog/wdfn-waterservices-degradation/): final WaterServices decommissioning is scheduled for 2027-02-22; service degradation began 2026-11-16. Further delays and temporary redirects are scheduled before shutdown. Treat published dates as current operational guidance and recheck before any migration release.
@@ -1164,7 +1161,6 @@ The USGS Water Data API is now registered as a discovery-only source in the Flor
 - [TUF specification](https://theupdateframework.github.io/specification/latest/): software update trust metadata with threshold roles, root rotation, rollback checks and expiry. Complementary to, not a replacement for, evidence attestation and transparency.
 
 No USGS records were queried. No Rekor submission or TUF repository was created.
-
 
 ## 27. NOAA CO-OPS external observation API — 2026-12-15
 
@@ -1176,7 +1172,6 @@ No USGS records were queried. No Rekor submission or TUF repository was created.
 
 The source, authority and rights record are registered in the Observatory branch. Rights remain `BLOCKED_PENDING_REVIEW`; no API call or station/data retrieval was performed.
 
-
 ## 28. NOAA CO-OPS Metadata API — separate station and datum catalog — 2026-12-15
 
 - [CO-OPS Metadata API](https://api.tidesandcurrents.noaa.gov/mdapi/prod/): documents station collection and station-specific resources including datums, superseded datums, sensors, station details/removal dates, notices, benchmarks, flood thresholds, tide-prediction offsets, current bins and deployments.
@@ -1185,7 +1180,6 @@ The source, authority and rights record are registered in the Observatory branch
 - Metadata API and Data Retrieval API are now separate source records with separate blocked rights assessments and connector contracts.
 
 No live metadata request or station inventory was performed.
-
 
 ## 29. EPA ECHO API families and connector scoping — 2026-12-15
 
