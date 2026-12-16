@@ -125,6 +125,7 @@ The governance checks run locally without connecting to a data source or collect
 ```sh
 python -m unittest discover -s tests -v
 python scripts/validate_source_rights.py
+python scripts/validate_florida_environmental_evidence_matrix.py
 python scripts/validate_products.py
 ```
 
