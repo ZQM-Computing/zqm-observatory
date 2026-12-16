@@ -30,7 +30,7 @@ def _mock_history_result(history_path):
         "sequence": len(entries),
         "entry_sha256": hashes[-1] if hashes else None,
         "entry_hashes": hashes,
-        "trusted_signer_key_ids": [],
+        "trusted_signer_key_ids": ["ed25519-sha256:" + "f" * 64],
     }
 
 
