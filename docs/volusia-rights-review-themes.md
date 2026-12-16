@@ -201,3 +201,49 @@ Research-only fetches; no data queries. Review 22 holds all clearances.
   unchanged (query/download conditional on documented limits/throttling).
 - **STAC (C2):** unchanged — no catalog nominated; spec mechanics still
   unverified from canonical sources.
+
+## Pass 3 addendum (2026-12-16)
+
+Followed actual linked targets resolved from fetched pages.
+
+### B3 USFWS NWI — disclaimer fetched (upgrades)
+
+The download page's actual disclaimer link
+(`/page/wetlands-geodatabase-disclaimer`) was fetched. Key text:
+NWI data use a biological definition and *"may not be consistent with
+wetland boundaries established according to the federal regulatory
+definition of wetlands under the Clean Water Act"*; mapping does not
+account for post-mapping landscape change; mapper data *"should not be
+interpreted as representing the presence, absence, or extent of
+wetlands that may be covered under one or more federal, state, Tribal,
+or local laws"*; users are directed to USACE for compliance.
+
+**Updated verdicts:** query/download/retain/transform/display remain
+`conditional`, now with the disclaimer conditions evidenced;
+**redistribute/commercial remain `unknown`** (the disclaimer contains
+no redistribution sentence). Brief display must carry the
+preliminary/non-jurisdictional limitation verbatim in substance.
+
+### C1 NOAA CO-OPS — data policy closed (major upgrade)
+
+The CO-OPS Disclaimers page (linked from the site header, fetched
+2026-12-16) states under "Use of Data and Products":
+
+> *"The information on government servers are in the public domain,
+> unless specifically annotated otherwise, and may be used freely by
+> the public... NOS requests that attribution be given whenever NOS
+> material is reproduced and re-disseminated."*
+
+It also warns raw data are preliminary, *"released for limited public
+use as preliminary data to be used only with appropriate caution,"*
+and that modified content must not be presented as official material;
+data provided "as is" with warranty/liability disclaimers.
+
+**Updated verdicts:** query `conditional` (documented length limits +
+throttling guidance from pass 1); download/retain/transform/display/
+redistribute `clearable` (public-domain statement + attribution
+request); commercial use `clearable-pending` (no commercial restriction
+stated; "used freely by the public" — confirm at clearance). Raw-data
+caution condition applies to preliminary products.
+Per Review 22, **no clearance is recorded yet** — this upgrades the
+evidence position only.

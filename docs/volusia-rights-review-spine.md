@@ -196,6 +196,26 @@ until these items close.
   pass (hub help URL 404 in pass 1; per-service doc links identified
   but not yet fetched). Verdicts unchanged; item carries to pass 3.
 
+### Pass 3 addendum (2026-12-16)
+
+Followed actual linked targets from fetched pages (no guessed URLs).
+
+- **USGS Samples API (§2):** hub link resolves to
+  `api.waterdata.usgs.gov/samples-data/docs`, which is a Swagger UI
+  shell — no terms text extractable from it. The service's OpenAPI
+  definition/info block is the remaining pass-3b target.
+  **Verdict unchanged:** conditional, pending its own terms evidence.
+- **USGS citation/limits (§1):** the OGC page's outgoing links did not
+  surface a citation-template or numeric-limits page via extraction;
+  items (a)/(b) remain **open**. Review 22 hold therefore still binds
+  USGS clearance. No verdict changes.
+- **ECHO (§5):** per-service documentation URL resolved from the hub
+  (`/tools/web-services/facility-search-water`), but the fetched
+  extraction returned navigation/footer text only — key/rate/reuse
+  terms still unextracted. **Verdict unchanged**; pass 3b target is the
+  service's "Getting Started"/parameters documentation content, not
+  the page chrome.
+
 ### FDEP WMS monitoring (§4)
 
 - FDEP GIS program page (fetched 2026-12-16) advertises an Open Data
