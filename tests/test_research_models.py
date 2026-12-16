@@ -129,6 +129,10 @@ def synthetic_workspace() -> ResearchWorkspace:
 
 
 class ResearchWorkspaceValidationTests(unittest.TestCase):
+    def test_boolean_schema_version_is_rejected(self):
+        workspace = replace(synthetic_workspace(), schema_version=True)
+        self.assertIn("schema_version must be integer 1", validate_workspace(workspace))
+
     def test_synthetic_workspace_passes_structural_and_rights_checks(self):
         self.assertEqual(validate_workspace(synthetic_workspace()), ())
 

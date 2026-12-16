@@ -237,8 +237,8 @@ def _operation_allowed(item: EvidenceItem, operation: Operation) -> bool:
 def validate_workspace(workspace: ResearchWorkspace) -> tuple[str, ...]:
     """Return structural and fail-closed policy errors for a workspace."""
     errors: list[str] = []
-    if workspace.schema_version != 1:
-        errors.append("schema_version must be 1")
+    if type(workspace.schema_version) is not int or workspace.schema_version != 1:
+        errors.append("schema_version must be integer 1")
 
     request = workspace.request
     if not request.id.strip():
