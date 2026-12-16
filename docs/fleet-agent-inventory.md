@@ -81,7 +81,13 @@ Wally is one candidate canonical participant at most. Connected clients, session
 
 **Current status:** Human-confirmed name/product mapping and ownership; stable canonical registry binding, runtime/account identifier, authentication boundary, execution inventory, and current deployment remain unverified. Wally remains advisory-only and excluded from weighted tallies and fleet-wide unanimity until the binding is evidenced, validated, and explicitly approved. The user cannot send the verification request until the Muse.ai usage limit resets Wednesday around noon Eastern; do not retry before then.
 
-### 2.5 ZQM Labs game-development AI and agent workflows
+### 2.5 ChatGPT dot — personal AI assistant
+
+Prior user context establishes a ChatGPT personal assistant referred to as **dot**, which supplements Wally and supports research, analysis, writing, coding, project preparation, and chief-of-staff support for Alex, ZQM Computing, and ZQM Labs. No distinct personal-assistant name beyond "dot" is recorded. Dot is a separate candidate assistant from Wally/Muse.ai, not an alias of Wally and not an additional model/provider vote.
+
+**Current governance classification:** Include dot in the external-assistant reconciliation set because it is used in the user's personal/ZQM work context. Its stable platform identity, canonical participant ID, exact runtime/agent configuration, authentication boundary, delegated-worker lineage, and explicit inclusion in the formal voting/unanimity registry have not been verified in GitHub. Until those are recorded and human-approved, dot is advisory-only and must not be counted as an eligible weighted participant or presumed to have agreed to fleet-wide unanimity. This classification does not alter the user's authority or existing ChatGPT access.
+
+### 2.6 ZQM Labs game-development AI and agent workflows
 
 The [ZQM-Computing/zqm-labs](https://github.com/ZQM-Computing/zqm-labs) monorepo documents an AI-assisted content and live-operations workflow:
 - `docs/GAME_LAB.md` (blob `40891f82209d4cad8319b1db9f7f1bc9ad6b9ea1`) describes a content/live-ops AI bridge for pack generation/validation, scare-level rewrites, and hint-ladder audits. It explicitly says outputs are candidates for Twine approval.
@@ -114,7 +120,7 @@ A dated host environment snapshot in `ZQM-Computing/zqm-labs/docs/operations/env
 
 The following Labs repositories were identified in the accessible GitHub organization search and their README files inspected at a high level: `zqmlabs-leaders`, `zqmlabs-software`, `zs-watchful-eye`, `quest-player`, `quest-analytics`, `quest-authoring`, `organizer-toolkit`, `mischief-portal`, `zqmlabs-crawl`, `docs`, `zqmlabs-site`, and the shared `.github-private` template.
 
-The reviewed README material describes game delivery, organizer tools, analytics, website publishing, monitoring, and repository governance. A deeper check of the ZQM-Computing/zqm-labs monorepo then identified the AI-assisted content/live-ops workflow and the documented playtest/organizer agent capability map described in section 2.5. The Labs repositories inspected at README level still do not establish a separate canonical AI-agent registry. This is **not** a code-level finding that no further agents exist in ZQM Labs: source trees, workflows, issue/PR history, deployment configuration, and connected runtime state still need targeted inspection. In particular, automation, crawlers, analytics, and monitoring jobs are not agents merely because they execute code; classify them as deterministic systems unless they expose an LLM/agent identity and accountable owner.
+The reviewed README material describes game delivery, organizer tools, analytics, website publishing, monitoring, and repository governance. A deeper check of the ZQM-Computing/zqm-labs monorepo then identified the AI-assisted content/live-ops workflow and the documented playtest/organizer agent capability map described in section 2.6. The Labs repositories inspected at README level still do not establish a separate canonical AI-agent registry. This is **not** a code-level finding that no further agents exist in ZQM Labs: source trees, workflows, issue/PR history, deployment configuration, and connected runtime state still need targeted inspection. In particular, automation, crawlers, analytics, and monitoring jobs are not agents merely because they execute code; classify them as deterministic systems unless they expose an LLM/agent identity and accountable owner.
 
 Other relevant Labs repositories were discovered but not yet inspected at source level. A complete Labs code/workflow census remains open.
 
