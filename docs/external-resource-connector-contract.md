@@ -176,3 +176,33 @@ Official reference:
 - [EPA ECHO web services](https://echo.epa.gov/tools/web-services)
 
 These agency documentation pages establish interface families and selected lifecycle/limit facts. They do not grant permission for Observatory collection, retention, transformation or redistribution. The USGS source record is registered in the Florida matrix with all rights operations blocked pending review.
+
+
+## 12. Concrete USGS migration contract and external trust integration boundaries — 2026-12-15
+
+### USGS legacy-to-modern mapping
+
+The updated USGS notice specifies final WaterServices decommissioning on **2027-02-22**. Intentional degradation began on **2026-11-16**. Announced further delays are 10 seconds per request on 2027-01-11, 30 seconds on 2027-01-25, and 60 seconds on 2027-02-01. Temporary redirects are scheduled for 2027-01-27 and 2027-02-15. Dates may be adjusted by USGS.
+
+The official [migration guide](https://api.waterdata.usgs.gov/docs/ogcapi/migration/) maps:
+- Latest automated measurements (\`/nwis/iv/\`) to \`/ogcapi/v1/collections/latest-continuous\`.
+- Historical automated measurements (\`/nwis/iv/\`) to \`/ogcapi/v1/collections/continuous\`.
+- Daily values (\`/nwis/dv/\`) to \`/ogcapi/v1/collections/daily\`.
+- Field measurements to \`/ogcapi/v1/collections/field-measurements\`.
+
+The USGS overview directs Python package users to the modern \`waterdata\` module and R users to \`read_waterdata()\`. Connector acceptance should use synthetic contract fixtures and the modern OpenAPI/OGC documentation; no new legacy endpoint dependency should be introduced.
+
+### Connector conformance and acceptance sequence
+
+1. **Discovery-only:** fetch and validate protocol landing page/OpenAPI/conformance metadata through a pinned host allowlist; no record queries.
+2. **Synthetic adapter tests:** validate pagination, IDs, CRS, datetime parsing, units, qualifiers, malformed payloads, oversized pages, redirect behavior, DNS rebinding defenses and timeouts using local fixtures.
+3. **Metadata-only source review:** only after operation-specific access approval; capture endpoint version, collection/layer metadata, terms, provider, coverage, temporal extent and update cadence.
+4. **Bounded query:** only after rights and privacy review; enforce per-source request/record/byte/time limits and retain exact response hashes.
+5. **Retention/transformation/display:** separately approved; never infer these permissions from public accessibility or API documentation.
+
+### External trust integration boundaries
+
+- Rekor is a software-supply-chain transparency log and can witness signed metadata, but it is not a trusted archive. Store the signed artifact and checkpoint independently; verify inclusion and consistency proofs; pin the log trust root out of band; operate or subscribe to an independent witness.
+- Public append-only submission is irreversible. Do not submit raw Observatory data, case references, private repo names or sensitive source identifiers. Digest-only is not automatically private; equality and timing correlation remain possible.
+- TUF can protect software and connector update metadata with threshold roles, versioning and expiry, but it does not replace the Observatory evidence graph or source-rights system.
+- Keep the external log integration optional and separate from source connectors. A log outage or verification failure must not cause a silent downgrade to local-only release trust.
