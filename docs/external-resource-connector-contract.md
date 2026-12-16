@@ -242,3 +242,16 @@ Interpretation controls:
 - ECHO aggregates records from underlying EPA systems; preserve the actual system/program and reporting period.
 
 No ECHO API call or bulk download was performed. Rights remain blocked pending endpoint- and operation-specific review.
+
+
+## NOAA CO-OPS service-family separation
+
+NOAA's official service overview identifies three distinct CO-OPS interfaces:
+
+- **Data Retrieval API:** station observations and predictions.
+- **Metadata API:** station catalog, lifecycle, datum, sensor, benchmark, flood-threshold and deployment metadata.
+- **Derived Product API:** top-ten water levels, peak events, extreme levels, observed sea-level trends, and high-tide-flooding historical/projection products.
+
+These must remain separate source IDs, rights records and connector adapters. The Derived Product API is not an alternate route to raw observations: preserve the derived/statistical/modelled semantics, event and station identifiers, datum, units, trend type, flood threshold and scenario metadata. NOAA's general service page describes interval-based request limits but this review did not establish a DPAPI-specific quota. The Observatory's internal throttle is not an NOAA quota.
+
+The CO-OPS GIS Data Portal is another separately documented distribution surface; its service/layer inventory, source lineage and reuse rights remain unreviewed. No live API calls or GIS downloads were performed.
