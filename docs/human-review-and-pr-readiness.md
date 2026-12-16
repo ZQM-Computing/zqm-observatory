@@ -226,6 +226,37 @@ collection without separate explicit approval.
   independent security review, ahead of any production provisioning (still
   deferred).
 
+### Review 6 — Residual filesystem hardening is a pre-merge gate (Packet B)
+
+- **Decision:** harden all residual checkpoint/key/state filesystem paths,
+  with adversarial tests, **before** PR #133 can be recommended to merge.
+  This strengthens the contract's "before production use" wording at
+  `8c9bdc4` to a pre-merge gate. Scope (verified in current code):
+  - checkpoint envelope reads (`verify_history_checkpoint.py:56`, ordinary
+    `read_text`);
+  - out-of-band anchor public-key read (`:142`, ordinary `read_bytes`) — the
+    fingerprint pin only helps if the key file itself cannot be substituted
+    together with a matching checkpoint;
+  - anchor private-key read on the issuer side
+    (`create_history_checkpoint.py:73`, ordinary `read_bytes`) — a swapped
+    path must not silently sign with an unintended key;
+  - persisted rollback-state file and its sidecar lock (`:213`, path-level
+    symlink checks only), including Windows reparse points, replacement
+    races between check and open, parent-directory trust, permissions,
+    interrupted atomic replacement, network-filesystem behaviour, and
+    clean-host restore.
+  Each path needs the same no-follow/fstat/reparse-point identity controls
+  the evidence-bundle verifier already uses, failing closed.
+- **Consequences:** merges into reusable verifier code only once the whole
+  checkpoint boundary — not just the evidence bundle — is safe to operate;
+  no "merge now, harden later" path, so the sharpest residual (trusted-key
+  substitution) cannot reach `main` unaddressed. Cost: author/security-review
+  scope grows and the targeted test suite must gain symlink/reparse/race/
+  replacement cases for every residual path before exact-head CI can pass.
+- **Recorded:** this entry only. PR #133 (`8c9bdc4`) is unchanged — no code,
+  tests, keys, or provisioning were touched by this decision; hardening is
+  author work gated by the independent security review.
+
 ### Lint remediation (this session)
 
 - Fixed all 16 markdownlint errors in PR #134's three files (MD022/MD032/MD012) on
