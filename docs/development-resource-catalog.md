@@ -1003,3 +1003,24 @@ Official reference: [SWFWMD Environmental Resource Permit and ePermitting transi
 ### Inventory and rights state
 
 The matrix now includes Broward ENVIROS as a distinct source. Current counts after this addition: 28 Florida matrix rows, 42 source-catalog entries, 54 rights-register records and 24 authority records. All matrix source operations remain blocked pending operation-specific review. These are discovery-inventory counts, not evidence of complete geographic, temporal or regulatory coverage.
+
+
+## 24. Cryptographic transparency and external resource interoperability — 2026-12-16
+
+### Cryptographic trust and external checkpoints
+
+- [RFC 8785 — JSON Canonicalization Scheme](https://www.rfc-editor.org/rfc/rfc8785): interoperable canonical JSON for cryptographic hashing/signing. Observatory's current serializer is repository-specific and includes a final LF; do not label it JCS or migrate historical signatures without a versioned transition.
+- [Sigstore Rekor overview](https://docs.sigstore.dev/logging/overview/): append-only transparency log with API, inclusion proofs and integrity monitoring. Candidate external witness for a digest-only/minimal checkpoint; not selected or connected.
+- [Sigstore security model](https://docs.sigstore.dev/about/security/): signed tree heads, transparency monitoring and trust-root considerations.
+- [Rekor specification](https://github.com/sigstore/architecture-docs/blob/main/rekor-spec.md): entry, inclusion proof, consistency proof, signed entry timestamp and checkpoint concepts.
+- [The Update Framework specification](https://theupdateframework.github.io/specification/latest/): threshold-signed trust roots, role delegation, expiry and rollback/freeze protection. Candidate for distributing trust metadata; no TUF client or repository is deployed by this review.
+- [SLSA provenance](https://slsa.dev/spec/v1.2/provenance): verifiable build provenance for software artifacts. Useful for Observatory's own connector/release software supply chain, not a replacement for source-data provenance or legal rights review.
+
+### External geospatial resource protocols
+
+- [OGC API - Records](https://ogcapi.ogc.org/records/): standardized discovery and query of metadata records and related resources.
+- [OGC API - Features](https://www.ogc.org/standards/ogcapi-features/): standardized feature access; preserve collection/feature IDs and CRS semantics.
+- [STAC standards](https://www.ogc.org/standards/stac/): catalog, collection, item and asset metadata for spatiotemporal imagery and other geospatial assets.
+- [ArcGIS REST layer query](https://developers.arcgis.com/rest/services-reference/enterprise/query-map-service-layer-/) and [ArcGIS metadata reference](https://developers.arcgis.com/rest/users-groups-and-items/metadata-reference/): source-specific metadata and query operations; validate service/layer identity before any data request.
+
+These are protocol and implementation references only. Standards do not grant source-data rights. Connector onboarding remains subject to exact source identity, per-operation rights, privacy, rate limits, network controls and provenance requirements. No live connector or external transparency submission was performed during this review.
