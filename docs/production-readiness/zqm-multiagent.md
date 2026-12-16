@@ -87,7 +87,7 @@ The checked-in release workflow is a placeholder. No Dockerfile or Compose manif
 
 ## Non-actions
 
-No code was changed in `zqm-multiagent`. No workflow was run or modified. No infrastructure, credentials, secrets, model runtime, network exposure, release, or production deployment was changed or activated by this assessment.
+At the initial assessment, no code or workflow had been changed in `zqm-multiagent`. No infrastructure, credentials, secrets, model runtime, network exposure, release, or production deployment was changed or activated at that stage.
 
 
 ## Remediation work opened — 2026-12-16
@@ -116,3 +116,43 @@ Validation status:
 - No local execution of the test suite was available through the connected GitHub integration; the tests are authored but not proven passing.
 
 The original production blockers remain open: deployment architecture, dependency provenance, immutable action pins, branch protection, hardened ASGI ingress/TLS, secret lifecycle, durable state, observability, backup/restore, rollback, independent review, and human release approval. This remediation PR does not authorize merge or deployment.
+
+
+## Follow-up validation and remediation — 2026-12-16 (latest readback)
+
+The earlier no-runs result was incomplete. A fresh Actions lookup for PR #16's original head `514e65c6e3e36bc5682e128feda2699974deccf9` returned three completed workflow runs:
+
+| Workflow | Result | Evidence |
+|---|---|---|
+| Security Scan | PASS | Gitleaks job completed successfully. |
+| CI | FAIL | Documentation check and Python install/test job failed. |
+| Supply Chain Security Scan | FAIL | pip-audit could not resolve the private `zqm-intel-platforms>=0.1.0` distribution from the public package index; this is a package-source/provenance blocker, not evidence of a reported CVE. |
+
+Failure diagnosis:
+- The documentation checker identified three stale sibling-workspace relative links in `INTEGRATION.md`: the wiki matrix, Hermes stability reference, and Universal Map integration guide.
+- The Python CI job failed during `pip install -e ".[test]"`: setuptools refused implicit flat-layout discovery because the repository contains multiple top-level packages (`rag`, `agents`, `workflows`, `harmonics`).
+- The supply-chain job successfully installed pip-audit and reported no known vulnerabilities in the first manifest audit, then failed while trying to resolve the private internal package from the public index.
+
+Scoped fixes committed to PR #16 after the original failing run:
+- `8959cfb` / `51a3ed7`: changed CI test dependency installation to install the declared public runtime dependencies and test tools without trying to build this multi-package repository as an editable distribution. The private internal dependency is explicitly excluded from this test-install step; private-source integration validation remains a separate release gate.
+- `398ec92`: replaced the two verified sibling-repository links with canonical GitHub file links and removed the unverifiable historical Hermes stability-file link, noting that its current tracked location remains unresolved.
+- `ae601c0`: narrowed remote `read_file` access to Markdown documentation under `docs/` plus root `README.md` and `INTEGRATION.md`; rejects traversal, backslash paths, symlinks, source/config files, and `.env` access.
+- `3a00683`: added API regression tests for permitted documentation reads and denial of `.env`, source/config files, and traversal paths.
+- `2903473`: clarified the private dependency exclusion in CI.
+
+Current validation state:
+- Latest PR head readback: `2903473f30a96f1c8b8401da69daa90d923269c7`; PR #16 remains open, draft, and unmerged.
+- Readback confirms the remote-document guard and tests are present, the CI requirements generator uses newline separators, and the three original broken relative links are gone.
+- No workflow runs were returned for the latest remediation commits. The fixes are therefore **not yet validated by CI**; the prior failed runs are still the only completed evidence.
+- Security Scan passed on the original PR head, not on the latest head.
+- Supply-chain validation remains blocked until the private dependency is resolved and audited from its authoritative source.
+- Main remains unprotected (`protected=false`; required status checks disabled). An attempt to read branch protection through the administration endpoint was denied by the connected integration, but the branch listing itself reports protection disabled.
+- Production deployment remains unauthorized. No merge, branch-protection change, secret rotation, network exposure, or deployment was performed.
+
+Next acceptance steps:
+1. Obtain a fresh CI run on the latest PR head and resolve any new test failures.
+2. Audit `zqm-intel-platforms` from its private source and establish immutable source/version provenance; do not suppress the failed dependency resolution.
+3. Re-run Gitleaks and supply-chain scans on the latest head.
+4. Complete independent review of the full route authorization surface, especially workflow/council/cache mutations and remote-read policy.
+5. Establish required branch protection through an authorized owner path, then require human approval of a specific release candidate.
+
