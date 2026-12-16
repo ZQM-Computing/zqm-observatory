@@ -166,3 +166,19 @@ Before production use, separately harden and test:
 These paths currently use ordinary `Path.read_text()`/`read_bytes()` or path-level symlink checks in parts of the checkpoint flow. Signature verification still protects checkpoint contents, but the trust-root and rollback-state filesystem boundary deserves its own explicit no-follow/fstat/reparse-point controls and adversarial tests. Do not claim this residual hardening is complete because the evidence-bundle verifier is hardened.
 
 Required tests: symlinked checkpoint/key/state paths; Windows reparse points; file replacement between lstat/open; non-regular files; state-lock substitution; interrupted atomic replacement; permission and ownership checks where supported; and clean-host rollback-state restore.
+
+
+### NIST migration guidance update — NIST IR 8547 (October 2026)
+
+NIST IR 8547 is now final and identifies EdDSA/ECDSA/RSA public-key signatures as quantum-vulnerable under Shor's algorithm, with ML-DSA and SLH-DSA as standardized quantum-resistant signature families. NIST distinguishes the signature migration from the "harvest now, decrypt later" confidentiality threat: digital signatures are not exposed to that specific passive-decryption scenario, but their migration is still urgent because ecosystem transitions take years and require verifier updates.
+
+For Observatory, treat this as a cryptographic inventory and design requirement, not an immediate production algorithm swap:
+- Inventory every signature, key, verifier, canonicalization rule, key distribution path, and evidence-retention horizon.
+- Preserve Ed25519 v1 verification for historical attestations.
+- Specify a versioned PQ signature suite and downgrade-resistant policy before enabling it.
+- Benchmark ML-DSA and SLH-DSA implementation maturity, library support, key/signature sizes, verification performance, hardware support and operational recovery.
+- Consider dual-signature migration only with an explicit policy and interoperable test vectors; do not claim it is automatically required or sufficient.
+- NIST IR 8547's federal transition dates are planning references; they do not by themselves create a compliance mandate for Observatory.
+
+Reference: [NIST IR 8547 — Transition to Post-Quantum Cryptography Standards](https://csrc.nist.gov/pubs/ir/8547/final).
+
