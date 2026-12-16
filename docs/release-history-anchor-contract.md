@@ -57,7 +57,7 @@ Until an independent anchor service and per-node trust provisioning are implemen
 
 ## Offline checkpoint verifier (implemented; anchoring service not deployed)
 
-`scripts/verify_history_checkpoint.py` verifies a checkpoint envelope with exactly two fields: `payload` and base64 `signature`. The payload uses schema version 1 and binds the stable `history_id`, positive `sequence`, exact `entry_sha256`, timezone-aware `issued_at`, `issuer`, the `Ed25519` algorithm, and the SHA-256 fingerprint of the signing public key's DER SubjectPublicKeyInfo encoding. The signature covers the repository's canonical JSON encoding of the entire payload, including a final LF.
+`scripts/verify_history_checkpoint.py` verifies a checkpoint envelope with exactly two fields: `payload` and base64 `signature`, then requires complete-history verification against the out-of-band trusted-attester registry before accepting the checkpoint. The payload uses schema version 1 and binds the stable `history_id`, positive `sequence`, exact `entry_sha256`, timezone-aware `issued_at`, `issuer`, the `Ed25519` algorithm, and the SHA-256 fingerprint of the signing public key's DER SubjectPublicKeyInfo encoding. The signature covers the repository's canonical JSON encoding of the entire payload, including a final LF.
 
 Example:
 
@@ -68,6 +68,8 @@ python scripts/verify_history_checkpoint.py \
   --checkpoint /securely-delivered/checkpoint.json \
   --public-key /etc/zqm/trust/anchor-ed25519-public.pem \
   --history-id zqm-observatory-production \
+  --attestation-dir data/release-evidence \
+  --trust-registry /etc/zqm/trust/trusted-attesters.json \
   --max-age-seconds 86400 \
   --minimum-sequence 42
 ```
@@ -78,7 +80,7 @@ The verifier rejects malformed payloads, untrusted-key fingerprint mismatch, inv
 
 ## Checkpoint issuer (implemented; deployment remains separate)
 
-`scripts/create_history_checkpoint.py` creates a signed checkpoint from a fully validated, non-empty local history. It requires an explicitly supplied Ed25519 private-key PEM, stable history ID, issuer identity, and a new output path. It refuses to overwrite an existing checkpoint and does not generate or provision keys. Keep the private key only in the separately controlled anchor trust domain; never place it beside a history directory writable by untrusted release processes.
+`scripts/create_history_checkpoint.py` creates a signed checkpoint only after every historical attestation, trusted signer, manifest and evidence artifact passes complete-history verification. The checkpoint signing key must be distinct from every release-attestation key. It requires an explicitly supplied Ed25519 private-key PEM, stable history ID, issuer identity, and a new output path. It refuses to overwrite an existing checkpoint and does not generate or provision keys. Keep the private key only in the separately controlled anchor trust domain; never place it beside a history directory writable by untrusted release processes.
 
 Example run inside that separately controlled domain:
 
@@ -88,6 +90,8 @@ python scripts/create_history_checkpoint.py \
   --private-key /secure/anchor/ed25519-private.pem \
   --output /checkpoint-export/checkpoint-000042.json \
   --history-id zqm-observatory-production \
+  --attestation-dir /trusted-ingest/release-evidence \
+  --trust-registry /secure/anchor/trusted-attesters.json \
   --issuer zqm-independent-anchor-01
 ```
 
