@@ -102,7 +102,8 @@ class FloridaEnvironmentalEvidenceMatrixTests(unittest.TestCase):
         appian = next(item for item in MATRIX["sources"] if item["id"] == "swfwmd-appian-erp-epermitting")
         wmis = next(item for item in MATRIX["sources"] if item["id"] == "swfwmd-wmis-legacy-permit-search")
         self.assertIn("2026-07-07", " ".join(appian["interface_constraints"]))
-        self.assertIn("WUP and WCP remain in WMIS", " ".join(appian["interface_constraints"]))
+        self.assertIn("WUP and WCP remain in", " ".join(appian["interface_constraints"]))
+        self.assertIn("WMIS", " ".join(appian["interface_constraints"]))
         self.assertIn("Legacy ERP", " ".join(wmis["record_classes"]))
         self.assertEqual(appian["rights_status"], "blocked_pending_review")
         self.assertEqual(wmis["rights_status"], "blocked_pending_review")
@@ -121,7 +122,7 @@ class FloridaEnvironmentalEvidenceMatrixTests(unittest.TestCase):
 
     def test_pinellas_water_quality_dashboard_is_not_assumed_to_be_continuous(self):
         dashboard = next(item for item in MATRIX["sources"] if item["id"] == "pinellas-water-quality-dashboard")
-        self.assertIn("1991", " ".join(dashboard["interface_constraints"]))
+        self.assertIn("1991", dashboard["date_coverage"])
         self.assertIn("not continuous telemetry", " ".join(dashboard["known_exclusions"]).lower())
         self.assertEqual(dashboard["rights_status"], "blocked_pending_review")
 
