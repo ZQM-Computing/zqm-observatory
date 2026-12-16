@@ -93,6 +93,13 @@ class PermitApiHttpTests(unittest.TestCase):
         self.assertEqual(self.call("/api/permit-intelligence/summary", method="POST")[0], 405)
         self.assertEqual(self.call("/api/permit-intelligence/permits?limit=1&limit=2")[0], 400)
 
+    def test_enabled_permit_api_rejects_non_loopback_bind(self):
+        with self.assertRaisesRegex(ValueError, "requires a loopback IP bind"):
+            make_server(
+                ("0.0.0.0", 0), TOKEN, self.project_db, self.root / "dist",
+                permit_store=PermitReadStore(self.permit_db, enabled=True),
+            )
+
     def test_endpoint_is_not_discoverable_when_disabled(self):
         disabled = make_server(("127.0.0.1", 0), TOKEN, self.project_db, self.root / "dist")
         thread = threading.Thread(target=disabled.serve_forever, daemon=True)
