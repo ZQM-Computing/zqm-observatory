@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "catalog_status": "endpoint_inventory_in_progress",
-  "inventory_as_of": "2026-12-16",
+  "inventory_as_of": "2026-12-15",
   "policy": {
     "collection_authorized": false,
     "publication_authorized": false,
@@ -10,7 +10,7 @@
     "unlinked_identifier_enumeration_allowed": false,
     "bulk_download_preferred_when_officially_provided": true
   },
-  "source_count": 43,
+  "source_count": 44,
   "sources": [
     {
       "id": "usace-saj-public-notices",
@@ -1231,6 +1231,35 @@
         "max_requests_per_second": 1,
         "concurrency": 1,
         "pagination_strategy": "metadata_first_then_source_specific_review",
+        "availability_window": null
+      }
+    },
+    {
+      "id": "noaa-coops-data-api",
+      "authority_id": "noaa-nos-coops",
+      "name": "NOAA CO-OPS Data Retrieval API",
+      "source_url": "https://api.tidesandcurrents.noaa.gov/api/dev",
+      "source_kind": "rest_api_documentation",
+      "data_classes": "water_level_meteorological_currents_tide_predictions_currents_predictions_operational_forecast_guidance_station_metadata_datum_metadata",
+      "access_model": "public_get_api_with_published_request_constraints_and_throttling",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
+      "notes": [
+        "CO-OPS Data API retrieves observations and predictions from NOAA stations; station IDs are seven-character water-level/meteorological IDs or currents station identifiers.",
+        "NOAA publishes per-request interval limits: 1-minute data 4 days; 6-minute 1 month; hourly/high-low 1 year; daily means and daily max/min 10 years; monthly means 200 years. Current predictions have separate interval limits.",
+        "Water-level requests require an explicit datum except Air Gap. Units and timezone are explicit parameters; local standard time and daylight-adjusted local time are different.",
+        "Preliminary and verified observations are distinct; NOAA verifies prior-month water-level data monthly. Tide predictions and OFS model guidance are not observations.",
+        "NOAA advises spacing successive requests and retrieving only needed data; it throttles heavy single-customer query volume. Observatory's 0.1 requests/second limit is a conservative internal default, not a NOAA-published quota.",
+        "No live API request, station inventory, data retrieval, or runtime schema test was performed."
+      ],
+      "rights_register_source_id": "noaa-coops-data-api",
+      "collection_authorized": false,
+      "approval_status": "unapproved",
+      "host_group": "api.tidesandcurrents.noaa.gov",
+      "operational_constraints": {
+        "max_requests_per_second": 0.1,
+        "concurrency": 1,
+        "pagination_strategy": "station_product_time-window-bounded-requests",
         "availability_window": null
       }
     }
