@@ -1335,6 +1335,58 @@
         "Compare ERP and WUP content with RegulationLayers and OpenData/Regulatory to determine overlaps and lineage.",
         "Review rights and operational non-interference condition before any record-level request."
       ]
+    },
+    {
+      "id": "sfwmd-erp-permitting-portal",
+      "authority_id": "sfwmd",
+      "system": "SFWMD Regulation Florida Permits ERP MapServer",
+      "source_url": "https://geoweb.sfwmd.gov/agsext1/rest/services/RegulationApplicationPermitsApp/RegulationFloridaPermitsERP/MapServer",
+      "source_family": "regulatory_geospatial",
+      "source_catalog_id": "sfwmd-erp-permitting-portal-mapserver",
+      "rights_register_source_id": "sfwmd-erp-permitting-portal-mapserver",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_service",
+      "technical_validation": "metadata_reviewed",
+      "record_classes": [
+        "Group layer 0 ERP Boundaries",
+        "Layer 1 Pending ERP applications (polygon)",
+        "Layer 2 Currently Permitted ERP (polygon)"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "SFWMD jurisdiction; activity-specific ERP responsibilities follow current operating agreements.",
+      "date_coverage": "Source/layer/station/parameter-specific; no uniform complete period established.",
+      "update_cadence": "Not established uniformly; measure per source, layer, station, or parameter.",
+      "native_identifiers": [
+        "Native identifiers must be inventoried before integration."
+      ],
+      "native_crs": "EPSG:3857 (WKID 102100) service and inspected feature layers.",
+      "interface_constraints": [
+        "Root lists ERP Boundaries group with Pending and Currently Permitted children; group layer itself is not a feature dataset.",
+        "Feature layers 1 and 2 advertise MaxRecordCount 2,000 and pagination support.",
+        "Service metadata states source data refresh daily beginning at 18:30; actual completion and timezone semantics have not been independently observed.",
+        "Child fields include APP_NO, PERMIT_NO, PROJECT_NAME, PERMITTEE, ISSUE_DATE, STATUS, RULE_, DOCUMENTS; permittee and document links require privacy/rights review."
+      ],
+      "known_exclusions": [
+        "No complete historic coverage or deletion semantics established.",
+        "The root is limited to ERP pending/current views and is not the full SFWMD regulatory universe."
+      ],
+      "privacy_flags": [
+        "Permittee/applicant name, application/permit identifiers, project name, status and document URLs are present."
+      ],
+      "lineage_requirements": [
+        "Preserve source URL, authority, native IDs, source timestamps, retrieval method, query parameters, native CRS, provider, and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Linked source-rights record remains blocked pending operation-specific review.",
+      "qa_status": "Official SFWMD REST root and child layers 1 and 2 inspected. EPSG:3857, polygon geometry, MaxRecordCount 2,000, pagination, stated daily refresh and key fields documented; no features queried.",
+      "next_validation": [
+        "Verify source refresh timing, timezone, and whether it completes or begins at 18:30.",
+        "Review field meanings and source geometry lineage; do not assume applicant polygon is agency-surveyed.",
+        "Compare with SWFWMD and FWPP services for duplication and district/state attribution.",
+        "Rights, privacy and document-link review before any record-level use."
+      ]
     }
   ]
 }
