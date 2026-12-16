@@ -72,6 +72,20 @@ class HistoryCheckpointTests(unittest.TestCase):
             now=self.now, expected_history_id="test-history-01",
         ), [])
 
+    def test_swapped_attestation_bytes_behind_valid_head_fail(self):
+        # Issue #119: a valid chain+signature must still fail acceptance when
+        # the attestation bytes behind an entry hash no longer match.
+        self.attestation.write_text('{"synthetic":"tampered"}\n', encoding="utf-8")
+        self.assertTrue(any("attestation hash mismatch" in e for e in verify_checkpoint(
+            self.history, self.checkpoint_path, self.public_path, now=self.now,
+        )))
+
+    def test_missing_attestation_file_behind_valid_head_fails(self):
+        self.attestation.unlink()
+        self.assertTrue(any("attestation" in e.lower() for e in verify_checkpoint(
+            self.history, self.checkpoint_path, self.public_path, now=self.now,
+        )))
+
     def test_modified_payload_fails_signature(self):
         envelope = json.loads(self.checkpoint_path.read_text(encoding="utf-8"))
         envelope["payload"]["issuer"] = "attacker"
