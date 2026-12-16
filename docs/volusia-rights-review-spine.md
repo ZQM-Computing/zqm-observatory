@@ -48,6 +48,15 @@ version were verified in pass 3c; rate limits are observable through
 the response headers described in pass 3b, with no static per-endpoint
 values published.
 
+**Scoped human decision (2026-12-16):** the separate
+`usgs-ogc-volusia-count-reconciliation` register entry conditionally
+authorized one bounded count-reconciliation operation against this
+collection. It did not clear the broader USGS source family, legacy NWIS,
+Samples, WQP, raw retention, publication, redistribution, or any other
+operation beyond this count-reconciliation query. Only an aggregate
+result was reported privately; no response or new aggregate result was
+added to the repository.
+
 ## 2. `usgs-water-samples-api` (api.waterdata.usgs.gov/samples-data)
 
 Evidence: cataloged on #118 as `official_endpoint_confirmed`,

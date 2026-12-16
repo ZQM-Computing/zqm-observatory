@@ -29,10 +29,12 @@ and the same trailing-five-year window, so basins can be compared
 like-for-like. County-wide rollups may summarize, never replace, the
 per-basin findings.
 
-### Candidate sub-basins (HUC-8, from USGS NWIS Volusia FIPS 12127 inventory)
+### Prior NWIS site-index snapshot (HUC-8, Volusia FIPS 12127)
 
-Station counts verified 2026-12-16 against the public NWIS site index
-(read-only discovery; no operational collection approved by this check).
+The following counts were recorded before the modern OGC API check. The
+exact NWIS query and snapshot are not preserved, so these rows are not
+reconciled current totals. Active-gauge annotations come from that earlier
+review and were not checked by the later count query.
 
 | HUC-8 | Sub-basin | Sites (all) | Active stream gauges |
 | --- | --- | --- | --- |
@@ -41,10 +43,26 @@ Station counts verified 2026-12-16 against the public NWIS site index
 | 03080201 | Coastal Halifax tributaries (Tomoka River, Spruce Creek) | 37 (21 stream) | Tomoka River nr Holly Hill; Spruce Creek nr Samsula |
 | 03080202 | Turnbull Creek / Oak Hill coastal | 5 | none identified as active stream |
 
-Only 4 of 154 inventoried Volusia sites are active. Comparative claims
-must therefore carry per-basin evidence-density labels; basins without
-active gauges rely on historical records, permit/compliance evidence,
-and geospatial layers, with the gap stated rather than interpolated.
+### Review 23 — Bounded modern OGC API count check
+
+On 2026-12-16, a human authorized one bounded count-reconciliation
+operation against the USGS OGC API v1 `monitoring-locations` collection.
+The conditional decision is recorded as
+`usgs-ogc-volusia-count-reconciliation` in `config/source-rights.json`.
+The request used `state_code=12`, `county_code=127`, `limit=500`, and
+`properties=hydrologic_unit_code`. It requested no names, coordinates,
+monitoring-location IDs, or measurements. The successful response was
+received at 2026-12-16T15:33:08Z; the initial response was not used for
+aggregation because the client parser required `numberMatched`, and one
+identical follow-up completed the same bounded operation. No pagination
+or raw-response retention was used. The aggregate result was reported
+privately to the requester and is not recorded or redistributed here.
+
+This current OGC API observation is not a reproduction of the earlier
+NWIS site-index snapshot: its exact query parameters and vintage are
+unknown. The query also did not check active status. The earlier inventory
+reported four active stream gauges, but that figure remains unverified by
+Review 23. Do not combine counts across these source/version snapshots.
 
 ### Consequences
 
@@ -135,14 +153,17 @@ operations. FDEP's portal-level `licenseInfo: CC-BY-SA` has no stated
 version or established per-dataset scope and is not treated as
 clearance. The SJRWMD hydrologic portal identifies mixed agency
 provenance, so contributing-record rights remain relevant. Review 22's
-hold remains unchanged; no dataset query, download, or collection was
-performed by this follow-up.
+general hold remained unchanged at that time; no dataset query, download,
+or collection was performed by this documentation-only follow-up. Review
+23 below records the later, narrowly scoped USGS query authorization.
 
 ## Still to fix in intake
 
-- Reconcile the 154-site narrative with the HUC-8 row sum of 145; identify
-  the nine unmatched sites and preserve the exact NWIS query/snapshot
-  before using either count.
+- Recover the exact NWIS query/snapshot behind the prior HUC-8 rows if a
+  direct legacy-to-modern comparison is still needed. Review 23's private
+  aggregate does not establish that the earlier snapshot used the same
+  service, filters, or vintage; any additional query or public reporting
+  requires a separate source-rights decision.
 - Stamped publication date at evidence freeze.
 - Named watershed set confirmation at HUC-12 granularity if sub-basin
   comparisons need finer units than HUC-8.

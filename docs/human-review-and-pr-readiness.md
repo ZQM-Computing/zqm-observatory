@@ -751,21 +751,24 @@ collection without separate explicit approval.
   query, download, raw retention, transformation/derivation, spatial
   joins where applicable, display, raw/derived redistribution, and
   commercial use.
-- **Review 22:** all clearances remain on hold pending the evidence
-  pulls recorded in the intake and rights-review documents. Evidence
-  updates do not themselves approve collection or any other operation.
+- **Review 22:** all clearances remain on hold except the narrow
+  conditional decision recorded for the one-time USGS OGC count query in
+  `config/source-rights.json`. The query is complete; no other source or
+  operation was authorized.
 - **Current record:** see [Volusia brief intake](volusia-brief-intake.md),
   [rights-review spine](volusia-rights-review-spine.md), and
-  [rights-review themes](volusia-rights-review-themes.md). All sources
-  remain `BLOCKED_PENDING_REVIEW` / `unapproved`. The intake's mismatch
-  between 154 claimed sites and 145 tabulated sites remains unresolved;
-  neither count should be used as settled until reconciled.
+  [rights-review themes](volusia-rights-review-themes.md). Other source
+  entries remain `BLOCKED_PENDING_REVIEW` / `unapproved`; the specific
+  USGS count-query entry is `APPROVED_WITH_CONDITIONS`. The aggregate was
+  reported privately and was not retained or published. The earlier
+  NWIS snapshot remains incomparable until its exact query and vintage
+  are recovered.
 - **Documentation-only follow-up:** pass 3d adds official-page evidence
   for the Samples API, WQP, FDEP GIS/MapDirect, ECHO, SJRWMD, and NWI.
   The findings do not alter Review 22's hold: FDEP's portal-level
   `licenseInfo: CC-BY-SA` has no established per-dataset scope, and
   SJRWMD hydrologic data include multiple contributing agencies. No
-  dataset query or collection was performed. PR #135 remains a draft;
+  other dataset query or collection was performed. PR #135 remains a draft;
   its current head and exact-head CI must be checked on GitHub after
   every push rather than inferred from an earlier run.
 
