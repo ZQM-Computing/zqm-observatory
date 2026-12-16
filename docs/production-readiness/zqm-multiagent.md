@@ -392,3 +392,17 @@ Required PAT scope: only repository `ZQM-Computing/zqm-intel`, **Contents: read-
 - No secret was created or altered, no PR was merged, and no deployment was performed.
 
 Next gate: add `ZQM_INTEL_READ_TOKEN` using the scoped permissions above, then rerun and verify full-manifest CI and dependency audit against the exact candidate heads.
+
+
+### Private dependency delivery workflow verification — 2026-12-16
+
+Latest multiagent PR #16 head: `83d9a0439795c27df22373ae71c3b1c880c042f3`.
+
+- Gitleaks Security Scan: **PASS**.
+- CI detection and documentation jobs: **PASS**.
+- CI Python job: **FAIL CLOSED** at the private dependency credential preflight because `ZQM_INTEL_READ_TOKEN` is not configured in repository Actions secrets. The log confirms the environment value was empty and the workflow stopped before attempting dependency installation. This is the expected secure behavior; it is not evidence of a dependency vulnerability or failed source checkout.
+- Supply-chain scan was still in progress at the latest status read; no result is claimed.
+- Test fixture header values were corrected to match the 32-byte test key before this candidate run.
+- The candidate branch includes the immutable Git dependency pin, complete declared dependency install in CI, and credential setup in both CI and supply-chain workflows. The full install/audit remain unvalidated until the secret exists.
+
+The connector has no supported Actions secret create/update operation. The user must add the fine-grained read-only token as repository secret `ZQM_INTEL_READ_TOKEN` in `ZQM-Computing/zqm-multiagent`, scoped only to `ZQM-Computing/zqm-intel` with Contents: read-only. Never provide the token in chat. After it is set, rerun and verify the exact PR head. PR #16 and #18 remain draft/open/unmerged; no deployment.
