@@ -10,7 +10,7 @@
     "unlinked_identifier_enumeration_allowed": false,
     "bulk_download_preferred_when_officially_provided": true
   },
-  "source_count": 53,
+  "source_count": 54,
   "sources": [
     {
       "id": "usace-saj-public-notices",
@@ -1511,6 +1511,35 @@
         "max_requests_per_second": 0.1,
         "concurrency": 1,
         "pagination_strategy": "metadata_collection_then_station_resource_detail",
+        "availability_window": null
+      }
+    },
+    {
+      "id": "noaa-coops-derived-product-api",
+      "authority_id": "noaa-nos-coops",
+      "name": "NOAA CO-OPS Derived Product API",
+      "source_url": "https://api.tidesandcurrents.noaa.gov/dpapi/prod",
+      "source_kind": "rest_api_documentation",
+      "data_classes": "derived_coastal_water_level_statistics_extreme_events_sea_level_trends_high_tide_flooding",
+      "access_model": "public_get_derived_product_api",
+      "discovery_status": "official_source_page_found",
+      "endpoint_status": "documented_or_visible_endpoint_not_runtime_tested",
+      "notes": [
+        "NOAA's official CO-OPS web-services overview lists the Derived Product API as a separate service from the Data Retrieval API and Metadata API.",
+        "Official documentation describes top-ten water levels, event peak water levels and peak events, extreme water levels, observed sea-level trends, and high-tide-flooding historical and decadal projection products.",
+        "These products are derived or aggregated outputs; preserve product name, station/event identity, reference datum, units, trend type, flood threshold, decade/scenario, method and source qualifiers where provided.",
+        "Observed sea-level trend products and high-tide-flooding projections must not be represented as raw station observations or deterministic parcel-level flood predictions.",
+        "The overview states request limits vary by interval for CO-OPS data services but does not establish a DPAPI-specific quota in this review. Observatory's conservative 10-second internal interval is not an NOAA-published quota.",
+        "No live API request, station inventory, product retrieval or runtime schema test was performed."
+      ],
+      "rights_register_source_id": "noaa-coops-derived-product-api",
+      "collection_authorized": false,
+      "approval_status": "unapproved",
+      "host_group": "api.tidesandcurrents.noaa.gov",
+      "operational_constraints": {
+        "max_requests_per_second": 0.1,
+        "concurrency": 1,
+        "pagination_strategy": "product_and_station_bounded_documented_requests",
         "availability_window": null
       }
     }
