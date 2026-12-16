@@ -202,3 +202,14 @@ For Observatory, treat this as a cryptographic inventory and design requirement,
 
 Reference: [NIST IR 8547 — Transition to Post-Quantum Cryptography Standards](https://csrc.nist.gov/pubs/ir/8547/final).
 
+
+
+## 9. NIST IR 8547 — corrected transition scope and schedule
+
+NIST IR 8547 (October 2026) explicitly lists EdDSA, ECDSA and RSA digital signatures as quantum-vulnerable. Its general schedule is **deprecated after 2030; disallowed under NIST standards and guidelines after 2035**. It identifies ML-DSA (FIPS 204), SLH-DSA (FIPS 205), and stateful hash-based LMS/HSS and XMSS families as quantum-resistant signature choices. NIST notes the state-management burden of stateful one-time-key schemes, making them a specialized option rather than the default.
+
+For federal high-value assets/high-impact systems, the report describes earlier requirements: post-quantum key establishment by 2030-12-31 and post-quantum digital signatures by 2031-12-31. These federal dates are not a direct compliance mandate for Observatory; they are risk-planning references. The general federal migration target is 2035.
+
+**Observatory decision:** retain Ed25519 verification for historical v1 evidence; set a migration planning target before the 2030 general deprecation boundary for new signatures; evaluate ML-DSA and SLH-DSA with size/performance/library/interoperability/key-custody tests. Do not treat this signing migration as a blanket requirement to deploy ML-KEM: key establishment, TLS and encrypted transport require a separate inventory.
+
+Reference: [NIST IR 8547, §§4.1.1–4.1.2](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf).
