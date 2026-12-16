@@ -402,6 +402,35 @@ collection without separate explicit approval.
 - **Recorded:** this entry only. PR #118 (`a0e472c`) is unchanged — no data,
   rights records, or code were modified by this decision.
 
+### Review 12 — Connector engineering order: foundations + Volusia evidence first (Packet C)
+
+- **Decision:** both approved sequences, combined into one engineering
+  order:
+  1. **ArcGIS REST + OGC API** patterns as the shared geospatial
+     foundation (Packet A phasing, unchanged);
+  2. **in parallel with (1): EPA ECHO + modern USGS Water Data APIs
+     prioritized** as the evidence-first track for the Volusia brief
+     (regulatory/water evidence), rather than waiting for the foundation
+     track to finish;
+  3. **NOAA CO-OPS** (coastal/water-level context);
+  4. **STAC** (imagery/catalog discovery, item-level license review).
+  This supersedes a strictly serial reading of Packet A's four-step list:
+  steps 1 and 2 proceed concurrently, with the foundation track's reusable
+  interfaces (discovery, pagination, provenance, rights gating) shared
+  with — not blocking — the evidence track.
+- **Boundary (unchanged):** engineering order grants no collection,
+  query, download, retention, display, or redistribution rights. Every
+  source remains `BLOCKED_PENDING_REVIEW` / `unapproved` (Review 11) until
+  its exact operations pass source-specific rights review; endpoint
+  liveness testing likewise requires per-source authorization.
+- **Consequences:** the first deliverable's evidence needs (EPA/USGS) are
+  not queued behind foundation completeness, while the reusable geospatial
+  patterns still get built once, first-class. Cost: two tracks must share
+  the same provenance/rights-gating contracts from the start, so the
+  evidence track cannot shortcut the foundation interfaces.
+- **Recorded:** this entry only. No connector was built or enabled and no
+  source rights changed; PR #118 (`a0e472c`) is unchanged.
+
 ### Lint remediation (this session)
 
 - Fixed all 16 markdownlint errors in PR #134's three files (MD022/MD032/MD012) on
