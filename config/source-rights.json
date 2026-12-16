@@ -5524,6 +5524,762 @@
         }
       },
       "source_vintage": "Portal/service discovery only; station/layer dataset vintage not established"
+    },
+    {
+      "id": "fdep-stcm",
+      "title": "FDEP Storage Tank and Petroleum Contamination/Cleanup Monitoring (STCM)",
+      "publisher": "fdep",
+      "service_url": "https://floridadep.gov/waste/permitting-compliance-assistance/content/storage-tank-and-petroleum-contaminationcleanup",
+      "layer_id": null,
+      "source_vintage": "Metadata discovery only; dataset vintage not yet established.",
+      "intended_product": "Florida environmental and water-management evidence inventory",
+      "decision": "BLOCKED_PENDING_REVIEW",
+      "terms_url": null,
+      "terms_evidence": [],
+      "reviewed_at": "2026-12-15",
+      "reviewer": "ZQM Observatory source discovery inventory",
+      "permitted_uses": {
+        "automated_capture": null,
+        "transformation": null,
+        "spatial_join": null,
+        "public_display": null,
+        "raw_redistribution": null,
+        "derived_redistribution": null
+      },
+      "required_attribution": null,
+      "unresolved_questions": [
+        "Review source-specific access terms, public-record exemptions, copyright, retention, and each intended operation.",
+        "Verify stable native identifiers, historical coverage, data dictionaries, update cadence, and completeness exclusions.",
+        "Confirm whether bulk downloads or documented services are preferred and establish conservative rate limits.",
+        "Determine privacy, ecological sensitivity, and third-party content restrictions before any retrieval or publication."
+      ],
+      "metadata_review_only": true,
+      "rights_assessment": {
+        "jurisdiction": {
+          "country": "US",
+          "state": "Florida",
+          "locality": null,
+          "level": "state"
+        },
+        "source_system": {
+          "type": "public_records_search_portal",
+          "authentication": "unknown",
+          "official_endpoint": true
+        },
+        "public_records": {
+          "status": "unknown",
+          "authority": [
+            "Florida public-records law and source-specific program statutes; exemptions require review"
+          ],
+          "exemptions_reviewed": false
+        },
+        "copyright": {
+          "status": "unknown",
+          "rights_holder": null,
+          "upstream_license": null,
+          "third_party_content_possible": true,
+          "commercial_reuse_assessed": false,
+          "notes": "Public availability does not itself establish rights to retain, transform, display, or redistribute source content."
+        },
+        "operations": {
+          "automated_capture": null,
+          "raw_storage": null,
+          "transformation": null,
+          "spatial_join": null,
+          "fact_extraction": null,
+          "public_display": null,
+          "raw_redistribution": null,
+          "derived_redistribution": null,
+          "commercial_use": null
+        },
+        "privacy": {
+          "classification": "unknown",
+          "protected_person_data": "unknown",
+          "sensitive_locations": "unknown",
+          "mosaic_risk_assessed": false,
+          "controls": []
+        },
+        "attachments": {
+          "availability": "unknown",
+          "classes": [
+            "unknown"
+          ],
+          "download_allowed": false,
+          "ephemeral_extraction_allowed": false,
+          "public_mirroring_allowed": false
+        },
+        "access": {
+          "captcha_present": null,
+          "authentication_required": null,
+          "explicit_block_or_objection": null,
+          "bypass_prohibited": true,
+          "unlinked_id_enumeration_prohibited": true,
+          "request_concurrency": 1,
+          "minimum_interval_seconds": 0.5,
+          "honor_retry_after": true,
+          "stop_on_sustained_latency": true,
+          "notes": "Metadata-only inventory; do not retrieve until source-specific access and rights review."
+        },
+        "provenance": {
+          "source_record_id_required": true,
+          "source_url_required": true,
+          "retrieved_at_required": true,
+          "content_hash_required": true,
+          "source_vintage_required": true,
+          "transformation_lineage_required": true
+        },
+        "legal_review": {
+          "status": "not_reviewed",
+          "scope": [
+            "access",
+            "public_records",
+            "exemptions",
+            "copyright",
+            "license",
+            "commercial_use",
+            "privacy",
+            "sensitive_locations",
+            "attachments",
+            "retention",
+            "redistribution",
+            "terms"
+          ],
+          "reviewer": null,
+          "reviewed_at": null,
+          "next_review_at": null,
+          "notes": "No automated collection, retention, transformation, display, or redistribution is authorized."
+        }
+      }
+    },
+    {
+      "id": "epa-icis-npdes-dmr",
+      "title": "EPA ICIS-NPDES Discharge Monitoring Report (DMR) datasets",
+      "publisher": "epa-region-4",
+      "service_url": "https://echo.epa.gov/tools/data-downloads/icis-npdes-dmr-summary",
+      "layer_id": null,
+      "source_vintage": "Metadata discovery only; dataset vintage not yet established.",
+      "intended_product": "Florida environmental and water-management evidence inventory",
+      "decision": "BLOCKED_PENDING_REVIEW",
+      "terms_url": null,
+      "terms_evidence": [],
+      "reviewed_at": "2026-12-15",
+      "reviewer": "ZQM Observatory source discovery inventory",
+      "permitted_uses": {
+        "automated_capture": null,
+        "transformation": null,
+        "spatial_join": null,
+        "public_display": null,
+        "raw_redistribution": null,
+        "derived_redistribution": null
+      },
+      "required_attribution": null,
+      "unresolved_questions": [
+        "Review source-specific access terms, public-record exemptions, copyright, retention, and each intended operation.",
+        "Verify stable native identifiers, historical coverage, data dictionaries, update cadence, and completeness exclusions.",
+        "Confirm whether bulk downloads or documented services are preferred and establish conservative rate limits.",
+        "Determine privacy, ecological sensitivity, and third-party content restrictions before any retrieval or publication."
+      ],
+      "metadata_review_only": true,
+      "rights_assessment": {
+        "jurisdiction": {
+          "country": "US",
+          "state": "Florida",
+          "locality": null,
+          "level": "federal"
+        },
+        "source_system": {
+          "type": "annual_bulk_data_download",
+          "authentication": "unknown",
+          "official_endpoint": true
+        },
+        "public_records": {
+          "status": "unknown",
+          "authority": [
+            "Federal public-records and program-specific rules; applicability requires review"
+          ],
+          "exemptions_reviewed": false
+        },
+        "copyright": {
+          "status": "unknown",
+          "rights_holder": null,
+          "upstream_license": null,
+          "third_party_content_possible": true,
+          "commercial_reuse_assessed": false,
+          "notes": "Public availability does not itself establish rights to retain, transform, display, or redistribute source content."
+        },
+        "operations": {
+          "automated_capture": null,
+          "raw_storage": null,
+          "transformation": null,
+          "spatial_join": null,
+          "fact_extraction": null,
+          "public_display": null,
+          "raw_redistribution": null,
+          "derived_redistribution": null,
+          "commercial_use": null
+        },
+        "privacy": {
+          "classification": "unknown",
+          "protected_person_data": "unknown",
+          "sensitive_locations": "unknown",
+          "mosaic_risk_assessed": false,
+          "controls": []
+        },
+        "attachments": {
+          "availability": "unknown",
+          "classes": [
+            "unknown"
+          ],
+          "download_allowed": false,
+          "ephemeral_extraction_allowed": false,
+          "public_mirroring_allowed": false
+        },
+        "access": {
+          "captcha_present": null,
+          "authentication_required": null,
+          "explicit_block_or_objection": null,
+          "bypass_prohibited": true,
+          "unlinked_id_enumeration_prohibited": true,
+          "request_concurrency": 1,
+          "minimum_interval_seconds": 0.5,
+          "honor_retry_after": true,
+          "stop_on_sustained_latency": true,
+          "notes": "Metadata-only inventory; do not retrieve until source-specific access and rights review."
+        },
+        "provenance": {
+          "source_record_id_required": true,
+          "source_url_required": true,
+          "retrieved_at_required": true,
+          "content_hash_required": true,
+          "source_vintage_required": true,
+          "transformation_lineage_required": true
+        },
+        "legal_review": {
+          "status": "not_reviewed",
+          "scope": [
+            "access",
+            "public_records",
+            "exemptions",
+            "copyright",
+            "license",
+            "commercial_use",
+            "privacy",
+            "sensitive_locations",
+            "attachments",
+            "retention",
+            "redistribution",
+            "terms"
+          ],
+          "reviewer": null,
+          "reviewed_at": null,
+          "next_review_at": null,
+          "notes": "No automated collection, retention, transformation, display, or redistribution is authorized."
+        }
+      }
+    },
+    {
+      "id": "epa-attains-geospatial",
+      "title": "EPA ATTAINS assessment and geospatial data",
+      "publisher": "epa-region-4",
+      "service_url": "https://www.epa.gov/waterdata/get-data-access-public-attains-data",
+      "layer_id": null,
+      "source_vintage": "Metadata discovery only; dataset vintage not yet established.",
+      "intended_product": "Florida environmental and water-management evidence inventory",
+      "decision": "BLOCKED_PENDING_REVIEW",
+      "terms_url": null,
+      "terms_evidence": [],
+      "reviewed_at": "2026-12-15",
+      "reviewer": "ZQM Observatory source discovery inventory",
+      "permitted_uses": {
+        "automated_capture": null,
+        "transformation": null,
+        "spatial_join": null,
+        "public_display": null,
+        "raw_redistribution": null,
+        "derived_redistribution": null
+      },
+      "required_attribution": null,
+      "unresolved_questions": [
+        "Review source-specific access terms, public-record exemptions, copyright, retention, and each intended operation.",
+        "Verify stable native identifiers, historical coverage, data dictionaries, update cadence, and completeness exclusions.",
+        "Confirm whether bulk downloads or documented services are preferred and establish conservative rate limits.",
+        "Determine privacy, ecological sensitivity, and third-party content restrictions before any retrieval or publication."
+      ],
+      "metadata_review_only": true,
+      "rights_assessment": {
+        "jurisdiction": {
+          "country": "US",
+          "state": "Florida",
+          "locality": null,
+          "level": "federal"
+        },
+        "source_system": {
+          "type": "geospatial_service_and_national_export",
+          "authentication": "unknown",
+          "official_endpoint": true
+        },
+        "public_records": {
+          "status": "unknown",
+          "authority": [
+            "Federal public-records and program-specific rules; applicability requires review"
+          ],
+          "exemptions_reviewed": false
+        },
+        "copyright": {
+          "status": "unknown",
+          "rights_holder": null,
+          "upstream_license": null,
+          "third_party_content_possible": true,
+          "commercial_reuse_assessed": false,
+          "notes": "Public availability does not itself establish rights to retain, transform, display, or redistribute source content."
+        },
+        "operations": {
+          "automated_capture": null,
+          "raw_storage": null,
+          "transformation": null,
+          "spatial_join": null,
+          "fact_extraction": null,
+          "public_display": null,
+          "raw_redistribution": null,
+          "derived_redistribution": null,
+          "commercial_use": null
+        },
+        "privacy": {
+          "classification": "unknown",
+          "protected_person_data": "unknown",
+          "sensitive_locations": "unknown",
+          "mosaic_risk_assessed": false,
+          "controls": []
+        },
+        "attachments": {
+          "availability": "unknown",
+          "classes": [
+            "unknown"
+          ],
+          "download_allowed": false,
+          "ephemeral_extraction_allowed": false,
+          "public_mirroring_allowed": false
+        },
+        "access": {
+          "captcha_present": null,
+          "authentication_required": null,
+          "explicit_block_or_objection": null,
+          "bypass_prohibited": true,
+          "unlinked_id_enumeration_prohibited": true,
+          "request_concurrency": 1,
+          "minimum_interval_seconds": 0.5,
+          "honor_retry_after": true,
+          "stop_on_sustained_latency": true,
+          "notes": "Metadata-only inventory; do not retrieve until source-specific access and rights review."
+        },
+        "provenance": {
+          "source_record_id_required": true,
+          "source_url_required": true,
+          "retrieved_at_required": true,
+          "content_hash_required": true,
+          "source_vintage_required": true,
+          "transformation_lineage_required": true
+        },
+        "legal_review": {
+          "status": "not_reviewed",
+          "scope": [
+            "access",
+            "public_records",
+            "exemptions",
+            "copyright",
+            "license",
+            "commercial_use",
+            "privacy",
+            "sensitive_locations",
+            "attachments",
+            "retention",
+            "redistribution",
+            "terms"
+          ],
+          "reviewer": null,
+          "reviewed_at": null,
+          "next_review_at": null,
+          "notes": "No automated collection, retention, transformation, display, or redistribution is authorized."
+        }
+      }
+    },
+    {
+      "id": "usfws-nwi",
+      "title": "USFWS National Wetlands Inventory (NWI) data downloads and services",
+      "publisher": "usfws-florida-ecological-services",
+      "service_url": "https://www.fws.gov/program/national-wetlands-inventory/data-download",
+      "layer_id": null,
+      "source_vintage": "Metadata discovery only; dataset vintage not yet established.",
+      "intended_product": "Florida environmental and water-management evidence inventory",
+      "decision": "BLOCKED_PENDING_REVIEW",
+      "terms_url": null,
+      "terms_evidence": [],
+      "reviewed_at": "2026-12-15",
+      "reviewer": "ZQM Observatory source discovery inventory",
+      "permitted_uses": {
+        "automated_capture": null,
+        "transformation": null,
+        "spatial_join": null,
+        "public_display": null,
+        "raw_redistribution": null,
+        "derived_redistribution": null
+      },
+      "required_attribution": null,
+      "unresolved_questions": [
+        "Review source-specific access terms, public-record exemptions, copyright, retention, and each intended operation.",
+        "Verify stable native identifiers, historical coverage, data dictionaries, update cadence, and completeness exclusions.",
+        "Confirm whether bulk downloads or documented services are preferred and establish conservative rate limits.",
+        "Determine privacy, ecological sensitivity, and third-party content restrictions before any retrieval or publication."
+      ],
+      "metadata_review_only": true,
+      "rights_assessment": {
+        "jurisdiction": {
+          "country": "US",
+          "state": "Florida",
+          "locality": null,
+          "level": "federal"
+        },
+        "source_system": {
+          "type": "geospatial_service_and_bulk_download",
+          "authentication": "unknown",
+          "official_endpoint": true
+        },
+        "public_records": {
+          "status": "unknown",
+          "authority": [
+            "Federal public-records and program-specific rules; applicability requires review"
+          ],
+          "exemptions_reviewed": false
+        },
+        "copyright": {
+          "status": "unknown",
+          "rights_holder": null,
+          "upstream_license": null,
+          "third_party_content_possible": true,
+          "commercial_reuse_assessed": false,
+          "notes": "Public availability does not itself establish rights to retain, transform, display, or redistribute source content."
+        },
+        "operations": {
+          "automated_capture": null,
+          "raw_storage": null,
+          "transformation": null,
+          "spatial_join": null,
+          "fact_extraction": null,
+          "public_display": null,
+          "raw_redistribution": null,
+          "derived_redistribution": null,
+          "commercial_use": null
+        },
+        "privacy": {
+          "classification": "unknown",
+          "protected_person_data": "unknown",
+          "sensitive_locations": "unknown",
+          "mosaic_risk_assessed": false,
+          "controls": []
+        },
+        "attachments": {
+          "availability": "unknown",
+          "classes": [
+            "unknown"
+          ],
+          "download_allowed": false,
+          "ephemeral_extraction_allowed": false,
+          "public_mirroring_allowed": false
+        },
+        "access": {
+          "captcha_present": null,
+          "authentication_required": null,
+          "explicit_block_or_objection": null,
+          "bypass_prohibited": true,
+          "unlinked_id_enumeration_prohibited": true,
+          "request_concurrency": 1,
+          "minimum_interval_seconds": 0.5,
+          "honor_retry_after": true,
+          "stop_on_sustained_latency": true,
+          "notes": "Metadata-only inventory; do not retrieve until source-specific access and rights review."
+        },
+        "provenance": {
+          "source_record_id_required": true,
+          "source_url_required": true,
+          "retrieved_at_required": true,
+          "content_hash_required": true,
+          "source_vintage_required": true,
+          "transformation_lineage_required": true
+        },
+        "legal_review": {
+          "status": "not_reviewed",
+          "scope": [
+            "access",
+            "public_records",
+            "exemptions",
+            "copyright",
+            "license",
+            "commercial_use",
+            "privacy",
+            "sensitive_locations",
+            "attachments",
+            "retention",
+            "redistribution",
+            "terms"
+          ],
+          "reviewer": null,
+          "reviewed_at": null,
+          "next_review_at": null,
+          "notes": "No automated collection, retention, transformation, display, or redistribution is authorized."
+        }
+      }
+    },
+    {
+      "id": "usgs-landsat-c2-dswe",
+      "title": "USGS Landsat Collection 2 Level-3 Dynamic Surface Water Extent (DSWE)",
+      "publisher": "usgs",
+      "service_url": "https://www.usgs.gov/landsat-missions/landsat-collection-2-level-3-dynamic-surface-water-extent-science-product",
+      "layer_id": null,
+      "source_vintage": "Metadata discovery only; dataset vintage not yet established.",
+      "intended_product": "Florida environmental and water-management evidence inventory",
+      "decision": "BLOCKED_PENDING_REVIEW",
+      "terms_url": null,
+      "terms_evidence": [],
+      "reviewed_at": "2026-12-15",
+      "reviewer": "ZQM Observatory source discovery inventory",
+      "permitted_uses": {
+        "automated_capture": null,
+        "transformation": null,
+        "spatial_join": null,
+        "public_display": null,
+        "raw_redistribution": null,
+        "derived_redistribution": null
+      },
+      "required_attribution": null,
+      "unresolved_questions": [
+        "Review source-specific access terms, public-record exemptions, copyright, retention, and each intended operation.",
+        "Verify stable native identifiers, historical coverage, data dictionaries, update cadence, and completeness exclusions.",
+        "Confirm whether bulk downloads or documented services are preferred and establish conservative rate limits.",
+        "Determine privacy, ecological sensitivity, and third-party content restrictions before any retrieval or publication."
+      ],
+      "metadata_review_only": true,
+      "rights_assessment": {
+        "jurisdiction": {
+          "country": "US",
+          "state": "Florida",
+          "locality": null,
+          "level": "federal"
+        },
+        "source_system": {
+          "type": "earth_observation_raster_product",
+          "authentication": "unknown",
+          "official_endpoint": true
+        },
+        "public_records": {
+          "status": "unknown",
+          "authority": [
+            "Federal public-records and program-specific rules; applicability requires review"
+          ],
+          "exemptions_reviewed": false
+        },
+        "copyright": {
+          "status": "unknown",
+          "rights_holder": null,
+          "upstream_license": null,
+          "third_party_content_possible": true,
+          "commercial_reuse_assessed": false,
+          "notes": "Public availability does not itself establish rights to retain, transform, display, or redistribute source content."
+        },
+        "operations": {
+          "automated_capture": null,
+          "raw_storage": null,
+          "transformation": null,
+          "spatial_join": null,
+          "fact_extraction": null,
+          "public_display": null,
+          "raw_redistribution": null,
+          "derived_redistribution": null,
+          "commercial_use": null
+        },
+        "privacy": {
+          "classification": "unknown",
+          "protected_person_data": "unknown",
+          "sensitive_locations": "unknown",
+          "mosaic_risk_assessed": false,
+          "controls": []
+        },
+        "attachments": {
+          "availability": "unknown",
+          "classes": [
+            "unknown"
+          ],
+          "download_allowed": false,
+          "ephemeral_extraction_allowed": false,
+          "public_mirroring_allowed": false
+        },
+        "access": {
+          "captcha_present": null,
+          "authentication_required": null,
+          "explicit_block_or_objection": null,
+          "bypass_prohibited": true,
+          "unlinked_id_enumeration_prohibited": true,
+          "request_concurrency": 1,
+          "minimum_interval_seconds": 0.5,
+          "honor_retry_after": true,
+          "stop_on_sustained_latency": true,
+          "notes": "Metadata-only inventory; do not retrieve until source-specific access and rights review."
+        },
+        "provenance": {
+          "source_record_id_required": true,
+          "source_url_required": true,
+          "retrieved_at_required": true,
+          "content_hash_required": true,
+          "source_vintage_required": true,
+          "transformation_lineage_required": true
+        },
+        "legal_review": {
+          "status": "not_reviewed",
+          "scope": [
+            "access",
+            "public_records",
+            "exemptions",
+            "copyright",
+            "license",
+            "commercial_use",
+            "privacy",
+            "sensitive_locations",
+            "attachments",
+            "retention",
+            "redistribution",
+            "terms"
+          ],
+          "reviewer": null,
+          "reviewed_at": null,
+          "next_review_at": null,
+          "notes": "No automated collection, retention, transformation, display, or redistribution is authorized."
+        }
+      }
+    },
+    {
+      "id": "noaa-ccap-regional-land-cover",
+      "title": "NOAA C-CAP Regional Land Cover",
+      "publisher": "noaa-office-coastal-management",
+      "service_url": "https://www.coast.noaa.gov/digitalcoast/data/ccapregional.html",
+      "layer_id": null,
+      "source_vintage": "Metadata discovery only; dataset vintage not yet established.",
+      "intended_product": "Florida environmental and water-management evidence inventory",
+      "decision": "BLOCKED_PENDING_REVIEW",
+      "terms_url": null,
+      "terms_evidence": [],
+      "reviewed_at": "2026-12-15",
+      "reviewer": "ZQM Observatory source discovery inventory",
+      "permitted_uses": {
+        "automated_capture": null,
+        "transformation": null,
+        "spatial_join": null,
+        "public_display": null,
+        "raw_redistribution": null,
+        "derived_redistribution": null
+      },
+      "required_attribution": null,
+      "unresolved_questions": [
+        "Review source-specific access terms, public-record exemptions, copyright, retention, and each intended operation.",
+        "Verify stable native identifiers, historical coverage, data dictionaries, update cadence, and completeness exclusions.",
+        "Confirm whether bulk downloads or documented services are preferred and establish conservative rate limits.",
+        "Determine privacy, ecological sensitivity, and third-party content restrictions before any retrieval or publication."
+      ],
+      "metadata_review_only": true,
+      "rights_assessment": {
+        "jurisdiction": {
+          "country": "US",
+          "state": "Florida",
+          "locality": null,
+          "level": "federal"
+        },
+        "source_system": {
+          "type": "coastal_raster_bulk_download",
+          "authentication": "unknown",
+          "official_endpoint": true
+        },
+        "public_records": {
+          "status": "unknown",
+          "authority": [
+            "Federal public-records and program-specific rules; applicability requires review"
+          ],
+          "exemptions_reviewed": false
+        },
+        "copyright": {
+          "status": "unknown",
+          "rights_holder": null,
+          "upstream_license": null,
+          "third_party_content_possible": true,
+          "commercial_reuse_assessed": false,
+          "notes": "Public availability does not itself establish rights to retain, transform, display, or redistribute source content."
+        },
+        "operations": {
+          "automated_capture": null,
+          "raw_storage": null,
+          "transformation": null,
+          "spatial_join": null,
+          "fact_extraction": null,
+          "public_display": null,
+          "raw_redistribution": null,
+          "derived_redistribution": null,
+          "commercial_use": null
+        },
+        "privacy": {
+          "classification": "unknown",
+          "protected_person_data": "unknown",
+          "sensitive_locations": "unknown",
+          "mosaic_risk_assessed": false,
+          "controls": []
+        },
+        "attachments": {
+          "availability": "unknown",
+          "classes": [
+            "unknown"
+          ],
+          "download_allowed": false,
+          "ephemeral_extraction_allowed": false,
+          "public_mirroring_allowed": false
+        },
+        "access": {
+          "captcha_present": null,
+          "authentication_required": null,
+          "explicit_block_or_objection": null,
+          "bypass_prohibited": true,
+          "unlinked_id_enumeration_prohibited": true,
+          "request_concurrency": 1,
+          "minimum_interval_seconds": 0.5,
+          "honor_retry_after": true,
+          "stop_on_sustained_latency": true,
+          "notes": "Metadata-only inventory; do not retrieve until source-specific access and rights review."
+        },
+        "provenance": {
+          "source_record_id_required": true,
+          "source_url_required": true,
+          "retrieved_at_required": true,
+          "content_hash_required": true,
+          "source_vintage_required": true,
+          "transformation_lineage_required": true
+        },
+        "legal_review": {
+          "status": "not_reviewed",
+          "scope": [
+            "access",
+            "public_records",
+            "exemptions",
+            "copyright",
+            "license",
+            "commercial_use",
+            "privacy",
+            "sensitive_locations",
+            "attachments",
+            "retention",
+            "redistribution",
+            "terms"
+          ],
+          "reviewer": null,
+          "reviewed_at": null,
+          "next_review_at": null,
+          "notes": "No automated collection, retention, transformation, display, or redistribution is authorized."
+        }
+      }
     }
   ]
 }
