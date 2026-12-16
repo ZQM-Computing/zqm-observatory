@@ -183,7 +183,9 @@ def verify_checkpoint(
         return ["checkpoint signing key must be separate from release-attestation signing keys"]
     if type(sequence) is int and sequence > verified_sequence:
         errors.append("checkpoint is ahead of fully verified local history; restore or reconcile history")
-    elif type(sequence) is int and sequence >= 1 and sequence <= len(verified_hashes):
+    elif type(sequence) is int and sequence < verified_sequence:
+        errors.append("checkpoint is behind fully verified local history; newer entries remain unanchored")
+    elif type(sequence) is int and sequence == verified_sequence and sequence >= 1:
         if verified_hashes[sequence - 1] != entry_hash:
             errors.append("fully verified local history does not match the independently signed checkpoint")
     return errors
