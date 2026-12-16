@@ -1067,3 +1067,13 @@ No USGS records were queried. No Rekor submission or TUF repository was created.
 - Tide predictions and OFS model guidance are not observations. Station coverage and product availability require Florida station-by-station inventory.
 
 The source, authority and rights record are registered in the Observatory branch. Rights remain `BLOCKED_PENDING_REVIEW`; no API call or station/data retrieval was performed.
+
+
+## 28. NOAA CO-OPS Metadata API — separate station and datum catalog — 2026-12-15
+
+- [CO-OPS Metadata API](https://api.tidesandcurrents.noaa.gov/mdapi/prod/): documents station collection and station-specific resources including datums, superseded datums, sensors, station details/removal dates, notices, benchmarks, flood thresholds, tide-prediction offsets, current bins and deployments.
+- The API distinguishes active and historic station types and other product-specific station categories. A station's presence does not prove every sensor/product is available or that its record is continuous.
+- NOAA's Data Retrieval API documentation explicitly directs users to the Metadata API for datum information because the former Data API datums product is no longer available.
+- Metadata API and Data Retrieval API are now separate source records with separate blocked rights assessments and connector contracts.
+
+No live metadata request or station inventory was performed.
