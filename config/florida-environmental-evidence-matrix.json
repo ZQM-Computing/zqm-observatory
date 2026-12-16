@@ -657,6 +657,251 @@
         "Determine whether source provides facility, permit, NOI, and MS4 records separately.",
         "Review source-specific terms and public-record exclusions."
       ]
+    },
+    {
+      "id": "epa-echo-web-services",
+      "authority_id": "epa-region-4",
+      "system": "EPA ECHO public web services",
+      "source_url": "https://echo.epa.gov/tools/web-services",
+      "source_family": "federal_compliance_and_permit_observations",
+      "source_catalog_id": "epa-echo-web-services",
+      "rights_register_source_id": "epa-echo-web-services",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_service",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "Facility registry and identifiers",
+        "NPDES permit and discharge monitoring context",
+        "inspection and enforcement records",
+        "compliance status observations"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "EPA Region 4 / Florida facilities; delegated state programs create split authority and source coverage.",
+      "date_coverage": "Dataset- and service-specific; no single complete Florida historical period established.",
+      "update_cadence": "Not established uniformly; capture source vintage and verify publisher refresh schedule.",
+      "native_identifiers": [
+        "Native dataset, feature, permit, facility, or consultation identifiers require layer-specific inventory."
+      ],
+      "native_crs": "Preserve service-native CRS and datum; confirm per layer before any transformation.",
+      "interface_constraints": [
+        "Official source discovery documented; endpoint behavior and query limits not runtime tested.",
+        "No unlinked identifier enumeration; use published query/download interfaces only."
+      ],
+      "known_exclusions": [
+        "ECHO aggregates federal and state-submitted data; it is not a complete DEP permit/case register.",
+        "Permittee-reported DMR values and EPA compliance flags must not be equated with final agency violation determinations."
+      ],
+      "privacy_flags": [
+        "Facility and enforcement details require privacy, protected-person, and reputational-harm controls."
+      ],
+      "lineage_requirements": [
+        "Retain authority, source catalog ID, native record ID, layer/service version, vintage, source timestamp, retrieval method, query parameters, CRS, and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Dedicated source-rights record remains BLOCKED_PENDING_REVIEW; no collection, transformation, display, or redistribution authorized.",
+      "qa_status": "Official API documentation found; program-specific endpoint coverage and refresh not runtime tested.",
+      "next_validation": [
+        "Choose program-specific services and official bulk downloads.",
+        "Validate facility/permit crosswalks and refresh cadence.",
+        "Distinguish reported values, calculated exceedances, inspections, enforcement actions, and final findings."
+      ]
+    },
+    {
+      "id": "usfws-ipac-location-api",
+      "authority_id": "usfws-florida-ecological-services",
+      "system": "USFWS IPaC Location API",
+      "source_url": "https://ipac.ecosphere.fws.gov/location/api",
+      "source_family": "species_and_consultation_screening",
+      "source_catalog_id": "usfws-ipac-location-api",
+      "rights_register_source_id": "usfws-ipac-location-api",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_service",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "Project location screening",
+        "listed species and critical habitat consultation context"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "Florida; species and project-screening coverage varies by dataset and consultation scope.",
+      "date_coverage": "Dataset- and service-specific; no single complete Florida historical period established.",
+      "update_cadence": "Not established uniformly; capture source vintage and verify publisher refresh schedule.",
+      "native_identifiers": [
+        "Native dataset, feature, permit, facility, or consultation identifiers require layer-specific inventory."
+      ],
+      "native_crs": "Preserve service-native CRS and datum; confirm per layer before any transformation.",
+      "interface_constraints": [
+        "Official source discovery documented; endpoint behavior and query limits not runtime tested.",
+        "No unlinked identifier enumeration; use published query/download interfaces only."
+      ],
+      "known_exclusions": [
+        "IPaC screening output is not a permit, biological opinion, or final agency determination.",
+        "API key policy and terms may change; no production calls until verified."
+      ],
+      "privacy_flags": [
+        "Sensitive species and location data require generalization and ecological sensitivity review."
+      ],
+      "lineage_requirements": [
+        "Retain authority, source catalog ID, native record ID, layer/service version, vintage, source timestamp, retrieval method, query parameters, CRS, and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Dedicated source-rights record remains BLOCKED_PENDING_REVIEW; no collection, transformation, display, or redistribution authorized.",
+      "qa_status": "Official API documentation discovered; API-key policy and runtime behavior not tested.",
+      "next_validation": [
+        "Verify current API-key requirements and terms.",
+        "Document input geometry/area limits and returned product semantics.",
+        "Review sensitive-species output handling and source freshness."
+      ]
+    },
+    {
+      "id": "usfws-ecosphere-data-services",
+      "authority_id": "usfws-florida-ecological-services",
+      "system": "USFWS ECOSphere data services",
+      "source_url": "https://ecos.fws.gov/ecp/services",
+      "source_family": "species_and_critical_habitat",
+      "source_catalog_id": "usfws-ecosphere-data-services",
+      "rights_register_source_id": "usfws-ecosphere-data-services",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_service",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "Listed species",
+        "critical habitat",
+        "consultation and species status information"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "Florida; species, habitat and consultation data have dataset-specific extents.",
+      "date_coverage": "Dataset- and service-specific; no single complete Florida historical period established.",
+      "update_cadence": "Not established uniformly; capture source vintage and verify publisher refresh schedule.",
+      "native_identifiers": [
+        "Native dataset, feature, permit, facility, or consultation identifiers require layer-specific inventory."
+      ],
+      "native_crs": "Preserve service-native CRS and datum; confirm per layer before any transformation.",
+      "interface_constraints": [
+        "Official source discovery documented; endpoint behavior and query limits not runtime tested.",
+        "No unlinked identifier enumeration; use published query/download interfaces only."
+      ],
+      "known_exclusions": [
+        "ECOSphere is not a complete permit register or substitute for formal consultation.",
+        "Absence from a public service does not establish absence of a species or habitat."
+      ],
+      "privacy_flags": [
+        "Sensitive ecological locations and protected species data require access and generalization controls."
+      ],
+      "lineage_requirements": [
+        "Retain authority, source catalog ID, native record ID, layer/service version, vintage, source timestamp, retrieval method, query parameters, CRS, and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Dedicated source-rights record remains BLOCKED_PENDING_REVIEW; no collection, transformation, display, or redistribution authorized.",
+      "qa_status": "Official service documentation discovered; individual endpoint schemas and update cadence not runtime tested.",
+      "next_validation": [
+        "Inventory service endpoints and data dictionaries.",
+        "Confirm source vintage, update cadence, precision, and suppression rules.",
+        "Implement sensitive-location policy before any spatial enrichment."
+      ]
+    },
+    {
+      "id": "noaa-efh-mapper",
+      "authority_id": "noaa-fisheries-southeast",
+      "system": "NOAA Fisheries Essential Fish Habitat Mapper",
+      "source_url": "https://www.habitat.noaa.gov/apps/efhmapper/",
+      "source_family": "marine_habitat_screening",
+      "source_catalog_id": "noaa-efh-mapper",
+      "rights_register_source_id": "noaa-efh-mapper",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_service",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "Essential Fish Habitat designations",
+        "species/habitat screening layers"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "Florida coastal and marine waters; layer-specific extents.",
+      "date_coverage": "Dataset- and service-specific; no single complete Florida historical period established.",
+      "update_cadence": "Not established uniformly; capture source vintage and verify publisher refresh schedule.",
+      "native_identifiers": [
+        "Native dataset, feature, permit, facility, or consultation identifiers require layer-specific inventory."
+      ],
+      "native_crs": "Preserve service-native CRS and datum; confirm per layer before any transformation.",
+      "interface_constraints": [
+        "Official source discovery documented; endpoint behavior and query limits not runtime tested.",
+        "No unlinked identifier enumeration; use published query/download interfaces only."
+      ],
+      "known_exclusions": [
+        "EFH is consultation/screening context, not a permit or final project impact determination.",
+        "Layer vintage and species coverage vary."
+      ],
+      "privacy_flags": [
+        "Sensitive habitat and species location precision requires ecological sensitivity review."
+      ],
+      "lineage_requirements": [
+        "Retain authority, source catalog ID, native record ID, layer/service version, vintage, source timestamp, retrieval method, query parameters, CRS, and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Dedicated source-rights record remains BLOCKED_PENDING_REVIEW; no collection, transformation, display, or redistribution authorized.",
+      "qa_status": "Official mapper discovered; service layer schema and refresh schedule not runtime tested.",
+      "next_validation": [
+        "Inventory EFH layers, species, life stages, and vintage.",
+        "Verify service endpoints, query limits, CRS, and attribution.",
+        "Keep screening results distinct from consultation and agency determinations."
+      ]
+    },
+    {
+      "id": "fema-nfhl-map-service",
+      "authority_id": "fema-region-4",
+      "system": "FEMA National Flood Hazard Layer Map Service",
+      "source_url": "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer",
+      "source_family": "effective_flood_hazard",
+      "source_catalog_id": "fema-nfhl-map-service",
+      "rights_register_source_id": "fema-nfhl-map-service",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_service",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "Effective flood hazard zones",
+        "floodway",
+        "FIRM panel and map status context",
+        "Letter of Map Change references where exposed"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "Florida statewide; effective panel coverage and map revisions vary.",
+      "date_coverage": "Dataset- and service-specific; no single complete Florida historical period established.",
+      "update_cadence": "Not established uniformly; capture source vintage and verify publisher refresh schedule.",
+      "native_identifiers": [
+        "Native dataset, feature, permit, facility, or consultation identifiers require layer-specific inventory."
+      ],
+      "native_crs": "Preserve service-native CRS and datum; confirm per layer before any transformation.",
+      "interface_constraints": [
+        "Official source discovery documented; endpoint behavior and query limits not runtime tested.",
+        "No unlinked identifier enumeration; use published query/download interfaces only."
+      ],
+      "known_exclusions": [
+        "NFHL effective mapping is distinct from preliminary maps, USGS gauge inundation libraries, NOAA SLR planning layers, and local stormwater models.",
+        "Not a parcel survey, drainage analysis, or site-specific engineering conclusion."
+      ],
+      "privacy_flags": [
+        "Property/facility joins may create sensitive risk inferences; restrict exposure to necessary fields."
+      ],
+      "lineage_requirements": [
+        "Retain authority, source catalog ID, native record ID, layer/service version, vintage, source timestamp, retrieval method, query parameters, CRS, and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Dedicated source-rights record remains BLOCKED_PENDING_REVIEW; no collection, transformation, display, or redistribution authorized.",
+      "qa_status": "Official MapServer documented in catalog; layer metadata, query limits, and update cadence not runtime tested.",
+      "next_validation": [
+        "Inventory layer IDs, fields, map effective dates, LOMR status and panel IDs.",
+        "Validate current-effective versus preliminary/revised products.",
+        "Preserve map vintage and disclaimer in every derived result."
+      ]
     }
   ]
 }
