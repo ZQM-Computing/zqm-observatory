@@ -363,8 +363,8 @@
       "system": "DEP Watershed Monitoring Section GIS MapServer",
       "source_url": "https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/WMS/MapServer",
       "source_family": "environmental_monitoring_geospatial",
-      "source_catalog_id": null,
-      "rights_register_source_id": null,
+      "source_catalog_id": "fdep-wms-monitoring",
+      "rights_register_source_id": "fdep-wms-monitoring",
       "discovery_status": "official_source_documented",
       "interface_status": "documented_service",
       "technical_validation": "not_runtime_tested",
@@ -399,8 +399,8 @@
       "lineage_requirements": [
         "Preserve source URL, authority, native IDs, source timestamps, retrieval method, query parameters, native CRS, provider, and capture time."
       ],
-      "rights_status": "not_registered_blocked",
-      "rights_operations": "No matching source-rights record yet; all operations blocked until registered and reviewed.",
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Linked source-rights record is BLOCKED_PENDING_REVIEW; no operation is approved.",
       "qa_status": "Service discovered; layer metadata, rights and privacy assessment incomplete.",
       "next_validation": [
         "Inventory layer metadata only.",
@@ -414,8 +414,8 @@
       "system": "SJRWMD hydrologic conditions and data search",
       "source_url": "https://www.sjrwmd.com/data/hydrologic/",
       "source_family": "hydrologic_observations",
-      "source_catalog_id": null,
-      "rights_register_source_id": null,
+      "source_catalog_id": "sjrwmd-hydrology",
+      "rights_register_source_id": "sjrwmd-hydrology",
       "discovery_status": "official_source_documented",
       "interface_status": "public_portal",
       "technical_validation": "not_runtime_tested",
@@ -448,8 +448,8 @@
       "lineage_requirements": [
         "Preserve source URL, authority, native IDs, source timestamps, retrieval method, query parameters, native CRS, provider, and capture time."
       ],
-      "rights_status": "not_registered_blocked",
-      "rights_operations": "No matching source-rights record yet; all operations blocked until registered and reviewed.",
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Linked source-rights record is BLOCKED_PENDING_REVIEW; no operation is approved.",
       "qa_status": "Official portal documentation reviewed; API semantics and QA flags not runtime validated.",
       "next_validation": [
         "Document station metadata and query interface.",
@@ -463,8 +463,8 @@
       "system": "SWFWMD Environmental Data Portal",
       "source_url": "https://www.swfwmd.state.fl.us/resources/data-maps/environmental-data-portal",
       "source_family": "hydrologic_observations",
-      "source_catalog_id": null,
-      "rights_register_source_id": null,
+      "source_catalog_id": "swfwmd-edp",
+      "rights_register_source_id": "swfwmd-edp",
       "discovery_status": "official_source_documented",
       "interface_status": "documented_service",
       "technical_validation": "not_runtime_tested",
@@ -501,8 +501,8 @@
       "lineage_requirements": [
         "Preserve source URL, authority, native IDs, source timestamps, retrieval method, query parameters, native CRS, provider, and capture time."
       ],
-      "rights_status": "not_registered_blocked",
-      "rights_operations": "No matching source-rights record yet; all operations blocked until registered and reviewed.",
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Linked source-rights record is BLOCKED_PENDING_REVIEW; no operation is approved.",
       "qa_status": "Official portal documented; generated URLs and response schema not runtime validated.",
       "next_validation": [
         "Capture documented URL examples and response schemas.",
@@ -516,8 +516,8 @@
       "system": "SFWMD DBHYDRO / DBHYDRO Insights",
       "source_url": "https://www.sfwmd.gov/science-data/dbhydro",
       "source_family": "hydrologic_observations",
-      "source_catalog_id": null,
-      "rights_register_source_id": null,
+      "source_catalog_id": "sfwmd-dbHydro",
+      "rights_register_source_id": "sfwmd-dbHydro",
       "discovery_status": "official_source_documented",
       "interface_status": "public_portal",
       "technical_validation": "not_runtime_tested",
@@ -552,8 +552,8 @@
       "lineage_requirements": [
         "Preserve source URL, authority, native IDs, source timestamps, retrieval method, query parameters, native CRS, provider, and capture time."
       ],
-      "rights_status": "not_registered_blocked",
-      "rights_operations": "No matching source-rights record yet; all operations blocked until registered and reviewed.",
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Linked source-rights record is BLOCKED_PENDING_REVIEW; no operation is approved.",
       "qa_status": "Official portal reviewed; API/export semantics not runtime validated.",
       "next_validation": [
         "Identify documented API/export and terms.",
