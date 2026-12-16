@@ -7813,13 +7813,17 @@
       "id": "usgs-water-data-apis",
       "title": "USGS modern Water Data APIs",
       "publisher": "U.S. Geological Survey",
-      "service_url": "https://api.waterdata.usgs.gov/docs/",
+      "service_url": "https://api.waterdata.usgs.gov/ogcapi/v1/",
       "layer_id": null,
       "source_vintage": "API documentation observed 2026-12-16; observation coverage and endpoint-specific freshness not inspected.",
       "intended_product": "Florida hydrologic and water-quality evidence inventory",
       "decision": "BLOCKED_PENDING_REVIEW",
-      "terms_url": null,
-      "terms_evidence": [],
+      "terms_url": "https://api.waterdata.usgs.gov/ogcapi/v1/",
+      "terms_evidence": [
+        "USGS modern OGC API landing page states that data provided by this service are US Government work in the public domain and provides citation templates.",
+        "USGS documentation states API keys provide higher rate limits; no key was registered or used.",
+        "This source record is limited to USGS-hosted OGC Water Data API content; Water Quality Portal contributor records are separately registered and require provider/dataset-level rights review."
+      ],
       "reviewed_at": "2026-12-16",
       "reviewer": "ZQM Observatory source discovery inventory",
       "permitted_uses": {
@@ -7830,14 +7834,15 @@
         "raw_redistribution": null,
         "derived_redistribution": null
       },
-      "required_attribution": null,
+      "required_attribution": "USGS citation template per official service documentation",
       "unresolved_questions": [
         "Identify exact OGC/API endpoints, versions, query parameters, pagination, response limits and per-service rate limits.",
         "Verify terms, attribution, API-key requirements, and separate permissions for automated capture, storage, transformation, spatial joins, display and redistribution.",
         "Inventory monitoring locations and time-series coverage for Florida before claiming station or temporal completeness.",
         "Preserve source/provider identity for Water Quality Portal records contributed by EPA, states, tribes, local agencies and other organizations.",
         "Plan migration away from legacy WaterServices endpoints before the announced Q1 2027 decommissioning; test modern APIs in a separate synthetic or authorized environment.",
-        "Validate units, parameter codes, method, qualifiers, detection limits, approval status, time zones and revision behavior."
+        "Validate units, parameter codes, method, qualifiers, detection limits, approval status, time zones and revision behavior.",
+        "Confirm source-specific API version lifecycle, rate limits, citation requirements, data revision semantics and allowed commercial/public-display operations before integration."
       ],
       "metadata_review_only": true,
       "rights_assessment": {
@@ -7849,7 +7854,7 @@
         },
         "source_system": {
           "type": "USGS modern Water Data REST and OGC APIs",
-          "authentication": "public; API key may increase rate limits; exact endpoint policy must be checked",
+          "authentication": "Public API; USGS API keys provide higher rate limits. No key was registered or used.",
           "official_endpoint": true
         },
         "public_records": {
@@ -7860,12 +7865,12 @@
           "exemptions_reviewed": false
         },
         "copyright": {
-          "status": "unknown",
-          "rights_holder": null,
+          "status": "public_domain_confirmed",
+          "rights_holder": "U.S. Geological Survey",
           "upstream_license": null,
           "third_party_content_possible": true,
           "commercial_reuse_assessed": false,
-          "notes": "Public availability does not itself establish rights to retain, transform, display, or redistribute source content."
+          "notes": "USGS OGC API landing page states data provided by this service are US Government work in the public domain and provides citation templates. This is not blanket permission for separately contributed WQP data, nor does it waive source-specific access, privacy, retention or publication review."
         },
         "operations": {
           "automated_capture": null,
