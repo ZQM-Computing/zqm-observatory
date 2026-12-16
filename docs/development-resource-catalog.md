@@ -852,7 +852,6 @@ Validation is implemented in [validate_florida_environmental_evidence_matrix.py]
 
 **Next P1:** add NOAA sea-level-rise planning products and the remaining source families documented in Sections 9–12 as separate source records, then technically validate each interface, vintage, coverage, and QA model before any collection decision. NOAA SLR products are planning/screening layers, not regulatory flood maps.
 
-
 ## Source review notes
 
 This document is a dated research index, not a completeness claim. Resource pages, APIs, terms, and data vintages change. Re-check the underlying source and its current metadata when onboarding or running a collection. The strongest sources in the document are official state, district, federal, standards-body, and publisher documentation; academic papers and open-source project documents are used for design/evaluation references, not as authority for source access rights.

@@ -845,7 +845,7 @@
       }
     },
     {
-      "id": "sfwmd-dbHydro",
+      "id": "sfwmd-dbhydro",
       "authority_id": "sfwmd",
       "name": "SFWMD DBHYDRO / DBHYDRO Insights",
       "source_url": "https://www.sfwmd.gov/science-data/dbhydro",
@@ -854,7 +854,7 @@
       "access_model": "public_portal",
       "discovery_status": "official_source_page_found",
       "endpoint_status": "landing_page_only",
-      "rights_register_source_id": "sfwmd-dbHydro",
+      "rights_register_source_id": "sfwmd-dbhydro",
       "collection_authorized": false,
       "notes": [
         "DBHYDRO Insights replaced DBHYDRO Browser in 2025.",

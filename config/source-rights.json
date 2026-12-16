@@ -5400,7 +5400,7 @@
       "source_vintage": "Portal/service discovery only; station/layer dataset vintage not established"
     },
     {
-      "id": "sfwmd-dbHydro",
+      "id": "sfwmd-dbhydro",
       "title": "SFWMD DBHYDRO / DBHYDRO Insights",
       "publisher": "South Florida Water Management District",
       "service_url": "https://www.sfwmd.gov/science-data/dbhydro",
