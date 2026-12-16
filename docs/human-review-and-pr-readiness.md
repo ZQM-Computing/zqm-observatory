@@ -136,6 +136,27 @@ collection without separate explicit approval.
 
   `approved-working-governance-direction.md`.
 
+### Review 3 — Recovery quorum and human-unreachable path (Packet A, PR #134)
+
+- **Decision:** human-led, AI-assisted recovery. Alex Zelenski
+  (`zqmcomputing@gmail.com`) is the named sole human recovery and break-glass
+  authority and must always retain break-glass and recovery pathways. AI agents
+  and Chiefs may detect, preserve evidence, contain within pre-authorized
+  reversible controls, diagnose, prepare recovery options, and execute steps the
+  human has authorized — but they never lead root recovery, never approve
+  reserved actions while the human is unreachable, and never hold a path that
+  could lock the human out, transfer root custody, or remove the override.
+  If the human is unavailable: preserve evidence, contain known hazards, run
+  safe read-only diagnostics, and wait (fail closed) — consistent with
+  `weighted-ai-governance-model-proposal.md` §6.2.5 and §7.
+- **Consequences:** availability risk is accepted by design — no recovery action
+  can proceed on agent consensus alone; a pre-authorized but untested break-glass
+  is not recovery, so break-glass mechanisms, custody, and rollback must be
+  implemented and tested before production provisioning (still deferred).
+- **Recorded:** this entry only. No custodian added, no shares issued, no
+  mechanism activated; the §9 unresolved items (Wally identity, external
+  assistants in scope, low-risk AI-recommendation scope) remain open.
+
 ### Lint remediation (this session)
 
 - Fixed all 16 markdownlint errors in PR #134's three files (MD022/MD032/MD012) on
