@@ -363,3 +363,32 @@ The exact-head `service.py` readback confirms the global API-key middleware wrap
 - The minimum API key length now has code and test coverage, but no pass is claimed until the exact candidate's Python CI job completes.
 
 These observations do not change the current disposition: the service remains loopback-only by default, and production exposure remains blocked.
+
+
+## Approved private dependency distribution implementation — 2026-12-16
+
+Alex approved the immutable private Git dependency approach with a narrowly scoped read-only GitHub credential.
+
+### Implementation in multiagent PR #16
+
+- Intel dependency is now pinned in `pyproject.toml` to immutable source commit `2fe3cf079bdb49619380d6f80c502c4608d50756` in private repository `ZQM-Computing/zqm-intel` (PR #18 candidate).
+- CI now installs the complete project dependency manifest plus test extras, rather than only a small test-only subset. It deliberately installs declared dependencies without editable project packaging because prior setuptools flat-layout discovery failed on this repository's multi-package layout.
+- CI and supply-chain audit configure Git's HTTPS extraheader from repository secret `ZQM_INTEL_READ_TOKEN`, mask the secret in logs, and remove the temporary global Git credential configuration at job exit.
+- Both workflows fail closed with a clear error if the secret is absent.
+- Test fixture Authorization headers were corrected to use the same 32-byte test key as the configured API key.
+
+### Credential boundary and current blocker
+
+The connected GitHub integration exposes repository/file/workflow operations but does not expose GitHub Actions repository-secret creation or mutation. No token was generated, viewed, or stored by ChatGPT. The user must create a fine-grained PAT outside this connector and add it as the repository Actions secret `ZQM_INTEL_READ_TOKEN` in `ZQM-Computing/zqm-multiagent`.
+
+Required PAT scope: only repository `ZQM-Computing/zqm-intel`, **Contents: read-only**; no organization-wide access, no write permission, no workflow permission. Set a short expiry consistent with operational needs and rotate/revoke it through the normal secret lifecycle. Do not paste the token into chat, source files, issue comments, or workflow logs.
+
+### Candidate and validation status
+
+- Multiagent PR #16 remains draft/open/unmerged.
+- Latest implementation commits on its branch include dependency pinning, CI and audit authentication, full-manifest CI install, and corrected test fixtures. Exact-head CI and supply-chain results are not yet verified.
+- Workflows cannot resolve the private dependency until the Actions secret exists. Missing-secret failure is intentional and safer than falling back to an unauthenticated public package index.
+- Intel PR #18 remains draft/open/unmerged; the pinned commit is immutable, but it is still a candidate source commit rather than a merged/released package.
+- No secret was created or altered, no PR was merged, and no deployment was performed.
+
+Next gate: add `ZQM_INTEL_READ_TOKEN` using the scoped permissions above, then rerun and verify full-manifest CI and dependency audit against the exact candidate heads.
