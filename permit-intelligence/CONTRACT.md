@@ -1,7 +1,8 @@
 # ZQM Permit Intelligence — build contract (2026-12-13)
 
-All workstreams code against this contract. Python 3.12, stdlib only
-(no pip installs). Package `permit_intel` under `src/`; run with
+All workstreams code against this contract. Python 3.12; standard library
+except the optional `pypdf` dependency for local PDF text intake
+(`requirements.txt`). Package `permit_intel` under `src/`; run with
 `PYTHONPATH=src`. Tests: `python3 -m unittest discover -s tests -v`
 from project root. DB: SQLite file, default `data/permit_intel.db`
 (env `PERMIT_INTEL_DB` overrides). PostGIS-ready design documented,

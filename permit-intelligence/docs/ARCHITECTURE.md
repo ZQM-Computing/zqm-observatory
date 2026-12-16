@@ -1,8 +1,9 @@
 # ZQM Permit Intelligence — Architecture
 
 Design notes for the demo build (2026-12-13) and the path to a hosted
-product. Python 3.12, standard library only in this build; SQLite is the
-local engine, with a PostGIS-ready schema.
+product. Python 3.12; application logic uses the standard library, with
+`pypdf` available for local PDF text intake. SQLite is the local engine,
+with a PostGIS-ready schema.
 
 ZQM is Alex Zelenski's portfolio pen name, not a registered entity. Demo
 data is labeled demo throughout. Nothing in this document is a claim that

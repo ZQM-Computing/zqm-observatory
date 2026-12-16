@@ -190,6 +190,22 @@ def cmd_analyze(args) -> int:
     return 0
 
 
+def cmd_analyze_local(args) -> int:
+    """Analyze selected user files in memory; no data is persisted."""
+    from .local_intake import analyze_local_files
+    if args.db is not None:
+        print("local analysis uses a temporary in-memory database; "
+              "--db is not supported", file=sys.stderr)
+        return 2
+    try:
+        result = analyze_local_files(args.files, args.permit_id)
+    except (OSError, UnicodeError, ValueError, ImportError) as exc:
+        print(f"local analysis failed: {exc}", file=sys.stderr)
+        return 2
+    print(json.dumps(result, indent=2, sort_keys=True))
+    return 0
+
+
 def cmd_publish(args) -> int:
     """Observatory publishing pipeline: (optionally live) watchlist
     monitor, then dated snapshot + change feed. Failures are recorded
@@ -351,6 +367,16 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("analyze", help="classify + RAI extract/reconcile "
                                        "+ graph + demo geo/opportunities")
     p.set_defaults(fn=cmd_analyze)
+
+    p = sub.add_parser(
+        "analyze-local",
+        help="analyze selected local .txt/.md/text-PDF files in memory; "
+             "no network or database writes")
+    p.add_argument("--permit-id", required=True,
+                   help="local identifier used to group the selected files")
+    p.add_argument("files", nargs="+",
+                   help="explicit UTF-8 .txt/.md or text-based PDF files")
+    p.set_defaults(fn=cmd_analyze_local)
 
     p = sub.add_parser("publish",
                        help="Observatory snapshot publish (watchlist "
