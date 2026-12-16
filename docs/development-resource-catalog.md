@@ -975,7 +975,6 @@ Broward County is represented as a delegated ERP authority, but a current permit
 
 The catalog now contains 41 sources, 24 authority records, 53 rights records and 27 Florida environmental matrix rows. These counts describe the current documented inventory only; they do not demonstrate statewide completeness, source currency, or record-level coverage. The newly added Hillsborough EPC source and all previously tracked sources remain blocked for collection and publication pending operation-specific rights review.
 
-
 ## 20. Broward delegated ERP and ENVIROS discovery; SWFWMD Appian cutover — 2026-12-15
 
 ### Broward County delegated program and public search
@@ -987,6 +986,7 @@ Broward's ENVIROS portal is a separate public search surface for environmental p
 **Architecture consequence:** represent ENVIROS as a limited discovery source, not a complete delegated ERP or enforcement register. Keep authority routing effective-dated and activity-specific; do not infer that every Broward ERP record is in ENVIROS or that every county location is within the delegated program. No record-level search, scraping, attachment retrieval or feature collection occurred.
 
 Official references:
+
 - [DEP ERP local-program delegation index](https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/erp-local-program-delegation)
 - [DEP Broward ERP Delegation Agreement](https://floridadep.gov/sites/default/files/BrowardCoDeleg_0.pdf)
 - [Broward County ENVIROS](https://dpep.broward.org/Enviros/Default.aspx)
