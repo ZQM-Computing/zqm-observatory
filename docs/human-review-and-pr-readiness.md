@@ -502,6 +502,31 @@ collection without separate explicit approval.
   once the watershed and approved sources are fixed; no collection or
   publication is authorized by this decision.
 
+### Review 16 — Volusia brief audience: layered public + technical (Packet D)
+
+- **Decision:** one evidence base, two reading layers:
+  - **Front layer (public/civic):** a plain-language summary of what the
+    evidence shows, what it does not show, and why it matters — carrying
+    the same bounded watershed (Review 14) and trailing-five-year window
+    (Review 15) as the body.
+  - **Body layer (decision-maker/technical):** the full evidence chain —
+    impairments, discharge/compliance signals, land-pressure context —
+    with provenance, methods, uncertainty, contradictions, and exact
+    source references.
+  The public layer may only restate claims the body supports, at equal or
+  weaker strength; it must not introduce stronger causal language,
+  undisclosed locations, or claims absent from the body. Sensitive
+  locations and rights-restricted material stay out of the public layer
+  entirely (privacy review still applies to both layers).
+- **Consequences:** civic readers get an honest, bounded story while
+  decision-makers get the auditable evidence behind every sentence —
+  at the cost of writing discipline: each public claim must trace to a
+  body claim, and each body claim to approved evidence.
+- **Recorded:** direction only. Audience layering authorizes no
+  publication; the first-product release gate, source-rights checks,
+  privacy review, independent factual/method review, and exact-head
+  validation remain prerequisites for both layers.
+
 ### Lint remediation (this session)
 
 - Fixed all 16 markdownlint errors in PR #134's three files (MD022/MD032/MD012) on
