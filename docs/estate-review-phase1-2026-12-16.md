@@ -8,7 +8,7 @@
 
 Fresh GitHub searches returned 179 repositories across ZQM-Computing (152) and ZQM-Labs (27): 118 public, 61 private, 162 active and 17 archived. The inventory is unique by full repository name.
 
-Fresh open-PR searches returned 332 open PRs across 75 repositories: 263 in ZQM-Computing and 69 in ZQM-Labs. Of these, 280 are bot-authored and 52 human-authored. Twenty-two human PRs are drafts and 30 human PRs are not drafts. Sixty-seven PRs have not been updated for more than 30 days; 20 for more than 90 days. Thirty-eight open PRs are in repositories whose GitHub repository metadata says archived. These are inventory facts, not a review of all 332 diffs.
+Fresh open-PR searches returned 332 open PRs across 75 repositories: 263 in ZQM-Computing and 69 in ZQM-Labs. Of these, 280 are bot-authored and 52 are non-bot-authored in the pre-audit-PR snapshot. The non-bot author identity is the ZQM-Computing account; this does not establish 52 human reviewers. Twenty-two PRs are drafts and 310 are not drafts. Sixty-seven PRs have not been updated for more than 30 days; 20 for more than 90 days. Thirty-eight open PRs are in repositories whose GitHub repository metadata says archived. These are inventory facts, not a review of all 332 diffs. After this checkpoint PR was opened, the live count became 333 open PRs (280 bot-authored, 53 non-bot-authored); the added PR is a draft.
 
 The repository and PR counts are confirmed. The recursive README census, all-repository branch census, full PR patch review, all-workflow review, dependency graph and complete runtime review are not complete. Do not represent this checkpoint as a comprehensive review.
 
@@ -107,3 +107,108 @@ Controlling sequence remains:
 - Project Volusia source rights, privacy and publication boundaries remain a hard stop.
 
 No repository default branch, branch protection, credential, deployment, DNS record, payment link, webhook, database, or public data was changed during this review.
+
+
+## 8. Complete branch census and root README pass
+
+A fresh branch-list API pass covered all 179 repositories. It returned **759 branches**. Across each repository's default branch (main, or master where applicable), GitHub's branch API returned:
+- **24 protected=true**
+- **155 protected=false**
+
+The protected flag is an API observation, not a complete certification of all effective organization rulesets. Private-repository ruleset reads remain inaccessible to this integration. The public Observatory repository's rulesets endpoint returned no rulesets. Treat the 155 false results as a serious default-branch governance warning; do not assume hidden organization policy covers them.
+
+The current root README pass fetched and scanned **179/179 README.md files**, with no missing root README. This is a mechanical full-text keyword/claim-risk scan, not a line-by-line editorial/legal review. The prior 2026-11-17 cockpit documentation inventory enumerated **552 README paths**: 179 root and 373 nested. The earlier retrieval ledger contains 193 README path instances (179 root plus 14 nested); nested README content has not been comprehensively re-fetched or editorially reviewed in this pass. A current recursive tree refresh is still required because the prior manifest is dated 2026-11-17.
+
+The existing [Execution Cockpit documentation audit PR #6](https://github.com/ZQM-Computing/zqm-execution-cockpit/pull/6) is an unmerged draft, not a completed review. Its 2026-11-17 snapshot inventories 7,934 documentation-format path instances and 5,504 unique blob SHAs. It records 739 fetched path instances, 11 exact-blob editorial assessments, and 7,195 source items still missing from that retrieval. Its exporter is tested against synthetic GitHub responses, but the authenticated 5,504-blob local export has not been run against the live estate. The exporter requires an operator's existing local GitHub CLI authentication; no credential should be pasted into chat. This session has no authenticated local GitHub CLI, so it cannot execute that bulk export.
+
+### Archive-state mismatches
+
+At least 12 repositories have README documentation describing them as archived while GitHub repository metadata currently reports archived=false:
+
+- zqm-skill-registry (0 open PRs)
+- zqm-security-archive (2)
+- zqm-pqc-assessment (2)
+- zqm-attestation-clean (3)
+- zqm-auth (4)
+- zqm-attestation-awesome (4)
+- zqm-dev-setup-archive (5)
+- zqm-comfy-setup-archive (4)
+- zqm-labs-legacy (15)
+- zqm-labs-api (0)
+- zqm-node-01-indexer (6)
+- zqm-security-policy (4)
+
+That is **49 open PRs** in repositories whose documentation says archived but whose GitHub archived flag is false. Most appear to be dependency-maintenance PRs, but they still require a deliberate disposition. Do not archive or unarchive these repositories automatically. Other stale README references describe zqm-intel and zqm-multiagent as archived even though both are active, and describe Project Volusia as archived even though its private repository metadata says active.
+
+### Unassociated critical branches
+
+The branch inventory identifies substantial unassociated work, especially in core repositories:
+- Observatory: 66 branches, 15 open PRs, 50 non-default branches not referenced by an open PR.
+- Chief of Staff: 20 branches, 1 open PR, 18 non-default branches without an open-PR association.
+- Chief of Operations: 14 branches, 1 open PR, 12 unassociated non-default branches.
+- Chief of Information: 11 branches, 1 open PR, 9 unassociated non-default branches.
+- ZQM Labs publisher monorepo: 21 branches, 6 open PRs, 14 unassociated non-default branches.
+- Canonical site: 13 branches, 9 open PRs, 3 unassociated non-default branches.
+
+Some unassociated branches are stale or superseded; others contain potentially important work. Examples:
+- The publisher's feat/stripe-fulfillment-integration branch is 12 commits ahead and 802 behind current main. fix/fulfillment-route-contract-and-audit-coverage is 1 ahead and 794 behind and includes temporary .tmp-wf and .wrangler/cache files. fix/production-deploy-pins-and-release-gate is 1 ahead and 880 behind. Do not merge these stale branches.
+- fix/site-content-parity-2026-12-04 is 1 ahead and 24 behind; its parity checker is already present on main, so the remaining branch work appears superseded/documentary.
+- Mischief Portal's unassociated fix-sales-banner-paused branch is 3 ahead and 11 behind. It contains hard-coded paused-sales copy and a zero sales-to-date value, but current Stripe state shows four active links and one completed $0 session. This branch is not authoritative live sales state.
+- Observatory's fix/collector-per-request-authorization branch is redundant: the collector and test files have identical blob SHAs on that branch and current main.
+- Observatory's feat/fail-closed-source-rights-gate is stale; main already contains the source-rights register and validator. The latest source-rights/authority registry work is on separate, large, unassociated branches.
+
+## 9. Observatory branch and data-rights review
+
+The current main branch has a conservative source-rights register and validator. A separate unassociated branch chain culminates in feat/florida-authority-registry-regulatory-model-2026-12-15:
+- Head c3220117e05ec93597534f6d949df704a749292f is 212 commits ahead and 16 behind current main.
+- It is 32 commits ahead of feat/source-rights-provenance-contract-2026-12-15 and contains a broader authority-registry/regulatory-model implementation.
+- Its source-rights register contains 31 candidate sources: 30 BLOCKED_PENDING_REVIEW and 1 REJECTED. No source has a terms URL or retained terms evidence; all six use permissions remain null.
+- The branch's authority inventory is explicitly non-exhaustive and does not authorize collection, retention, transformation, display or publication.
+- Its only observed check on the exact head is product-structure success; CodeRabbit was skipped. No full test/security/release validation or independent human review was established.
+
+**Public-branch data exposure:** the following six publicly accessible Observatory branches contain the same real SJRWMD application-form fixture blob (SHA 628408e4153acd48df06bcffbd51cec476457dfd):
+- developing/permit-intelligence
+- feat/source-rights-provenance-contract-2026-12-15
+- feat/resumable-florida-permit-collector-2026-12-15
+- feat/florida-authority-registry-regulatory-model-2026-12-15
+- feat/florida-authority-source-registry-2026-12-15
+- fix/florida-registry-validator-hardening-2026-12-15
+
+The fixture manifest identifies the documents as real public-record excerpts. Pattern scanning confirmed contact fields in the application form and petition: home telephone, email, street-address, and applicant/representative identity fields. A separate live NWF Water project-details fixture includes applicant and owner name fields. Values are intentionally not reproduced here. Public-record availability does not itself resolve privacy, license, or redistribution rights. This is not evidence that Project Volusia was published; it is a separate SJRWMD record-data exposure in a public repository's branches.
+
+Do not merge these branches. Before any further public distribution, a human must determine whether the exposed records contain personal information requiring redaction, whether their source terms permit redistribution, and whether branch visibility/history containment is required. No branch was deleted, no history rewritten, and no repository visibility changed during this review.
+
+The separate feat/private-permit-intelligence-read-api branch is 40 commits ahead and 10 behind main. Its observed validate, link-check and markdownlint checks passed; CodeRabbit was neutral. Its README describes a private, loopback-only, read-only integration using a shared bearer token, with no per-user or per-record authorization. It is a candidate for a separately reviewed local/private integration, not an Internet-facing production gateway. It remains unassociated with an open PR.
+
+## 10. Current commercial runtime reconciliation
+
+The current main branch contains a substantial fulfillment-service implementation, not merely a cookbook example. Its current main commit's CI run (2026-12-15) passed build, tests, fulfillment audit, dependency audit, Gitleaks, docs, links and syntax checks. The deployment job was skipped because production deployment is disabled. This is source-level evidence, not current origin acceptance.
+
+Fresh read-only Stripe checks show:
+- Five live Payment Links: four active, one inactive.
+- Active links are $49 Family Night, $199 Community License, $349 Office Team and $499 Office Event.
+- The active links carry an inactive_message saying purchases are paused, but their Stripe active flag is true. That message does not deactivate the links.
+- The fulfillment webhook is enabled at fulfillment.zqmlabs.com and currently lists six events; the runbook describes five.
+- A second enabled webhook sends subscription events to Grok.
+- 145 Checkout Sessions: 144 expired/unpaid and one complete/paid at $0. No positive-value completed session was observed.
+- The one $0 event referenced in the historical runbook has aged out of Stripe's event-retention window; its current delivery/fulfillment outcome cannot be retrieved from that event record.
+
+The Cloudflare zqm-fulfillment tunnel is currently healthy and ingress points to http://127.0.0.1:18082. That proves the tunnel connector/configuration, not that the local fulfillment process is running, enabled, current, or able to send customer email. The current origin process state and production artifact realism remain unverified.
+
+The current public tiers/pricing pages advertise paid checkout as live. The unmerged draft [publisher PR #422](https://github.com/ZQM-Computing/zqm-labs/pull/422) adds a 2026-12-09 HOLD banner to the canonical Stripe runbook and tests, but its base is 18 commits behind main and its head is 3 commits ahead. It is not merged. Its HOLD is directionally correct; its statement that current link state is unknown has now been superseded by the fresh Stripe read showing four active links. Update the runbook's current-state block before merge.
+
+The unassociated Mischief Portal fix-sales-banner-paused branch claims that the links take no money. That claim is contradicted by the live Stripe active flags. The admin page's hard-coded zero sales count also omits the completed $0 comp session. Do not use that branch or static admin copy as the source of truth for live checkout state.
+
+**Current decision remains HOLD:** keep paid promotion/availability blocked until the operator verifies the running origin process, enabled/live mode, all four artifacts, PocketBase pack rows, signed webhook lifecycle, controlled customer-inbox delivery, download, refund/dispute revocation, and backup/restore. No payment link or webhook was changed.
+
+## 11. Remaining work before comprehensive sign-off
+
+- Refresh the recursive tree inventory for all 179 repositories and retrieve/review the 373 nested README files plus other critical docs. The Nov 17 7,934-path inventory is a useful baseline, not a current snapshot.
+- Use the existing authenticated exporter in an authorized local environment to retrieve all unique blobs; this chat session cannot run the local GitHub CLI bulk exporter.
+- Editorially review all 7,934 document instances (deduplicating identical blob content while preserving per-path ownership), not merely scan keywords.
+- Review the 333 open PR diffs; current branch/PR metadata is reconciled, but not all diffs have been independently assessed.
+- Resolve the 12 archive-state mismatches and disposition the 49 open PRs in those repositories.
+- Classify unassociated branches across all repositories as current work, superseded, stale, or delete candidates; do not delete without owner approval.
+- Contain and review the public Observatory permit-record fixture exposure.
+- Complete effective branch-protection/ruleset inspection and release-control verification across all repositories.
+- Complete remaining Cloudflare, origin, backup, monitoring, Access, DNS, source-rights and commercial end-to-end checks.
