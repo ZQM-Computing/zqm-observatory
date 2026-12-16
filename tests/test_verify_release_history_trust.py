@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import base64
 import hashlib
 import json
 import tempfile
@@ -15,7 +16,7 @@ except ImportError:
     serialization = None
     Ed25519PrivateKey = None
 
-from scripts.release_history import append_entry
+from scripts.release_history import append_entry, canonical_json
 from scripts.sign_release_attestation import public_key_id
 from scripts.sign_release_attestation import sign
 from scripts.verify_release_history_trust import (
@@ -147,6 +148,94 @@ class CompleteHistoryTrustTests(unittest.TestCase):
         self._write_registry(valid_from="2099-01-01T00:00:00Z")
         errors, _ = self._verify()
         self.assertTrue(any("predates trusted key validity" in item for item in errors), errors)
+
+    def test_retired_key_accepts_signature_within_validity(self):
+        self._write_registry(
+            status="retired",
+            valid_from="2026-01-01T00:00:00Z",
+            valid_until="2027-01-01T00:00:00Z",
+        )
+        errors, summary = self._verify()
+        self.assertEqual(errors, [])
+        self.assertTrue(summary["complete"])
+
+    def test_expired_retired_key_rejects_later_signature(self):
+        self._write_registry(
+            status="retired",
+            valid_from="2026-01-01T00:00:00Z",
+            valid_until="2026-01-02T00:00:00Z",
+        )
+        errors, _ = self._verify()
+        self.assertTrue(any("postdates trusted key validity" in item for item in errors), errors)
+
+    def test_registry_rejects_public_key_fingerprint_mismatch(self):
+        self._write_registry(key_id="ed25519-sha256:" + "0" * 64)
+        errors, _ = self._verify()
+        self.assertTrue(any("does not match public-key fingerprint" in item for item in errors), errors)
+
+    def test_registry_rejects_duplicate_json_keys(self):
+        (self.trust / "registry.json").write_text(
+            '{"schema_version":1,"schema_version":1,"registry_type":"' + REGISTRY_TYPE + '","keys":[]}',
+            encoding="utf-8",
+        )
+        errors, _ = self._verify()
+        self.assertTrue(any("duplicate JSON object key" in item for item in errors), errors)
+
+    def test_missing_historical_attestation_fails_closed(self):
+        self.attestation.unlink()
+        errors, _ = self._verify()
+        self.assertTrue(any("cannot be read safely" in item for item in errors), errors)
+
+    def test_symlinked_manifest_is_rejected(self):
+        target = self.root / "external-manifest.json"
+        target.write_bytes(self.manifest.read_bytes())
+        self.manifest.unlink()
+        try:
+            self.manifest.symlink_to(target)
+        except (OSError, NotImplementedError):
+            self.skipTest("symlink creation is unavailable on this platform")
+        errors, _ = self._verify()
+        self.assertTrue(any("cannot be read safely" in item for item in errors), errors)
+
+    def test_manifest_path_traversal_fails_closed(self):
+        envelope = json.loads(self.attestation.read_text(encoding="utf-8"))
+        envelope["payload"]["manifest_file"] = "../escape.json"
+        envelope["signature_base64"] = base64.b64encode(
+            self.private.sign(canonical_json(envelope["payload"]))
+        ).decode("ascii")
+        self.attestation.write_text(json.dumps(envelope), encoding="utf-8")
+        self.history.unlink()
+        self.assertEqual(append_entry(self.history, self.attestation), [])
+        errors, _ = self._verify()
+        self.assertTrue(any("manifest_file is unsafe" in item for item in errors), errors)
+
+    def test_duplicate_artifact_filenames_fail_closed(self):
+        manifest = json.loads(self.manifest.read_text(encoding="utf-8"))
+        manifest["artifacts"]["human_reviews"]["bundle_file"] = "release-policy.json"
+        self.manifest.write_text(json.dumps(manifest, sort_keys=True), encoding="utf-8")
+        with patch("scripts.sign_release_attestation.verify_manifest", return_value=[]):
+            sign(self.manifest, self.private_path, self.attestation, "test-issuer", None)
+        self.history.unlink()
+        self.assertEqual(append_entry(self.history, self.attestation), [])
+        errors, _ = self._verify()
+        self.assertTrue(any("duplicate/colliding evidence filename" in item for item in errors), errors)
+
+    def test_second_untrusted_attestation_blocks_complete_history(self):
+        other = Ed25519PrivateKey.generate()
+        other_private_path = self.trust / "other-private.pem"
+        other_private_path.write_bytes(other.private_bytes(
+            serialization.Encoding.PEM,
+            serialization.PrivateFormat.PKCS8,
+            serialization.NoEncryption(),
+        ))
+        second = self.bundle / "attestation-2.json"
+        with patch("scripts.sign_release_attestation.verify_manifest", return_value=[]):
+            sign(self.manifest, other_private_path, second, "other-issuer", None)
+        self.assertEqual(append_entry(self.history, second), [])
+        errors, summary = self._verify()
+        self.assertTrue(any("entry 2: signer key is not present" in item for item in errors), errors)
+        self.assertFalse(summary.get("complete", False))
+        self.assertEqual(summary["verified_entries"], 1)
 
     def test_attestation_hash_tampering_fails_closed(self):
         self.attestation.write_text(self.attestation.read_text(encoding="utf-8") + " ", encoding="utf-8")
