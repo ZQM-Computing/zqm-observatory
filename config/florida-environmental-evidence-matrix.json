@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "matrix_id": "florida-environmental-evidence",
-  "reviewed_on": "2026-12-16",
+  "reviewed_on": "2026-12-15",
   "status": "research_inventory_not_source_validation",
   "scope": {
     "geography": "Florida statewide; environmental and water-management proving ground",
@@ -1590,6 +1590,75 @@
         "Build a migration plan and synthetic contract tests for WaterServices-to-modern-API transition before 2027-02-22.",
         "Validate units, time zones, parameter codes, qualifiers, methods, revisions and Water Quality Portal contributor lineage.",
         "Build synthetic migration contract tests against the official legacy-to-modern mapping; do not query legacy endpoints."
+      ]
+    },
+    {
+      "id": "noaa-coops-data-api",
+      "authority_id": "noaa-nos-coops",
+      "system": "NOAA CO-OPS Data Retrieval API",
+      "source_url": "https://api.tidesandcurrents.noaa.gov/api/dev",
+      "source_family": "coastal_hydrometeorological_observations_and_predictions",
+      "source_catalog_id": "noaa-coops-data-api",
+      "rights_register_source_id": "noaa-coops-data-api",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_service",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "Water-level observations (preliminary or verified)",
+        "Hourly/high-low/daily/monthly water-level products",
+        "Meteorological station observations",
+        "Current observations and current predictions",
+        "Tide predictions",
+        "Operational Forecast System water-level guidance",
+        "Station metadata and datum metadata"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "National CO-OPS network; Florida station coverage varies by station and product and requires inventory.",
+      "date_coverage": "Station/product-specific; verified water-level data are updated monthly for the prior month; no Florida-wide period of record established.",
+      "update_cadence": "Product-specific; preliminary and verified data differ; monthly verification applies to prior-month water-level data.",
+      "native_identifiers": [
+        "CO-OPS station ID",
+        "Product name",
+        "Timestamp",
+        "Datum",
+        "Units",
+        "Interval",
+        "Current bin identifier where applicable"
+      ],
+      "native_crs": "Station coordinate metadata; preserve original coordinates and reference metadata; inspect station metadata endpoint before spatial transformation.",
+      "interface_constraints": [
+        "NOAA API retrieves station observations and predictions; station IDs are seven-character IDs or currents station identifiers.",
+        "Request windows are interval-limited: 1-minute 4 days; 6-minute 1 month; hourly/high-low 1 year; daily means/max/min 10 years; monthly means 200 years. Other products have separate limits.",
+        "Water-level products require datum except Air Gap; units and timezone must be explicit and preserved. LST is not daylight-adjusted; LST_LDT is daylight-adjusted.",
+        "Prior-month water-level data are verified monthly; preliminary and verified values must remain distinct.",
+        "Tide predictions and OFS model guidance are not observations; current bins/depths can vary across deployments.",
+        "NOAA recommends spacing requests and downloading only needed data; it throttles heavy single-customer query volume. Observatory proposes a conservative 10-second minimum interval, not an NOAA published quota.",
+        "No live API request or station inventory was performed; endpoint is documented, not runtime-tested."
+      ],
+      "known_exclusions": [
+        "A station listing does not prove every product or parameter is available for every date.",
+        "Tide predictions do not represent observed water levels; OFS output is model guidance.",
+        "Preliminary data may differ from later verified data; preserve status and revision context.",
+        "Datum, unit and timezone differences can create false vertical comparisons if normalized incorrectly.",
+        "Station gaps, outages and spatial representativeness limit inference; no observation does not mean no flood or coastal event."
+      ],
+      "privacy_flags": [
+        "Station locations and infrastructure context should be screened before combining with sensitive infrastructure or ecological datasets."
+      ],
+      "lineage_requirements": [
+        "Preserve station ID, product, request dates, datum, units, timezone, interval, bin, source status, response hash, retrieval timestamp, provider and any correction/revision metadata."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Dedicated source-rights record remains BLOCKED_PENDING_REVIEW; no collection, transformation, display, or redistribution authorized.",
+      "qa_status": "Official CO-OPS API documentation reviewed; request windows, datum, timezone, product semantics and throttling guidance recorded. No runtime or station-coverage validation.",
+      "next_validation": [
+        "Inspect Metadata API station and datum schemas without retrieving observations, after operation-specific access review.",
+        "Inventory Florida stations and products; record first/last available times, outages, datum, units and station status.",
+        "Create synthetic fixtures for each product family, time-window cap, timezone, datum, preliminary/verified state and error response.",
+        "Confirm rights, attribution and exact access limits before any live data query.",
+        "Do not derive flood determinations or causal claims from tide-gauge observations alone."
       ]
     }
   ]
