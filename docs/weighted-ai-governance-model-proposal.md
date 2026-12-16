@@ -1,6 +1,6 @@
 # Weighted AI governance model — proposal
 
-**Status:** Design proposal for human review; not an approved or deployed authorization policy.  
+**Status:** Human-approved starting allocation; governance implementation remains pending. Approval recorded 2026-12-16.  
 **Date:** 2026-12-16  
 **Owner:** Sole human operator  
 **Repository:** `ZQM-Computing/zqm-observatory`  
@@ -164,8 +164,7 @@ The human override is not a substitute for authentication. Enforce it through ow
 
 ## 9. Unresolved human decisions
 
-This proposal deliberately leaves these items for explicit human review:
-- approve or revise the proposed 51 / 8 / 8 / 8 / 25 allocation;
+The human operator approved the proposed 51 / 8 / 8 / 8 / 25 allocation as the starting governance model on 2026-12-16. This approval does not activate voting, change repository permissions, or authorize production trust-root provisioning. The following items remain for explicit human review:
 - decide whether Chief-local specialist profiles should contribute individually to the 25-point pool or submit through their Chief office only;
 - identify Wally's canonical runtime, owner, and repository/ledger identity;
 - decide which additional external assistants/providers are currently in scope;
@@ -173,7 +172,7 @@ This proposal deliberately leaves these items for explicit human review:
 - define tie, abstention, unavailable-agent, and stale-vote behavior;
 - decide which low-risk decisions may use an AI recommendation without waiting for the human, while preserving the reserved-action list above.
 
-No unresolved item in this document is silently treated as approved.
+No unresolved item in this document is silently treated as approved. The allocation approval is limited to the starting model and does not approve any implementation or activation.
 
 ## 10. Evidence reviewed
 
