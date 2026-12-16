@@ -27,6 +27,7 @@ This capability is proposed. This document does not claim that a research orches
 ## 3. Question intake and classification
 
 Create a typed research request with:
+
 - original and normalized question;
 - intent: explain, compare, investigate, summarize, assess, forecast, or recommend;
 - domain and subdomains;
@@ -53,6 +54,7 @@ The system may propose scope, but must not silently change the question or inven
 ## 4. Research planning
 
 For open-ended investigations:
+
 1. Decompose the question into answerable subquestions.
 2. Identify evidence needed for each subquestion and which source classes can supply it.
 3. Identify competing explanations, counter-hypotheses, and evidence that could disconfirm the leading hypothesis.
@@ -66,6 +68,7 @@ A plan is a versioned research artifact. Material changes in scope or method are
 ## 5. Retrieval and source handling
 
 Use a staged retrieval pipeline:
+
 1. **Source discovery:** search the approved source catalog and identify candidate primary and secondary sources.
 2. **Query expansion:** generate bounded variants for terminology, identifiers, geography, date ranges, and counter-claims.
 3. **Hybrid retrieval:** combine exact/lexical retrieval with semantic retrieval where the corpus supports it.
@@ -84,6 +87,7 @@ Retrieval adapters must be typed and permission-checked. A generic model tool mu
 Maintain a research-specific evidence ledger linked to—but not conflated with—the canonical Authority → Source → Case → Record → Event model.
 
 Each evidence item should record, where applicable:
+
 - stable evidence ID and source ID;
 - source owner/publisher, canonical URL, native identifier, and source class;
 - exact passage, field path, page/section, or measurement reference;
@@ -97,6 +101,7 @@ Each evidence item should record, where applicable:
 - reviewer and verification status.
 
 Each analytical claim should record:
+
 - claim ID, concise statement, and claim type: source fact, calculation, interpretation, hypothesis, or recommendation;
 - linked evidence IDs and exact support spans;
 - reasoning/warrant explaining why the evidence supports the claim;
@@ -110,6 +115,7 @@ Do not store model-generated statements as source records or agency events. A re
 ## 7. Evidence reconciliation
 
 Evaluate evidence across separate dimensions rather than assigning an unexplained global source score:
+
 - **Authority:** source ownership, mandate, expertise, and proximity to the underlying event.
 - **Directness:** direct observation/record versus summary, inference, or repost.
 - **Specificity:** exact subject, geography, period, and proposition supported.
@@ -124,6 +130,7 @@ When sources conflict, preserve each assertion and explain whether the differenc
 ## 8. Synthesis and answer contract
 
 A completed research answer should normally contain:
+
 1. **Direct answer:** concise response to the actual question, including “cannot determine” where warranted.
 2. **Key findings:** claims with claim-level citations.
 3. **Evidence basis:** relevant primary sources, independent corroboration, source dates, and methods.
@@ -142,6 +149,7 @@ The first domain evaluation should include questions such as:
 > Is development in a defined Florida watershed associated with changes in flood exposure or water conditions, and what can the available evidence actually establish?
 
 Decompose into:
+
 - land-cover and impervious-surface change, with source vintage and classification uncertainty;
 - wetlands, surface-water, drainage, and stormwater context;
 - rainfall, groundwater, stream, tide, and water-quality observations;
@@ -152,6 +160,7 @@ Decompose into:
 - source coverage, missing records, and records that remain inaccessible or unreviewed.
 
 Rules:
+
 - Spatial intersection or proximity is not proof of project identity, impact, or causation.
 - Correlation is not causation.
 - Observed land-cover change is not automatically a regulatory violation or wetland determination.
@@ -185,6 +194,7 @@ Evaluate the research pipeline and its answer separately. A fluent answer or a s
 ### 10.2 Evaluation corpus
 
 Maintain versioned, reviewer-authored cases covering:
+
 - straightforward answerable questions;
 - ambiguous questions requiring clarification;
 - multi-hop and multi-source questions;
@@ -203,6 +213,7 @@ Each case includes the question, scope, expected subquestions, approved evidence
 ### 10.3 Release gates
 
 Before a research capability is enabled for users:
+
 - all material claims in the evaluation set have exact supporting evidence or an explicit abstention;
 - citation links resolve and support the associated claims;
 - rights and privacy denial tests fail closed;
