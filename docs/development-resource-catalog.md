@@ -507,15 +507,13 @@ DCAT-US v3.0 adds structured support for dataset series and data services, in ad
 
 **Integration recommendation:** Make the internal Source catalog compatible with DCAT-US concepts at the discovery boundary, especially source owner/publisher, contact, identifiers, landing page, distributions/services, spatial and temporal extent, update dates, version/series, and access/rights statements. Link to native full geospatial metadata rather than flattening CRS, lineage, quality, and acquisition detail into a few catalog fields. Keep accessRights, license, and useRestriction distinct; a catalog entry must be able to describe a restricted or withheld asset without making it public.
 
-
-
 ### 9.12 DEP impaired-waters assessment cycle — page freshness mismatch
 
 **DEP Assessment Lists**  
-https://floridadep.gov/dear/watershed-assessment-section/content/assessment-lists
+<https://floridadep.gov/dear/watershed-assessment-section/content/assessment-lists>
 
 **DEP Impaired Waters Listing Process / biennial schedule**  
-https://floridadep.gov/dear/watershed-assessment-section/content/impaired-waters-listing-process
+<https://floridadep.gov/dear/watershed-assessment-section/content/impaired-waters-listing-process>
 
 DEP now assesses all Florida basins together every two years under its Biennial Assessment, replacing the former rotating five-year basin cycle. The process page states that Cycle 2026 uses a verified assessment period of 2019-01-01 through 2026-06-30, with data extraction on 2026-07-01. Its schedule places draft lists in Year 1 (September), public comment and revisions in Year 2 (January–February), Secretarial Order adoption in May, and final list/map updates in June–August.
 
@@ -528,14 +526,15 @@ The Verified List is not the full set of waters that may fail standards: DEP sep
 ### 9.13 National Water Prediction Service (NWPS) and experimental National Water Model APIs
 
 **NWPS API index**  
-https://api.water.noaa.gov/about/api
+<https://api.water.noaa.gov/about/api>
 
 **NWPS v1 OpenAPI documentation**  
-https://api.water.noaa.gov/nwps/v1/docs/
+<https://api.water.noaa.gov/nwps/v1/docs/>
 
 NOAA's operational NWPS Application API exposes official NWS streamflow forecasts, stream observations, National Water Model output, crest history, flood impacts, low-water history, flood category levels, and location metadata. The service page says it contains no historical data except crest and low-water history.
 
 NOAA also exposes experimental services:
+
 - HEFS API: ensemble forecasts for NWPS locations; NOAA labels the endpoint experimental and says it is not supported 24/7 or guaranteed stable.
 - NWM API: streamflow output for about 3.2 million reaches; also explicitly experimental, not supported 24/7, and subject to change. NOAA states that NWM guidance is not an official forecast product. The API serves a limited rolling archive of runs and only a limited period for each configuration.
 
@@ -544,7 +543,7 @@ NOAA also exposes experimental services:
 ### 9.14 USGS Flood Inundation Mapper — selected-gauge coverage
 
 **USGS Flood Inundation Mapper**  
-https://apps.usgs.gov/fim/
+<https://apps.usgs.gov/fim/>
 
 The USGS mapper provides libraries of modeled flood-inundation maps for selected streamgages, with map extents tied to water-surface elevations/streamflows and gauge metadata. Its disclaimer emphasizes uncertainty in the mapped boundary. Libraries vary by gauge and geography; this is not wall-to-wall nationwide or Florida coverage.
 
@@ -553,16 +552,16 @@ The USGS mapper provides libraries of modeled flood-inundation maps for selected
 ### 9.15 NOAA coastal sea-level-rise and inundation data — Florida-specific assets
 
 **NOAA Sea Level Rise Viewer and methods**  
-https://coast.noaa.gov/digitalcoast/tools/slr.html
+<https://coast.noaa.gov/digitalcoast/tools/slr.html>
 
 **Florida sea-level-rise vector downloads**  
-https://coast.noaa.gov/slrdata/Sea_Level_Rise_Vectors/FL/
+<https://coast.noaa.gov/slrdata/Sea_Level_Rise_Vectors/FL/>
 
 **Florida mapping-confidence rasters**  
-https://coast.noaa.gov/slrdata/Mapping_Confidence/FL/
+<https://coast.noaa.gov/slrdata/Mapping_Confidence/FL/>
 
 **Florida elevation DEM downloads**  
-https://coast.noaa.gov/slrdata/DEMs/FL/
+<https://coast.noaa.gov/slrdata/DEMs/FL/>
 
 The NOAA viewer exposes potential coastal inundation, depth, connectivity, flood frequency, marsh migration, and mapping-confidence context. Florida vector downloads are organized by geographic group and provided in half-foot increments as GeoPackages. The Florida grouping specifically separates East 2 (Flagler, Lake, Marion, Putnam, Seminole, Volusia) and West 1 (Charlotte, DeSoto, Hillsborough, Manatee, Pasco, Pinellas, Sarasota), among other regions. Mapping-confidence rasters and DEMs are available separately, including cloud-optimized GeoTIFF DEMs with metadata about the lidar inputs.
 
@@ -573,10 +572,10 @@ The NOAA viewer exposes potential coastal inundation, depth, connectivity, flood
 ### 9.16 Groundwater network: NGWMN portal versus API scope
 
 **National Ground-Water Monitoring Network (NGWMN) portal**  
-https://www.usgs.gov/apps/ngwmn/
+<https://www.usgs.gov/apps/ngwmn/>
 
 **NGWMN service guide**  
-https://www.usgs.gov/apps/ngwmn/web-services.jsp
+<https://www.usgs.gov/apps/ngwmn/web-services.jsp>
 
 NGWMN compiles selected wells from participating federal, state, and local groundwater networks. The network's well-classification subnetworks include Background, Suspected Changes, and Documented Changes; monitoring categories include Trend, Surveillance, and Special Studies. These are NGWMN selection and monitoring-purpose semantics, not an Observatory classification of local impact. Its portal can expose well information, lithology/geology, construction, water levels, and water quality, and its provider data are refreshed nightly into a cached harmonized portal. The web services are materially narrower: USGS currently says direct services return basic site information and water levels; full site details, lithology, construction, and water-quality information require the portal.
 
@@ -585,6 +584,7 @@ NGWMN compiles selected wells from participating federal, state, and local groun
 ### 9.17 Florida assessment and monitoring systems must remain separate
 
 The Florida water-quality evidence stack now has several distinct layers:
+
 - WIN/STORET: discrete water-quality monitoring and sample-result history.
 - EPA WQP/WQX: combined public federal/state/partner measurement discovery, with profile/version caveats.
 - DEP Watershed Assessment / 303(d): formal biennial assessment and listing process.
@@ -593,7 +593,6 @@ The Florida water-quality evidence stack now has several distinct layers:
 - WMD/USGS/NGWMN stations: additional observation networks and groundwater context.
 
 A water-quality sample is not an impairment determination; an impairment listing is not a new sample; a TMDL is not an observation; a BMAP implementation project is not evidence that a waterbody has attained standards. Link the records with dated evidence but never collapse them into a single "water quality status" field.
-
 
 ## 10. Additional engineering and evaluation recommendations
 
