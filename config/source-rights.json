@@ -6405,6 +6405,131 @@
           "notes": "Official service metadata confirms public use subject to non-interference with district business requirements; this is not a blanket data license or permission to collect, transform, display or redistribute."
         }
       }
+    },
+    {
+      "id": "sfwmd-erp-permitting-portal-mapserver",
+      "title": "SFWMD Regulation Florida Permits ERP MapServer",
+      "publisher": "sfwmd",
+      "service_url": "https://geoweb.sfwmd.gov/agsext1/rest/services/RegulationApplicationPermitsApp/RegulationFloridaPermitsERP/MapServer",
+      "layer_id": null,
+      "source_vintage": "Daily source refresh stated by service metadata beginning at 18:30; actual observed refresh not tested.",
+      "intended_product": "Candidate source inventory only; no production use authorized",
+      "decision": "BLOCKED_PENDING_REVIEW",
+      "terms_url": null,
+      "terms_evidence": [],
+      "reviewed_at": null,
+      "reviewer": null,
+      "permitted_uses": {
+        "automated_capture": null,
+        "transformation": null,
+        "spatial_join": null,
+        "public_display": null,
+        "raw_redistribution": null,
+        "derived_redistribution": null
+      },
+      "required_attribution": null,
+      "unresolved_questions": [
+        "Verify refresh timing empirically only after source-specific rights approval; confirm timezone and whether refresh completes at 18:30 or begins then.",
+        "Review public-record exemptions, copyright, privacy, applicant/permittee attributes, document-link content and commercial reuse.",
+        "Confirm source coverage, historical retention, deletion/version semantics and overlap with other SFWMD/WMD portal services.",
+        "Determine whether the displayed polygon is applicant-provided or agency-verified and establish geometry quality."
+      ],
+      "metadata_review_only": true,
+      "rights_assessment": {
+        "jurisdiction": {
+          "country": "US",
+          "state": "Florida",
+          "locality": null,
+          "level": "regional"
+        },
+        "source_system": {
+          "type": "arcgis_mapserver",
+          "authentication": null,
+          "official_endpoint": "https://geoweb.sfwmd.gov/agsext1/rest/services/RegulationApplicationPermitsApp/RegulationFloridaPermitsERP/MapServer"
+        },
+        "public_records": {
+          "status": "unknown",
+          "authority": [
+            "Florida Statutes Chapter 119; source-specific applicability requires review"
+          ],
+          "exemptions_reviewed": false
+        },
+        "copyright": {
+          "status": "unknown",
+          "rights_holder": null,
+          "upstream_license": null,
+          "third_party_content_possible": true,
+          "commercial_reuse_assessed": false,
+          "notes": "Public-record status does not itself establish copyright ownership or redistribution permission."
+        },
+        "operations": {
+          "automated_capture": null,
+          "raw_storage": null,
+          "transformation": null,
+          "fact_extraction": null,
+          "public_display": null,
+          "raw_redistribution": null,
+          "derived_redistribution": null,
+          "commercial_use": null,
+          "spatial_join": null
+        },
+        "privacy": {
+          "classification": "unknown",
+          "protected_person_data": "unknown",
+          "sensitive_locations": "unknown",
+          "mosaic_risk_assessed": false,
+          "controls": []
+        },
+        "attachments": {
+          "availability": "unknown",
+          "classes": [
+            "unknown"
+          ],
+          "download_allowed": false,
+          "ephemeral_extraction_allowed": false,
+          "public_mirroring_allowed": false
+        },
+        "access": {
+          "captcha_present": null,
+          "authentication_required": null,
+          "explicit_block_or_objection": null,
+          "bypass_prohibited": true,
+          "unlinked_id_enumeration_prohibited": true,
+          "request_concurrency": 1,
+          "minimum_interval_seconds": 1,
+          "honor_retry_after": true,
+          "stop_on_sustained_latency": true
+        },
+        "provenance": {
+          "source_record_id_required": true,
+          "source_url_required": true,
+          "retrieved_at_required": true,
+          "content_hash_required": true,
+          "source_vintage_required": true,
+          "transformation_lineage_required": true
+        },
+        "legal_review": {
+          "status": "not_reviewed",
+          "scope": [
+            "access",
+            "public_records",
+            "exemptions",
+            "copyright",
+            "license",
+            "commercial_use",
+            "privacy",
+            "sensitive_locations",
+            "attachments",
+            "retention",
+            "redistribution",
+            "terms"
+          ],
+          "reviewer": null,
+          "reviewed_at": null,
+          "next_review_at": null,
+          "notes": "Official public service metadata is discoverable; this does not establish permission to collect, transform, display, retain or redistribute."
+        }
+      }
     }
   ]
 }
