@@ -102,4 +102,4 @@ Current inventory is a discovery register only. The 36 matrix rows do not imply 
 - The checkpoint key is required to be distinct from all release-attestation keys. Existing version-1 canonical JSON signatures are preserved.
 - Synthetic adversarial tests cover untrusted/revoked/expired keys, path/symlink/tampering, malformed registry data, multi-entry history and checkpoint key-role reuse. Exact-head CI remains pending; no Python test pass is claimed.
 - PR #133 remains draft/open/unmerged. No production trust roots, keys, checkpoint or external anchoring service are provisioned.
-- PR #118 external-resource inventory remains a separate draft. Its branch currently records 49 Florida matrix rows, 63 catalog entries, 75 rights records and 27 authorities; all 49 matrix rows remain blocked. These are inventory counts, not completeness measures.
+- PR #118 external-resource inventory remains a separate draft. Its latest inspected head records 58 Florida matrix rows, 72 catalog entries, 84 rights records and 27 authorities; all 58 matrix rows remain blocked. These are inventory counts, not completeness measures.
