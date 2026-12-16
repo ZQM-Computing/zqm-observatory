@@ -200,3 +200,15 @@ Current inventory after the merged PR #117 baseline plus this branch's additions
 - PR #118 head: f7d5267a111e24c259568f13528e1eb5db3243d5 (94 ahead, 0 behind). Exact-head Product validation run 49721655753 and Prose run 49721655666 are queued; no pass claimed.
 - Inventory: 58 Florida evidence rows, 72 catalog sources, 84 rights records, 27 authorities. All 58 rows remain blocked; all 72 catalog entries remain collection-disabled. No live source requests or data retrieval.
 
+
+
+
+### Current verified connector execution checkpoint — 2026-12-15
+
+- PR #118 head: 4856240f04425e43e29b4bec94e9788cfc829a41; open/draft/unmerged; 94 commits ahead and 0 behind its base; GitHub reports mergeable.
+- No workflow runs were returned for this exact head. Earlier queued workflow runs belong to earlier commits and do not validate it.
+- Repository tree inspection found no connector runtime/client implementation files. Current work is source inventory, rights registry, protocol contracts and synthetic configuration tests—not a functioning network connector.
+- Issue #120 remains open. Next safe implementation increment: a no-network synthetic adapter contract test harness, then a metadata-only OGC Records or STAC client with strict registered-source ID, host, redirect, byte/time/page and operation-rights checks. No live request until the exact source operation is approved.
+- Inventory remains 58 matrix rows, 72 catalog entries, 84 rights records and 27 authorities. All 58 matrix rows remain blocked; all catalog sources remain collection-disabled.
+- No source queries, data retrieval, API keys, transparency registration, merge or deployment.
+
