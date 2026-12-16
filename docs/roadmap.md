@@ -152,7 +152,15 @@ Current inventory after the merged PR #117 baseline plus this branch's additions
 - PR #117 is merged to main at `b5a6547aff20b278aa73c6fccbc6c82b65a02824`.
 - PR #118 is synchronized with main and remains draft/open/unmerged; GitHub reports it mergeable. Consult the live PR for the current head SHA and exact-head check state.
 - Exact-head Prose run `49713105333` and Product validation run `49713105386` are queued. Product validation runs `python -m unittest discover -s tests -v` plus source-rights and registry validators. No pass is claimed until completed.
-- PR #118 branch inventory: 40 matrix rows, 54 catalog entries, 66 rights records, 27 authorities. Cross-register reference inspection found zero missing links; all 40 matrix rows remain blocked.
+- PR #118 branch inventory after NOAA CO-OPS GIS expansion: 49 matrix rows, 63 catalog entries, 75 rights records, 27 authorities. Cross-register reference inspection found zero missing links; all 49 matrix rows remain blocked.
 - P0 crypto remains open under Issue #119: history-wide attestation, manifest and trusted-key verification must be integrated before checkpoint issuance or acceptance.
-- External connector implementation remains open under Issue #120. NOAA CO-OPS Data Retrieval, Metadata and Derived Product APIs are distinct blocked sources; CO-OPS GIS Data Portal service/layer inventory remains unreviewed.
+- External connector implementation remains open under Issue #120. NOAA CO-OPS Data Retrieval, Metadata and Derived Product APIs are distinct blocked sources. Nine additional CO-OPS GIS/model source families are now registered, including Stations, Products, OFS coverage, high-tide-flooding hosted layers, ERMA WMS, PORTS, NWLON coverage/gaps, tidal zoning and THREDDS/OPeNDAP. Preliminary/no-QA-QC service warnings and stale NWLON/tidal-zone vintages are documented.
 - Stage 0 complete; Stage 1 in progress; Stage 2 not started; Stage 3 not started. No source collection, public release, key creation, transparency submission or deployment is authorized by this roadmap update.
+
+
+### NOAA CO-OPS GIS inventory expansion — 2026-12-16
+
+- Official GIS portal and linked ArcGIS metadata reviewed. Stations FeatureServer has ten layers; Products FeatureServer has eight; OFS coverage has one polygon layer. Five hosted high-tide-flooding layers, ERMA WMS, PORTS, NWLON coverage/gaps, tidal zoning and OFS THREDDS/OPeNDAP were also inventoried as distinct source families.
+- Stations, Products and OFS GIS services explicitly label data preliminary/not NOS QA/QC-approved. Stations and Products update on weekdays around 15:00 UTC, are not time-enabled and have MaxRecordCount 2000. Products uses -99999.99 for missing/null. ERMA WMS refresh is 15 minutes, not six minutes. NWLON shapefile vintage is June 2023; tidal zoning is March 2025.
+- Nine new source, rights and evidence-matrix records were added. All remain blocked pending operation-specific review. No live queries or downloads.
+- Branch inventory: 49 matrix rows, 63 catalog entries, 75 rights records, 27 authorities. This remains a discovery inventory, not completeness evidence.
