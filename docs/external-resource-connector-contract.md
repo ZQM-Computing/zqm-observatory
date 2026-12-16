@@ -215,3 +215,12 @@ Before implementation, the adapter must treat the CO-OPS request tuple as a type
 Respect product-specific request windows (1-minute: 4 days; 6-minute: 1 month; hourly/high-low: 1 year; daily means/max/min: 10 years; monthly means: 200 years). Current predictions and current bins have additional constraints. Use conservative request spacing; NOAA recommends sleeping between calls and may throttle heavy customers. Observatory's 10-second minimum interval is an internal default, not an asserted NOAA limit.
 
 Do not combine preliminary and verified observations, observations and predictions, or observations and OFS model guidance into one undifferentiated series. Preserve datum, units, timezone semantics, verification status, station deployment/bins, and revision/correction context. No live station or observation query is authorized by this discovery record.
+
+
+## 14. NOAA CO-OPS Metadata API is a separate connector
+
+The CO-OPS Metadata API (`/mdapi/prod/`) must not be conflated with the Data Retrieval API (`/api/prod/datagetter`). It supplies station collections and per-station resources such as datums, superseded datums, sensors, installation/removal details, notices, benchmarks, flood thresholds, tide/current prediction offsets, bins and deployments. NOAA explicitly directs users to this Metadata API for datum metadata because the Data API's datums product is no longer available.
+
+Station collection types include active water-level, historic water-level, meteorological, tide-prediction, current, historic-current and current-prediction station classes. Preserve station type and lifecycle dates; a station listing is not evidence of a complete time series or product availability. Treat benchmarks as reference metadata, not survey control for parcel boundaries.
+
+Use bounded station lists and bounded resource expansion. The Observatory's proposed 10-second minimum interval is a conservative internal default, not a NOAA quota. No station list or datum endpoint has been queried.
