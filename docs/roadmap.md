@@ -65,7 +65,7 @@ declined. See [Contributing](../CONTRIBUTING.md).
 - **Stage 2 — first data product:** not started. No source has been approved for collection/publication and no first dated product has passed the release gate.
 - **Stage 3 — recurring products:** not started; depends on a verified Stage 2 product.
 
-Current main-branch inventory as of 2026-12-16: 28 Florida evidence-matrix rows, 42 source-catalog entries, 54 rights-register records and 24 authority records. These are discovery counts, not proof of complete statewide source or record coverage. All source operations remain blocked pending operation-specific rights decisions. PR #117's unmerged branch separately reports 36 matrix rows, 50 catalog entries, 62 rights records and 26 authorities; do not represent those branch-only additions as merged.
+Current branch inventory as of 2026-12-16: 29 Florida evidence-matrix rows, 43 source-catalog entries, 55 rights-register records and 24 authority records. These are discovery counts, not proof of complete statewide source or record coverage. All source operations remain blocked pending operation-specific rights decisions. PR #117's separate unmerged branch reports 36 matrix rows, 50 catalog entries, 62 rights records and 26 authorities; do not represent those branch-only additions as merged.
 
 ## Related documents
 
@@ -92,8 +92,8 @@ Current main-branch inventory as of 2026-12-16: 28 Florida evidence-matrix rows,
 ### External resource connections
 
 - The source catalog and rights register exist, and metadata preflight tooling is present.
-- Typed production adapters for OGC API Records, STAC API, OGC API Features, ArcGIS REST and agency-specific services were not verified as deployed by this review.
-- Next gate: implement one adapter at a time behind source registry and per-operation rights checks; start with metadata-only discovery and synthetic fixtures, then add authorized query/collection only after source-specific approval.
+- Typed production adapters for OGC API Records, STAC API, OGC API Features, ArcGIS REST and agency-specific services were not verified as deployed by this review. A USGS modern Water Data API source is now registered, with legacy WaterServices decommissioning in Q1 2027 recorded as a migration priority.
+- Next gate: implement one adapter at a time behind source registry and per-operation rights checks; start with the modern USGS API metadata contract and synthetic fixtures, then add authorized query/collection only after source-specific approval.
 - Status: **architecture documented; live connector coverage unverified**.
 
 ### Research capability
