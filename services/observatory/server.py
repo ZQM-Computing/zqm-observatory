@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 from contextlib import contextmanager
 import hashlib
+import ipaddress
 import hmac
 import json
 import math
@@ -171,6 +172,13 @@ class Store:
 
 
 def make_server(address, token, store, static, permit_store=None):
+    if permit_store is not None and permit_store.enabled:
+        try:
+            loopback_only = ipaddress.ip_address(address[0]).is_loopback
+        except (ValueError, TypeError):
+            loopback_only = False
+        if not loopback_only:
+            raise ValueError("Permit Intelligence is private-only and requires a loopback IP bind.")
     if not isinstance(token, str) or len(token) < 32:
         raise ValueError("OBSERVATORY_TOKEN must contain at least 32 characters.")
     static = Path(static).resolve()
