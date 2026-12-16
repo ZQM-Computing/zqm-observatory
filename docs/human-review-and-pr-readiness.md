@@ -17,6 +17,7 @@ The two PRs overlap in trust and roadmap documentation but are not substitutes f
 ## PR #133 — security review checklist
 
 ### Trust model and governance
+
 - [ ] Confirm the trusted-attester registry is out-of-band from writable history/evidence and cannot be modified by the release process it verifies.
 - [ ] Identify the independent trust authority and authorized custodians before any production registry is provisioned.
 - [ ] Verify issuer, attestation type, exact history scope, key fingerprint, validity interval, and revocation semantics are all mandatory and non-wildcard.
@@ -25,6 +26,7 @@ The two PRs overlap in trust and roadmap documentation but are not substitutes f
 - [ ] Confirm production provisioning remains disabled until independent security review and explicit human/multi-party authorization.
 
 ### Verifier implementation and filesystem boundary
+
 - [ ] Review no-follow file opening, file identity checks, private snapshots, and resistance to symlink/path traversal attacks.
 - [ ] Check for time-of-check/time-of-use gaps between validating source files and verifying captured bytes.
 - [ ] Confirm every history entry is checked; no partial-history or valid-prefix acceptance is possible.
@@ -34,6 +36,7 @@ The two PRs overlap in trust and roadmap documentation but are not substitutes f
 - [ ] Verify resource bounds for file sizes, directory traversal, and streamed evidence snapshots.
 
 ### Tests and validation
+
 - [ ] Review synthetic valid, tampered, missing, unknown-key, revoked-key, retired/expired-key, issuer/scope mismatch, symlink, path traversal, duplicate-name, multi-entry untrusted signer, and unanchored-tail tests.
 - [ ] Inspect test doubles in checkpoint unit tests and ensure they do not mask integration defects.
 - [ ] Run the full Python regression suite and relevant focused tests on the exact PR head.
@@ -44,6 +47,7 @@ The two PRs overlap in trust and roadmap documentation but are not substitutes f
 ## PR #118 — connector and source-governance review checklist
 
 ### Connector architecture
+
 - [ ] Confirm adapters are typed and registry-bound, not arbitrary-URL fetchers.
 - [ ] Validate SSRF protections, DNS/IP validation, redirect handling, host allowlists, protocol restrictions, response-size limits, timeouts, pagination bounds, and retry budgets.
 - [ ] Enforce source-specific rate ceilings, Retry-After, sequential access where required, caching, and stop-on-impact behavior.
@@ -51,6 +55,7 @@ The two PRs overlap in trust and roadmap documentation but are not substitutes f
 - [ ] Confirm no credentialed/private access, CAPTCHA/WAF bypass, identifier enumeration, IP rotation, or active probing of third-party systems.
 
 ### Source rights and inventory
+
 - [ ] Reconcile every new catalog source to exactly one intended rights-register record and evidence-matrix row where applicable.
 - [ ] Verify each operation separately: discover, query, download, retain raw, transform, join, derive facts, display, redistribute raw/derived, and commercial use.
 - [ ] Confirm catalog inclusion and public endpoint availability never imply permission.
@@ -61,6 +66,7 @@ The two PRs overlap in trust and roadmap documentation but are not substitutes f
 - [ ] Confirm the expanded inventory remains discovery-only until exact operation-specific approval.
 
 ### Inventory and roadmap reconciliation
+
 - [ ] Main baseline at review time: 36 Florida evidence-matrix rows, 50 authority-source catalog entries, 62 source-rights records, 26 authorities.
 - [ ] PR #118 branch describes an expanded candidate inventory: 58 matrix rows, 72 catalog entries, 84 rights records, 27 authorities. These counts are branch-specific and must not be reported as merged-main inventory.
 - [ ] PR #118 reports all 58 matrix rows remain blocked pending operation-specific review. Verify the exact current branch data and validators before relying on this count.
@@ -77,6 +83,60 @@ No further user decision is needed to prepare technical review materials or perf
 ## Validation status at review preparation
 
 At inspection time, all three checks on PR #133's exact head were queued: markdownlint, product-structure, and link check. The same three check families were queued on PR #118's exact head. No pass is claimed. The full Python regression suite and independent security review were not performed in this review-preparation pass.
+
+## Human review session log (2026-12-16)
+
+Guided session with the human operator; one decision at a time. Boundary throughout:
+documentation and review preparation only — no merges, provisioning, deployment, or
+collection without separate explicit approval.
+
+### Review 1 — Trust-root governance (Packet A, PR #134)
+
+- **Decision:** multilateral, human-primacy governance. The human (sole operator,
+
+  weight 51/100 proposed) retains permanent access to overarching trust roots and an
+  explicit override; the three ZQM Chiefs and other authorized AI systems may
+  research, propose, vote, review, and independently advance scoped platform/data
+  work at lesser weight; no agent vote can transfer ultimate root control, alter its
+  own weight/permissions, or remove the override; dissent stays visible.
+
+- **Recorded:** PR #134 commit `52e5610` (verified on GitHub), plus the weighted
+
+  chief-agent model, verified participant inventory, decision classes, and self-
+  modification ban in `approved-working-governance-direction.md` (proposed weights
+  await explicit human approval).
+
+- **Consequences:** human primacy is structural (51 > 49 maximum agent bloc);
+
+  agents keep momentum on scoped work; enforcement must live outside agent
+  workspaces (approval broker, branch protection, exact-head CI); the human is the
+  bottleneck only for consequential/trust-root decisions.
+
+- **Status:** governance direction recorded; weights/quorum/enforcement still to be
+
+  approved and tested. PR #134 remains draft and unmerged; no trust roots provisioned.
+
+### Review 2 — Signing-key rotation (Packet A, PR #134)
+
+- **Decision:** controlled overlap **approved**, with the clarification that the
+
+  human wanted the weighted model designed first. Policy: bounded, event-driven
+  transition (replacement authorized before activation; new attestations use the new
+  key after activation; old key stops accepting new attestations at the deadline;
+  historical verification retained via validity records; **compromise revoked
+  immediately, even inside an unexpired overlap**; human authorizes root changes,
+  agents may prepare/review but not execute). Maximum duration set only after
+  propagation/offline-verification/recovery/rollback testing.
+
+- **Recorded:** decision-register row updated in
+
+  `approved-working-governance-direction.md`.
+
+### Lint remediation (this session)
+
+- Fixed all 16 markdownlint errors in PR #134's three files (MD022/MD032/MD012) on
+
+  the PR branch; local cli2 0.17.2 now reports 0 errors. Exact-head CI still queued.
 
 ## Explicit action boundary
 

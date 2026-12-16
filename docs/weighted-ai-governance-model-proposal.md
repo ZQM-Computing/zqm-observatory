@@ -11,6 +11,7 @@
 This is a human-governed, AI-participatory decision system—not an autonomous AI democracy.
 
 The human operator retains:
+
 - the highest individual and aggregate decision weight;
 - permanent, direct access to overarching trust roots and root-recovery controls;
 - final approval authority for trust-root changes and other reserved actions;
@@ -41,6 +42,7 @@ The 25-point agent/assistant pool is shared by all eligible registered AI identi
 ## 3. Eligibility, identity, and anti-inflation rules
 
 Every voting participant must have a stable, human-approved registry identity with:
+
 - canonical participant ID and aliases;
 - accountable owner/maintainer and originating repository or runtime;
 - role, declared capabilities, and decision domains;
@@ -51,6 +53,7 @@ Every voting participant must have a stable, human-approved registry identity wi
 - assigned weight class and effective policy version.
 
 Apply these human-approved identity and duplicate-prevention rules:
+
 1. One canonical identity may cast at most one position per decision, regardless of how many times it runs. Aliases and duplicate role profiles resolve to that identity; they do not create additional votes.
 2. A subagent, spawned worker, retry, session, or model call inherits its registered parent identity unless the human operator explicitly approves a separately registered independent participant.
 3. Duplicate role profiles and aliases across the three Chief repositories must be reconciled before weights are assigned. Matching role labels across repositories are not automatically separate independent voters.
@@ -128,6 +131,7 @@ Other external assistants, providers, or agent systems found in future repositor
 ## 6. Decision procedure
 
 For every decision eligible for weighted advice:
+
 1. Create a decision record with stable ID, scope, risk tier, deadline, and policy version.
 2. Identify the relevant Chief seats and eligible registered agents.
 3. Collect independent positions before exposing other participants' conclusions where practical, reducing anchoring and copied consensus.
@@ -155,6 +159,7 @@ This is a human-approved policy rule, not an activation event. It does not enabl
 ## 7. Reserved decisions and hard stops
 
 The following always require explicit affirmative human authorization, regardless of the tally:
+
 - create, rotate, revoke, recover, or change overarching trust roots or root custody;
 - change participant identities, voting weights, governance policy, root administrators, or override controls;
 - grant credentials, expand tool/network/filesystem permissions, or change protected-branch/security settings;
@@ -179,6 +184,7 @@ The human override is not a substitute for authentication. Enforce it through ow
 ## 9. Unresolved human decisions
 
 The human operator approved the proposed 51 / 8 / 8 / 8 / 25 allocation as the starting governance model on 2026-12-16; approved the participation structure on 2026-12-16; and approved the identity and duplicate-prevention policy on 2026-12-16. The approved identity policy requires one human-approved canonical identity per participant, alias/profile reconciliation, inherited identity for child processes by default, human approval for separately registered specialists, and advisory-only status for unknown or ambiguous identities. This approval does not activate voting, change repository permissions, or authorize production trust-root provisioning. The following items remain for explicit human review:
+
 - identify Wally's canonical runtime, owner, and repository/ledger identity;
 - decide which additional external assistants/providers are currently in scope;
 - define tie, abstention, unavailable-agent, and stale-vote behavior;

@@ -93,7 +93,6 @@ Current inventory is a discovery register only. The 36 matrix rows do not imply 
 - Stage 0 complete; Stage 1 in progress; Stage 2 not started; Stage 3 not started.
 - No data collection, feature download, transformation, public publication or deployment authorized or performed.
 
-
 ## Approved governance and roadmap checkpoint — 2026-12-16
 
 - The approved working decisions are recorded in [approved working governance direction](approved-working-governance-direction.md). They cover independent trust-root governance, controlled signing-key overlap, fail-closed verification, deferred production provisioning, all six connector families as staged priorities, risk-tiered research autonomy, tiered evidence, and an environmental intelligence brief as the first deliverable.
