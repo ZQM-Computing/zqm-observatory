@@ -92,8 +92,8 @@ Current branch inventory as of 2026-12-15: 30 Florida evidence-matrix rows, 44 s
 ### External resource connections
 
 - The source catalog and rights register exist, and metadata preflight tooling is present.
-- Typed production adapters for OGC API Records, STAC API, OGC API Features, ArcGIS REST and agency-specific services were not verified as deployed by this review. A USGS modern Water Data API source is now registered, with legacy WaterServices final decommissioning scheduled for 2027-02-22 and degradation already underway; the official migration map and staged degradation dates are documented.
-- Next gate: implement one adapter at a time behind source registry and per-operation rights checks; start with the modern USGS API metadata contract and synthetic fixtures, target the 2027-02-22 WaterServices shutdown, then add authorized query/collection only after source-specific approval.
+- Typed production adapters for OGC API Records, STAC API, OGC API Features, ArcGIS REST and agency-specific services were not verified as deployed by this review. USGS modern Water Data APIs and NOAA CO-OPS are registered as discovery-only sources. WaterServices final decommissioning is scheduled for 2027-02-22; NOAA CO-OPS product, datum, timezone and request-window semantics are documented.
+- Next gate: implement one adapter at a time behind source registry and per-operation rights checks; start with the modern USGS API migration contract and NOAA CO-OPS metadata/product semantics using synthetic fixtures; target the 2027-02-22 WaterServices shutdown, then add authorized query/collection only after source-specific approval.
 - Status: **architecture documented; live connector coverage unverified**.
 
 ### Research capability
