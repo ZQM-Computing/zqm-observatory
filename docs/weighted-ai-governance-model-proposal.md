@@ -139,6 +139,19 @@ For every decision eligible for weighted advice:
 
 A weighted tally may prioritize work or recommend a technical option. It never grants execution permission by itself.
 
+### 6.1 Eligible-AI recommendation quorum — human-approved 2026-12-16
+
+A weighted AI tally may be treated as a valid AI recommendation only when at least **three eligible, distinct, human-approved AI identities** have submitted attributable positions and those identities represent at least **two distinct organizational domains**.
+
+- Count canonical identities, not aliases, duplicate profiles, model instances, providers, subprocesses, retries, sessions, or inherited child processes.
+- Count only identities eligible for the decision's declared scope under the current approved registry and policy version.
+- Organizational-domain diversity must be independently established from the participant registry; multiple profiles from one office or owner do not create multiple domains.
+- If either threshold is not met, mark the AI assessment **incomplete / quorum not met**. Do not present the tally as consensus or silently lower the threshold, reassign absent weight, or substitute unregistered participants.
+- Record eligible participants, organizational domains, missing/abstaining participants, and the reason quorum was or was not met.
+- This quorum governs the validity of an AI recommendation only. It does not condition, delay, diminish, or supersede the human operator's independent decision authority, fixed majority weight, final approval, or unconditional override.
+
+This is a human-approved policy rule, not an activation event. It does not enable voting, change participant permissions or weights, or authorize implementation, merge, deployment, or production trust-root provisioning.
+
 ## 7. Reserved decisions and hard stops
 
 The following always require explicit affirmative human authorization, regardless of the tally:
@@ -168,7 +181,6 @@ The human override is not a substitute for authentication. Enforce it through ow
 The human operator approved the proposed 51 / 8 / 8 / 8 / 25 allocation as the starting governance model on 2026-12-16; approved the participation structure on 2026-12-16; and approved the identity and duplicate-prevention policy on 2026-12-16. The approved identity policy requires one human-approved canonical identity per participant, alias/profile reconciliation, inherited identity for child processes by default, human approval for separately registered specialists, and advisory-only status for unknown or ambiguous identities. This approval does not activate voting, change repository permissions, or authorize production trust-root provisioning. The following items remain for explicit human review:
 - identify Wally's canonical runtime, owner, and repository/ledger identity;
 - decide which additional external assistants/providers are currently in scope;
-- define eligible-voter quorum;
 - define tie, abstention, unavailable-agent, and stale-vote behavior;
 - decide which low-risk decisions may use an AI recommendation without waiting for the human, while preserving the reserved-action list above.
 
