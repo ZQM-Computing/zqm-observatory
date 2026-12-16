@@ -55,6 +55,7 @@ def validate_matrix(matrix: object, authorities: object, source_catalog: object,
 
     authority_ids = {item.get("id") for item in authority_items if isinstance(item, dict)}
     catalog_ids = {item.get("id") for item in catalog_items if isinstance(item, dict)}
+    catalog_by_id = {item.get("id"): item for item in catalog_items if isinstance(item, dict)}
     rights_by_id = {item.get("id"): item for item in rights_items if isinstance(item, dict)}
     seen: set[str] = set()
 
@@ -75,6 +76,8 @@ def validate_matrix(matrix: object, authorities: object, source_catalog: object,
         catalog_id = source.get("source_catalog_id")
         if catalog_id is not None and catalog_id not in catalog_ids:
             errors.append(f"{label}.source_catalog_id does not resolve")
+        elif catalog_id is not None and catalog_by_id[catalog_id].get("authority_id") != source.get("authority_id"):
+            errors.append(f"{label}.authority_id does not match its source-catalog authority")
         rights_id = source.get("rights_register_source_id")
         if rights_id is None:
             if source.get("rights_status") != "not_registered_blocked":
