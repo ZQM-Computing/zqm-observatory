@@ -185,5 +185,5 @@ Current inventory after the merged PR #117 baseline plus this branch's additions
 
 ### Cross-PR P0 trust implementation status — 2026-12-16
 
-- PR #133 (draft/open) implements the complete-history verifier, trusted-attester registry and checkpoint integration. Latest recorded head: 0664d6591ca6fb53ee6214c9ce37fbf1aadd532f; Product validation and Prose are queued. No test pass is claimed.
+- PR #133 (draft/open) implements the complete-history verifier, trusted-attester registry and checkpoint integration. Latest recorded head: a185846ca87f4af90382b906d28b98b8d5e5efc3; Product validation and Prose are queued. No test pass is claimed.
 - PR #133 remains separate from this source-inventory PR. Production key custody, external checkpoint anchoring, restore/rotation exercises and human security review remain uncompleted.
