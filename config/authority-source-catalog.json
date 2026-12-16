@@ -1057,6 +1057,51 @@
         "pagination_strategy": "metadata_first_then_source_specific_review",
         "availability_window": null
       }
+    },
+    {
+      "id": "swfwmd-permits-mapserver",
+      "authority_id": "swfwmd",
+      "name": "SWFWMD Permits combined MapServer",
+      "source_url": "https://www25.swfwmd.state.fl.us/arcgis10/rest/services/Permits/Permits/MapServer",
+      "source_kind": "arcgis_mapserver",
+      "data_classes": "well_construction_self_certification_exemptions_erp_wup_applications_wup_issued_conservation_easements",
+      "access_model": "public_rest_metadata_documented",
+      "discovery_status": "official_source_documented",
+      "endpoint_status": "metadata_verified",
+      "rights_register_source_id": "swfwmd-permits-mapserver",
+      "collection_authorized": false,
+      "host_group": "www25.swfwmd.state.fl.us",
+      "native_srid_claim": 2882,
+      "layer_ids_claim": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "operational_constraints": {
+        "max_requests_per_second": 1,
+        "concurrency": 1,
+        "pagination_strategy": "metadata_first_then_source_specific_review",
+        "availability_window": {
+          "value": "06:00-22:00",
+          "timezone": "America/New_York",
+          "verification_status": "official_service_metadata"
+        }
+      },
+      "approval_status": "unapproved",
+      "notes": [
+        "Official SWFWMD REST root describes a combined map service containing major permit types: well construction, self-certification, exemptions, ERP, WUP applications, WUP issued, conservation easements.",
+        "Public use is allowed only insofar as it does not hinder district business requirements; district reserves right to block use/remove service without notice.",
+        "Service is available daily 06:00–22:00; data are as-is and not certified by Florida-registered Surveyor and Mapper.",
+        "This is distinct from RegulationLayers and OpenData/Regulatory services; compare coverage and lineage before deduplication.",
+        "No feature queries or records retrieved; rights/privacy review remains required."
+      ],
+      "supports_pagination_claim": true,
+      "max_record_count_claim": 1000,
+      "claims_verification_status": "official_metadata_verified"
     }
   ]
 }
