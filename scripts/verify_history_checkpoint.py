@@ -177,7 +177,7 @@ def verify_checkpoint(
     verified_hashes = history_summary.get("entry_hashes")
     verified_sequence = history_summary.get("sequence")
     signer_key_ids = history_summary.get("trusted_signer_key_ids")
-    if not isinstance(verified_hashes, list) or type(verified_sequence) is not int or not isinstance(signer_key_ids, list):
+    if not isinstance(verified_hashes, list) or type(verified_sequence) is not int or not isinstance(signer_key_ids, list) or not signer_key_ids:
         return ["complete trusted history verifier returned an invalid summary"]
     if "ed25519-sha256:" + fingerprint in signer_key_ids:
         return ["checkpoint signing key must be separate from release-attestation signing keys"]
