@@ -109,19 +109,18 @@ Current inventory after the merged PR #117 baseline plus this branch's additions
 - **P1 connector foundation:** metadata-only protocol discovery, then synthetic adapter conformance, then separately authorized metadata/query operations.
 - **P2 independent trust:** Rekor witness design and TUF software metadata are separate integrations; no live public submission or new infrastructure cost without approval.
 
-
 ### NOAA CO-OPS connector workstream — 2026-12-15
 
 - Source and authority added to the discovery catalog, matrix and rights register.
 - Rights remain blocked; no API request or station inventory performed.
 - Next gate: metadata-only station/datum schema review, then synthetic product/time-window tests; only after access and rights approval may bounded station queries occur.
 
-
 ### NOAA Metadata API distinction — 2026-12-15
 
 - CO-OPS Data Retrieval and Metadata APIs are separate registered sources with independent rights records.
 - Datum metadata, station inventory, sensors, benchmarks and station lifecycle are handled by Metadata API; observations and predictions remain in Data Retrieval API.
 - Next gate: synthetic metadata fixtures, bounded station-list/expansion tests, and separate rights approval before any station query.
+
 ## Research and roadmap checkpoint — 2026-12-15
 
 - PR #116 merged to main. Exact-head Product validation and Prose workflows succeeded. This confirms those CI workflows only; it does not establish that the Python test suite was executed or that source access is authorized.
