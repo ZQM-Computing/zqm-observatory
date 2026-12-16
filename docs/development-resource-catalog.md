@@ -122,7 +122,7 @@ The modernized USGS APIs provide continuous values, daily values, monitoring-loc
 - STAC and OGC API access for relevant gridded data.
 - Water Quality Portal APIs for publicly available discrete samples from USGS, EPA, and more than 400 other agencies.
 
-**Time-sensitive migration:** USGS announced Water Data API v1 on 2026-09-04. Legacy WaterServices APIs are scheduled for decommissioning in Q1 2027. Inventory and migrate any code that calls waterservices.usgs.gov, the legacy readNWIS() methods, or the legacy Python nwis module. Test the newest dataretrieval packages against the modern API; do not assume an older script is compatible simply because the package name is unchanged.
+**Time-sensitive migration:** USGS announced Water Data API v1 on 2026-09-04. The retirement notice for the older WaterServices endpoints (including waterservices.usgs.gov / NWIS web services) targets early 2027; inventory and migrate those legacy calls first. Do not confuse that retirement with the separate version transition for the modernized API hosted at api.waterdata.usgs.gov/ogcapi/: USGS says most v0 requests will be redirected to v1 in mid-2027, while the v0 time-series-metadata, field-measurements, and latest-field-measurements endpoints remain online until June 2027; CSV qualifier-format requests also have a separate transition. Inventory each endpoint and response format individually. Test the newest dataRetrieval packages against the modern API; do not assume an older script is compatible simply because the package name is unchanged.
 
 **NLDI application:** Use network-connected upstream/downstream navigation and basin delineation for candidate hydrologic context. It is not proof of project impact or agency jurisdiction. The current NLDI graph is based on NHDPlusV2; record network version and limitations with every result.
 
@@ -337,7 +337,7 @@ https://floridadep.gov/dear/watershed-information-network/content/win-informatio
 **Florida STORET Public Access**  
 https://prodapps.dep.state.fl.us/
 
-DEP describes WIN as its centralized system for non-regulatory discrete water-quality data. WIN replaced Florida STORET in 2017; STORET remains as a legacy system. DEP identifies WIN Reports and STORET Public Access as the corresponding browse/download paths. WIN data are also reported to EPA's Water Quality Exchange (WQX). A DEP Watershed Monitoring SOP updated 2026-06-25 states that surface-water data collected before July 2017 are stored in Florida STORET and data collected from July 2017 forward are in WIN; it also describes groundwater history split across EPA STORET legacy (pre-2000), DEP-requested data (2000–2017), and WIN (July 2017 onward). Treat those historical windows as source-specific coverage facts to validate against the native portals, not as a statewide completeness guarantee.
+DEP describes WIN as its centralized system for non-regulatory discrete water-quality data. WIN replaced Florida STORET in 2017; STORET remains as a legacy system. DEP identifies WIN Reports and STORET Public Access as the corresponding browse/download paths. WIN data are also reported to EPA's Water Quality Exchange (WQX). The [DEP Watershed Monitoring Section Data Management Protocol v11 (updated 2026-06-25)](https://floridadep.gov/sites/default/files/WMS-DataManagementSOP-v11.pdf) states that surface-water data collected before July 2017 are stored in Florida STORET and data collected from July 2017 forward are in WIN; it also describes groundwater history split across EPA STORET legacy (pre-2000), DEP-requested data (2000–2017), and WIN (July 2017 onward). The SOP distinguishes monthly uploads of newly released data into WIN from other internal data-refresh and extraction processes. Treat the historical windows and refresh mechanics as source-specific coverage facts to validate against native portals, not as a statewide completeness guarantee.
 
 The WIN data model and quality controls are useful semantic references:
 - Projects, surface-water and groundwater monitoring locations, activities, and results are distinct data classes.
@@ -432,7 +432,7 @@ USIEI is an inventory, not the elevation dataset itself. NOAA says it covers pub
 **NOAA Atlas 15**  
 https://water.noaa.gov/about/atlas15
 
-NOAA describes Atlas 15 as the in-development national precipitation-frequency atlas intended to include nonstationary statistical methods and future trends. The current NOAA timeline page lists preliminary CONUS estimates for peer review no earlier than September 2026 and published CONUS estimates no earlier than September 2027. NOAA states that Atlas 14 remains the existing national standard and authoritative source today until Atlas 15 is published. Atlas 15 Volume 1 is a current-climate estimate accounting for historical temporal changes; Volume 2 applies future climate-model adjustments.
+NOAA describes Atlas 15 as the in-development national precipitation-frequency atlas intended to include nonstationary statistical methods and future trends. The current NOAA timeline page lists preliminary CONUS estimates for peer review no earlier than September 2026 and published CONUS estimates no earlier than September 2027. The live page still describes the peer-review release as a future milestone and does not itself establish that a CONUS review package has actually been released. As of this catalog review, do not treat a CONUS Atlas 15 estimate as a published standard. NOAA states that Atlas 14 remains the existing national standard and authoritative source until Atlas 15 is published. Atlas 15 Volume 1 is a current-climate estimate accounting for historical temporal changes; Volume 2 applies future climate-model adjustments.
 
 **Integration recommendation:** Store Atlas 14 as the currently published standard where applicable. If Atlas 15 preliminary CONUS data are consumed, label them preliminary/peer-review and keep Volume 1 and Volume 2 scenarios distinct. Do not present a future-adjusted design rainfall estimate as an observed storm or a currently adopted local design criterion. Re-check NOAA's publication status before any engineering-facing use.
 
@@ -505,6 +505,94 @@ DCAT-US v3.0 adds structured support for dataset series and data services, in ad
 
 **Integration recommendation:** Make the internal Source catalog compatible with DCAT-US concepts at the discovery boundary, especially source owner/publisher, contact, identifiers, landing page, distributions/services, spatial and temporal extent, update dates, version/series, and access/rights statements. Link to native full geospatial metadata rather than flattening CRS, lineage, quality, and acquisition detail into a few catalog fields. Keep accessRights, license, and useRestriction distinct; a catalog entry must be able to describe a restricted or withheld asset without making it public.
 
+
+
+### 9.12 DEP impaired-waters assessment cycle — page freshness mismatch
+
+**DEP Assessment Lists**  
+https://floridadep.gov/dear/watershed-assessment-section/content/assessment-lists
+
+**DEP Impaired Waters Listing Process / biennial schedule**  
+https://floridadep.gov/dear/watershed-assessment-section/content/impaired-waters-listing-process
+
+DEP now assesses all Florida basins together every two years under its Biennial Assessment, replacing the former rotating five-year basin cycle. The process page states that Cycle 2026 uses a verified assessment period of 2019-01-01 through 2026-06-30, with data extraction on 2026-07-01. Its schedule places draft lists in Year 1 (September), public comment and revisions in Year 2 (January–February), Secretarial Order adoption in May, and final list/map updates in June–August.
+
+**Important live-page mismatch:** The separate Assessment Lists page still labels the 2022–2024 assessment (adopted 2024-08-16) as its most recent data, despite the process page already describing Cycle 2026–2028. Do not take the assessment-list landing-page freshness statement at face value. Verify whether draft Cycle 2026 lists are posted, and distinguish draft, adopted, EPA-submitted, and effective versions. Until the newer final package is visible, label the last adopted list and current in-progress cycle separately.
+
+The Verified List is not the full set of waters that may fail standards: DEP separately maintains Verified, Delist, Study, and Study List Removals. The interactive Waters Not Attaining Standards (WNAS) map includes Verified List, Study List, and waters not meeting a TMDL in state rule. These are separate source categories and status semantics, not interchangeable flags.
+
+**Integration recommendation:** Preserve assessment cycle, data extraction date, assessment period, list category, WBID, parameter, designated use, methodology/rule version, draft/adopted state, Secretarial Order date, and EPA submission/acceptance state. Model "study" as additional information required, not a verified impairment finding. Model delisting reason and effective date rather than overwriting prior history. A missing WBID from one list is not proof that a waterbody meets standards; source page, assessment cycle, and list type must be explicit.
+
+### 9.13 National Water Prediction Service (NWPS) and experimental National Water Model APIs
+
+**NWPS API index**  
+https://api.water.noaa.gov/about/api
+
+**NWPS v1 OpenAPI documentation**  
+https://api.water.noaa.gov/nwps/v1/docs/
+
+NOAA's operational NWPS Application API exposes official NWS streamflow forecasts, stream observations, National Water Model output, crest history, flood impacts, low-water history, flood category levels, and location metadata. The service page says it contains no historical data except crest and low-water history.
+
+NOAA also exposes experimental services:
+- HEFS API: ensemble forecasts for NWPS locations; NOAA labels the endpoint experimental and says it is not supported 24/7 or guaranteed stable.
+- NWM API: streamflow output for about 3.2 million reaches; also explicitly experimental, not supported 24/7, and subject to change. NOAA states that NWM guidance is not an official forecast product. The API serves a limited rolling archive of runs and only a limited period for each configuration.
+
+**Integration recommendation:** Use the operational NWPS Application API for current official gauge/forecast context. Keep observations, official NWS forecast, model guidance, ensemble probability, flood category/impact, and historical crest data as distinct types with issue/run times and valid times. Only add experimental HEFS/NWM APIs behind non-critical adapters with explicit experimental status, short retention assumptions, and version/availability monitoring. Do not present NWM output as an official NWS forecast or as observed streamflow.
+
+### 9.14 USGS Flood Inundation Mapper — selected-gauge coverage
+
+**USGS Flood Inundation Mapper**  
+https://apps.usgs.gov/fim/
+
+The USGS mapper provides libraries of modeled flood-inundation maps for selected streamgages, with map extents tied to water-surface elevations/streamflows and gauge metadata. Its disclaimer emphasizes uncertainty in the mapped boundary. Libraries vary by gauge and geography; this is not wall-to-wall nationwide or Florida coverage.
+
+**Integration recommendation:** Treat each library as a gauge-specific modeled scenario collection. Preserve gauge ID, stage/discharge relation, modeled water-surface elevation, terrain/model vintage, map library date, vertical datum, depth-grid availability, uncertainty layer, and author/reviewer metadata. Do not interpret the boundary as an observed flood perimeter, a FEMA regulatory zone, or a parcel-level flood determination. Do not fill geographic gaps by extrapolating a nearby gauge's library.
+
+### 9.15 NOAA coastal sea-level-rise and inundation data — Florida-specific assets
+
+**NOAA Sea Level Rise Viewer and methods**  
+https://coast.noaa.gov/digitalcoast/tools/slr.html
+
+**Florida sea-level-rise vector downloads**  
+https://coast.noaa.gov/slrdata/Sea_Level_Rise_Vectors/FL/
+
+**Florida mapping-confidence rasters**  
+https://coast.noaa.gov/slrdata/Mapping_Confidence/FL/
+
+**Florida elevation DEM downloads**  
+https://coast.noaa.gov/slrdata/DEMs/FL/
+
+The NOAA viewer exposes potential coastal inundation, depth, connectivity, flood frequency, marsh migration, and mapping-confidence context. Florida vector downloads are organized by geographic group and provided in half-foot increments as GeoPackages. The Florida grouping specifically separates East 2 (Flagler, Lake, Marion, Putnam, Seminole, Volusia) and West 1 (Charlotte, DeSoto, Hillsborough, Manatee, Pasco, Pinellas, Sarasota), among other regions. Mapping-confidence rasters and DEMs are available separately, including cloud-optimized GeoTIFF DEMs with metadata about the lidar inputs.
+
+**Critical limitation:** NOAA describes these products as screening/planning tools showing the scale of potential inundation, not its exact location. The mapping does not account for erosion, subsidence, or future construction; water levels are shown at highest high tides and exclude wind-driven tides. NOAA directs users to verify features through site visits and states that these maps are not for navigation, permitting, or other legal uses.
+
+**Integration recommendation:** Treat the inundation vectors, low-lying disconnected areas, depth grids, base elevation, tidal surfaces, and confidence rasters as separate, related products. Keep scenario increments, tidal datum, DEM source/vintage, confidence class, coastal connectivity assumption, and method visible. A disconnected low area polygon is not necessarily ocean-connected flooding. Do not combine NOAA SLR screening with NFHL effective flood zones as if they were the same type of evidence; present scenario/planning context separately from current regulatory mapping and observed flood reports.
+
+### 9.16 Groundwater network: NGWMN portal versus API scope
+
+**National Ground-Water Monitoring Network (NGWMN) portal**  
+https://www.usgs.gov/apps/ngwmn/
+
+**NGWMN service guide**  
+https://www.usgs.gov/apps/ngwmn/web-services.jsp
+
+NGWMN compiles selected wells from participating federal, state, and local groundwater networks. Its portal can expose well information, lithology/geology, construction, water levels, and water quality, and its provider data are refreshed nightly into a cached harmonized portal. The web services are materially narrower: USGS currently says direct services return basic site information and water levels; full site details, lithology, construction, and water-quality information require the portal.
+
+**Integration recommendation:** Do not assume the web service exposes the same variables as the portal. Record the interface used and the fields actually delivered. Treat NGWMN as a selected network, not a complete inventory of Florida wells or aquifers. Reconcile provider, well identifiers, monitoring purpose, aquifer, screen interval, vertical datum, measurement method, measurement status, and data vintage. Well construction and lithology may be available through portal downloads or provider-specific routes, not necessarily through the programmatic web service.
+
+### 9.17 Florida assessment and monitoring systems must remain separate
+
+The Florida water-quality evidence stack now has several distinct layers:
+- WIN/STORET: discrete water-quality monitoring and sample-result history.
+- EPA WQP/WQX: combined public federal/state/partner measurement discovery, with profile/version caveats.
+- DEP Watershed Assessment / 303(d): formal biennial assessment and listing process.
+- TMDLs: pollutant-loading limits for listed waterbody/parameter combinations.
+- BMAPs: adopted restoration strategies and tracked implementation.
+- WMD/USGS/NGWMN stations: additional observation networks and groundwater context.
+
+A water-quality sample is not an impairment determination; an impairment listing is not a new sample; a TMDL is not an observation; a BMAP implementation project is not evidence that a waterbody has attained standards. Link the records with dated evidence but never collapse them into a single "water quality status" field.
+
+
 ## 10. Additional engineering and evaluation recommendations
 
 ### 10.1 Build the source graph before broad collection
@@ -548,9 +636,14 @@ Do not add a hosted vector database, workflow SaaS, document SaaS, paid LLM API,
 
 | Priority | Work item | Reason |
 | --- | --- | --- |
-| P0 | Inventory/migrate legacy USGS WaterServices and any v0 client to Water Data API v1 | Early-2027 decommission window; v1 field and time precision changes can corrupt timestamps if ignored. |
+| P0 | Inventory/migrate legacy USGS WaterServices / NWIS web-service calls | The older WaterServices retirement is an early-2027 priority; map each exact endpoint and response format. |
+| P0 | Migrate modern Water Data API v0 clients to v1 and test the v0 transition separately | USGS says most v0 requests redirect mid-2027, while time-series-metadata and field-measurement endpoints have specific June 2027 timing and schema changes. |
 | P0 | Test WQP 2.2 versus WQX 3.0 for recent USGS samples | The legacy profile omits USGS records added after 2024-03-11. |
 | P1 | Add WIN + legacy STORET, BMAP/TMDL and springs context to the water-quality evidence matrix | DEP has separate monitoring, restoration, and regulatory records; each has distinct semantics. |
+| P1 | Add DEP Biennial Assessment list versioning and reconcile the stale Assessment Lists landing page | Static list page still references 2022–2024 while the process schedule defines a 2026–2028 cycle; draft/adoption status must be explicit. |
+| P1 | Add operational NWPS gauge/forecast observations as distinct forecast and measurement evidence | Official NWS forecasts and observations are separate from experimental NWM/HEFS model guidance. |
+| P1 | Add NOAA Florida SLR vectors, confidence rasters, and lidar-backed DEM metadata as screening context | Useful for coastal planning, but the data exclude subsidence/erosion/future construction and are not permitting/flood-zone determinations. |
+| P1 | Add NGWMN portal/service profiles and groundwater provenance limits | Portal content is richer than direct service outputs; selected network coverage is not a complete well inventory. |
 | P1 | Add FEMA NFHL, FDEM/USIEI elevation inventory, and lidar-vintage assessment | Supports flood context, but effective date, LOMC, terrain vintage, and vertical datum must be visible. |
 | P1 | Add NOAA Atlas 14 now and track Atlas 15 preliminary/publication separately | Atlas 14 remains current standard; Atlas 15 CONUS peer review and final publication have separate dates/status. |
 | P1 | Add WMD/DEP/USGS station and network observations using a typed observation model | Avoids generic record semantics and preserves source-native time/quality fields. |
