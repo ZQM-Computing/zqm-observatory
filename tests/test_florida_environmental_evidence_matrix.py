@@ -78,6 +78,15 @@ class FloridaEnvironmentalEvidenceMatrixTests(unittest.TestCase):
 
 
 
+    def test_usgs_modern_water_data_api_and_legacy_migration_are_registered(self):
+        source = next(item for item in MATRIX["sources"] if item["id"] == "usgs-water-data-apis")
+        self.assertIn("2027-02-22", " ".join(source["interface_constraints"]))
+        self.assertIn("latest-continuous", " ".join(source["interface_constraints"]))
+        self.assertIn("Water Quality Portal", " ".join(source["record_classes"]))
+        self.assertEqual(source["rights_status"], "blocked_pending_review")
+        rights = next(item for item in RIGHTS["sources"] if item["id"] == "usgs-water-data-apis")
+        self.assertEqual(rights["decision"], "BLOCKED_PENDING_REVIEW")
+
     def test_pinellas_sources_are_separate_and_blocked(self):
         access = next(item for item in MATRIX["sources"] if item["id"] == "pinellas-county-access-portal")
         gis = next(item for item in MATRIX["sources"] if item["id"] == "pinellas-county-enterprise-gis-open-data")

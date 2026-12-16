@@ -1111,3 +1111,180 @@ Official references:
 ### Inventory update — Pinellas sources
 
 The Florida evidence matrix now has 36 rows, the source catalog 50 entries, the rights register 62 records and the authority registry 26 authorities. Five new source records were added: SWFWMD Appian ERP, SWFWMD legacy WMIS, DEP's shared Water Permitting Portal, Pinellas County's water-quality dashboard, and the Tampa Bay Water Atlas. All five are discovery-only and BLOCKED_PENDING_REVIEW. The USF Water Institute is registered separately as the operator/presenter of the multi-provider Water Atlas; contributing organizations remain dataset-level provenance.
+
+## 24. Cryptographic transparency and external resource interoperability — 2026-12-16
+
+### Cryptographic trust and external checkpoints
+
+- [RFC 8785 — JSON Canonicalization Scheme](https://www.rfc-editor.org/rfc/rfc8785): interoperable canonical JSON for cryptographic hashing/signing. Observatory's current serializer is repository-specific and includes a final LF; do not label it JCS or migrate historical signatures without a versioned transition.
+- [Sigstore Rekor overview](https://docs.sigstore.dev/logging/overview/): append-only transparency log with API, inclusion proofs and integrity monitoring. Candidate external witness for a digest-only/minimal checkpoint; not selected or connected.
+- [Sigstore security model](https://docs.sigstore.dev/about/security/): signed tree heads, transparency monitoring and trust-root considerations.
+- [Rekor specification](https://github.com/sigstore/architecture-docs/blob/main/rekor-spec.md): entry, inclusion proof, consistency proof, signed entry timestamp and checkpoint concepts.
+- [The Update Framework specification](https://theupdateframework.github.io/specification/latest/): threshold-signed trust roots, role delegation, expiry and rollback/freeze protection. Candidate for distributing trust metadata; no TUF client or repository is deployed by this review.
+- [SLSA provenance](https://slsa.dev/spec/v1.2/provenance): verifiable build provenance for software artifacts. Useful for Observatory's own connector/release software supply chain, not a replacement for source-data provenance or legal rights review.
+
+### External geospatial resource protocols
+
+- [OGC API - Records](https://ogcapi.ogc.org/records/): standardized discovery and query of metadata records and related resources.
+- [OGC API - Features](https://www.ogc.org/standards/ogcapi-features/): standardized feature access; preserve collection/feature IDs and CRS semantics.
+- [STAC standards](https://www.ogc.org/standards/stac/): catalog, collection, item and asset metadata for spatiotemporal imagery and other geospatial assets.
+- [ArcGIS REST layer query](https://developers.arcgis.com/rest/services-reference/enterprise/query-map-service-layer-/) and [ArcGIS metadata reference](https://developers.arcgis.com/rest/users-groups-and-items/metadata-reference/): source-specific metadata and query operations; validate service/layer identity before any data request.
+
+These are protocol and implementation references only. Standards do not grant source-data rights. Connector onboarding remains subject to exact source identity, per-operation rights, privacy, rate limits, network controls and provenance requirements. No live connector or external transparency submission was performed during this review.
+
+## 25. Agency API migration and external-service limits — 2026-12-16
+
+### USGS Water Data API modernization
+
+- [USGS Water Data APIs](https://www.usgs.gov/tools/usgs-water-data-apis): official overview dated 2026-01-29 for continuous values, daily values, monitoring locations and time-series metadata.
+- [USGS API documentation](https://api.waterdata.usgs.gov/docs/): documents OGC APIs, STAC, Water Quality APIs, Water Quality Portal APIs, statistics and gaging-station imagery endpoints.
+- [USGS WaterServices decommission notice](https://waterdata.usgs.gov/blog/api-waterservices-decom): legacy WaterServices endpoints are scheduled for decommissioning in Q1 2027. New adapters should target the modern API family, not `waterservices.usgs.gov` or legacy NWIS paths.
+- The Water Quality Portal includes data from USGS, EPA and 400+ state, federal, tribal and local agencies. Preserve provider-level lineage and do not attribute every record to USGS.
+
+### NOAA CO-OPS
+
+- [NOAA CO-OPS web services](https://www.co-ops.nos.noaa.gov/web_services_info.html): Data API, Metadata API and Derived Product API have moved to updated cloud-hosted service URLs. Per-request interval limits include one month for six-minute data, one year for hourly/high-low data, and up to 200 years for monthly means.
+- [CO-OPS Data API documentation](https://api.tidesandcurrents.noaa.gov/api/dev/): document station ID, product, datum, interval, date/time and preliminary-versus-verified semantics before adapter implementation.
+
+### EPA ECHO
+
+- [EPA ECHO web services](https://echo.epa.gov/tools/web-services): documents query-only GET/REST-like services for program-specific facility searches and reports; EPA directs large-volume users to official ECHO data downloads. Keep program scope and underlying data system explicit.
+
+The USGS Water Data API is now registered as a discovery-only source in the Florida catalog, rights register and evidence matrix. Its rights decision remains `BLOCKED_PENDING_REVIEW`; no API key was registered and no data endpoint was queried.
+
+## 26. USGS migration schedule correction and cryptographic trust-domain findings — 2026-12-15
+
+- [USGS decommissioning schedule update](https://waterdata.usgs.gov/blog/wdfn-waterservices-degradation/): final WaterServices decommissioning is scheduled for 2027-02-22; service degradation began 2026-11-16. Further delays and temporary redirects are scheduled before shutdown. Treat published dates as current operational guidance and recheck before any migration release.
+- [USGS API migration guide](https://api.waterdata.usgs.gov/docs/ogcapi/migration/): maps latest continuous, historical continuous, daily values and field measurements to modern OGC API collections. Use the modern `waterdata` Python module or `read_waterdata()` R functions.
+- [Rekor specification](https://github.com/sigstore/architecture-docs/blob/main/rekor-spec.md): transparency services are witnesses, not trusted storage. Trust log keys out of band; verify inclusion and consistency proofs; monitor split views with independent witnesses. The log's own public-key endpoint is informational.
+- [RFC 8785 JCS](https://www.rfc-editor.org/rfc/rfc8785.html): requires I-JSON-compatible input and ECMAScript-compatible serialization; the existing Observatory serializer is not conformant and must remain version-frozen.
+- [TUF specification](https://theupdateframework.github.io/specification/latest/): software update trust metadata with threshold roles, root rotation, rollback checks and expiry. Complementary to, not a replacement for, evidence attestation and transparency.
+
+No USGS records were queried. No Rekor submission or TUF repository was created.
+
+## 27. NOAA CO-OPS external observation API — 2026-12-15
+
+- [NOAA CO-OPS Data API](https://api.tidesandcurrents.noaa.gov/api/dev): documented GET API for water-level, meteorological, currents, predictions and operational forecast products. Station IDs, product, dates, datum, units, timezone and interval are explicit parameters.
+- Request windows vary by product interval: 1-minute observations up to 4 days; 6-minute up to one month; hourly/high-low up to one year; daily means/max/min up to ten years; monthly means up to 200 years. Current predictions have separate interval limits.
+- Water-level requests require a datum except Air Gap. Local Standard Time (LST) is not daylight-adjusted; LST_LDT is daylight-adjusted. Prior-month water-level data are verified monthly. Preliminary and verified observations must remain distinct.
+- NOAA advises spacing successive requests and downloading only what is needed; its services throttle heavy single-customer query volume. Observatory's proposed 10-second interval is an internal conservative default, not an NOAA published quota.
+- Tide predictions and OFS model guidance are not observations. Station coverage and product availability require Florida station-by-station inventory.
+
+The source, authority and rights record are registered in the Observatory branch. Rights remain `BLOCKED_PENDING_REVIEW`; no API call or station/data retrieval was performed.
+
+## 28. NOAA CO-OPS Metadata API — separate station and datum catalog — 2026-12-15
+
+- [CO-OPS Metadata API](https://api.tidesandcurrents.noaa.gov/mdapi/prod/): documents station collection and station-specific resources including datums, superseded datums, sensors, station details/removal dates, notices, benchmarks, flood thresholds, tide-prediction offsets, current bins and deployments.
+- The API distinguishes active and historic station types and other product-specific station categories. A station's presence does not prove every sensor/product is available or that its record is continuous.
+- NOAA's Data Retrieval API documentation explicitly directs users to the Metadata API for datum information because the former Data API datums product is no longer available.
+- Metadata API and Data Retrieval API are now separate source records with separate blocked rights assessments and connector contracts.
+
+No live metadata request or station inventory was performed.
+
+## 29. EPA ECHO API families and connector scoping — 2026-12-15
+
+- [EPA ECHO Web Services](https://echo.epa.gov/tools/web-services) documents public GET/query-only REST-like services returning XML, JSON or JSONP.
+- Service families are program-specific: All Media Programs facility search; air; drinking water; hazardous waste; wastewater/stormwater/biosolids (ICIS-NPDES); enforcement cases; corporate compliance screener; NPDES noncompliance reports; detailed facility reports; effluent charts; and water pollutant loading tools.
+- EPA directs large-volume retrieval to official ECHO Data Downloads. Do not use the web interface as a crawler or assume one service covers all program records.
+- Preserve each returned record's underlying source system and program. DMR values are permittee-reported observations; noncompliance flags and calculated exceedances are not automatically final agency violation determinations. Corporate compliance screener results do not establish beneficial ownership or corporate control.
+
+The ECHO catalog host group is now resolved to `echo.epa.gov`. Endpoint-specific rights and access decisions remain blocked; no API request or bulk download was performed.
+
+
+## 30. NOAA CO-OPS Derived Product API — separate derived coastal products — 2026-12-16
+
+- [NOAA CO-OPS service overview](https://www.co-ops.nos.noaa.gov/web_services_info.html) identifies three distinct interfaces: Data Retrieval API, Metadata API and Derived Product API. It also links a separate CO-OPS GIS Data Portal; its service/layer inventory and rights have not been inspected.
+- [CO-OPS Derived Product API](https://api.tidesandcurrents.noaa.gov/dpapi/prod) documents top-ten water levels, peak water-level events and station peaks, extreme water levels, observed sea-level trends, and high-tide-flooding historical and decadal projection products.
+- Register DPAPI separately from raw observations and station metadata. Preserve station/event IDs, product, datum, units, trend type, flood threshold, decade/scenario, event source and method. Do not flatten derived trends or scenario projections into observations.
+- The general CO-OPS overview states request limits vary by interval, but this review did not establish DPAPI-specific request limits. The Observatory's 10-second internal interval remains a conservative internal default, not an NOAA quota.
+
+The DPAPI is registered as a distinct source, rights record and Florida evidence-matrix row. Its decision remains `BLOCKED_PENDING_REVIEW`. No API request, station inventory or product retrieval was performed.
+
+## 31. NOAA CO-OPS GIS portal — distinct coastal GIS services and products — 2026-12-16
+
+Official index: [CO-OPS GIS Data Portal](https://tidesandcurrents.noaa.gov/gis-data-portal/). NOAA's [web-services overview](https://www.co-ops.nos.noaa.gov/web_services_info.html) distinguishes the Data Retrieval, Metadata and Derived Product APIs and separately lists the GIS distribution surface.
+
+### ArcGIS REST services
+
+- [CO-OPS Stations FeatureServer](https://mapservices.weather.noaa.gov/static/rest/services/NOS_Observations/CO_OPS_Stations/FeatureServer): ten layers (IDs 0–9) for active/historic water-level and current stations, meteorological stations, conductivity, water temperature, air gap, tsunami water levels and visibility.
+- [CO-OPS Products FeatureServer](https://mapservices.weather.noaa.gov/static/rest/services/NOS_Observations/CO_OPS_Products/FeatureServer): eight layers (IDs 0–7) for datums, published benchmarks, benchmarks, extreme-water-level station locations, current predictions, water-level predictions, water-level constituents and sea-level trends.
+- [CO-OPS OFS Models FeatureServer](https://mapservices.weather.noaa.gov/static/rest/services/NOS_Observations/CO_OPS_OFS_Models/FeatureServer): one OFS model-coverage polygon layer. This depicts coverage, not forecast values. NOAA describes separate operational nowcast/forecast guidance out to 48 hours for water levels, temperature, salinity and currents.
+
+**Critical quality controls from the linked ArcGIS service metadata:**
+
+- The Stations, Products and OFS GIS services state their raw data have not undergone NOS quality assurance/quality control and are preliminary; they must not be labelled verified/official observations.
+- These services are not time-enabled. They are GIS layers/coverage products, not complete station time series.
+- The Stations and Products services are updated on weekdays; the job runs around 14:45 UTC and completes around 15:00 UTC. NOAA suggests 15:15 UTC as a safe freshness bound. OFS coverage is described as updated once daily.
+- Each service reports `MaxRecordCount: 2000`; actual pagination and query behavior require an approved, bounded metadata test before any feature retrieval.
+- The Products service documents `-99999.99` as a missing/null sentinel. Preserve the raw value and a normalized null-reason mapping; never treat it as a numeric measurement.
+- Native service spatial reference is EPSG:4326. Preserve native geometry/CRS and source attribution.
+- Required attribution: `NOAA / NOS / CO-OPS`.
+
+### Other CO-OPS GIS distribution surfaces
+
+- **High Tide Flooding hosted layers:** Annual Flood Days (item `084f254b14ba449ca5f3f936911917f2`); Annual High Tide Flooding Outlook (`c6ae4c6718e44e549cfe8093b168bcfc`); Projected High Tide Flood Days through 2100 (`0accb694ceae4e49a2accfcf349e4467`); Monthly Max Flood Likelihood (`8815455ac165426a9f0e0ce8270a4562`); Daily Flood Likelihood (`fc1e0ff3e05b42178f939a37f72496fd`). Individual item metadata, schemas, vintages and rights remain unreviewed.
+- **Latest water-level observations in ERMA:** NOAA describes underlying observations delivered every six minutes, while the ERMA map layer refreshes every 15 minutes (:00, :15, :30, :45). The WMS is a display surface, not a substitute for station-level verified observations.
+- **PORTS:** portal lists PORTS Stations and PORTS Locations data. The page reports 43 active facilities and 361 active stations in a September 2026 snapshot; counts are dated metadata, not current invariants. The station shapefile link is `https://tidesandcurrents.noaa.gov/gis-data-portal/data/portsstation.zip`.
+- **NWLON coverage and gaps:** official shapefiles are `https://tidesandcurrents.noaa.gov/gis-data-portal/data/NWLON_coverage.zip` and `https://tidesandcurrents.noaa.gov/gis-data-portal/data/NWLON_gaps.zip`. Portal vintage is June 2023; treat as potentially stale.
+- **CO-OPS tidal zoning:** `https://tidesandcurrents.noaa.gov/gis-data-portal/data/CO-OPS_Regional_Zoning.zip`; discrete polygons use tidal datum and station-derived time/range correctors. Portal vintage is March 2025; not a parcel flood boundary or survey control.
+- **OFS model data:** NOAA separately documents THREDDS/OPeNDAP access to NetCDF model data and subsets. Keep model grids and forecast cycles separate from the GIS model-coverage polygons.
+
+### Rights, access and integration status
+
+NOAA's portal states government-server information is public domain unless specifically annotated, says content must not be modified and then presented as official government material, and disclaims warranties. The linked GIS services request attribution. These statements are recorded as source evidence, not a blanket approval of Observatory capture, retention, transformation, display or redistribution. Item-level terms and third-party annotations still require review.
+
+PR #118 now registers nine distinct NOAA GIS/model source families in the catalog, rights register and Florida evidence matrix. Each has its own `BLOCKED_PENDING_REVIEW` rights record. No ArcGIS query, WMS request, hosted-layer query, shapefile download, THREDDS browse or NetCDF retrieval was performed.
+
+## 32. USGS Water Data API families — discrete samples, statistics, flood impacts and imagery — 2026-12-16
+
+Official API index: [USGS Water Data APIs](https://api.waterdata.usgs.gov/). The current OGC API root is version 1: [OGC API v1](https://api.waterdata.usgs.gov/ogcapi/v1/). USGS says API keys increase request-rate limits; the service documentation states its water data are US Government work in the public domain and provides citation templates. No key was requested and no API query was made.
+
+### Modern OGC Water Data API v1
+
+The v1 collections catalog includes latest/continuous values, latest/daily values, latest/field measurements, field measurements, channel measurements, combined/field/time-series metadata, monitoring locations, annual peaks, time-series revisions and time-series methods. Reference lists define parameter/statistic/agency/site/method/coordinate codes and datums. Keep raw continuous observations, daily summaries, field visits, peaks and metadata distinct. Preserve approval status, time zone, units, parameter/statistic code, method intervals, revisions and coordinate accuracy.
+
+USGS continuous observations may be delayed depending on station telemetry. Daily values can be statistical summaries of continuous data. Time-series methods can change over a record; revisions can alter approved historical data. A missing latest value is not evidence of no water condition or no station activity.
+
+### New separately registered services
+
+- **USGS Samples API:** direct API access to USGS discrete water-quality observations. Keep manual sample/laboratory results distinct from continuous sensors and daily values; preserve sample/activity ID, station, medium/fraction, characteristic/parameter, analytical method, units, detection limit, result qualifier and approval metadata.
+- **Water Quality Portal WQX 3.0:** HTTPS REST services expose /wqx3/Station/search and /wqx3/Result/search, plus WMS/WFS site mapping. WQP aggregates USGS NWIS and EPA WQX, with data contributed by states, tribes, watershed groups, other federal agencies, volunteer groups, universities and 400+ organizations. The WQX 3.0 interface is beta. WQP FAQ says NWIS refreshes every 24 hours and WQX weekly on Thursday evening. Provider Site IDs are not harmonized; preserve provider ID, native Site ID and the unique WQP MonitoringLocationIdentifier. Evaluate rights at contributor/dataset level, not just portal level.
+- **USGS Water Data Statistics API:** beta service for historical day-of-year, month-of-year, monthly and annual statistics. It uses approved daily values; provisional observations are excluded. Preserve statistic definition, period-of-record, sample_count and recalculation vintage. USGS warns that the calculations do not check incorrect, missing or negative values; tidal influence, regulated flows and watershed changes can skew results.
+- **USGS Real-Time Flood Impacts API:** surveyed impact locations for roads, bridges, embankments, buildings and other features, associated with nearby streamgages. Endpoints expose active, inactive and currently flooding reference points, GeoJSON, county/state lookup and NWS-USGS crosswalks. The service explicitly labels the data preliminary/provisional and subject to revision. A surveyed impact height compared with gage height is not a parcel flood boundary or final safety determination. Treat precise infrastructure locations and thresholds as sensitive.
+- **USGS NIMS API:** camera metadata and image-file listings for USGS gaging stations. Documented v0 endpoints include /cameras and /listFiles; v0 is supported but described as legacy. /listFiles defaults to 1,000 items and allows up to 50,000; API keys increase hourly rate limits. Use small limits and bounded time windows. Images may capture people, private property, vehicles or sensitive infrastructure; do not mirror image archives or publish imagery without privacy and retention review.
+
+### Integration controls
+
+- Water Samples and Water Quality Portal results are discrete sampling events, not continuous time series.
+- WQP's provider/organization ID and source-native station identifier must be retained. A shared portal is not a uniform data license.
+- Statistics are derived outputs, not raw observations or guaranteed unbiased climatology.
+- RTFI reference points are infrastructure-specific surveyed thresholds and the source warns data are provisional; do not turn them into deterministic public asset-risk labels.
+- NIMS images are sensitive media artifacts; metadata-only discovery precedes any image retrieval.
+- USGS API keys are not created by this inventory. The proposed one-request-per-second, concurrency-one limit is an Observatory internal conservative control, not a published quota.
+
+PR #118 registers five additional USGS source families with separate blocked rights records. No API call, WQP query, sample/statistics download, RTFI location inventory, camera listing or image retrieval was performed.
+
+## 33. Florida DEP Geospatial Open Data and MapDirect — 2026-12-16
+
+Official DEP GIS entry point: [FDEP GIS](https://floridadep.gov/otis/enterprise-application-services/gis). It identifies two separate surfaces: [DEP Geospatial Open Data Portal](https://geodata.dep.state.fl.us/) for searching/analyzing/downloading publicly available DEP GIS data, and [MapDirect](https://ca.dep.state.fl.us/mapdirect/) for viewing and sharing maps with DEP and dozens of agency layers.
+
+MapDirect is a discovery/aggregation surface, not the canonical source for every layer. The 2022 MapDirect guide explains that each layer's Sources panel exposes the underlying ArcGIS Server REST endpoint and ArcGIS Online Layer Item; layer labels may differ from the original source names. Resolve those original endpoints and providers before integration.
+
+### MapDirect REST service inventory
+
+The official ArcGIS REST folder lists four MapServer services:
+
+- [Boundaries](https://ca.dep.state.fl.us/arcgis/rest/services/Map_Direct/Boundaries/MapServer): administrative boundaries, water management districts, TIGER 2020 counties, TIGER 2010 places, ZIP areas, PLSS 2006, and a Cadastral 2023 Property Appraiser Parcels public-view layer. Service MaxRecordCount is 1,000; native service WKID 102967/latestWkid 6439. Parcel/administrative layers have distinct vintages and are not legal survey boundaries.
+- [Environment](https://ca.dep.state.fl.us/arcgis/rest/services/Map_Direct/Environment/MapServer): DEP cleanup sites, storage tank contamination monitoring, existing ERP permits (including Rip Rap and NGP layers), state land/facilities, NHD, conservation lands and project locations. Service MaxRecordCount is 1,000; native service WKID 102967/latestWkid 6439. Some child-layer metadata exposes addresses, site names and status fields.
+- [ESSA Support](https://ca.dep.state.fl.us/arcgis/rest/services/Map_Direct/ESSA_Support/MapServer): species critical habitat/ranges, exclusion zones, seagrass, manatee protection zones, federal channels and shipping lanes. Service MaxRecordCount is 2,000; native service WKID 102967/latestWkid 6439. Precise ecological and sensitive-location exposure requires review.
+- [Program Support](https://ca.dep.state.fl.us/arcgis/rest/services/Map_Direct/Program_Support/MapServer): SSURGO, National Wetlands Inventory, CERP boundaries, ecoregions, port facilities, ERP conservation easements, retained waters, NOAA MHHW/shoreline and other program layers. Service MaxRecordCount is 4,000; native service WKID 102967/latestWkid 6439. The service lists legacy FEMA DFIRM/Q3 layers removed in 2018, NEEPP watersheds removed in 2019 and EPA permitted-dam layers removed in 2019; removed layers are not active data.
+
+All four MapServers support JSON/GeoJSON/PBF, but root service limits do not establish child-layer query/pagination behavior. Inspect each child layer separately after approval. Preserve service/output CRS and child-layer sourceSpatialReference independently.
+
+### Data limitations and rights
+
+FDEP's [GIS Data Disclaimer](https://ca.dep.state.fl.us/AGO/AGOImages/OpenDataSite/FDEP%20Data%20Disclaimer.pdf) says DEP makes efforts to provide accurate/complete data but provides no warranty of accuracy or fitness for purpose and places responsibility/consequences of use on the user. This is a disclaimer, not a license or permission grant.
+
+MapDirect service copyright text naming FDEP does not establish ownership or redistribution rights for each upstream agency layer. Preserve upstream source URL, ArcGIS item ID, provider, layer alias, native CRS, source vintage, attribution and terms. Do not assume the Open Data Portal's public availability creates one blanket license.
+
+PR #118 registers the four MapDirect MapServers as separate source, rights and evidence-matrix entries. All remain BLOCKED_PENDING_REVIEW. No MapServer feature query, Open Data item download, or MapDirect record retrieval was performed.

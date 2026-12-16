@@ -35,10 +35,10 @@ except ImportError:  # pragma: no cover - dependency failure is covered by CLI
     Ed25519PublicKey = None
 
 try:
-    from scripts.release_history import load_entries, canonical_json
+    from scripts.release_history import load_entries, canonical_json, verify_entries
     from scripts.strict_json import loads_strict
 except ModuleNotFoundError:
-    from release_history import load_entries, canonical_json
+    from release_history import load_entries, canonical_json, verify_entries
     from strict_json import loads_strict
 
 
@@ -162,6 +162,12 @@ def verify_checkpoint(
     entries, chain_errors = load_entries(history_path)
     if chain_errors:
         errors.extend("history: " + error for error in chain_errors)
+        return errors
+    # The chain hashes only reference attestation bytes; verify those bytes
+    # too, or a swapped/missing attestation behind a valid head would pass.
+    attestation_errors = verify_entries(entries, history_path.parent)
+    if attestation_errors:
+        errors.extend("history attestation: " + error for error in attestation_errors)
         return errors
     if expected_history_id is not None and payload["history_id"] != expected_history_id:
         errors.append("checkpoint history_id does not match configured history identifier")

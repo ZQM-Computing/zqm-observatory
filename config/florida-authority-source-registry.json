@@ -540,6 +540,25 @@
       ],
       "inventory_state": "discovered",
       "notes": "USF Water Institute presents the Tampa Bay Water Atlas. The portal states 120 organizations supply data to the Tampa Bay Estuary Atlas; source attribution, licensing, vintage and update cadence must be assessed at dataset/provider level. Pinellas County discontinued its standalone Pinellas Water Atlas on 2025-10-01 and directs users to the Tampa Bay Water Atlas."
+    },
+    {
+      "id": "noaa-nos-coops",
+      "name": "NOAA National Ocean Service — Center for Operational Oceanographic Products and Services",
+      "authority_level": "federal",
+      "jurisdiction": "U.S. coastal and Great Lakes observing network; Florida station coverage is station- and product-specific and must be inventoried.",
+      "programs": [
+        "coastal_water_level_observations",
+        "tide_and_current_predictions",
+        "meteorological_station_observations",
+        "operational_forecast_system_guidance",
+        "station_and_datum_metadata"
+      ],
+      "evidence_urls": [
+        "https://api.tidesandcurrents.noaa.gov/api/dev",
+        "https://www.co-ops.nos.noaa.gov/web_services_info.html"
+      ],
+      "inventory_state": "discovered",
+      "notes": "CO-OPS publishes station observations, predictions, meteorological data, currents and operational forecast guidance. Observation, prediction and model guidance are distinct. Preserve station ID, product, datum, units, interval, timezone, preliminary/verified status and source vintage. Station inventory does not prove product/time coverage."
     }
   ],
   "source_systems": [

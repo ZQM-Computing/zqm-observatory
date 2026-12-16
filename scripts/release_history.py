@@ -105,6 +105,51 @@ def load_entries(path: Path) -> tuple[list[dict[str, Any]], list[str]]:
     return entries, errors
 
 
+def verify_entries(entries: list[dict[str, Any]], attestation_dir: Path) -> list[str]:
+    """Verify every entry's referenced attestation file against its recorded hash.
+
+    This is the attestation-byte check that ``load_entries`` deliberately does
+    not perform: ``load_entries`` validates the JSONL chain, schema, filename
+    safety, and hash formats, but never opens the attestation files. Callers
+    that sign (``create_history_checkpoint``) or accept (``verify_and_update_state``)
+    a checkpoint head must run this first, or a chain whose attestation bytes
+    were swapped, deleted, or symlinked away would still validate.
+
+    Mirrors the CLI ``verify`` logic in ``main``: unsafe filenames are skipped
+    (``load_entries`` already recorded them as errors), symlinks are rejected,
+    the resolved path must stay inside ``attestation_dir`` and be a regular
+    file, and the SHA-256 of its bytes must equal ``attestation_sha256``.
+    Returns a list of error strings; an empty list means every referenced
+    attestation present in ``entries`` matches its recorded hash.
+    """
+    errors: list[str] = []
+    root = attestation_dir
+    try:
+        resolved_root = root.resolve(strict=True)
+    except OSError as exc:
+        return [f"attestation directory cannot be resolved: {exc}"]
+    for entry in entries:
+        filename = entry.get("attestation_file")
+        if not _is_safe_attestation_filename(filename):
+            continue
+        path = root / filename
+        if path.is_symlink():
+            errors.append(f"entry {entry['sequence']}: attestation must not be a symlink")
+            continue
+        try:
+            resolved_path = path.resolve(strict=True)
+            if not resolved_path.is_relative_to(resolved_root) or not resolved_path.is_file():
+                errors.append(f"entry {entry['sequence']}: attestation must be a regular file inside the attestation directory")
+                continue
+            actual = sha256_bytes(resolved_path.read_bytes())
+        except OSError as exc:
+            errors.append(f"entry {entry['sequence']}: attestation missing/unreadable: {exc}")
+            continue
+        if actual != entry["attestation_sha256"]:
+            errors.append(f"entry {entry['sequence']}: attestation hash mismatch")
+    return errors
+
+
 def _append_entry_locked(history_path: Path, attestation_path: Path) -> list[str]:
     if history_path.is_symlink():
         return ["history file must not be a symlink"]
@@ -240,28 +285,7 @@ def main() -> int:
     else:
         entries, errors = load_entries(args.history)
         root = args.attestation_dir or args.history.parent
-        for entry in entries:
-            filename = entry.get("attestation_file")
-            # load_entries has already recorded this as an error; never let malformed
-            # data trigger a TypeError or escape the configured attestation directory.
-            if not _is_safe_attestation_filename(filename):
-                continue
-            path = root / filename
-            if path.is_symlink():
-                errors.append(f"entry {entry['sequence']}: attestation must not be a symlink")
-                continue
-            try:
-                resolved_root = root.resolve(strict=True)
-                resolved_path = path.resolve(strict=True)
-                if not resolved_path.is_relative_to(resolved_root) or not resolved_path.is_file():
-                    errors.append(f"entry {entry['sequence']}: attestation must be a regular file inside the attestation directory")
-                    continue
-                actual = sha256_bytes(resolved_path.read_bytes())
-            except OSError as exc:
-                errors.append(f"entry {entry['sequence']}: attestation missing/unreadable: {exc}")
-                continue
-            if actual != entry["attestation_sha256"]:
-                errors.append(f"entry {entry['sequence']}: attestation hash mismatch")
+        errors.extend(verify_entries(entries, root))
         if not errors:
             print(f"Release history verified: {len(entries)} chained entries. This is not tamper-proof without an external anchor.")
     if errors:

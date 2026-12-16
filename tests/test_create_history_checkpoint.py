@@ -70,6 +70,29 @@ class CreateHistoryCheckpointTests(unittest.TestCase):
         self.assertTrue(any("refusing to overwrite" in error for error in errors))
         self.assertEqual(self.output.read_text(encoding="utf-8"), '{"existing":true}\n')
 
+    def test_swapped_attestation_bytes_are_rejected_before_signing(self):
+        # Issue #119: load_entries never opens attestation files, so signing
+        # must verify the bytes behind every entry hash first.
+        self.assertEqual(append_entry(self.history, self.attestation), [])
+        self.attestation.write_text('{"synthetic":"tampered"}\n', encoding="utf-8")
+        errors = create_checkpoint(
+            self.history, self.private_path, self.output,
+            history_id="test-history", issuer="test-anchor", issued_at=self.now,
+        )
+        self.assertTrue(any("attestations do not verify" in error for error in errors))
+        self.assertTrue(any("attestation hash mismatch" in error for error in errors))
+        self.assertFalse(self.output.exists())
+
+    def test_missing_attestation_file_is_rejected_before_signing(self):
+        self.assertEqual(append_entry(self.history, self.attestation), [])
+        self.attestation.unlink()
+        errors = create_checkpoint(
+            self.history, self.private_path, self.output,
+            history_id="test-history", issuer="test-anchor", issued_at=self.now,
+        )
+        self.assertTrue(any("attestations do not verify" in error for error in errors))
+        self.assertFalse(self.output.exists())
+
     def test_invalid_history_is_rejected(self):
         self.assertEqual(append_entry(self.history, self.attestation), [])
         self.history.write_text('{"broken":true}\n', encoding="utf-8")

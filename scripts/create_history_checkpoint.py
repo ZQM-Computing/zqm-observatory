@@ -24,9 +24,9 @@ except ImportError:  # pragma: no cover
     Ed25519PrivateKey = None
 
 try:
-    from scripts.release_history import canonical_json, load_entries
+    from scripts.release_history import canonical_json, load_entries, verify_entries
 except ModuleNotFoundError:
-    from release_history import canonical_json, load_entries
+    from release_history import canonical_json, load_entries, verify_entries
 
 CHECKPOINT_TYPE = "zqm_observatory_history_checkpoint"
 
@@ -54,6 +54,11 @@ def create_checkpoint(
         return ["history is invalid; checkpoint not created", *errors]
     if not entries:
         return ["empty history cannot be checkpointed"]
+    # load_entries validates the chain but never opens attestation files;
+    # refuse to sign a head whose attestation bytes are missing or swapped.
+    attestation_errors = verify_entries(entries, history_path.parent)
+    if attestation_errors:
+        return ["history attestations do not verify; checkpoint not created", *attestation_errors]
     try:
         key_data = private_key_path.read_bytes()
         private_key = serialization.load_pem_private_key(key_data, password=None)
