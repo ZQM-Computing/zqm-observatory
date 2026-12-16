@@ -902,6 +902,324 @@
         "Validate current-effective versus preliminary/revised products.",
         "Preserve map vintage and disclaimer in every derived result."
       ]
+    },
+    {
+      "id": "fdep-stcm",
+      "authority_id": "fdep",
+      "system": "FDEP Storage Tank and Petroleum Contamination/Cleanup Monitoring (STCM)",
+      "source_url": "https://floridadep.gov/waste/permitting-compliance-assistance/content/storage-tank-and-petroleum-contaminationcleanup",
+      "source_family": "contamination_and_cleanup_regulatory_records",
+      "source_catalog_id": "fdep-stcm",
+      "rights_register_source_id": "fdep-stcm",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_service",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "Storage tank facilities",
+        "tank registration",
+        "reported discharges",
+        "contaminated sites",
+        "cleanup status",
+        "compliance/enforcement reports"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "Florida statewide; facility and discharge reporting classes have separate coverage.",
+      "date_coverage": "Facility records and reports vary; historical compliance query covers only pre-2006-06-30 and is complete through FY2004/05 with partial FY2005/06.",
+      "update_cadence": "Current portal report cadence not established; report-specific publication and revision times must be captured.",
+      "native_identifiers": [
+        "Facility identification number",
+        "discharge identification number",
+        "report-specific IDs"
+      ],
+      "native_crs": "Portal/report-specific; no single native CRS for all queries.",
+      "interface_constraints": [
+        "Official web query and report links; no stable public API established.",
+        "Use official report/query interfaces only; no unlinked ID enumeration."
+      ],
+      "known_exclusions": [
+        "Compliance tracking transitioned to FIRST around 2006-06-30; pre-transition report coverage is incomplete for FY2005/06.",
+        "Some facility information is removed from public online reports.",
+        "Facility IDs and discharge IDs are distinct; do not collapse them."
+      ],
+      "privacy_flags": [
+        "Facility name/address and contamination details may be sensitive; apply privacy and protected-person screening."
+      ],
+      "lineage_requirements": [
+        "Preserve publisher, authority, source URL, native IDs, source vintage, acquisition/publication time, retrieval method, query/download parameters, native CRS, quality metadata, and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Dedicated source-rights record remains BLOCKED_PENDING_REVIEW; no collection, transformation, display, or redistribution authorized.",
+      "qa_status": "Official DEP source page and query classes documented; data schemas and report-level coverage not runtime validated.",
+      "next_validation": [
+        "Inventory exact report fields and code lists.",
+        "Test facility/discharge ID semantics using known official examples.",
+        "Record historical gaps and FIRST transition boundary."
+      ]
+    },
+    {
+      "id": "epa-icis-npdes-dmr",
+      "authority_id": "epa-region-4",
+      "system": "EPA ICIS-NPDES Discharge Monitoring Report (DMR) datasets",
+      "source_url": "https://echo.epa.gov/tools/data-downloads/icis-npdes-dmr-summary",
+      "source_family": "water_quality_permittee_reported_observations",
+      "source_catalog_id": "epa-icis-npdes-dmr",
+      "rights_register_source_id": "epa-icis-npdes-dmr",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_service",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "Permit limits",
+        "permittee-reported discharge measurements",
+        "monitoring locations",
+        "pollutant parameters and units"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "National dataset with Florida jurisdiction downloads; delegated program reporting sources vary.",
+      "date_coverage": "Annual fiscal-year files from FY2009 onward; separate pre-FY2009 archive exists.",
+      "update_cadence": "FY2023-present refreshed weekly; FY2010-2022 monthly; FY2009 and earlier quarterly (verify live cadence before operational use).",
+      "native_identifiers": [
+        "ICIS-NPDES permit ID",
+        "facility ID",
+        "monitoring location",
+        "parameter code",
+        "DMR form/period identifiers"
+      ],
+      "native_crs": "Tabular source; geospatial joins require separate facility coordinates and lineage.",
+      "interface_constraints": [
+        "Bulk CSV/ZIP files and jurisdiction downloads; large national datasets are split.",
+        "No inference of missing values as zero discharge."
+      ],
+      "known_exclusions": [
+        "Permittee-reported values compared with permit limits are not automatically agency-confirmed violations.",
+        "Pre-November 2000 data quality is not assessed; older data require caveats."
+      ],
+      "privacy_flags": [
+        "Facility-level compliance exposure and small-site joins require careful context and review."
+      ],
+      "lineage_requirements": [
+        "Preserve publisher, authority, source URL, native IDs, source vintage, acquisition/publication time, retrieval method, query/download parameters, native CRS, quality metadata, and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Dedicated source-rights record remains BLOCKED_PENDING_REVIEW; no collection, transformation, display, or redistribution authorized.",
+      "qa_status": "Official EPA DMR summary and downloads documented; exact schema, FY refresh and Florida subset not runtime tested.",
+      "next_validation": [
+        "Validate FY file dictionary and status/qualifier semantics.",
+        "Reconcile Florida jurisdiction file against ICIS/ECHO facility metadata.",
+        "Separate reported value, calculated exceedance, inspection, enforcement and final finding."
+      ]
+    },
+    {
+      "id": "epa-attains-geospatial",
+      "authority_id": "epa-region-4",
+      "system": "EPA ATTAINS assessment and geospatial data",
+      "source_url": "https://www.epa.gov/waterdata/get-data-access-public-attains-data",
+      "source_family": "waterbody_assessment_and_impairment",
+      "source_catalog_id": "epa-attains-geospatial",
+      "rights_register_source_id": "epa-attains-geospatial",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_service",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "Waterbody assessments",
+        "impairment causes",
+        "TMDL status",
+        "state-submitted waterbody geometry",
+        "NHDPlus catchment associations"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "National data with Florida assessment cycles and state-submitted waterbody records.",
+      "date_coverage": "Assessment-cycle and waterbody-specific; current service and exports supersede retired legacy archive.",
+      "update_cadence": "Geospatial data refresh twice per state assessment cycle: state submission and EPA final action; service/export refresh periodically.",
+      "native_identifiers": [
+        "Assessment unit ID",
+        "waterbody ID",
+        "TMDL ID",
+        "NHDPlus catchment ID"
+      ],
+      "native_crs": "Native waterbody geometry and NHDPlus catchment indexing are distinct geospatial references.",
+      "interface_constraints": [
+        "Current ATTAINS geospatial service and national export; legacy archive retired.",
+        "Do not assume a waterbody polygon and its catchment are interchangeable."
+      ],
+      "known_exclusions": [
+        "Assessment status is not a permit or direct water-quality measurement; state and EPA action stages must remain separate."
+      ],
+      "privacy_flags": "Official EPA access page documents geospatial service/export and refresh process; API schema not runtime tested.",
+      "lineage_requirements": [
+        "Preserve publisher, authority, source URL, native IDs, source vintage, acquisition/publication time, retrieval method, query/download parameters, native CRS, quality metadata, and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Dedicated source-rights record remains BLOCKED_PENDING_REVIEW; no collection, transformation, display, or redistribution authorized.",
+      "qa_status": [
+        "Inventory service layers, attributes, identifiers, and query limits.",
+        "Capture assessment cycle, submission date, EPA action date and data vintage.",
+        "Validate waterbody-to-catchment crosswalk and keep it as a derived relationship."
+      ]
+    },
+    {
+      "id": "usfws-nwi",
+      "authority_id": "usfws-florida-ecological-services",
+      "system": "USFWS National Wetlands Inventory (NWI) data downloads and services",
+      "source_url": "https://www.fws.gov/program/national-wetlands-inventory/data-download",
+      "source_family": "wetland_mapping_and_habitat_screening",
+      "source_catalog_id": "usfws-nwi",
+      "rights_register_source_id": "usfws-nwi",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_service",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "Wetland polygons",
+        "riparian polygons where available",
+        "wetlands project metadata and imagery dates",
+        "historical map information"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "National coverage; Florida state and HUC8 watershed download options.",
+      "date_coverage": "Project-specific mapping vintages; consult each layer's metadata and imagery dates.",
+      "update_cadence": "Mapper and download products updated biannually, typically May and October.",
+      "native_identifiers": [
+        "NWI wetland code",
+        "project ID",
+        "feature IDs where provided",
+        "HUC8 ID"
+      ],
+      "native_crs": "State/watershed downloads in Albers equal-area projection on NAD83; verify dataset-specific metadata.",
+      "interface_constraints": [
+        "Web map services for query/display; state/HUC8 downloads for analysis.",
+        "Use published metadata, project mapper and imagery dates to determine local vintage."
+      ],
+      "known_exclusions": [
+        "NWI is not a jurisdictional determination, field delineation, or legal wetland boundary.",
+        "Not all wetlands are wet throughout the year; seasonal imagery can miss hydrologic expression."
+      ],
+      "privacy_flags": [
+        "Sensitive ecological/cultural locations require review before public display at fine precision."
+      ],
+      "lineage_requirements": [
+        "Preserve publisher, authority, source URL, native IDs, source vintage, acquisition/publication time, retrieval method, query/download parameters, native CRS, quality metadata, and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Dedicated source-rights record remains BLOCKED_PENDING_REVIEW; no collection, transformation, display, or redistribution authorized.",
+      "qa_status": "Official download and FAQ pages document biannual updates, contents, and limitations; Florida coverage and product vintage not inventoried.",
+      "next_validation": [
+        "Inventory Florida project metadata and imagery dates.",
+        "Verify Cowardin codes and local source vintage.",
+        "Add explicit warning against legal/jurisdictional conclusions."
+      ]
+    },
+    {
+      "id": "usgs-landsat-c2-dswe",
+      "authority_id": "usgs",
+      "system": "USGS Landsat Collection 2 Level-3 Dynamic Surface Water Extent (DSWE)",
+      "source_url": "https://www.usgs.gov/landsat-missions/landsat-collection-2-level-3-dynamic-surface-water-extent-science-product",
+      "source_family": "satellite_surface_water_observations",
+      "source_catalog_id": "usgs-landsat-c2-dswe",
+      "rights_register_source_id": "usgs-landsat-c2-dswe",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_service",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "DIAG diagnostic raster",
+        "INTR interpreted raster",
+        "INTSM masked interpreted raster",
+        "INWAM fully masked interpreted raster",
+        "QA_PIXEL quality mask",
+        "XML product metadata"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "CONUS including Florida; fixed ARD tile coverage.",
+      "date_coverage": "Landsat sensor-specific: Landsat 4-5, 7, 8-9 have different operating periods; acquisition dates only.",
+      "update_cadence": "Acquisition-based scene products; product catalog append/update behavior must be verified.",
+      "native_identifiers": [
+        "Landsat scene ID",
+        "ARD tile ID",
+        "sensor ID",
+        "acquisition timestamp"
+      ],
+      "native_crs": "30 m Albers Equal Area grid using WGS84 datum; preserve native tile grid and metadata.",
+      "interface_constraints": [
+        "EarthExplorer and documented bulk data access; six raster products per acquisition.",
+        "Apply QA_PIXEL cloud, shadow and snow masks; preserve all product classes and confidence/diagnostic information."
+      ],
+      "known_exclusions": [
+        "Not a continuous daily record, flood forecast, legal wetland boundary, or proof of water between acquisitions.",
+        "Scene availability, cloud cover, geometry and quality affect observation coverage."
+      ],
+      "privacy_flags": [
+        "Review sensitive species/habitat locations before fine-scale public joins."
+      ],
+      "lineage_requirements": [
+        "Preserve publisher, authority, source URL, native IDs, source vintage, acquisition/publication time, retrieval method, query/download parameters, native CRS, quality metadata, and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Dedicated source-rights record remains BLOCKED_PENDING_REVIEW; no collection, transformation, display, or redistribution authorized.",
+      "qa_status": "USGS product page documents resolution, projection, sensor periods, masks, and six products; no Florida-specific completeness assessment.",
+      "next_validation": [
+        "Build scene availability and usable-observation index for Florida tiles.",
+        "Validate QA_PIXEL and each DSWE layer's class semantics.",
+        "Test tide, season, clouds, shadows, and sensor changes before change claims."
+      ]
+    },
+    {
+      "id": "noaa-ccap-regional-land-cover",
+      "authority_id": "noaa-office-coastal-management",
+      "system": "NOAA C-CAP Regional Land Cover",
+      "source_url": "https://www.coast.noaa.gov/digitalcoast/data/ccapregional.html",
+      "source_family": "coastal_land_cover_change",
+      "source_catalog_id": "noaa-ccap-regional-land-cover",
+      "rights_register_source_id": "noaa-ccap-regional-land-cover",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_service",
+      "technical_validation": "not_runtime_tested",
+      "record_classes": [
+        "Regional land-cover classification",
+        "land-cover change time series",
+        "county/watershed summary statistics"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_state"
+      ],
+      "geography": "U.S. coastal regions including Florida where product coverage exists.",
+      "date_coverage": "Published products include 1975-2021; exact Florida coverage and per-layer vintages require metadata inventory.",
+      "update_cadence": "Regional products updated on a five-year cycle; verify current release date per dataset.",
+      "native_identifiers": [
+        "Raster product ID",
+        "classification code",
+        "county/watershed identifiers"
+      ],
+      "native_crs": "30 m regional products; preserve native raster CRS, grid, and classification metadata.",
+      "interface_constraints": [
+        "Bulk download and Land Cover Atlas; not a parcel-level permit history.",
+        "Small/local changes require higher-resolution verification."
+      ],
+      "known_exclusions": [
+        "NOAA says C-CAP is not jurisdictional or intended for litigation; use as regional screening context only.",
+        "Land-cover change does not establish cause or prove permit violation."
+      ],
+      "privacy_flags": [
+        "Sensitive habitat and infrastructure overlays require separate disclosure review."
+      ],
+      "lineage_requirements": [
+        "Preserve publisher, authority, source URL, native IDs, source vintage, acquisition/publication time, retrieval method, query/download parameters, native CRS, quality metadata, and capture time."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "Dedicated source-rights record remains BLOCKED_PENDING_REVIEW; no collection, transformation, display, or redistribution authorized.",
+      "qa_status": "Official NOAA page documents 30 m resolution, 1975-2021 vintage range, five-year updates, and screening-only limitations.",
+      "next_validation": [
+        "Inventory Florida county/watershed coverage and product vintages.",
+        "Validate class dictionary and accuracy metadata.",
+        "Use with independent hydrology, permits and higher-resolution imagery; do not infer causation."
+      ]
     }
   ]
 }
