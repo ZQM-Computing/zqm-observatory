@@ -553,6 +553,38 @@ collection without separate explicit approval.
   was approved, and no collection/publication was authorized; all sources
   remain blocked pending operation-specific review (Review 11).
 
+### Review 18 — Packet A disposition: merge PR #134 once exact-head CI passes
+
+- **Decision:** the human authorizes merging PR #134 **once exact-head CI
+  passes** (markdownlint, link check, product-structure green on the
+  final head), with no further review required. Race guard: the merging
+  operator must re-verify immediately before merging that the head has
+  not moved since this authorization and that all three checks are green
+  on that exact head; if the head moved, authorization is re-confirmed
+  first. This authorization covers PR #134 only — it grants nothing for
+  PR #118 or PR #133 (Review 10 combined branch still required), and no
+  production provisioning, collection, or publication authority.
+- **Packet B disposition (Reviews 4–10):** PR #133 architecture approved
+  conditionally — amended revocation semantics, dedicated anchor
+  registry, threshold custody (sole-human now, multi-human-ready),
+  pre-merge filesystem hardening, AI self-review now with external
+  review before production. Author fixes (3 drifted assertions,
+  key-separation scope, residual hardening) and the combined
+  reconciliation branch precede any merge recommendation.
+- **Packet C disposition (Reviews 11–12):** PR #118 content approved
+  directionally; all sources remain blocked; connector order =
+  ArcGIS REST + OGC API foundation in parallel with EPA ECHO + USGS
+  Water Data evidence-first track, then NOAA CO-OPS, then STAC.
+- **Packet D disposition (Reviews 13–17):** first deliverable specified
+  at direction level — one Volusia watershed brief (impairments primary;
+  discharge/compliance and land-pressure context), trailing five years,
+  layered public + technical audiences, broader relevance-gated
+  corroborating source set, unchanged acceptance bar. Intake must still
+  name the exact watershed, dates, and per-operation rights.
+- **Recorded:** this entry only. At recording time PR #134 was draft at
+  `704fae1` with all three checks pending (single-runner queue); no merge
+  was performed by this entry.
+
 ### Lint remediation (this session)
 
 - Fixed all 16 markdownlint errors in PR #134's three files (MD022/MD032/MD012) on
