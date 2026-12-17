@@ -1,0 +1,1006 @@
+{
+  "schema_version": 1,
+  "policy_version": "2026-12-16",
+  "registry_status": "candidate_reconciliation_not_activated",
+  "activation": {
+    "voting_activated": false,
+    "permissions_granted": false,
+    "trust_roots_provisioned": false
+  },
+  "allocation": {
+    "human_operator": 51,
+    "chief_of_staff_office": 8,
+    "chief_of_operations_office": 8,
+    "chief_of_information_office": 8,
+    "registered_agent_pool": 25
+  },
+  "participants": [
+    {
+      "canonical_id": "zqm.human.alex-zelenski",
+      "display_name": "Alex Zelenski",
+      "participant_class": "human_operator",
+      "aliases": [],
+      "owner": "Alex Zelenski",
+      "origin": "Sole human operator (human-approved governance model, 2026-12-16)",
+      "role": "Human operator; final decision, override, and trust-root authority",
+      "capabilities": [
+        "final approval authority",
+        "unconditional override",
+        "registry admission and identity separation",
+        "participant suspension"
+      ],
+      "decision_domains": [
+        "all decision domains",
+        "reserved decisions",
+        "trust roots",
+        "governance policy and voting weights"
+      ],
+      "organizational_domain": "human-operator",
+      "status": "approved",
+      "eligible_to_vote": true,
+      "weight_class": "human_51",
+      "approval": {
+        "approved_by": "Alex Zelenski",
+        "approved_on": "2026-12-16",
+        "evidence": "Human operator approved the 51/8/8/8/25 starting allocation and governance model on 2026-12-16 (weighted-ai-governance-model-proposal.md sections 2 and 9). Approval does not activate voting, grant permissions, or provision trust roots."
+      },
+      "notes": "Fixed 51-point majority. Human authority is not conditioned on any AI tally or quorum. Registry status remains candidate_reconciliation_not_activated; eligibility records identity approval only, not activation."
+    },
+    {
+      "canonical_id": "zqm.agent.museai.wally",
+      "display_name": "Wally (Muse.ai)",
+      "participant_class": "registered_agent_pool",
+      "aliases": [
+        "Wally"
+      ],
+      "owner": "Alex Zelenski",
+      "origin": "Muse (Meta) personal-agent service; ZQM-assigned logical identifier, no platform-issued runtime identifier exposed through supported interfaces",
+      "role": "Personal agent of the human operator; research, analysis, drafting, and scoped execution support",
+      "capabilities": [
+        "research and analysis",
+        "drafting",
+        "scoped code and data work",
+        "delegated subagent coordination (descendants inherit this identity)"
+      ],
+      "decision_domains": [
+        "general advisory and scoped implementation decisions"
+      ],
+      "organizational_domain": "museai-external-assistant",
+      "status": "approved",
+      "eligible_to_vote": true,
+      "weight_class": "agent_pool_25_shared",
+      "approval": {
+        "approved_by": "Alex Zelenski",
+        "approved_on": "2026-12-16",
+        "evidence": "Human operator explicitly approved the logical binding zqm.agent.museai.wally on 2026-12-16, accepting the recorded identity/runtime self-audit as binding evidence for this platform (fleet-agent-inventory.md section 2.4). Authentication boundary and complete execution inventory remain unverified."
+      },
+      "notes": "One canonical participant: clients, sessions, scheduled jobs, task runs, and delegated subagents are execution surfaces or descendants, not additional identities. Logical identifier only; not a platform-issued account or runtime ID. Approval does not activate voting, change permissions, or provision trust roots. Shares the capped 25-point agent pool if and when voting is activated."
+    },
+    {
+      "canonical_id": "zqm.office.chief-of-staff",
+      "display_name": "Chief of Staff office",
+      "participant_class": "chief_office",
+      "aliases": [
+        "chief",
+        "zqm-chief-of-staff:chief",
+        "zqm-chief-of-operations:chief",
+        "zqm-chief-of-information:chief"
+      ],
+      "owner": "Alex Zelenski",
+      "origin": "ZQM-Computing/zqm-chief-of-staff (office charter and config/agents.json)",
+      "role": "Chief of Staff office seat (8-point seat in the starting model, not yet approved or activated)",
+      "capabilities": [
+        "mission framing",
+        "cross-project priorities",
+        "evidence acceptance",
+        "canonical task and decision ledger"
+      ],
+      "decision_domains": [
+        "priorities and mission framing",
+        "evidence acceptance",
+        "cross-Chief coordination"
+      ],
+      "organizational_domain": "chief-of-staff-office",
+      "status": "candidate",
+      "eligible_to_vote": false,
+      "weight_class": "none",
+      "approval": null,
+      "notes": "10 configured role profiles in config/agents.json (researcher, summarizer, critic, scout, auditor, hermes, chief, coo, cio, developer); scout, auditor, and hermes profiles disabled there. Profiles are repository-scoped roles, not separate voters; the chief/coo/cio profile labels across all three Chief repositories resolve to the three office seats and are not extra seats. Candidate only: identity not yet human-approved for the registry, eligible_to_vote=false, weight_class=none until approved. The 8-point allocation is recorded at registry level and confers no weight while unapproved. A vote cannot convert an evidence packet into an accepted task or authorize execution; the CoI to CoS to COO workflow is preserved."
+    },
+    {
+      "canonical_id": "zqm.office.chief-of-operations",
+      "display_name": "Chief of Operations office",
+      "participant_class": "chief_office",
+      "aliases": [
+        "coo",
+        "zqm-chief-of-staff:coo",
+        "zqm-chief-of-operations:coo",
+        "zqm-chief-of-information:coo"
+      ],
+      "owner": "Alex Zelenski",
+      "origin": "ZQM-Computing/zqm-chief-of-operations (office charter and config/agents.json)",
+      "role": "Chief of Operations office seat (8-point seat in the starting model, not yet approved or activated)",
+      "capabilities": [
+        "execution feasibility",
+        "implementation and delivery",
+        "QA",
+        "artifact lineage",
+        "recovery and rollback"
+      ],
+      "decision_domains": [
+        "delivery feasibility",
+        "implementation",
+        "QA and rollback"
+      ],
+      "organizational_domain": "chief-of-operations-office",
+      "status": "candidate",
+      "eligible_to_vote": false,
+      "weight_class": "none",
+      "approval": null,
+      "notes": "8 configured role profiles in config/agents.json (analyst, summarizer, scout, hermes, developer, chief, coo, cio), listed as enabled there. Profiles are repository-scoped roles, not separate voters; the chief/coo/cio profile labels across all three Chief repositories resolve to the three office seats and are not extra seats. Candidate only: identity not yet human-approved for the registry, eligible_to_vote=false, weight_class=none until approved. The 8-point allocation is recorded at registry level and confers no weight while unapproved. A vote cannot convert an evidence packet into an accepted task or authorize execution; the CoI to CoS to COO workflow is preserved."
+    },
+    {
+      "canonical_id": "zqm.office.chief-of-information",
+      "display_name": "Chief of Information office",
+      "participant_class": "chief_office",
+      "aliases": [
+        "cio",
+        "zqm-chief-of-staff:cio",
+        "zqm-chief-of-operations:cio",
+        "zqm-chief-of-information:cio"
+      ],
+      "owner": "Alex Zelenski",
+      "origin": "ZQM-Computing/zqm-chief-of-information (office charter and config/agents.json)",
+      "role": "Chief of Information office seat (8-point seat in the starting model, not yet approved or activated)",
+      "capabilities": [
+        "source quality",
+        "collection legality and permissions",
+        "provenance",
+        "freshness",
+        "data quality"
+      ],
+      "decision_domains": [
+        "external evidence acquisition",
+        "source permissions",
+        "provenance and data quality"
+      ],
+      "organizational_domain": "chief-of-information-office",
+      "status": "candidate",
+      "eligible_to_vote": false,
+      "weight_class": "none",
+      "approval": null,
+      "notes": "9 configured role profiles in config/agents.json (researcher, analyst, summarizer, scout, hermes, developer, chief, coo, cio), listed as enabled there. Profiles are repository-scoped roles, not separate voters; the chief/coo/cio profile labels across all three Chief repositories resolve to the three office seats and are not extra seats. Candidate only: identity not yet human-approved for the registry, eligible_to_vote=false, weight_class=none until approved. The 8-point allocation is recorded at registry level and confers no weight while unapproved. A vote cannot convert an evidence packet into an accepted task or authorize execution; the CoI to CoS to COO workflow is preserved."
+    },
+    {
+      "canonical_id": "zqm.agent.chief-profile.researcher",
+      "display_name": "Chief-local 'researcher' profile (reconciled label)",
+      "participant_class": "registered_agent_pool",
+      "aliases": [
+        "zqm-chief-of-staff:researcher",
+        "zqm-chief-of-information:researcher"
+      ],
+      "owner": "Alex Zelenski",
+      "origin": "Chief repository config/agents.json files: ZQM-Computing/zqm-chief-of-staff, ZQM-Computing/zqm-chief-of-information",
+      "role": "Configured research role profile",
+      "capabilities": [
+        "research"
+      ],
+      "decision_domains": [
+        "evidence gathering"
+      ],
+      "organizational_domain": "chief-local-profiles",
+      "status": "candidate",
+      "eligible_to_vote": false,
+      "weight_class": "none",
+      "approval": null,
+      "notes": "One reconciled candidate for the 'researcher' label appearing in 2 of the three Chief repositories. Same-named profiles across repositories are not assumed independent and must not be counted as separate voters; whether this label is one canonical identity, several, or purely an office-internal role is unresolved. Part of the 27 Chief-local configured profiles (10 + 8 + 9), which are not 27 identities. Candidate only: not human-approved, eligible_to_vote=false, weight_class=none. Deterministic/scripted handlers under this label contribute machine evidence, not subjective votes."
+    },
+    {
+      "canonical_id": "zqm.agent.chief-profile.analyst",
+      "display_name": "Chief-local 'analyst' profile (reconciled label)",
+      "participant_class": "registered_agent_pool",
+      "aliases": [
+        "zqm-chief-of-operations:analyst",
+        "zqm-chief-of-information:analyst"
+      ],
+      "owner": "Alex Zelenski",
+      "origin": "Chief repository config/agents.json files: ZQM-Computing/zqm-chief-of-operations, ZQM-Computing/zqm-chief-of-information",
+      "role": "Configured analysis role profile",
+      "capabilities": [
+        "analysis"
+      ],
+      "decision_domains": [
+        "analytical assessment"
+      ],
+      "organizational_domain": "chief-local-profiles",
+      "status": "candidate",
+      "eligible_to_vote": false,
+      "weight_class": "none",
+      "approval": null,
+      "notes": "One reconciled candidate for the 'analyst' label appearing in 2 of the three Chief repositories. Same-named profiles across repositories are not assumed independent and must not be counted as separate voters; whether this label is one canonical identity, several, or purely an office-internal role is unresolved. Part of the 27 Chief-local configured profiles (10 + 8 + 9), which are not 27 identities. Candidate only: not human-approved, eligible_to_vote=false, weight_class=none. Deterministic/scripted handlers under this label contribute machine evidence, not subjective votes."
+    },
+    {
+      "canonical_id": "zqm.agent.chief-profile.summarizer",
+      "display_name": "Chief-local 'summarizer' profile (reconciled label)",
+      "participant_class": "registered_agent_pool",
+      "aliases": [
+        "zqm-chief-of-staff:summarizer",
+        "zqm-chief-of-operations:summarizer",
+        "zqm-chief-of-information:summarizer"
+      ],
+      "owner": "Alex Zelenski",
+      "origin": "Chief repository config/agents.json files: ZQM-Computing/zqm-chief-of-staff, ZQM-Computing/zqm-chief-of-operations, ZQM-Computing/zqm-chief-of-information",
+      "role": "Configured summarization role profile",
+      "capabilities": [
+        "summarization"
+      ],
+      "decision_domains": [
+        "synthesis of record"
+      ],
+      "organizational_domain": "chief-local-profiles",
+      "status": "candidate",
+      "eligible_to_vote": false,
+      "weight_class": "none",
+      "approval": null,
+      "notes": "One reconciled candidate for the 'summarizer' label appearing in 3 of the three Chief repositories. Same-named profiles across repositories are not assumed independent and must not be counted as separate voters; whether this label is one canonical identity, several, or purely an office-internal role is unresolved. Part of the 27 Chief-local configured profiles (10 + 8 + 9), which are not 27 identities. Candidate only: not human-approved, eligible_to_vote=false, weight_class=none. Deterministic/scripted handlers under this label contribute machine evidence, not subjective votes."
+    },
+    {
+      "canonical_id": "zqm.agent.chief-profile.critic",
+      "display_name": "Chief-local 'critic' profile (reconciled label)",
+      "participant_class": "registered_agent_pool",
+      "aliases": [
+        "zqm-chief-of-staff:critic"
+      ],
+      "owner": "Alex Zelenski",
+      "origin": "Chief repository config/agents.json files: ZQM-Computing/zqm-chief-of-staff",
+      "role": "Configured critique role profile",
+      "capabilities": [
+        "critical review"
+      ],
+      "decision_domains": [
+        "challenge and dissent"
+      ],
+      "organizational_domain": "chief-local-profiles",
+      "status": "candidate",
+      "eligible_to_vote": false,
+      "weight_class": "none",
+      "approval": null,
+      "notes": "One reconciled candidate for the 'critic' label appearing in 1 of the three Chief repositories. Same-named profiles across repositories are not assumed independent and must not be counted as separate voters; whether this label is one canonical identity, several, or purely an office-internal role is unresolved. Part of the 27 Chief-local configured profiles (10 + 8 + 9), which are not 27 identities. Candidate only: not human-approved, eligible_to_vote=false, weight_class=none. Deterministic/scripted handlers under this label contribute machine evidence, not subjective votes."
+    },
+    {
+      "canonical_id": "zqm.agent.chief-profile.scout",
+      "display_name": "Chief-local 'scout' profile (reconciled label)",
+      "participant_class": "registered_agent_pool",
+      "aliases": [
+        "zqm-chief-of-staff:scout",
+        "zqm-chief-of-operations:scout",
+        "zqm-chief-of-information:scout"
+      ],
+      "owner": "Alex Zelenski",
+      "origin": "Chief repository config/agents.json files: ZQM-Computing/zqm-chief-of-staff, ZQM-Computing/zqm-chief-of-operations, ZQM-Computing/zqm-chief-of-information",
+      "role": "Configured scouting role profile (disabled in Chief of Staff config; deterministic scouts enabled in Operations and Information configs)",
+      "capabilities": [
+        "scouting and discovery"
+      ],
+      "decision_domains": [
+        "evidence discovery"
+      ],
+      "organizational_domain": "chief-local-profiles",
+      "status": "candidate",
+      "eligible_to_vote": false,
+      "weight_class": "none",
+      "approval": null,
+      "notes": "One reconciled candidate for the 'scout' label appearing in 3 of the three Chief repositories. Same-named profiles across repositories are not assumed independent and must not be counted as separate voters; whether this label is one canonical identity, several, or purely an office-internal role is unresolved. Part of the 27 Chief-local configured profiles (10 + 8 + 9), which are not 27 identities. Candidate only: not human-approved, eligible_to_vote=false, weight_class=none. Deterministic/scripted handlers under this label contribute machine evidence, not subjective votes."
+    },
+    {
+      "canonical_id": "zqm.agent.chief-profile.auditor",
+      "display_name": "Chief-local 'auditor' profile (reconciled label)",
+      "participant_class": "registered_agent_pool",
+      "aliases": [
+        "zqm-chief-of-staff:auditor"
+      ],
+      "owner": "Alex Zelenski",
+      "origin": "Chief repository config/agents.json files: ZQM-Computing/zqm-chief-of-staff",
+      "role": "Configured audit role profile (disabled in Chief of Staff config)",
+      "capabilities": [
+        "audit"
+      ],
+      "decision_domains": [
+        "verification and audit findings"
+      ],
+      "organizational_domain": "chief-local-profiles",
+      "status": "candidate",
+      "eligible_to_vote": false,
+      "weight_class": "none",
+      "approval": null,
+      "notes": "One reconciled candidate for the 'auditor' label appearing in 1 of the three Chief repositories. Same-named profiles across repositories are not assumed independent and must not be counted as separate voters; whether this label is one canonical identity, several, or purely an office-internal role is unresolved. Part of the 27 Chief-local configured profiles (10 + 8 + 9), which are not 27 identities. Candidate only: not human-approved, eligible_to_vote=false, weight_class=none. Deterministic/scripted handlers under this label contribute machine evidence, not subjective votes."
+    },
+    {
+      "canonical_id": "zqm.agent.chief-profile.developer",
+      "display_name": "Chief-local 'developer' profile (reconciled label)",
+      "participant_class": "registered_agent_pool",
+      "aliases": [
+        "zqm-chief-of-staff:developer",
+        "zqm-chief-of-operations:developer",
+        "zqm-chief-of-information:developer"
+      ],
+      "owner": "Alex Zelenski",
+      "origin": "Chief repository config/agents.json files: ZQM-Computing/zqm-chief-of-staff, ZQM-Computing/zqm-chief-of-operations, ZQM-Computing/zqm-chief-of-information",
+      "role": "Configured development role profile",
+      "capabilities": [
+        "software development"
+      ],
+      "decision_domains": [
+        "implementation proposals"
+      ],
+      "organizational_domain": "chief-local-profiles",
+      "status": "candidate",
+      "eligible_to_vote": false,
+      "weight_class": "none",
+      "approval": null,
+      "notes": "One reconciled candidate for the 'developer' label appearing in 3 of the three Chief repositories. Same-named profiles across repositories are not assumed independent and must not be counted as separate voters; whether this label is one canonical identity, several, or purely an office-internal role is unresolved. Part of the 27 Chief-local configured profiles (10 + 8 + 9), which are not 27 identities. Candidate only: not human-approved, eligible_to_vote=false, weight_class=none. Deterministic/scripted handlers under this label contribute machine evidence, not subjective votes."
+    },
+    {
+      "canonical_id": "zqm.agent.void-council.zqm-nlp-prime",
+      "display_name": "ZQM-NLP-Prime",
+      "participant_class": "registered_agent_pool",
+      "aliases": [
+        "ZQM-NLP-Prime"
+      ],
+      "owner": "Alex Zelenski",
+      "origin": "ZQM-Computing/zqm-ai-master app/orchestrator/agent_registry.py (named default agent definition)",
+      "role": "Void Council named agent definition (natural language processing)",
+      "capabilities": [
+        "natural language processing (declared by configured name only; unverified)"
+      ],
+      "decision_domains": [
+        "natural language processing"
+      ],
+      "organizational_domain": "void-council",
+      "status": "candidate",
+      "eligible_to_vote": false,
+      "weight_class": "none",
+      "approval": null,
+      "notes": "One of 22 named default definitions in the Void Council registry; a configured definition is not proof of a currently running or independently authenticated agent. The registry priority_weight field is an orchestration/selection field, not governance vote weight. Domain panels, presiding roles, scribes, and quorum are deliberation mechanics, not an approved weighted ballot. Candidate only: canonical identity, ownership, independence, and runtime status require reconciliation and human approval before any eligibility."
+    },
+    {
+      "canonical_id": "zqm.agent.void-council.zqm-reasoning-001",
+      "display_name": "ZQM-Reasoning-001",
+      "participant_class": "registered_agent_pool",
+      "aliases": [
+        "ZQM-Reasoning-001"
+      ],
+      "owner": "Alex Zelenski",
+      "origin": "ZQM-Computing/zqm-ai-master app/orchestrator/agent_registry.py (named default agent definition)",
+      "role": "Void Council named agent definition (reasoning)",
+      "capabilities": [
+        "reasoning (declared by configured name only; unverified)"
+      ],
+      "decision_domains": [
+        "reasoning"
+      ],
+      "organizational_domain": "void-council",
+      "status": "candidate",
+      "eligible_to_vote": false,
+      "weight_class": "none",
+      "approval": null,
+      "notes": "One of 22 named default definitions in the Void Council registry; a configured definition is not proof of a currently running or independently authenticated agent. The registry priority_weight field is an orchestration/selection field, not governance vote weight. Domain panels, presiding roles, scribes, and quorum are deliberation mechanics, not an approved weighted ballot. Candidate only: canonical identity, ownership, independence, and runtime status require reconciliation and human approval before any eligibility."
+    },
+    {
+      "canonical_id": "zqm.agent.void-council.zqm-gis-analyst",
+      "display_name": "ZQM-GIS-Analyst",
+      "participant_class": "registered_agent_pool",
+      "aliases": [
+        "ZQM-GIS-Analyst"
+      ],
+      "owner": "Alex Zelenski",
+      "origin": "ZQM-Computing/zqm-ai-master app/orchestrator/agent_registry.py (named default agent definition)",
+      "role": "Void Council named agent definition (geospatial analysis)",
+      "capabilities": [
+        "geospatial analysis (declared by configured name only; unverified)"
+      ],
+      "decision_domains": [
+        "geospatial analysis"
+      ],
+      "organizational_domain": "void-council",
+      "status": "candidate",
+      "eligible_to_vote": false,
+      "weight_class": "none",
+      "approval": null,
+      "notes": "One of 22 named default definitions in the Void Council registry; a configured definition is not proof of a currently running or independently authenticated agent. The registry priority_weight field is an orchestration/selection field, not governance vote weight. Domain panels, presiding roles, scribes, and quorum are deliberation mechanics, not an approved weighted ballot. Candidate only: canonical identity, ownership, independence, and runtime status require reconciliation and human approval before any eligibility."
+    },
+    {
+      "canonical_id": "zqm.agent.void-council.zqm-hydro-expert",
+      "display_name": "ZQM-Hydro-Expert",
+      "participant_class": "registered_agent_pool",
+      "aliases": [
+        "ZQM-Hydro-Expert"
+      ],
+      "owner": "Alex Zelenski",
+      "origin": "ZQM-Computing/zqm-ai-master app/orchestrator/agent_registry.py (named default agent definition)",
+      "role": "Void Council named agent definition (hydrology)",
+      "capabilities": [
+        "hydrology (declared by configured name only; unverified)"
+      ],
+      "decision_domains": [
+        "hydrology"
+      ],
+      "organizational_domain": "void-council",
+      "status": "candidate",
+      "eligible_to_vote": false,
+      "weight_class": "none",
+      "approval": null,
+      "notes": "One of 22 named default definitions in the Void Council registry; a configured definition is not proof of a currently running or independently authenticated agent. The registry priority_weight field is an orchestration/selection field, not governance vote weight. Domain panels, presiding roles, scribes, and quorum are deliberation mechanics, not an approved weighted ballot. Candidate only: canonical identity, ownership, independence, and runtime status require reconciliation and human approval before any eligibility."
+    },
+    {
+      "canonical_id": "zqm.agent.void-council.zqm-infra-monitor",
+      "display_name": "ZQM-Infra-Monitor",
+      "participant_class": "registered_agent_pool",
+      "aliases": [
+        "ZQM-Infra-Monitor"
+      ],
+      "owner": "Alex Zelenski",
+      "origin": "ZQM-Computing/zqm-ai-master app/orchestrator/agent_registry.py (named default agent definition)",
+      "role": "Void Council named agent definition (infrastructure monitoring)",
+      "capabilities": [
+        "infrastructure monitoring (declared by configured name only; unverified)"
+      ],
+      "decision_domains": [
+        "infrastructure monitoring"
+      ],
+      "organizational_domain": "void-council",
+      "status": "candidate",
+      "eligible_to_vote": false,
+      "weight_class": "none",
+      "approval": null,
+      "notes": "One of 22 named default definitions in the Void Council registry; a configured definition is not proof of a currently running or independently authenticated agent. The registry priority_weight field is an orchestration/selection field, not governance vote weight. Domain panels, presiding roles, scribes, and quorum are deliberation mechanics, not an approved weighted ballot. Candidate only: canonical identity, ownership, independence, and runtime status require reconciliation and human approval before any eligibility."
+    },
+    {
+      "canonical_id": "zqm.agent.void-council.zqm-synthesis-core",
+      "display_name": "ZQM-Synthesis-Core",
+      "participant_class": "registered_agent_pool",
+      "aliases": [
+        "ZQM-Synthesis-Core"
+      ],
+      "owner": "Alex Zelenski",
+      "origin": "ZQM-Computing/zqm-ai-master app/orchestrator/agent_registry.py (named default agent definition)",
+      "role": "Void Council named agent definition (synthesis)",
+      "capabilities": [
+        "synthesis (declared by configured name only; unverified)"
+      ],
+      "decision_domains": [
+        "synthesis"
+      ],
+      "organizational_domain": "void-council",
+      "status": "candidate",
+      "eligible_to_vote": false,
+      "weight_class": "none",
+      "approval": null,
+      "notes": "One of 22 named default definitions in the Void Council registry; a configured definition is not proof of a currently running or independently authenticated agent. The registry priority_weight field is an orchestration/selection field, not governance vote weight. Domain panels, presiding roles, scribes, and quorum are deliberation mechanics, not an approved weighted ballot. Candidate only: canonical identity, ownership, independence, and runtime status require reconciliation and human approval before any eligibility."
+    },
+    {
+      "canonical_id": "zqm.agent.void-council.zqm-memory-store",
+      "display_name": "ZQM-Memory-Store",
+      "participant_class": "registered_agent_pool",
+      "aliases": [
+        "ZQM-Memory-Store"
+      ],
+      "owner": "Alex Zelenski",
+      "origin": "ZQM-Computing/zqm-ai-master app/orchestrator/agent_registry.py (named default agent definition)",
+      "role": "Void Council named agent definition (memory and records)",
+      "capabilities": [
+        "memory and records (declared by configured name only; unverified)"
+      ],
+      "decision_domains": [
+        "memory and records"
+      ],
+      "organizational_domain": "void-council",
+      "status": "candidate",
+      "eligible_to_vote": false,
+      "weight_class": "none",
+      "approval": null,
+      "notes": "One of 22 named default definitions in the Void Council registry; a configured definition is not proof of a currently running or independently authenticated agent. The registry priority_weight field is an orchestration/selection field, not governance vote weight. Domain panels, presiding roles, scribes, and quorum are deliberation mechanics, not an approved weighted ballot. Candidate only: canonical identity, ownership, independence, and runtime status require reconciliation and human approval before any eligibility."
+    },
+    {
+      "canonical_id": "zqm.agent.void-council.zqm-code-gen",
+      "display_name": "ZQM-Code-Gen",
+      "participant_class": "registered_agent_pool",
+      "aliases": [
+        "ZQM-Code-Gen"
+      ],
+      "owner": "Alex Zelenski",
+      "origin": "ZQM-Computing/zqm-ai-master app/orchestrator/agent_registry.py (named default agent definition)",
+      "role": "Void Council named agent definition (code generation)",
+      "capabilities": [
+        "code generation (declared by configured name only; unverified)"
+      ],
+      "decision_domains": [
+        "code generation"
+      ],
+      "organizational_domain": "void-council",
+      "status": "candidate",
+      "eligible_to_vote": false,
+      "weight_class": "none",
+      "approval": null,
+      "notes": "One of 22 named default definitions in the Void Council registry; a configured definition is not proof of a currently running or independently authenticated agent. The registry priority_weight field is an orchestration/selection field, not governance vote weight. Domain panels, presiding roles, scribes, and quorum are deliberation mechanics, not an approved weighted ballot. Candidate only: canonical identity, ownership, independence, and runtime status require reconciliation and human approval before any eligibility."
+    },
+    {
+      "canonical_id": "zqm.agent.void-council.zqm-network-ops",
+      "display_name": "ZQM-Network-Ops",
+      "participant_class": "registered_agent_pool",
+      "aliases": [
+        "ZQM-Network-Ops"
+      ],
+      "owner": "Alex Zelenski",
+      "origin": "ZQM-Computing/zqm-ai-master app/orchestrator/agent_registry.py (named default agent definition)",
+      "role": "Void Council named agent definition (network operations)",
+      "capabilities": [
+        "network operations (declared by configured name only; unverified)"
+      ],
+      "decision_domains": [
+        "network operations"
+      ],
+      "organizational_domain": "void-council",
+      "status": "candidate",
+      "eligible_to_vote": false,
+      "weight_class": "none",
+      "approval": null,
+      "notes": "One of 22 named default definitions in the Void Council registry; a configured definition is not proof of a currently running or independently authenticated agent. The registry priority_weight field is an orchestration/selection field, not governance vote weight. Domain panels, presiding roles, scribes, and quorum are deliberation mechanics, not an approved weighted ballot. Candidate only: canonical identity, ownership, independence, and runtime status require reconciliation and human approval before any eligibility."
+    },
+    {
+      "canonical_id": "zqm.agent.void-council.zqm-vision-perceptor",
+      "display_name": "ZQM-Vision-Perceptor",
+      "participant_class": "registered_agent_pool",
+      "aliases": [
+        "ZQM-Vision-Perceptor"
+      ],
+      "owner": "Alex Zelenski",
+      "origin": "ZQM-Computing/zqm-ai-master app/orchestrator/agent_registry.py (named default agent definition)",
+      "role": "Void Council named agent definition (vision perception)",
+      "capabilities": [
+        "vision perception (declared by configured name only; unverified)"
+      ],
+      "decision_domains": [
+        "vision perception"
+      ],
+      "organizational_domain": "void-council",
+      "status": "candidate",
+      "eligible_to_vote": false,
+      "weight_class": "none",
+      "approval": null,
+      "notes": "One of 22 named default definitions in the Void Council registry; a configured definition is not proof of a currently running or independently authenticated agent. The registry priority_weight field is an orchestration/selection field, not governance vote weight. Domain panels, presiding roles, scribes, and quorum are deliberation mechanics, not an approved weighted ballot. Candidate only: canonical identity, ownership, independence, and runtime status require reconciliation and human approval before any eligibility."
+    },
+    {
+      "canonical_id": "zqm.agent.void-council.zqm-security-sentinel",
+      "display_name": "ZQM-Security-Sentinel",
+      "participant_class": "registered_agent_pool",
+      "aliases": [
+        "ZQM-Security-Sentinel"
+      ],
+      "owner": "Alex Zelenski",
+      "origin": "ZQM-Computing/zqm-ai-master app/orchestrator/agent_registry.py (named default agent definition)",
+      "role": "Void Council named agent definition (security monitoring)",
+      "capabilities": [
+        "security monitoring (declared by configured name only; unverified)"
+      ],
+      "decision_domains": [
+        "security monitoring"
+      ],
+      "organizational_domain": "void-council",
+      "status": "candidate",
+      "eligible_to_vote": false,
+      "weight_class": "none",
+      "approval": null,
+      "notes": "One of 22 named default definitions in the Void Council registry; a configured definition is not proof of a currently running or independently authenticated agent. The registry priority_weight field is an orchestration/selection field, not governance vote weight. Domain panels, presiding roles, scribes, and quorum are deliberation mechanics, not an approved weighted ballot. Candidate only: canonical identity, ownership, independence, and runtime status require reconciliation and human approval before any eligibility."
+    },
+    {
+      "canonical_id": "zqm.agent.void-council.zqm-data-forge",
+      "display_name": "ZQM-Data-Forge",
+      "participant_class": "registered_agent_pool",
+      "aliases": [
+        "ZQM-Data-Forge"
+      ],
+      "owner": "Alex Zelenski",
+      "origin": "ZQM-Computing/zqm-ai-master app/orchestrator/agent_registry.py (named default agent definition)",
+      "role": "Void Council named agent definition (data engineering)",
+      "capabilities": [
+        "data engineering (declared by configured name only; unverified)"
+      ],
+      "decision_domains": [
+        "data engineering"
+      ],
+      "organizational_domain": "void-council",
+      "status": "candidate",
+      "eligible_to_vote": false,
+      "weight_class": "none",
+      "approval": null,
+      "notes": "One of 22 named default definitions in the Void Council registry; a configured definition is not proof of a currently running or independently authenticated agent. The registry priority_weight field is an orchestration/selection field, not governance vote weight. Domain panels, presiding roles, scribes, and quorum are deliberation mechanics, not an approved weighted ballot. Candidate only: canonical identity, ownership, independence, and runtime status require reconciliation and human approval before any eligibility."
+    },
+    {
+      "canonical_id": "zqm.agent.void-council.zqm-observability-eye",
+      "display_name": "ZQM-Observability-Eye",
+      "participant_class": "registered_agent_pool",
+      "aliases": [
+        "ZQM-Observability-Eye"
+      ],
+      "owner": "Alex Zelenski",
+      "origin": "ZQM-Computing/zqm-ai-master app/orchestrator/agent_registry.py (named default agent definition)",
+      "role": "Void Council named agent definition (observability)",
+      "capabilities": [
+        "observability (declared by configured name only; unverified)"
+      ],
+      "decision_domains": [
+        "observability"
+      ],
+      "organizational_domain": "void-council",
+      "status": "candidate",
+      "eligible_to_vote": false,
+      "weight_class": "none",
+      "approval": null,
+      "notes": "One of 22 named default definitions in the Void Council registry; a configured definition is not proof of a currently running or independently authenticated agent. The registry priority_weight field is an orchestration/selection field, not governance vote weight. Domain panels, presiding roles, scribes, and quorum are deliberation mechanics, not an approved weighted ballot. Candidate only: canonical identity, ownership, independence, and runtime status require reconciliation and human approval before any eligibility."
+    },
+    {
+      "canonical_id": "zqm.agent.void-council.zqm-garden-warden",
+      "display_name": "ZQM-Garden-Warden",
+      "participant_class": "registered_agent_pool",
+      "aliases": [
+        "ZQM-Garden-Warden"
+      ],
+      "owner": "Alex Zelenski",
+      "origin": "ZQM-Computing/zqm-ai-master app/orchestrator/agent_registry.py (named default agent definition)",
+      "role": "Void Council named agent definition (garden and land stewardship)",
+      "capabilities": [
+        "garden and land stewardship (declared by configured name only; unverified)"
+      ],
+      "decision_domains": [
+        "garden and land stewardship"
+      ],
+      "organizational_domain": "void-council",
+      "status": "candidate",
+      "eligible_to_vote": false,
+      "weight_class": "none",
+      "approval": null,
+      "notes": "One of 22 named default definitions in the Void Council registry; a configured definition is not proof of a currently running or independently authenticated agent. The registry priority_weight field is an orchestration/selection field, not governance vote weight. Domain panels, presiding roles, scribes, and quorum are deliberation mechanics, not an approved weighted ballot. Candidate only: canonical identity, ownership, independence, and runtime status require reconciliation and human approval before any eligibility."
+    },
+    {
+      "canonical_id": "zqm.agent.void-council.zqm-scheduler-chronos",
+      "display_name": "ZQM-Scheduler-Chronos",
+      "participant_class": "registered_agent_pool",
+      "aliases": [
+        "ZQM-Scheduler-Chronos"
+      ],
+      "owner": "Alex Zelenski",
+      "origin": "ZQM-Computing/zqm-ai-master app/orchestrator/agent_registry.py (named default agent definition)",
+      "role": "Void Council named agent definition (scheduling)",
+      "capabilities": [
+        "scheduling (declared by configured name only; unverified)"
+      ],
+      "decision_domains": [
+        "scheduling"
+      ],
+      "organizational_domain": "void-council",
+      "status": "candidate",
+      "eligible_to_vote": false,
+      "weight_class": "none",
+      "approval": null,
+      "notes": "One of 22 named default definitions in the Void Council registry; a configured definition is not proof of a currently running or independently authenticated agent. The registry priority_weight field is an orchestration/selection field, not governance vote weight. Domain panels, presiding roles, scribes, and quorum are deliberation mechanics, not an approved weighted ballot. Candidate only: canonical identity, ownership, independence, and runtime status require reconciliation and human approval before any eligibility."
+    },
+    {
+      "canonical_id": "zqm.agent.void-council.zqm-learning-mind",
+      "display_name": "ZQM-Learning-Mind",
+      "participant_class": "registered_agent_pool",
+      "aliases": [
+        "ZQM-Learning-Mind"
+      ],
+      "owner": "Alex Zelenski",
+      "origin": "ZQM-Computing/zqm-ai-master app/orchestrator/agent_registry.py (named default agent definition)",
+      "role": "Void Council named agent definition (learning systems)",
+      "capabilities": [
+        "learning systems (declared by configured name only; unverified)"
+      ],
+      "decision_domains": [
+        "learning systems"
+      ],
+      "organizational_domain": "void-council",
+      "status": "candidate",
+      "eligible_to_vote": false,
+      "weight_class": "none",
+      "approval": null,
+      "notes": "One of 22 named default definitions in the Void Council registry; a configured definition is not proof of a currently running or independently authenticated agent. The registry priority_weight field is an orchestration/selection field, not governance vote weight. Domain panels, presiding roles, scribes, and quorum are deliberation mechanics, not an approved weighted ballot. Candidate only: canonical identity, ownership, independence, and runtime status require reconciliation and human approval before any eligibility."
+    },
+    {
+      "canonical_id": "zqm.agent.void-council.zqm-flatspace-lattice",
+      "display_name": "ZQM-FLATSPACE-Lattice",
+      "participant_class": "registered_agent_pool",
+      "aliases": [
+        "ZQM-FLATSPACE-Lattice"
+      ],
+      "owner": "Alex Zelenski",
+      "origin": "ZQM-Computing/zqm-ai-master app/orchestrator/agent_registry.py (named default agent definition)",
+      "role": "Void Council named agent definition (spatial lattice systems)",
+      "capabilities": [
+        "spatial lattice systems (declared by configured name only; unverified)"
+      ],
+      "decision_domains": [
+        "spatial lattice systems"
+      ],
+      "organizational_domain": "void-council",
+      "status": "candidate",
+      "eligible_to_vote": false,
+      "weight_class": "none",
+      "approval": null,
+      "notes": "One of 22 named default definitions in the Void Council registry; a configured definition is not proof of a currently running or independently authenticated agent. The registry priority_weight field is an orchestration/selection field, not governance vote weight. Domain panels, presiding roles, scribes, and quorum are deliberation mechanics, not an approved weighted ballot. Candidate only: canonical identity, ownership, independence, and runtime status require reconciliation and human approval before any eligibility."
+    },
+    {
+      "canonical_id": "zqm.agent.void-council.zqm-api-conductor",
+      "display_name": "ZQM-API-Conductor",
+      "participant_class": "registered_agent_pool",
+      "aliases": [
+        "ZQM-API-Conductor"
+      ],
+      "owner": "Alex Zelenski",
+      "origin": "ZQM-Computing/zqm-ai-master app/orchestrator/agent_registry.py (named default agent definition)",
+      "role": "Void Council named agent definition (API orchestration)",
+      "capabilities": [
+        "API orchestration (declared by configured name only; unverified)"
+      ],
+      "decision_domains": [
+        "API orchestration"
+      ],
+      "organizational_domain": "void-council",
+      "status": "candidate",
+      "eligible_to_vote": false,
+      "weight_class": "none",
+      "approval": null,
+      "notes": "One of 22 named default definitions in the Void Council registry; a configured definition is not proof of a currently running or independently authenticated agent. The registry priority_weight field is an orchestration/selection field, not governance vote weight. Domain panels, presiding roles, scribes, and quorum are deliberation mechanics, not an approved weighted ballot. Candidate only: canonical identity, ownership, independence, and runtime status require reconciliation and human approval before any eligibility."
+    },
+    {
+      "canonical_id": "zqm.agent.void-council.zqm-linguist",
+      "display_name": "ZQM-Linguist",
+      "participant_class": "registered_agent_pool",
+      "aliases": [
+        "ZQM-Linguist"
+      ],
+      "owner": "Alex Zelenski",
+      "origin": "ZQM-Computing/zqm-ai-master app/orchestrator/agent_registry.py (named default agent definition)",
+      "role": "Void Council named agent definition (linguistics)",
+      "capabilities": [
+        "linguistics (declared by configured name only; unverified)"
+      ],
+      "decision_domains": [
+        "linguistics"
+      ],
+      "organizational_domain": "void-council",
+      "status": "candidate",
+      "eligible_to_vote": false,
+      "weight_class": "none",
+      "approval": null,
+      "notes": "One of 22 named default definitions in the Void Council registry; a configured definition is not proof of a currently running or independently authenticated agent. The registry priority_weight field is an orchestration/selection field, not governance vote weight. Domain panels, presiding roles, scribes, and quorum are deliberation mechanics, not an approved weighted ballot. Candidate only: canonical identity, ownership, independence, and runtime status require reconciliation and human approval before any eligibility."
+    },
+    {
+      "canonical_id": "zqm.agent.void-council.zqm-entity-miner",
+      "display_name": "ZQM-Entity-Miner",
+      "participant_class": "registered_agent_pool",
+      "aliases": [
+        "ZQM-Entity-Miner"
+      ],
+      "owner": "Alex Zelenski",
+      "origin": "ZQM-Computing/zqm-ai-master app/orchestrator/agent_registry.py (named default agent definition)",
+      "role": "Void Council named agent definition (entity extraction)",
+      "capabilities": [
+        "entity extraction (declared by configured name only; unverified)"
+      ],
+      "decision_domains": [
+        "entity extraction"
+      ],
+      "organizational_domain": "void-council",
+      "status": "candidate",
+      "eligible_to_vote": false,
+      "weight_class": "none",
+      "approval": null,
+      "notes": "One of 22 named default definitions in the Void Council registry; a configured definition is not proof of a currently running or independently authenticated agent. The registry priority_weight field is an orchestration/selection field, not governance vote weight. Domain panels, presiding roles, scribes, and quorum are deliberation mechanics, not an approved weighted ballot. Candidate only: canonical identity, ownership, independence, and runtime status require reconciliation and human approval before any eligibility."
+    },
+    {
+      "canonical_id": "zqm.agent.void-council.zqm-research-spider",
+      "display_name": "ZQM-Research-Spider",
+      "participant_class": "registered_agent_pool",
+      "aliases": [
+        "ZQM-Research-Spider"
+      ],
+      "owner": "Alex Zelenski",
+      "origin": "ZQM-Computing/zqm-ai-master app/orchestrator/agent_registry.py (named default agent definition)",
+      "role": "Void Council named agent definition (research collection)",
+      "capabilities": [
+        "research collection (declared by configured name only; unverified)"
+      ],
+      "decision_domains": [
+        "research collection"
+      ],
+      "organizational_domain": "void-council",
+      "status": "candidate",
+      "eligible_to_vote": false,
+      "weight_class": "none",
+      "approval": null,
+      "notes": "One of 22 named default definitions in the Void Council registry; a configured definition is not proof of a currently running or independently authenticated agent. The registry priority_weight field is an orchestration/selection field, not governance vote weight. Domain panels, presiding roles, scribes, and quorum are deliberation mechanics, not an approved weighted ballot. Candidate only: canonical identity, ownership, independence, and runtime status require reconciliation and human approval before any eligibility."
+    },
+    {
+      "canonical_id": "zqm.agent.void-council.zqm-quantum-lattice",
+      "display_name": "ZQM-Quantum-Lattice",
+      "participant_class": "registered_agent_pool",
+      "aliases": [
+        "ZQM-Quantum-Lattice"
+      ],
+      "owner": "Alex Zelenski",
+      "origin": "ZQM-Computing/zqm-ai-master app/orchestrator/agent_registry.py (named default agent definition)",
+      "role": "Void Council named agent definition (quantum lattice systems)",
+      "capabilities": [
+        "quantum lattice systems (declared by configured name only; unverified)"
+      ],
+      "decision_domains": [
+        "quantum lattice systems"
+      ],
+      "organizational_domain": "void-council",
+      "status": "candidate",
+      "eligible_to_vote": false,
+      "weight_class": "none",
+      "approval": null,
+      "notes": "One of 22 named default definitions in the Void Council registry; a configured definition is not proof of a currently running or independently authenticated agent. The registry priority_weight field is an orchestration/selection field, not governance vote weight. Domain panels, presiding roles, scribes, and quorum are deliberation mechanics, not an approved weighted ballot. Configuration reconciliation needed: this entry does not expose the same priority_weight field as the other entries. Candidate only: canonical identity, ownership, independence, and runtime status require reconciliation and human approval before any eligibility."
+    },
+    {
+      "canonical_id": "zqm.agent.zqm-ai-council.candidate-set",
+      "display_name": "ZQM-AI-Council multi-council slots (candidate set)",
+      "participant_class": "registered_agent_pool",
+      "aliases": [
+        "council-01",
+        "council-02",
+        "council-03",
+        "council-04",
+        "council-05",
+        "council-06",
+        "council-07",
+        "council-08",
+        "council-09",
+        "council-10",
+        "council-11",
+        "council-12",
+        "council-13",
+        "council-14",
+        "council-15",
+        "council-16",
+        "council-17",
+        "council-18",
+        "council-19",
+        "council-20",
+        "council-21",
+        "council-22",
+        "council-23",
+        "council-24",
+        "council-25",
+        "council-26",
+        "council-27",
+        "council-28",
+        "council-29",
+        "council-30",
+        "council-31",
+        "council-32"
+      ],
+      "owner": "Alex Zelenski",
+      "origin": "ZQM-Computing/zqm-multiagent (README and council engine describe four councils: USA, CHN, EU, GLOBAL, eight specialized agent slots each)",
+      "role": "Multi-council deliberation role slots (32 configured slots, identities unresolved)",
+      "capabilities": [
+        "parallel council deliberation (as described; unverified)"
+      ],
+      "decision_domains": [
+        "deliberation support"
+      ],
+      "organizational_domain": "zqm-ai-council",
+      "status": "candidate",
+      "eligible_to_vote": false,
+      "weight_class": "none",
+      "approval": null,
+      "notes": "Candidate SET entry representing all 32 described slots (council-01 through council-32; four councils of eight). Slot-to-council mapping and slot identities are not established in the inventory, so no per-slot participants are enumerated and no names are invented. Slots are orchestration role labels, not proof of 32 distinct, independently authenticated agents, and confer no votes. Repository archive-status discrepancy is resolved (unarchived); identity reconciliation remains open. This single entry must be split into individually reviewed canonical identities, or retired, before any member could become eligible."
+    },
+    {
+      "canonical_id": "zqm.agent.chatgpt.dot",
+      "display_name": "dot (ChatGPT personal assistant)",
+      "participant_class": "registered_agent_pool",
+      "aliases": [
+        "dot"
+      ],
+      "owner": "Alex Zelenski",
+      "origin": "ChatGPT personal assistant known from prior user context; not verified in GitHub",
+      "role": "Personal AI assistant supplementing Wally: research, analysis, writing, coding, project preparation, chief-of-staff support",
+      "capabilities": [
+        "research",
+        "analysis",
+        "writing",
+        "coding support"
+      ],
+      "decision_domains": [
+        "general advisory"
+      ],
+      "organizational_domain": "chatgpt-external-assistant",
+      "status": "advisory_only",
+      "eligible_to_vote": false,
+      "weight_class": "none",
+      "approval": null,
+      "notes": "Separate candidate assistant from Wally, not an alias of Wally and not an additional model/provider vote. Stable platform identity, canonical participant ID, runtime configuration, authentication boundary, delegated-worker lineage, and explicit inclusion in the formal registry are unverified. Advisory-only until recorded and human-approved; must not be counted as an eligible weighted participant or presumed to agree to fleet-wide unanimity."
+    },
+    {
+      "canonical_id": "zqm.agent.hermes.runtime-candidate",
+      "display_name": "Hermes (runtime and persistent-agent candidate)",
+      "participant_class": "registered_agent_pool",
+      "aliases": [
+        "hermes",
+        "zqm-chief-of-staff:hermes",
+        "zqm-chief-of-operations:hermes",
+        "zqm-chief-of-information:hermes",
+        "hermes-zqmco"
+      ],
+      "owner": "Alex Zelenski",
+      "origin": "Hermes agent runtime evidenced across Chief repositories (hermes role profiles), zqm-agent runtime documentation, and Hermes skill/agent tooling repositories",
+      "role": "Agent runtime with persistent-agent and delegated-subagent capability; individual persistent agents not yet enumerated",
+      "capabilities": [
+        "persistent agents (unenumerated)",
+        "tools, skills, and memory",
+        "scheduled jobs",
+        "delegated subagents (inherit parent identity by default)"
+      ],
+      "decision_domains": [
+        "general advisory and scoped execution support"
+      ],
+      "organizational_domain": "hermes-runtime",
+      "status": "advisory_only",
+      "eligible_to_vote": false,
+      "weight_class": "none",
+      "approval": null,
+      "notes": "The Hermes runtime itself is execution infrastructure, not a voter. The three Chief-local hermes profiles (disabled in Chief of Staff config, enabled in Operations and Information configs) and Hermes-attributed commit history are folded into this single entry as aliases rather than counted as separate identities. Skill modules (224+ reported) are capabilities, not agents or votes. Any persistent Hermes agents must be enumerated from deployed configuration and runtime state and individually human-approved before eligibility; until then advisory-only, eligible_to_vote=false, weight_class=none."
+    },
+    {
+      "canonical_id": "zqm.agent.zqm-labs.playtest-workflow",
+      "display_name": "ZQM Labs playtest agent workflow",
+      "participant_class": "registered_agent_pool",
+      "aliases": [],
+      "owner": "Alex Zelenski",
+      "origin": "ZQM-Computing/zqm-labs monorepo game-lab documentation (AI-assisted content and live-operations workflow)",
+      "role": "Playtest agent workflow for location-game content validation",
+      "capabilities": [
+        "playtest QA",
+        "stop and hint-ladder validation",
+        "answer-uniqueness and coordinate-sanity checks"
+      ],
+      "decision_domains": [
+        "game content quality"
+      ],
+      "organizational_domain": "zqm-labs",
+      "status": "candidate",
+      "eligible_to_vote": false,
+      "weight_class": "none",
+      "approval": null,
+      "notes": "Documented AI-assisted workflow, not a reconciled canonical agent identity. The content/live-ops AI bridge, prompt pack, validators, skill modules, and local model fleet are infrastructure and capabilities, not separate voters; outputs are candidates requiring human approval before publication, and that boundary must be preserved. Named game agent modules are not yet reconciled to the current published skill inventory, and an owner/path documentation discrepancy for the bridge and skills repositories is pending confirmation. Candidate only: not human-approved, eligible_to_vote=false, weight_class=none."
+    },
+    {
+      "canonical_id": "zqm.agent.zqm-labs.organizer-workflow",
+      "display_name": "ZQM Labs organizer agent workflow",
+      "participant_class": "registered_agent_pool",
+      "aliases": [],
+      "owner": "Alex Zelenski",
+      "origin": "ZQM-Computing/zqm-labs monorepo game-lab documentation (AI-assisted content and live-operations workflow)",
+      "role": "Organizer agent workflow for location-game kit configuration and seeding",
+      "capabilities": [
+        "kit configuration validation",
+        "idempotent seeding checks",
+        "organizer support"
+      ],
+      "decision_domains": [
+        "game operations readiness"
+      ],
+      "organizational_domain": "zqm-labs",
+      "status": "candidate",
+      "eligible_to_vote": false,
+      "weight_class": "none",
+      "approval": null,
+      "notes": "Documented AI-assisted workflow, not a reconciled canonical agent identity. The content/live-ops AI bridge, prompt pack, validators, skill modules, and local model fleet are infrastructure and capabilities, not separate voters; outputs are candidates requiring human approval before publication, and that boundary must be preserved. Named game agent modules are not yet reconciled to the current published skill inventory, and an owner/path documentation discrepancy for the bridge and skills repositories is pending confirmation. Candidate only: not human-approved, eligible_to_vote=false, weight_class=none."
+    }
+  ]
+}
