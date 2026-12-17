@@ -100,22 +100,27 @@ agents — is recorded as a candidate or advisory-only entry. None of
 them is an approved, eligible voter. Candidate records carry no
 voting weight.
 
-### Quorum cannot currently be met
+### Quorum eligibility after Chief-office approvals
 
 The approved quorum rule (proposal section 6.1) requires at least
 **three eligible, distinct, human-approved AI identities**, spanning
 at least **two distinct organizational domains**, before a weighted
 AI tally may be treated as a valid AI recommendation.
 
-There is currently **one** eligible AI identity. The quorum therefore
-cannot be met, and this is stated plainly so it cannot be misread:
-
-> Until the human operator individually approves at least two more AI
-> identities, spanning at least two organizational domains in total,
-> **every AI tally this system produces is
-> `incomplete_quorum_not_met`**. Such a tally may be shown as partial
-> evidence. It must not be presented as consensus, as a valid AI
-> recommendation, or as fleet agreement of any kind.
+On 2026-12-16 the human operator approved all three Chief offices
+(Chief of Staff, Chief of Operations, Chief of Information) as
+eligible 8-point seats in this registry, alongside the previously
+approved Wally logical binding. There are therefore **four** eligible
+AI identities across four organizational domains, and quorum is
+arithmetically reachable when at least three of them cast valid
+positions. Eligibility is not activation: voting remains
+not activated, tallies remain recommendations only, and the
+pre-activation prerequisites below (independent security review,
+infrastructure failure tests, recovery testing, trust-root decision,
+registry write protection) still apply. Autonomy configuration in the
+Chief repositories must be re-read and dormant
+`allow_merge`/`allow_deploy` flags normalized before any activation;
+seat approval enables none of them.
 
 This does not limit the human operator. Quorum governs only the
 validity of an AI recommendation; the human operator's independent
@@ -153,7 +158,7 @@ commit under review, not copied from an earlier run.
 | Evidence item | Value |
 | --- | --- |
 | Governance unit tests | 73 tests, all passing (local run 2026-12-16; CI re-runs on the PR head) |
-| Registry contents | 39 participants: 2 approved and eligible (human operator, Wally), 35 candidate, 2 advisory-only; 1 eligible AI identity |
+| Registry contents | 39 participants: 5 approved and eligible (human operator, Wally, three Chief offices), 32 candidate, 2 advisory-only; 4 eligible AI identities |
 
 Test coverage is unit-level: registry validation, tally arithmetic
 (including tie, abstention, unavailable, stale, and duplicate
@@ -263,13 +268,17 @@ in section 9 of the proposal (which external assistants are in scope,
 the fleet-wide consensus mechanism, and which categories of autonomous
 execution, if any, may ever be activated).
 
-1. **Individual participant approvals.** The human operator reviews
-   and approves each additional AI identity individually — canonical
-   ID, owner, capabilities, domains, scope — starting with at least
-   two more identities across at least two organizational domains so
-   quorum is reachable at all. Fleet reconciliation (proposal
-   section 8, step 1) must establish which candidates are real,
-   distinct, and currently operated before any of them is approved.
+1. **Individual participant approvals.** Done for quorum purposes:
+   the three Chief offices were approved as eligible 8-point seats on
+   2026-12-16, giving four eligible AI identities across four
+   domains. Every further identity (Chief-local profiles, council
+   agents, Hermes agents, external assistants) still requires its
+   own individual human approval — canonical ID, owner, capabilities,
+   domains, scope — after fleet reconciliation establishes which
+   candidates are real, distinct, and currently operated. Dormant
+   `allow_merge`/`allow_deploy` autonomy flags in Chief repositories
+   must be normalized and live autonomy state re-read before
+   activation.
 2. **Independent security review.** A reviewer independent of the
    implementation examines the registry trust boundary, identity
    attribution, history integrity, and this threat model, and the

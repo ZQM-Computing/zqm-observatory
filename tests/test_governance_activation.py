@@ -830,7 +830,7 @@ class RealRegistryIntegrationTests(unittest.TestCase):
         ROOT / "governance-registry.json",
     ]
 
-    def test_only_wally_approved_means_quorum_not_met(self):
+    def test_real_registry_approved_identities_and_quorum(self):
         path = next((p for p in self.CANDIDATES if p.exists()), None)
         if path is None:
             self.skipTest("real governance registry not integrated yet")
@@ -840,13 +840,23 @@ class RealRegistryIntegrationTests(unittest.TestCase):
             p["canonical_id"] for p in registry["participants"]
             if p["participant_class"] != "human_operator"
             and p["status"] == "approved" and p["eligible_to_vote"]}
-        self.assertEqual(approved_ai, {"zqm.agent.museai.wally"})
-        # One approved AI identity can never meet the 3-identity /
-        # 2-domain quorum alone, however it votes.
+        self.assertEqual(approved_ai, {
+            "zqm.agent.museai.wally",
+            "zqm.office.chief-of-staff",
+            "zqm.office.chief-of-operations",
+            "zqm.office.chief-of-information",
+        })
+        # Wally alone can never meet the 3-identity / 2-domain quorum.
         decision = make_decision([pos("zqm.agent.museai.wally")], scope=[])
         result = tally(decision, registry)
         self.assertEqual(result["status"], "incomplete_quorum_not_met")
         self.assertEqual(result["recommendation"], "none")
+        # All four approved AI identities voting does meet quorum
+        # (eligibility only; voting activation is a separate decision).
+        decision = make_decision(
+            [pos(pid) for pid in sorted(approved_ai)], scope=[])
+        result = tally(decision, registry)
+        self.assertNotEqual(result["status"], "incomplete_quorum_not_met")
 
 
 if __name__ == "__main__":

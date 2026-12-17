@@ -88,7 +88,7 @@
       ],
       "owner": "Alex Zelenski",
       "origin": "ZQM-Computing/zqm-chief-of-staff (office charter and config/agents.json)",
-      "role": "Chief of Staff office seat (8-point seat in the starting model, not yet approved or activated)",
+      "role": "Chief of Staff office seat (8-point seat, approved 2026-12-16; voting not yet activated)",
       "capabilities": [
         "mission framing",
         "cross-project priorities",
@@ -101,11 +101,15 @@
         "cross-Chief coordination"
       ],
       "organizational_domain": "chief-of-staff-office",
-      "status": "candidate",
-      "eligible_to_vote": false,
-      "weight_class": "none",
-      "approval": null,
-      "notes": "10 configured role profiles in config/agents.json (researcher, summarizer, critic, scout, auditor, hermes, chief, coo, cio, developer); scout, auditor, and hermes profiles disabled there. Profiles are repository-scoped roles, not separate voters; the chief/coo/cio profile labels across all three Chief repositories resolve to the three office seats and are not extra seats. Candidate only: identity not yet human-approved for the registry, eligible_to_vote=false, weight_class=none until approved. The 8-point allocation is recorded at registry level and confers no weight while unapproved. A vote cannot convert an evidence packet into an accepted task or authorize execution; the CoI to CoS to COO workflow is preserved."
+      "status": "approved",
+      "eligible_to_vote": true,
+      "weight_class": "chief_office_8",
+      "approval": {
+        "approved_by": "Alex Zelenski",
+        "approved_on": "2026-12-16",
+        "evidence": "Human operator explicitly approved the Chief of Staff office as an eligible 8-point seat in the canonical registry on 2026-12-16. Approval records identity eligibility only; it does not activate voting, grant permissions, enable autonomy, or provision trust roots. Configured role profiles remain candidates/aliases, not separate voters."
+      },
+      "notes": "10 configured role profiles in config/agents.json (researcher, summarizer, critic, scout, auditor, hermes, chief, coo, cio, developer); scout, auditor, and hermes profiles disabled there. Profiles are repository-scoped roles, not separate voters; the chief/coo/cio profile labels across all three Chief repositories resolve to the three office seats and are not extra seats. Approved as the office seat on 2026-12-16 (eligible_to_vote=true, weight_class=chief_office_8); voting itself is not yet activated, so the seat confers no live weight until activation. Autonomy configuration must be re-read before any activation; dormant allow_merge/allow_deploy flags, where present, are a policy-drift risk to normalize and are not enabled by this approval. A vote cannot convert an evidence packet into an accepted task or authorize execution; the CoI to CoS to COO workflow is preserved."
     },
     {
       "canonical_id": "zqm.office.chief-of-operations",
@@ -119,7 +123,7 @@
       ],
       "owner": "Alex Zelenski",
       "origin": "ZQM-Computing/zqm-chief-of-operations (office charter and config/agents.json)",
-      "role": "Chief of Operations office seat (8-point seat in the starting model, not yet approved or activated)",
+      "role": "Chief of Operations office seat (8-point seat, approved 2026-12-16; voting not yet activated)",
       "capabilities": [
         "execution feasibility",
         "implementation and delivery",
@@ -133,11 +137,15 @@
         "QA and rollback"
       ],
       "organizational_domain": "chief-of-operations-office",
-      "status": "candidate",
-      "eligible_to_vote": false,
-      "weight_class": "none",
-      "approval": null,
-      "notes": "8 configured role profiles in config/agents.json (analyst, summarizer, scout, hermes, developer, chief, coo, cio), listed as enabled there. Profiles are repository-scoped roles, not separate voters; the chief/coo/cio profile labels across all three Chief repositories resolve to the three office seats and are not extra seats. Candidate only: identity not yet human-approved for the registry, eligible_to_vote=false, weight_class=none until approved. The 8-point allocation is recorded at registry level and confers no weight while unapproved. A vote cannot convert an evidence packet into an accepted task or authorize execution; the CoI to CoS to COO workflow is preserved."
+      "status": "approved",
+      "eligible_to_vote": true,
+      "weight_class": "chief_office_8",
+      "approval": {
+        "approved_by": "Alex Zelenski",
+        "approved_on": "2026-12-16",
+        "evidence": "Human operator explicitly approved the Chief of Operations office as an eligible 8-point seat in the canonical registry on 2026-12-16. Approval records identity eligibility only; it does not activate voting, grant permissions, enable autonomy, or provision trust roots. Configured role profiles remain candidates/aliases, not separate voters."
+      },
+      "notes": "8 configured role profiles in config/agents.json (analyst, summarizer, scout, hermes, developer, chief, coo, cio), listed as enabled there. Profiles are repository-scoped roles, not separate voters; the chief/coo/cio profile labels across all three Chief repositories resolve to the three office seats and are not extra seats. Approved as the office seat on 2026-12-16 (eligible_to_vote=true, weight_class=chief_office_8); voting itself is not yet activated, so the seat confers no live weight until activation. Autonomy configuration must be re-read before any activation; dormant allow_merge/allow_deploy flags, where present, are a policy-drift risk to normalize and are not enabled by this approval. A vote cannot convert an evidence packet into an accepted task or authorize execution; the CoI to CoS to COO workflow is preserved."
     },
     {
       "canonical_id": "zqm.office.chief-of-information",
@@ -151,7 +159,7 @@
       ],
       "owner": "Alex Zelenski",
       "origin": "ZQM-Computing/zqm-chief-of-information (office charter and config/agents.json)",
-      "role": "Chief of Information office seat (8-point seat in the starting model, not yet approved or activated)",
+      "role": "Chief of Information office seat (8-point seat, approved 2026-12-16; voting not yet activated)",
       "capabilities": [
         "source quality",
         "collection legality and permissions",
@@ -165,11 +173,15 @@
         "provenance and data quality"
       ],
       "organizational_domain": "chief-of-information-office",
-      "status": "candidate",
-      "eligible_to_vote": false,
-      "weight_class": "none",
-      "approval": null,
-      "notes": "9 configured role profiles in config/agents.json (researcher, analyst, summarizer, scout, hermes, developer, chief, coo, cio), listed as enabled there. Profiles are repository-scoped roles, not separate voters; the chief/coo/cio profile labels across all three Chief repositories resolve to the three office seats and are not extra seats. Candidate only: identity not yet human-approved for the registry, eligible_to_vote=false, weight_class=none until approved. The 8-point allocation is recorded at registry level and confers no weight while unapproved. A vote cannot convert an evidence packet into an accepted task or authorize execution; the CoI to CoS to COO workflow is preserved."
+      "status": "approved",
+      "eligible_to_vote": true,
+      "weight_class": "chief_office_8",
+      "approval": {
+        "approved_by": "Alex Zelenski",
+        "approved_on": "2026-12-16",
+        "evidence": "Human operator explicitly approved the Chief of Information office as an eligible 8-point seat in the canonical registry on 2026-12-16. Approval records identity eligibility only; it does not activate voting, grant permissions, enable autonomy, or provision trust roots. Configured role profiles remain candidates/aliases, not separate voters."
+      },
+      "notes": "9 configured role profiles in config/agents.json (researcher, analyst, summarizer, scout, hermes, developer, chief, coo, cio), listed as enabled there. Profiles are repository-scoped roles, not separate voters; the chief/coo/cio profile labels across all three Chief repositories resolve to the three office seats and are not extra seats. Approved as the office seat on 2026-12-16 (eligible_to_vote=true, weight_class=chief_office_8); voting itself is not yet activated, so the seat confers no live weight until activation. Autonomy configuration must be re-read before any activation; dormant allow_merge/allow_deploy flags, where present, are a policy-drift risk to normalize and are not enabled by this approval. A vote cannot convert an evidence packet into an accepted task or authorize execution; the CoI to CoS to COO workflow is preserved."
     },
     {
       "canonical_id": "zqm.agent.chief-profile.researcher",
