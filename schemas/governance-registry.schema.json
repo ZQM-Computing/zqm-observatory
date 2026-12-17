@@ -1,0 +1,329 @@
+{
+  "$defs": {
+    "approval": {
+      "additionalProperties": false,
+      "properties": {
+        "approved_by": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "approved_on": {
+          "format": "date",
+          "type": "string"
+        },
+        "evidence": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "approved_by",
+        "approved_on",
+        "evidence"
+      ],
+      "type": "object"
+    },
+    "participant": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "description": "Only approved participants may be eligible, carry an approval record, or hold a weight class; every non-approved participant fails closed.",
+          "else": {
+            "properties": {
+              "approval": {
+                "type": "null"
+              },
+              "eligible_to_vote": {
+                "const": false
+              },
+              "weight_class": {
+                "const": "none"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "status": {
+                "const": "approved"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "approval": {
+                "$ref": "#/$defs/approval"
+              },
+              "eligible_to_vote": {
+                "const": true
+              },
+              "weight_class": {
+                "enum": [
+                  "human_51",
+                  "chief_office_8",
+                  "agent_pool_25_shared"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "description": "Weight class must match participant class.",
+          "if": {
+            "properties": {
+              "participant_class": {
+                "const": "human_operator"
+              }
+            },
+            "required": [
+              "participant_class"
+            ]
+          },
+          "then": {
+            "properties": {
+              "weight_class": {
+                "enum": [
+                  "human_51",
+                  "none"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "participant_class": {
+                "const": "chief_office"
+              }
+            },
+            "required": [
+              "participant_class"
+            ]
+          },
+          "then": {
+            "properties": {
+              "weight_class": {
+                "enum": [
+                  "chief_office_8",
+                  "none"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "participant_class": {
+                "const": "registered_agent_pool"
+              }
+            },
+            "required": [
+              "participant_class"
+            ]
+          },
+          "then": {
+            "properties": {
+              "weight_class": {
+                "enum": [
+                  "agent_pool_25_shared",
+                  "none"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "aliases": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "approval": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/approval"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "canonical_id": {
+          "pattern": "^zqm\\.[a-z0-9]+(?:\\.[a-z0-9]+(?:-[a-z0-9]+)*)+$",
+          "type": "string"
+        },
+        "capabilities": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "decision_domains": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "display_name": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "eligible_to_vote": {
+          "type": "boolean"
+        },
+        "notes": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "organizational_domain": {
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "type": "string"
+        },
+        "origin": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "owner": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "participant_class": {
+          "enum": [
+            "human_operator",
+            "chief_office",
+            "registered_agent_pool"
+          ]
+        },
+        "role": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "approved",
+            "candidate",
+            "advisory_only",
+            "suspended"
+          ]
+        },
+        "weight_class": {
+          "enum": [
+            "human_51",
+            "chief_office_8",
+            "agent_pool_25_shared",
+            "none"
+          ]
+        }
+      },
+      "required": [
+        "canonical_id",
+        "display_name",
+        "participant_class",
+        "aliases",
+        "owner",
+        "origin",
+        "role",
+        "capabilities",
+        "decision_domains",
+        "organizational_domain",
+        "status",
+        "eligible_to_vote",
+        "weight_class",
+        "approval",
+        "notes"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://zqmlabs.com/observatory/schemas/governance-registry.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Canonical participant registry for the human-approved 51/8/8/8/25 weighted governance model. Candidate reconciliation only: this schema and any conforming registry do not activate voting, grant permissions, or provision trust roots. Only human-approved participants may be eligible to vote; every other participant must carry approval=null, eligible_to_vote=false, and weight_class=none.",
+  "properties": {
+    "activation": {
+      "additionalProperties": false,
+      "properties": {
+        "permissions_granted": {
+          "const": false
+        },
+        "trust_roots_provisioned": {
+          "const": false
+        },
+        "voting_activated": {
+          "const": false
+        }
+      },
+      "required": [
+        "voting_activated",
+        "permissions_granted",
+        "trust_roots_provisioned"
+      ],
+      "type": "object"
+    },
+    "allocation": {
+      "additionalProperties": false,
+      "properties": {
+        "chief_of_information_office": {
+          "const": 8
+        },
+        "chief_of_operations_office": {
+          "const": 8
+        },
+        "chief_of_staff_office": {
+          "const": 8
+        },
+        "human_operator": {
+          "const": 51
+        },
+        "registered_agent_pool": {
+          "const": 25
+        }
+      },
+      "required": [
+        "human_operator",
+        "chief_of_staff_office",
+        "chief_of_operations_office",
+        "chief_of_information_office",
+        "registered_agent_pool"
+      ],
+      "type": "object"
+    },
+    "participants": {
+      "items": {
+        "$ref": "#/$defs/participant"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "policy_version": {
+      "format": "date",
+      "type": "string"
+    },
+    "registry_status": {
+      "const": "candidate_reconciliation_not_activated"
+    },
+    "schema_version": {
+      "const": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "policy_version",
+    "registry_status",
+    "activation",
+    "allocation",
+    "participants"
+  ],
+  "title": "ZQM Observatory governance participant registry",
+  "type": "object"
+}

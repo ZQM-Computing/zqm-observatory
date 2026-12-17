@@ -117,8 +117,13 @@ the release gate, and grants no source or publication rights.
 - [x] Discovery inventory and source-rights register exist; all matrix
   sources remain blocked pending operation-specific rights decisions.
 - [x] Governance direction and preliminary fleet inventory recorded
-  (#134); Wally identity/runtime self-audit recorded in draft-ready
-  PR #139, pending merge.
+  (#134); Wally identity/runtime self-audit and approved logical
+  binding recorded (#139, #141).
+- [ ] Governance activation: registry/tally/history implementation
+  exists, but voting is not activated. Remaining: individual
+  participant approvals sufficient for quorum, independent security
+  review, recovery testing, and a trust-root provisioning decision
+  (see [governance activation](governance-activation.md)).
 - [ ] Source-specific rights decisions for the first product's exact
   sources and operations (see issue #18; draft PR #135 proposes the
   first narrow decision).
