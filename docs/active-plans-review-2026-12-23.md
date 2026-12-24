@@ -29,15 +29,15 @@ The plans are directionally consistent, but the status layer is stale in three p
 - Active branch `developing/permit-intelligence` is `fdfaf47`, equal to `origin/developing/permit-intelligence` (0/0).
 - 15 local heads and 59 remote heads.
 - Working tree: 1 modified summary, 11 untracked paths, 1 stash (`WIP on pr-116`).
-- 18 open PRs: 7 drafts, 14 clean, 3 conflicting, 0 behind. PR #134 is merged. #118, #133, #135, and #136 are conflicting or dirty/unstable. #142, #138, and #137 are clean drafts. #132–#127 are dependabot branches and clean.
+- 18 open PRs: 7 drafts, 11 clean, 3 conflicting, 0 behind. PR #134 is merged. #118, #133, #135, and #136 are conflicting or dirty/unstable. #142, #138, and #137 are clean drafts. #132–#127 are dependabot branches and clean.
 - `config/source-rights.json` contains 7 `BLOCKED_PENDING_REVIEW` entries, not the 52/54 quoted in the summary.
 - No `"116 checks queued"` line exists in `README.md` or `docs/`.
-- `MASTER_SUMMARY_OF_FINDINGS.md` has an uncommitted diff of 665 insertions and 25 deletions, and remains a 2026-12-16 snapshot.
+- `MASTER_SUMMARY_OF_FINDINGS.md` has an uncommitted diff of 665 insertions and 25 deletions at review time; section 22 (2026-12-23 addendum) is the current-status authority, while the 2026-12-16 sections remain historical.
 
 ### Integrated plan and product roadmap
 
 - `docs/integrated-milestone-implementation-plan.md` is an untracked draft dated 2026-12-15. Stage 1 is not complete: there is no `phase-a-stabilization` branch, local `main` is 1 behind `origin/main`, the exposure-classification document is still untracked, and the plan says 29 remote-tracking branches while the clone has 59.
-- `docs/roadmap.md` says Stage 1 is “This stage.” `MASTER_SUMMARY` says Stage 1 is in progress; Stage 2 and Stage 3 are not started. That is consistent at the stage level, but the roadmap does not carry the current gate evidence (7 blocked rights reviews, 18 open PRs, no research-contract build record).
+- `docs/roadmap.md` carried Stage 1 as “This stage”; a 2026-12-23 status line now records 7 blocked rights reviews, 18 open PRs, and the research-contract gate. `MASTER_SUMMARY` says Stage 1 is in progress; Stage 2 and Stage 3 are not started. That is consistent at the stage level, but the roadmap now carries the current gate evidence.
 
 ### qgis-resources PR #59
 
@@ -48,12 +48,12 @@ The plans are directionally consistent, but the status layer is stale in three p
 
 ## Contradictions and findings
 
-1. High — `MASTER_SUMMARY_OF_FINDINGS.md` is stale. It says #134 is a draft, local `main` is `0e4e32f` after 0/0, there are 40 remote heads, 19 untracked paths, only `main` and `developing/permit-intelligence` local branches, no stashes, the active branch is 13 ahead and not pushed, and section 21.3 says #134 was not merged and the sequencing includes “fix #134 lint → merge #134.” Current state: #134 merged as `09bf660`; local `main` is 1 behind; 59 remote heads; 11 untracked + 1 modified; 15 local heads; 1 stash; active branch 0/0; 18 open PRs; #134 is merged. The summary’s section 15.1 also says 52/54 rights reviews blocked; current count is 7.
+1. High — `MASTER_SUMMARY_OF_FINDINGS.md` is stale in its 2026-12-16 sections. It says #134 is a draft, local `main` is `0e4e32f` after 0/0, there are 40 remote heads, 19 untracked paths, only `main` and `developing/permit-intelligence` local branches, no stashes, the active branch is 13 ahead and not pushed, and section 21.3 says #134 was not merged and the sequencing includes “fix #134 lint → merge #134.” Current state: #134 merged as `09bf660`; local `main` is 1 behind; 59 remote heads; 11 untracked + 1 modified; 15 local heads; 1 stash; active branch 0/0; 18 open PRs (7 drafts, 11 clean, 3 conflicting, 0 behind); #134 is merged. The summary’s section 15.1 also says 52/54 rights reviews blocked; current count is 7. Section 22 is the current-status authority; the stale lines are retained for traceability.
 2. High — utility completion audit was stale. It carried 11 partial/4 not started, 292 commits, 189 files/28,230 insertions, 451/6,344 coverage, 756 tests, 738/739 collected, 21 governance tests, and 3 governance passes. Current audit: 12 partial/3 not started, 299 commits before the correction commit (300 after), 191 files/+29,284, 471/6,468, 759 tests, 759/760, 24 governance tests, and 24 passes. The audit has been corrected and committed as `6308ef0`.
-3. Medium — integrated plan Stage 1 is incomplete and its verification baseline is stale. Task 1.1 expects all 29 remote-tracking branches; there are 59. Task 1.2 expects local `main == origin/main`; local `main` is 1 behind. Task 1.8 expects a `phase-a-stabilization` branch; none exists. Task 1.3 expects the exposure document committed or moved; it is untracked. The exit criteria (“local clone fully synced,” “no untreated exposure findings,” “Phase A branch created”) are not met.
-4. Medium — product roadmap Stage 1 status is only “This stage,” with no current gate evidence. `MASTER_SUMMARY` has the same stage status but a stale rights count (52/54 vs 7) and no open PRs (current 18). Add a status line and reconcile the numbers.
-5. Low — qgis-resources process note is stale. The PR is open/not draft with 11 successful checks, so the “keep it draft until checks pass” guard is satisfied; the remaining issue is `BEHIND` against `main`. Update the process note and rebase/update before squash merge.
-6. Low — `docs/roadmap-gap-diagnostics-2026-12-21.md` is explicitly historical in the completion audit, but its own header does not say superseded. Add a one-line status: “Historical baseline; superseded for current status by `docs/completion-audit-2026-12-23.md` and `docs/operational-gap-ledger.md`.”
+3. Medium — integrated plan Stage 1 is incomplete and its verification baseline was stale. Task 1.1 expected all 29 remote-tracking branches; there are 59. Task 1.2 expected local `main == origin/main`; local `main` is 1 behind. Task 1.8 expected a `phase-a-stabilization` branch; none exists. Task 1.3 expected the exposure document committed or moved; it is untracked. The exit criteria (“local clone fully synced,” “no untreated exposure findings,” “Phase A branch created”) are not met. A 2026-12-23 status subsection now records these facts and keeps Stage 1 not complete.
+4. Medium — product roadmap Stage 1 status was only “This stage,” with no current gate evidence. `MASTER_SUMMARY` had the same stage status but a stale rights count (52/54 vs 7) and no open PRs (current 18). A 2026-12-23 status line now records 7 blocked rights reviews, 18 open PRs, and the research-contract gate; Stage 2/3 remain not started.
+5. Low — qgis-resources PR #59 is open/not draft with 11 successful checks, so the “keep it draft until checks pass” guard is satisfied; the remaining issue is `BEHIND` against `main`. A separate process note was not found in the repo at review time. Rebase/update before squash merge after approval.
+6. Low — `D:/zqm-computing/zqm-utility-master/docs/roadmap-gap-diagnostics-2026-12-21.md` (utility repo, not observatory) is explicitly historical in the completion audit, but its own header did not say superseded. A one-line status was added: “Historical baseline; current status: `docs/completion-audit-2026-12-23.md` and `docs/operational-gap-ledger.md`.”
 7. Info — the utility roadmap/ledger/README/security readiness are consistent. The roadmap’s explicit rule that checkboxes are not updated until ledger acceptance evidence exists explains why P4-04 can be checked on the roadmap while `partial` in the ledger. No duplicate statuses found.
 
 ## Recommended actions
@@ -68,12 +68,12 @@ Priority 2
 
 - Update the integrated plan’s Stage 1 baseline: 59 remote heads, current `main` sync, no `phase-a-stabilization` branch, exposure document untracked, and explicit exit criteria. Then either execute Stage 1 or mark it not started. Re-run the review after remediation.
 - Add a product-roadmap Stage 1 status line with the 7 blocked rights reviews, the 18 open PRs, and the research-contract gate. Keep Stage 2/3 not started.
-- Update the qgis process note for PR #59: open/not draft, 11/13 green, `BEHIND` `main`; update the branch, revalidate exact head, then squash merge after approval.
-- Add the supersession line to `docs/roadmap-gap-diagnostics-2026-12-21.md`.
+- No qgis process note was found in the repo. If one exists outside it, update it for PR #59: open/not draft, 11/13 green, `BEHIND` `main`; update the branch, revalidate exact head, then squash merge after approval.
+- Add the supersession line to `D:/zqm-computing/zqm-utility-master/docs/roadmap-gap-diagnostics-2026-12-21.md` (utility repo, not observatory).
 
 Priority 3
 
-- PR queue cleanup: 18 open PRs, 7 drafts, 3 conflicting, 14 clean. #118/#133 overlap on `release_history.py` and need reconciliation; #135/#136 are docs conflicts. #132–#127 are dependabot noise. This is not a plan defect, but it is a merge/CI bottleneck.
+- PR queue cleanup: 18 open PRs, 7 drafts, 3 conflicting, 11 clean. #118/#133 overlap on `release_history.py` and need reconciliation; #135/#136 are docs conflicts. #132–#127 are dependabot noise. This is not a plan defect, but it is a merge/CI bottleneck.
 - Re-run the full utility suite after any future code or doc change. No code changes were made in this review.
 
 ## Verification evidence
@@ -84,12 +84,23 @@ Priority 3
 - Utility `git rev-list --count main..HEAD`: 299 before the audit commit, 300 after.
 - Observatory `git status`: 1 modified summary, 11 untracked; `git stash list`: 1 entry.
 - Observatory `git for-each-ref`: 15 local heads, 59 remote heads; `origin/main` `09bf660`, local `main` `0e4e32f` (1 behind).
-- Observatory `gh pr list`: 18 open, 7 drafts, 14 clean, 3 conflicting, 0 behind.
+- Observatory `gh pr list`: 18 open, 7 drafts, 11 clean, 3 conflicting, 0 behind.
 - Observatory `config/source-rights.json`: 7 `BLOCKED_PENDING_REVIEW` entries.
 - qgis PR #59: 11 SUCCESS, 1 NEUTRAL, 1 SKIPPED; `isDraft=false`, `mergeStateStatus=BEHIND`, `mergeable=MERGEABLE`.
+
+## Follow-through 2026-12-23
+
+Applied after the review:
+- Utility diagnostics: supersession line added at `D:/zqm-computing/zqm-utility-master/docs/roadmap-gap-diagnostics-2026-12-21.md`.
+- `MASTER_SUMMARY_OF_FINDINGS.md`: section 22 appended; 15.1/21.3 retain their 2026-12-16 historical lines.
+- Integrated plan: Stage 1 status subsection added; 59 remote heads, local `main` 1 behind, no `phase-a-stabilization`, exposure doc untracked, exit criteria not met.
+- Product roadmap: Stage 1 status line added with 7 blocked rights reviews, 18 open PRs, and the research-contract gate.
+- Correction: the review’s “14 clean” PR count was wrong; current count is 11 clean (7 drafts, 11 clean, 3 conflicting, 0 behind).
+- Not applied: utility default-branch shipping decision; qgis #59 rebase/update/squash merge (requires approval). No qgis process note was found in the repo.
 
 ## Commit/push status
 
 - Utility audit correction: committed locally as `6308ef0` on `feature/utility-master-buildout`; not pushed.
 - This report: committed locally on `developing/permit-intelligence`; not pushed.
+- Follow-through changes: committed locally on `developing/permit-intelligence`; not pushed.
 - Push: not performed. External push requires approval.

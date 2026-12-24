@@ -20,6 +20,12 @@ checked on every change.
 Gate: the docs describe a standard a product can actually be judged
 against, and the repository contains no claim it cannot support.
 
+**Status as of 2026-12-23:** In progress. The docs tree and standards are in
+place, but the Stage 1 gate evidence is incomplete: 7 source-rights reviews
+are `BLOCKED_PENDING_REVIEW` (not 52/54), 18 PRs are open, and the
+research-contract implementation/evaluation is not built. Stage 1 remains
+incomplete; Stage 2/3 are not started.
+
 ## Stage 2: first data product
 
 Use the [first-product release gate](first-product-release-gate.md) as the working checklist from question selection through rights review, QA, privacy review, bundle validation, and publication approval.
