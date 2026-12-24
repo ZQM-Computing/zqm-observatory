@@ -634,6 +634,8 @@ fragment; all corrected and lint-clean.
 
 ### 15.1 Roadmap progress tracker (as of 2026-12-16)
 
+> **Corrected 2026-12-23.** This tracker was current on 2026-12-16. Since then: #134 merged as `09bf660`; local `main` is 1 behind `origin/main`; `config/source-rights.json` has 7 `BLOCKED_PENDING_REVIEW` entries, not 52/54; and there are 18 open PRs (7 drafts, 11 clean, 3 conflicting, 0 behind), not “No open PRs.” Section 22 is the current-status authority; the rows below retain the 2026-12-16 evidence.
+
 | Stage | Status | Evidence / gate state |
 |---|---|---|
 | Stage 0 — repository and direction | **Complete** | Repo, license, README, scope/principles in place |
@@ -1123,7 +1125,9 @@ production signature — the cheap moment to close it.
   MD012 (double blank) in `roadmap.md:96`. Fixable mechanically; the CI markdownlint action
   bundles a newer ruleset (§20), so exact-head CI may surface more (MD060/MD012 class).
 
-### 21.3 Review disposition (nothing merged, nothing provisioned)
+### 21.3 Review disposition as of 2026-12-16 (superseded 2026-12-23)
+
+> **Corrected 2026-12-23.** The “nothing merged” disposition is the 2026-12-16 review state. #134 was merged as `09bf660` on 2026-12-16; that merge is current. #118 and #133 remain drafts; their overlap and the 3 drifted test assertions remain open. Section 22 is the current-status authority.
 
 - **#134:** content verified accurate against the approved decisions and live GitHub/JSON
   ground truth. Remaining before it could be proposed for merge: fix the 16 lint errors,
