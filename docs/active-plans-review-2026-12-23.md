@@ -100,7 +100,13 @@ Applied after the review:
 
 ## Commit/push status
 
-- Utility audit correction: committed locally as `6308ef0` on `feature/utility-master-buildout`; not pushed.
-- This report: committed locally on `developing/permit-intelligence`; not pushed.
-- Follow-through changes: committed locally on `developing/permit-intelligence`; not pushed.
-- Push: not performed. External push requires approval.
+- Utility audit correction: committed as `6308ef0`; follow-through `d2cec95` on `feature/utility-master-buildout`; pushed.
+- This report: committed on `developing/permit-intelligence` as `e41a181`; current tip before this status update `9029353`; pushed.
+- Follow-through changes: `22addd4` and `9029353` on `developing/permit-intelligence`; pushed.
+- Push: performed 2026-12-23. `origin/feature/utility-master-buildout` at `d2cec95`; `origin/developing/permit-intelligence` at `9029353` before this status update. `origin/main` is `dafa64f` (includes #139-#141).
+
+## Post-push status 2026-12-23
+
+- Pushed `d2cec95` and the observatory `22addd4`/`9029353` commits.
+- `origin/main` advanced to `dafa64f` after the review, including #139-#141; the review snapshot's `09bf660` is historical.
+- This status update is committed and pushed as a new commit on `developing/permit-intelligence`.
