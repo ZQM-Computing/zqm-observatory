@@ -67,23 +67,37 @@ def _insert_event(conn: sqlite3.Connection, *, event_class: str,
                   prior_record_hash: str | None, record_hash: str | None,
                   changed_fields: list[str], before: dict | None,
                   after: dict | None, verification_state: str):
+    payload = {
+        "event_class": event_class,
+        "event_kind": event_kind,
+        "source_key": source_key,
+        "source_record_id": str(source_record_id),
+        "source_run_id": source_run_id,
+        "permit_id": permit_id,
+        "observed_at": observed_at,
+        "source_url": source_url,
+        "prior_record_hash": prior_record_hash,
+        "record_hash": record_hash,
+        "changed_fields_json": json.dumps(changed_fields, sort_keys=True),
+        "before_json": (
+            json.dumps(before, sort_keys=True, default=str)
+            if before is not None else None
+        ),
+        "after_json": (
+            json.dumps(after, sort_keys=True, default=str)
+            if after is not None else None
+        ),
+        "verification_state": verification_state,
+    }
+    columns = ", ".join(payload)
+    placeholders = ", ".join("?" for _ in payload)
     cur = conn.execute(
-        "INSERT OR IGNORE INTO permit_source_events "
-        "(event_class, event_kind, source_key, source_record_id, "
-        "source_run_id, permit_id, observed_at, source_url, "
-        "prior_record_hash, record_hash, changed_fields_json, "
-        "before_json, after_json, verification_state) "
-        "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-        (event_class, event_kind, source_key, str(source_record_id),
-         source_run_id, permit_id, observed_at, source_url,
-         prior_record_hash, record_hash,
-         json.dumps(changed_fields, sort_keys=True),
-         json.dumps(before, sort_keys=True, default=str) if before is not None else None,
-         json.dumps(after, sort_keys=True, default=str) if after is not None else None,
-         verification_state),
+        f"INSERT OR IGNORE INTO permit_source_events ({columns}) "
+        f"VALUES ({placeholders})",
+        tuple(payload.values()),
     )
     row = conn.execute(
-        "SELECT id FROM permit_source_events WHERE source_key=? "
+        "SELECT * FROM permit_source_events WHERE source_key=? "
         "AND source_record_id=? AND source_run_id=? AND event_class=? "
         "AND event_kind=?",
         (source_key, str(source_record_id), source_run_id,
@@ -91,6 +105,15 @@ def _insert_event(conn: sqlite3.Connection, *, event_class: str,
     ).fetchone()
     if row is None:
         raise InventoryProjectionError("event insert could not be resolved")
+    conflicts = [
+        name for name, expected in payload.items()
+        if row[name] != expected
+    ]
+    if conflicts:
+        raise InventoryProjectionError(
+            "idempotency conflict: existing event payload differs for "
+            + ", ".join(conflicts)
+        )
     return int(row["id"]), cur.rowcount == 1
 
 
