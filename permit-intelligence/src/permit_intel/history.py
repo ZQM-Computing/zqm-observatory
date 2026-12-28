@@ -558,7 +558,7 @@ def snapshot_reconciliation(conn, source_key: str,
         "WHERE run_id=? AND source_key=?",
         (previous["id"], source_key)).fetchall()
     new_rows = conn.execute(
-        "SELECT source_record_id, attr_hash FROM backfill_run_records "
+        "SELECT source_record_id, record_hash FROM backfill_run_records "
         "WHERE run_id=? AND source_key=?",
         (current["id"], source_key)).fetchall()
     old = {row["source_record_id"]: row["record_hash"] for row in old_rows}
