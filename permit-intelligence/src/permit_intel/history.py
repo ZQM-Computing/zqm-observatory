@@ -559,6 +559,8 @@ def backfill_source(conn, source: dict, client: ArcGISInventoryClient,
             "ORDER BY id DESC LIMIT 1",
             (source["source_key"],)).fetchone()
     total = client.count(source["layer_url"])
+    if total < 0:
+        raise HistoryError(f"invalid negative source count: {total}")
     checked = now_iso()
     conn.execute(
         "UPDATE inventory_sources SET source_total=?, "
