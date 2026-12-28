@@ -357,8 +357,11 @@ def upsert_record(conn, source: dict, feature: dict, retrieved_at: str):
             f"{source['source_key']}: feature without record id: "
             f"{str(attrs)[:200]}")
     geometry = feature.get("geometry")
+    # Legacy column name retained for compatibility; this is a full
+    # source-state fingerprint so geometry-only edits are versioned too.
     attr_hash = hashlib.sha256(json.dumps(
-        attrs, sort_keys=True, default=str).encode()).hexdigest()
+        {"attributes": attrs, "geometry": geometry},
+        sort_keys=True, separators=(",", ":"), default=str).encode()).hexdigest()
     values = {
         "district": source["district"],
         "source_key": source["source_key"],
