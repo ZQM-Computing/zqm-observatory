@@ -296,20 +296,30 @@ def stable_batches(values, size):
     return [values[i:i + size] for i in range(0, len(values), size)]
 
 
-def verify_resume(run_dir, metadata_sha, source_id=None, run_id=None):
+def verify_resume(run_dir, metadata_sha, source_id=None, run_id=None, metadata_facts_expected=None):
     manifest_path, ids_path = run_dir / "manifest.json", run_dir / "object-ids.json"
     if not manifest_path.is_file() or not ids_path.is_file():
         raise ValueError("resume requires manifest and object ID snapshot")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if not isinstance(manifest, dict):
+        raise ValueError("resume manifest must be an object")
+    if manifest.get("source_id") != source_id or manifest.get("run_id") != run_id:
+        raise ValueError("resume source or run identity does not match the requested capture")
     ids_raw = ids_path.read_bytes()
     if sha256(ids_raw) != manifest.get("object_ids_sha256"):
         raise ValueError("object ID snapshot checksum mismatch")
     if manifest.get("metadata_sha256") != metadata_sha:
         raise ValueError("source metadata changed; start a new capture")
+    if metadata_facts_expected is not None and manifest.get("metadata_facts") != metadata_facts_expected:
+        raise ValueError("resume metadata facts do not match the current validated source schema")
     ids_payload = json.loads(ids_raw.decode("utf-8"))
     ids = ids_payload.get("object_ids") if isinstance(ids_payload, dict) else None
-    if not isinstance(ids, list):
-        raise ValueError("object ID snapshot is malformed")
+    if (not isinstance(ids, list)
+            or any(not isinstance(value, (int, str)) or isinstance(value, bool)
+                   or (isinstance(value, str) and not value.strip()) for value in ids)
+            or len(ids) != len(set(ids))
+            or manifest.get("object_id_count") != len(ids)):
+        raise ValueError("object ID snapshot is malformed or does not match its declared count")
     pages = manifest.get("pages")
     if not isinstance(pages, list):
         raise ValueError("resume manifest pages must be an array")
@@ -470,7 +480,10 @@ def collect(source, private_root, run_id, resume=False, opener=None, max_records
     facts = metadata_facts(metadata, source["layer_id"])
     metadata_sha = sha256(metadata_raw)
     if resume:
-        manifest, object_ids = verify_resume(run_dir, metadata_sha, source_id=source["id"], run_id=run_id)
+        manifest, object_ids = verify_resume(
+            run_dir, metadata_sha, source_id=source["id"], run_id=run_id,
+            metadata_facts_expected=facts,
+        )
         if manifest.get("requested_record_cap") != max_records:
             raise ValueError("resume max-records setting differs from the original run")
         if manifest.get("where_clause") != where_clause or manifest.get("delta_requested_since_epoch_ms") != modified_since_epoch_ms:
@@ -560,7 +573,8 @@ def collect(source, private_root, run_id, resume=False, opener=None, max_records
     timestamp_available = start_marker is not None and end_marker is not None
     changed = timestamp_available and end_marker != start_marker
     expected = len(object_ids)
-    verified_pages = verify_page_checkpoints(run_dir, manifest, object_ids, batch_size)\n    captured = sum(item["returned_records"] for item in verified_pages.values())
+    verified_pages = verify_page_checkpoints(run_dir, manifest, object_ids, batch_size)
+    captured = sum(item["returned_records"] for item in verified_pages.values())
     capped = max_records is not None and max_records < manifest.get("object_id_count", 0)
     complete = not capped and captured == expected and timestamp_available and not changed
     manifest.update({
