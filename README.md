@@ -142,6 +142,14 @@ python scripts/audit_source_metadata.py --output build/source-metadata-preflight
 
 This preflight is deliberately bounded to eligible layer metadata. It does not request feature records, authorize collection, establish a license, or approve publication. Review its output before committing a report; the exact network boundaries are documented in [metadata-only source preflight](docs/metadata-only-source-preflight.md).
 
+Combine saved preflight/reference reports without additional network access using [source health and freshness reconciliation](docs/source-health-and-reconciliation.md):
+
+```sh
+python scripts/source_health_report.py --reports build/source-metadata-preflight.json build/live-florida-source-reference.json --output build/source-health.json
+```
+
+The evaluator identifies stale, failed, skipped, missing, and malformed observations and reconciles report counters. It does not assess record-level completeness or change source-rights decisions.
+
 ## Reproducible synthetic pipeline
 
 A first offline end-to-end pipeline is available for engineering and CI validation. It uses an invented GeoJSON fixture only; it does not fetch real sources or authorize publication. Run it with:

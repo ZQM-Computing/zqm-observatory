@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "purpose": "Operational freshness thresholds for metadata-only source observations. These thresholds do not authorize collection or publication.",
+  "default_max_age_hours": 168,
+  "expected_sources": [
+    {
+      "id": "fdep-mapdirect-pa-statewide-layer",
+      "max_age_hours": 168
+    },
+    {
+      "id": "fdep-open-data-erp-pa-layer",
+      "max_age_hours": 168
+    },
+    {
+      "id": "fdep-open-data-erp-issued-permits-layer",
+      "max_age_hours": 168
+    },
+    {
+      "id": "sjrwmd-erp-feature-layer",
+      "max_age_hours": 168
+    }
+  ]
+}
