@@ -708,6 +708,11 @@ def reconcile_missing_records(conn, source_key: str, run_id: int,
         (run_id, source_key)).fetchone()
     if run is None or run["status"] != "complete":
         raise HistoryError("reconciliation requires a completed source scan")
+    latest_run = conn.execute(
+        "SELECT id FROM backfill_runs WHERE source_key=? "
+        "ORDER BY id DESC LIMIT 1", (source_key,)).fetchone()
+    if latest_run is None or latest_run["id"] != run_id:
+        raise HistoryError("only the most recent source scan may be reconciled")
     observed_count = conn.execute(
         "SELECT COUNT(*) FROM backfill_run_records WHERE run_id=?",
         (run_id,)).fetchone()[0]
