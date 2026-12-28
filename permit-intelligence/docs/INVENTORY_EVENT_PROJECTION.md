@@ -60,8 +60,11 @@ PYTHONPATH=permit-intelligence/src python3 scripts/project_permit_inventory.py \
 Use `--run-id` to project a specific capture. Project captures in ascending
 source-run ID order; the projector refuses to apply an older run after a
 newer run has already been projected. Projection is idempotent by source key,
-source record ID, run ID, event class, and event kind. It performs no network
-requests and does not start collection.
+source record ID, run ID, event class, and event kind. A retry is accepted only
+when the existing event payload exactly matches the newly derived payload; a
+same-key/different-payload collision raises an integrity error instead of
+silently preserving conflicting history. It performs no network requests and
+does not start collection.
 
 The permit detail API and dashboard expose the source event ledger. Status
 changes continue to populate the existing status timeline, with a note
