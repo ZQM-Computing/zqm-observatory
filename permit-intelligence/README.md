@@ -64,23 +64,24 @@ Then open <http://127.0.0.1:8765/>.
 Other CLI verbs: `ingest`, `monitor`, `report` (see
 `PYTHONPATH=src python3 -m permit_intel.cli --help`).
 
-## Inventory snapshot reconciliation
+## ArcGIS inventory event projection
 
-After at least two completed ArcGIS inventory backfills, compare the latest
-count-complete capture with its preceding eligible capture:
+The GIS inventory history store and Permit Intelligence store remain separate.
+Project a **complete** captured source run into versioned permit events:
 
 ```bash
-PYTHONPATH=permit-intelligence/src python3 scripts/reconcile_permit_inventory.py \
-  --db data/permit_history.db --source <source-key>
+PYTHONPATH=permit-intelligence/src python3 scripts/project_permit_inventory.py \
+  --history-db data/permit_history.db \
+  --permit-db permit-intelligence/data/permit_intel.db \
+  --source sjrwmd-erp-boundaries
 ```
 
-The report compares per-run source record IDs and attribute-plus-geometry hashes, exposing
-new, changed, and previously observed IDs absent from the latest capture.
-It refuses to compare partial/failed runs or legacy runs without per-run ID
-membership. An absent ID is reported as **unobserved**, never automatically
-tombstoned or labeled deleted. ArcGIS count and paginated reads are not an
-atomic snapshot, so even a count-complete comparison is evidence of observed
-differences, not proof of deletion.
+The projection records direct agency observations separately from inferred
+snapshot changes. Records absent from a later capture are labeled
+`not_observed_in_complete_capture`; they are not deleted or automatically
+tombstoned. A verified-deletion event requires a human verifier, rationale,
+and evidence reference. See
+[docs/INVENTORY_EVENT_PROJECTION.md](docs/INVENTORY_EVENT_PROJECTION.md).
 
 Run the tests:
 
