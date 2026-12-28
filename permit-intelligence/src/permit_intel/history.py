@@ -76,6 +76,17 @@ CREATE TABLE IF NOT EXISTS inventory_records (
     last_seen TEXT NOT NULL,
     UNIQUE(district, source_key, source_record_id)
 );
+CREATE TABLE IF NOT EXISTS inventory_record_versions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    inventory_record_id INTEGER NOT NULL REFERENCES inventory_records(id) ON DELETE RESTRICT,
+    version_no INTEGER NOT NULL,
+    captured_at TEXT NOT NULL,
+    attr_hash TEXT NOT NULL,
+    snapshot_json TEXT NOT NULL,
+    UNIQUE(inventory_record_id, version_no)
+);
+CREATE INDEX IF NOT EXISTS idx_inventory_versions_record
+    ON inventory_record_versions(inventory_record_id, version_no);
 CREATE INDEX IF NOT EXISTS idx_inv_district_permit
     ON inventory_records(district, permit_no, sequence);
 CREATE TABLE IF NOT EXISTS backfill_runs (
@@ -125,6 +136,7 @@ def connect_history(path: str | Path | None = None) -> sqlite3.Connection:
     conn = sqlite3.connect(path)
     conn.row_factory = sqlite3.Row
     conn.executescript(SCHEMA)
+    _backfill_initial_versions(conn)
     conn.commit()
     return conn
 
@@ -276,6 +288,64 @@ class ArcGISInventoryClient:
         })
 
 
+def _version_snapshot(values: dict) -> str:
+    """Serialize a complete source-record state for immutable history."""
+    return json.dumps(values, sort_keys=True, separators=(",", ":"), default=str)
+
+
+def _append_record_version(conn, record_id: int, values: dict,
+                           captured_at: str) -> int:
+    row = conn.execute(
+        "SELECT COALESCE(MAX(version_no), 0) + 1 AS next_version "
+        "FROM inventory_record_versions WHERE inventory_record_id=?",
+        (record_id,)).fetchone()
+    version_no = int(row["next_version"])
+    conn.execute(
+        "INSERT INTO inventory_record_versions "
+        "(inventory_record_id, version_no, captured_at, attr_hash, snapshot_json) "
+        "VALUES (?,?,?,?,?)",
+        (record_id, version_no, captured_at, values["attr_hash"],
+         _version_snapshot(values)))
+    return version_no
+
+
+def _backfill_initial_versions(conn) -> int:
+    """Seed version 1 from pre-existing current rows after migration.
+
+    Historical states before this migration cannot be reconstructed;
+    the first version is explicitly anchored to the row's first_seen.
+    """
+    rows = conn.execute(
+        "SELECT * FROM inventory_records r WHERE NOT EXISTS "
+        "(SELECT 1 FROM inventory_record_versions v "
+        "WHERE v.inventory_record_id=r.id)").fetchall()
+    for row in rows:
+        values = {key: row[key] for key in (
+            "district", "source_key", "source_record_id", "permit_no",
+            "sequence", "title", "applicant", "status", "county",
+            "issue_date", "expiry_date", "received_date", "attributes_json",
+            "geometry_json", "vertex_count", "bbox_json", "attr_hash",
+            "source_url")}
+        _append_record_version(conn, row["id"], values, row["first_seen"])
+    return len(rows)
+
+
+def record_versions(conn, district: str, source_key: str,
+                    source_record_id: str) -> list[dict]:
+    """Return immutable source-record snapshots in version order."""
+    row = conn.execute(
+        "SELECT id FROM inventory_records WHERE district=? AND source_key=? "
+        "AND source_record_id=?",
+        (district, source_key, str(source_record_id))).fetchone()
+    if row is None:
+        return []
+    return [dict(item) for item in conn.execute(
+        "SELECT version_no, captured_at, attr_hash, snapshot_json "
+        "FROM inventory_record_versions WHERE inventory_record_id=? "
+        "ORDER BY version_no",
+        (row["id"],))]
+
+
 def upsert_record(conn, source: dict, feature: dict, retrieved_at: str):
     attrs = feature.get("properties") or {}
     fm = source["field_map"]
@@ -316,7 +386,7 @@ def upsert_record(conn, source: dict, feature: dict, retrieved_at: str):
         (values["district"], values["source_key"],
          values["source_record_id"])).fetchone()
     if existing is None:
-        conn.execute(
+        cur = conn.execute(
             "INSERT INTO inventory_records (district, source_key, "
             "source_record_id, permit_no, sequence, title, applicant, "
             "status, county, issue_date, expiry_date, received_date, "
@@ -332,10 +402,13 @@ def upsert_record(conn, source: dict, feature: dict, retrieved_at: str):
              values["vertex_count"], values["bbox_json"],
              values["attr_hash"], values["source_url"],
              retrieved_at, retrieved_at))
+        _append_record_version(conn, cur.lastrowid, values, retrieved_at)
         return "new"
     changed = existing["attr_hash"] != attr_hash
+    if changed:
+        _append_record_version(conn, existing["id"], values, retrieved_at)
     conn.execute(
-        "UPDATE inventory_records SET permit_no=?, sequence=?, title=?, "
+        "UPDATE inventory_records SET permit_no=?, sequence=?, title=?, 
         "applicant=?, status=?, county=?, issue_date=?, expiry_date=?, "
         "received_date=?, attributes_json=?, geometry_json=?, "
         "vertex_count=?, bbox_json=?, attr_hash=?, last_seen=? "
