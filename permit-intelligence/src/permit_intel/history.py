@@ -142,9 +142,8 @@ def connect_history(path: str | Path | None = None) -> sqlite3.Connection:
         "PRAGMA table_info(inventory_records)")}
     if "record_hash" not in record_columns:
         conn.execute("ALTER TABLE inventory_records ADD COLUMN record_hash TEXT")
-    conn.execute(
-        "UPDATE inventory_records SET record_hash=attr_hash "
-        "WHERE record_hash IS NULL")
+    # Legacy attr_hash excludes geometry. Leave record_hash NULL so the
+    # first upgraded read can recompute it from the stored attributes+geometry.
     run_record_columns = {row[1] for row in conn.execute(
         "PRAGMA table_info(backfill_run_records)")}
     for column in ("snapshot_json", "observed_at", "source_url"):
