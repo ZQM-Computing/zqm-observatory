@@ -208,3 +208,18 @@ class InventoryEventProjectionTests(unittest.TestCase):
                 self.permits, source_key=SOURCE["source_key"],
                 source_record_id="2", verified_by="reviewer",
                 evidence_ref="another-ref", rationale="should be rejected")
+
+    def test_projection_rejects_conflicting_existing_event_payload(self):
+        first = self.capture([feature(1)])
+        project_inventory_run(
+            self.history, self.permits, SOURCE["source_key"], first["id"])
+        self.permits.execute(
+            "UPDATE permit_source_events SET changed_fields_json='[\"tampered\"]' "
+            "WHERE source_key=? AND source_run_id=? AND event_class='agency_observation'",
+            (SOURCE["source_key"], first["id"]),
+        )
+        self.permits.commit()
+        with self.assertRaisesRegex(
+                InventoryProjectionError, "idempotency conflict"):
+            project_inventory_run(
+                self.history, self.permits, SOURCE["source_key"], first["id"])
