@@ -307,6 +307,18 @@ def load_permit_detail(conn, tables, permit_id):
         "ORDER BY COALESCE(detected_at,''), id",
         (permit_id,),
     )
+    detail["source_events"] = _rows(
+        conn,
+        tables,
+        "permit_source_events",
+        "SELECT id, event_class, event_kind, source_key, source_record_id, "
+        "source_run_id, observed_at, source_url, prior_record_hash, "
+        "record_hash, changed_fields_json, verification_state, verified_by, "
+        "verified_at, evidence_ref, rationale FROM permit_source_events "
+        "WHERE permit_id = ? "
+        "ORDER BY COALESCE(observed_at,''), id",
+        (permit_id,),
+    )
     detail["rai_items"] = _rows(
         conn,
         tables,
@@ -801,6 +813,29 @@ def render_permit(detail) -> str:
         parts.append(
             "<h3>Document / record changes</h3><table><thead><tr><th>Detected</th>"
             f"<th>Kind</th><th>Detail</th></tr></thead><tbody>{rows}</tbody></table>"
+        )
+    if detail.get("source_events"):
+        source_rows = "".join(
+            "<tr>"
+            f"<td>{esc(event.get('observed_at'))}</td>"
+            f"<td>{esc(event.get('event_class'))}</td>"
+            f"<td>{esc(event.get('event_kind'))}</td>"
+            f"<td>{esc(event.get('source_key'))}</td>"
+            f"<td>{esc(event.get('source_record_id'))}</td>"
+            f"<td>{esc(event.get('verification_state'))}</td>"
+            f"<td>{esc(event.get('changed_fields_json'))}</td>"
+            "</tr>"
+            for event in detail["source_events"]
+        )
+        parts.append(
+            '<h3>Source inventory event timeline</h3>'
+            '<p class="small">Agency observations are captured source states; '
+            'inferred changes are snapshot comparisons. An unobserved record '
+            'is not a verified deletion.</p>'
+            '<table><thead><tr><th>Observed</th><th>Evidence class</th>'
+            '<th>Event</th><th>Source</th><th>Record ID</th><th>Verification</th>'
+            '<th>Changed fields</th></tr></thead>'
+            f'<tbody>{source_rows}</tbody></table>'
         )
     parts.append("</div>")
 

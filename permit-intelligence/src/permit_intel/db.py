@@ -71,6 +71,34 @@ CREATE TABLE IF NOT EXISTS change_events (
     old_sha256 TEXT,
     new_sha256 TEXT
 );
+CREATE TABLE IF NOT EXISTS permit_source_events (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    event_class TEXT NOT NULL CHECK(event_class IN
+        ('agency_observation','inferred_change','verified_deletion')),
+    event_kind TEXT NOT NULL,
+    source_key TEXT NOT NULL,
+    source_record_id TEXT NOT NULL,
+    source_run_id INTEGER NOT NULL,
+    permit_id TEXT REFERENCES permits(id),
+    observed_at TEXT NOT NULL,
+    source_url TEXT,
+    prior_record_hash TEXT,
+    record_hash TEXT,
+    changed_fields_json TEXT NOT NULL DEFAULT '[]',
+    before_json TEXT,
+    after_json TEXT,
+    verification_state TEXT NOT NULL DEFAULT 'unverified'
+        CHECK(verification_state IN ('not_required','unverified','verified')),
+    verified_by TEXT,
+    verified_at TEXT,
+    evidence_ref TEXT,
+    rationale TEXT,
+    UNIQUE(source_key, source_record_id, source_run_id,
+           event_class, event_kind)
+);
+CREATE INDEX IF NOT EXISTS idx_permit_source_events_permit
+    ON permit_source_events(permit_id, observed_at, id);
+
 CREATE TABLE IF NOT EXISTS rai_items (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     permit_id TEXT NOT NULL REFERENCES permits(id),
@@ -345,7 +373,7 @@ def _permit_id(fields: dict) -> str:
     return pid
 
 
-def upsert_permit(conn: sqlite3.Connection, **fields) -> str:
+def upsert_permit(conn: sqlite3.Connection, commit: bool = True, **fields) -> str:
     """Insert or update a permit, returning its persistent id.
 
     The id is stable across re-ingestion (e.g. 'SJRWMD-15570-92'), so
@@ -404,7 +432,8 @@ def upsert_permit(conn: sqlite3.Connection, **fields) -> str:
             (pid, old_status, new_status, observed_at,
              source_document_id, note),
         )
-    conn.commit()
+    if commit:
+        conn.commit()
     return pid
 
 
@@ -545,7 +574,7 @@ def permit_history(conn: sqlite3.Connection, permit_id: str) -> dict:
         "SELECT * FROM permits WHERE id = ?", (permit_id,)).fetchone()
     if row is None:
         return {"permit": None, "status_events": [], "documents": [],
-                "change_events": []}
+                "change_events": [], "source_events": []}
     status_events = [dict(r) for r in conn.execute(
         "SELECT * FROM status_events WHERE permit_id = ? ORDER BY id",
         (permit_id,))]
@@ -558,5 +587,12 @@ def permit_history(conn: sqlite3.Connection, permit_id: str) -> dict:
     change_events = [dict(r) for r in conn.execute(
         "SELECT * FROM change_events WHERE permit_id = ? ORDER BY id",
         (permit_id,))]
+    try:
+        source_events = [dict(r) for r in conn.execute(
+            "SELECT * FROM permit_source_events WHERE permit_id=? "
+            "ORDER BY observed_at, id", (permit_id,))]
+    except sqlite3.Error:
+        source_events = []
     return {"permit": dict(row), "status_events": status_events,
-            "documents": documents, "change_events": change_events}
+            "documents": documents, "change_events": change_events,
+            "source_events": source_events}

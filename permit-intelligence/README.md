@@ -279,3 +279,22 @@ documented, never circumvented. Absence of documents/RAI for
 SFWMD/SWFWMD means "not collected", never "no RAI activity".
 License for district-derived data products: **UNDECIDED**.
 Suite: 247 tests.
+
+## ArcGIS inventory event projection
+
+The GIS inventory history store and Permit Intelligence store remain separate.
+Project a **complete** captured source run into versioned permit events:
+
+```bash
+PYTHONPATH=permit-intelligence/src python3 scripts/project_permit_inventory.py \
+  --history-db data/permit_history.db \
+  --permit-db permit-intelligence/data/permit_intel.db \
+  --source sjrwmd-erp-boundaries
+```
+
+The projection records direct agency observations separately from inferred
+snapshot changes. Records absent from a later capture are labeled
+`not_observed_in_complete_capture`; they are not deleted or automatically
+tombstoned. A verified-deletion event requires a human verifier, rationale,
+and evidence reference. See
+[docs/INVENTORY_EVENT_PROJECTION.md](docs/INVENTORY_EVENT_PROJECTION.md).

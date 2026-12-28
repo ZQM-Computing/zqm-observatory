@@ -71,6 +71,7 @@ CREATE TABLE IF NOT EXISTS inventory_records (
     vertex_count INTEGER NOT NULL DEFAULT 0,
     bbox_json TEXT,
     attr_hash TEXT NOT NULL,
+    record_hash TEXT,
     source_url TEXT NOT NULL,
     first_seen TEXT NOT NULL,
     last_seen TEXT NOT NULL,
@@ -98,6 +99,9 @@ CREATE TABLE IF NOT EXISTS backfill_run_records (
     source_key TEXT NOT NULL,
     source_record_id TEXT NOT NULL,
     record_hash TEXT NOT NULL,
+    snapshot_json TEXT,
+    observed_at TEXT,
+    source_url TEXT,
     PRIMARY KEY(run_id, source_key, source_record_id)
 );
 CREATE INDEX IF NOT EXISTS idx_backfill_run_records_source
@@ -134,6 +138,18 @@ def connect_history(path: str | Path | None = None) -> sqlite3.Connection:
     conn = sqlite3.connect(path)
     conn.row_factory = sqlite3.Row
     conn.executescript(SCHEMA)
+    record_columns = {row[1] for row in conn.execute(
+        "PRAGMA table_info(inventory_records)")}
+    if "record_hash" not in record_columns:
+        conn.execute("ALTER TABLE inventory_records ADD COLUMN record_hash TEXT")
+    # Legacy attr_hash excludes geometry. Leave record_hash NULL so the
+    # first upgraded read can recompute it from the stored attributes+geometry.
+    run_record_columns = {row[1] for row in conn.execute(
+        "PRAGMA table_info(backfill_run_records)")}
+    for column in ("snapshot_json", "observed_at", "source_url"):
+        if column not in run_record_columns:
+            conn.execute(
+                f"ALTER TABLE backfill_run_records ADD COLUMN {column} TEXT")
     conn.commit()
     return conn
 
@@ -285,7 +301,7 @@ class ArcGISInventoryClient:
         })
 
 
-def upsert_record(conn, source: dict, feature: dict, retrieved_at: str):
+def _record_snapshot(source: dict, feature: dict):
     attrs = feature.get("properties") or {}
     fm = source["field_map"]
     record_id = _pick(attrs, fm.get("record_id"))
@@ -296,8 +312,15 @@ def upsert_record(conn, source: dict, feature: dict, retrieved_at: str):
             f"{source['source_key']}: feature without record id: "
             f"{str(attrs)[:200]}")
     geometry = feature.get("geometry")
-    attr_hash = hashlib.sha256(json.dumps(
-        attrs, sort_keys=True, default=str).encode()).hexdigest()
+    attr_json = json.dumps(attrs, sort_keys=True, default=str)
+    geometry_json = (json.dumps(geometry, sort_keys=True, default=str)
+                     if geometry is not None else None)
+    attr_hash = hashlib.sha256(attr_json.encode()).hexdigest()
+    geometry_hash = (hashlib.sha256(geometry_json.encode()).hexdigest()
+                     if geometry_json is not None else None)
+    record_hash = hashlib.sha256(json.dumps(
+        {"attributes": attrs, "geometry": geometry},
+        sort_keys=True, default=str).encode()).hexdigest()
     values = {
         "district": source["district"],
         "source_key": source["source_key"],
@@ -311,17 +334,34 @@ def upsert_record(conn, source: dict, feature: dict, retrieved_at: str):
         "issue_date": _iso_date(_pick(attrs, fm.get("issue_date"))),
         "expiry_date": _iso_date(_pick(attrs, fm.get("expiry_date"))),
         "received_date": _iso_date(_pick(attrs, fm.get("received_date"))),
-        "attributes_json": json.dumps(attrs, default=str),
-        "geometry_json": (json.dumps(geometry) if geometry else None),
+        "attributes_json": attr_json,
+        "geometry_json": geometry_json,
         "vertex_count": count_vertices(geometry),
         "bbox_json": (json.dumps(geometry_bbox(geometry))
                       if geometry else None),
         "attr_hash": attr_hash,
+        "record_hash": record_hash,
         "source_url": source["layer_url"],
     }
+    snapshot = {
+        "normalized": {key: values[key] for key in (
+            "district", "source_key", "source_record_id", "permit_no",
+            "sequence", "title", "applicant", "status", "county",
+            "issue_date", "expiry_date", "received_date")},
+        "attributes": attrs,
+        "geometry_hash": geometry_hash,
+        "source_url": source["layer_url"],
+    }
+    return values, snapshot
+
+
+def upsert_record(conn, source: dict, feature: dict, retrieved_at: str,
+                  run_id: int | None = None):
+    values, snapshot = _record_snapshot(source, feature)
     existing = conn.execute(
-        "SELECT id, attr_hash FROM inventory_records WHERE district=? "
-        "AND source_key=? AND source_record_id=?",
+        "SELECT id, attr_hash, record_hash, attributes_json, geometry_json "
+        "FROM inventory_records WHERE district=? AND source_key=? "
+        "AND source_record_id=?",
         (values["district"], values["source_key"],
          values["source_record_id"])).fetchone()
     if existing is None:
@@ -330,8 +370,8 @@ def upsert_record(conn, source: dict, feature: dict, retrieved_at: str):
             "source_record_id, permit_no, sequence, title, applicant, "
             "status, county, issue_date, expiry_date, received_date, "
             "attributes_json, geometry_json, vertex_count, bbox_json, "
-            "attr_hash, source_url, first_seen, last_seen) VALUES "
-            "(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            "attr_hash, record_hash, source_url, first_seen, last_seen) "
+            "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
             (values["district"], values["source_key"],
              values["source_record_id"], values["permit_no"],
              values["sequence"], values["title"], values["applicant"],
@@ -339,24 +379,45 @@ def upsert_record(conn, source: dict, feature: dict, retrieved_at: str):
              values["expiry_date"], values["received_date"],
              values["attributes_json"], values["geometry_json"],
              values["vertex_count"], values["bbox_json"],
-             values["attr_hash"], values["source_url"],
-             retrieved_at, retrieved_at))
-        return "new"
-    changed = existing["attr_hash"] != attr_hash
-    conn.execute(
-        "UPDATE inventory_records SET permit_no=?, sequence=?, title=?, "
-        "applicant=?, status=?, county=?, issue_date=?, expiry_date=?, "
-        "received_date=?, attributes_json=?, geometry_json=?, "
-        "vertex_count=?, bbox_json=?, attr_hash=?, last_seen=? "
-        "WHERE id=?",
-        (values["permit_no"], values["sequence"], values["title"],
-         values["applicant"], values["status"], values["county"],
-         values["issue_date"], values["expiry_date"],
-         values["received_date"], values["attributes_json"],
-         values["geometry_json"], values["vertex_count"],
-         values["bbox_json"], values["attr_hash"], retrieved_at,
-         existing["id"]))
-    return "changed" if changed else "seen"
+             values["attr_hash"], values["record_hash"],
+             values["source_url"], retrieved_at, retrieved_at))
+        result = "new"
+    else:
+        prior_hash = existing["record_hash"]
+        if not prior_hash:
+            prior_attrs = json.loads(existing["attributes_json"] or "{}")
+            prior_geometry = (json.loads(existing["geometry_json"])
+                              if existing["geometry_json"] else None)
+            prior_hash = hashlib.sha256(json.dumps(
+                {"attributes": prior_attrs, "geometry": prior_geometry},
+                sort_keys=True, default=str).encode()).hexdigest()
+        changed = prior_hash != values["record_hash"]
+        conn.execute(
+            "UPDATE inventory_records SET permit_no=?, sequence=?, title=?, "
+            "applicant=?, status=?, county=?, issue_date=?, expiry_date=?, "
+            "received_date=?, attributes_json=?, geometry_json=?, "
+            "vertex_count=?, bbox_json=?, attr_hash=?, record_hash=?, "
+            "last_seen=? WHERE id=?",
+            (values["permit_no"], values["sequence"], values["title"],
+             values["applicant"], values["status"], values["county"],
+             values["issue_date"], values["expiry_date"],
+             values["received_date"], values["attributes_json"],
+             values["geometry_json"], values["vertex_count"],
+             values["bbox_json"], values["attr_hash"], values["record_hash"],
+             retrieved_at, existing["id"]))
+        result = "changed" if changed else "seen"
+
+    if run_id is not None:
+        conn.execute(
+            "INSERT OR IGNORE INTO backfill_run_records "
+            "(run_id, source_key, source_record_id, record_hash, "
+            "snapshot_json, observed_at, source_url) "
+            "VALUES (?,?,?,?,?,?,?)",
+            (run_id, values["source_key"], values["source_record_id"],
+             values["record_hash"],
+             json.dumps(snapshot, sort_keys=True, default=str),
+             retrieved_at, values["source_url"]))
+    return result
 
 
 def _s(value):
@@ -434,22 +495,8 @@ def backfill_source(conn, source: dict, client: ArcGISInventoryClient,
                     f"page at offset {offset} has no features key")
             retrieved = now_iso()
             for feature in features:
-                result = upsert_record(conn, source, feature, retrieved)
-                attrs = feature.get("properties") or {}
-                record_id = _pick(attrs, source["field_map"].get("record_id"))
-                if record_id is None:
-                    record_id = feature.get("id")
-                if record_id is None:
-                    raise HistoryError(
-                        f"{source['source_key']}: feature without record id")
-                record_hash = hashlib.sha256(json.dumps(
-                    {"attributes": attrs, "geometry": feature.get("geometry")},
-                    sort_keys=True, default=str).encode()).hexdigest()
-                conn.execute(
-                    "INSERT OR IGNORE INTO backfill_run_records "
-                    "(run_id, source_key, source_record_id, record_hash) "
-                    "VALUES (?,?,?,?)",
-                    (run_id, source["source_key"], str(record_id), record_hash))
+                result = upsert_record(
+                    conn, source, feature, retrieved, run_id=run_id)
                 seen += 1
                 if result == "new":
                     new += 1
