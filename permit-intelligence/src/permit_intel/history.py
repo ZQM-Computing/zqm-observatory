@@ -555,7 +555,7 @@ def backfill_source(conn, source: dict, client: ArcGISInventoryClient,
     if resume:
         run = conn.execute(
             "SELECT * FROM backfill_runs WHERE source_key=? AND "
-            "status IN ('running','failed','partial','incomplete') "
+            "status IN ('running','failed','partial') "
             "ORDER BY id DESC LIMIT 1",
             (source["source_key"],)).fetchone()
     total = client.count(source["layer_url"])
