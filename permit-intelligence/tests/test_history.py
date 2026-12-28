@@ -101,6 +101,22 @@ class TestHistoryBackfill(unittest.TestCase):
         ).fetchone()
         self.assertEqual(current["applicant"], "Applicant B")
 
+    def test_inventory_versions_reject_mutation(self):
+        history.upsert_record(
+            self.conn, SOURCE, feature(10), "2026-12-28T12:00:00+00:00")
+        version = self.conn.execute(
+            "SELECT id FROM inventory_record_versions "
+            "WHERE inventory_record_id=(SELECT id FROM inventory_records "
+            "WHERE source_record_id='10')").fetchone()
+        with self.assertRaisesRegex(Exception, "immutable"):
+            self.conn.execute(
+                "UPDATE inventory_record_versions SET snapshot_json='{}' "
+                "WHERE id=?", (version["id"],))
+        with self.assertRaisesRegex(Exception, "immutable"):
+            self.conn.execute(
+                "DELETE FROM inventory_record_versions WHERE id=?",
+                (version["id"],))
+
     def test_geometry_only_change_creates_a_new_version(self):
         original = feature(9)
         history.upsert_record(
