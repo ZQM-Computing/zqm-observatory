@@ -26,7 +26,7 @@ This key identifies one source feature, not a permit-wide case. Permit number an
 
 On opening the history database, existing inventory rows without version records receive one baseline version using their current values and `first_seen` as the baseline timestamp. This preserves the current state and explicitly does not claim to reconstruct earlier versions that were overwritten before this migration.
 
-The migration is idempotent: records that already have version rows are not backfilled again.
+The migration is idempotent: records that already have version rows are not backfilled again. It also recomputes the new combined source-state fingerprint for legacy current rows before the baseline is written, preventing a false revision event on the first subsequent scan.
 
 ## Query API
 
