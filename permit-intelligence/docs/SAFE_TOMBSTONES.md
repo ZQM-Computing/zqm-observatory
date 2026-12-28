@@ -21,7 +21,7 @@ The backfill now requires all of the following:
 
 A changed end count produces an `incomplete` run. Short pages, duplicate IDs, missing IDs, and request errors produce a failed run. Partial, failed, incomplete, and interrupted runs cannot be used for reconciliation.
 
-Run membership is persisted in `backfill_run_records`, so a resumed scan can continue from its last committed page without losing its evidence set. A changed source count or source-scope fingerprint invalidates the prior checkpoint and starts a fresh run rather than resuming against a different expected universe. The fingerprint covers the source key, district, layer URL, query predicate, record-ID mapping, and stable ordering field. A changed scope also resets an existing absence streak; records are never compared across unlike source universes.
+Run membership is persisted in `backfill_run_records`, so a resumed scan can continue from its last committed page without losing its evidence set. A changed source count or source-scope fingerprint invalidates the prior checkpoint and starts a fresh run rather than resuming against a different expected universe. An end-of-scan count mismatch is not resumable: a later run must fetch the source again from offset zero. The fingerprint covers the source key, district, layer URL, query predicate, record-ID mapping, and stable ordering field. A changed scope also resets an existing absence streak; records are never compared across unlike source universes.
 
 ## Reconciliation model
 
