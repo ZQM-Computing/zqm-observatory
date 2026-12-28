@@ -330,12 +330,30 @@ def _backfill_initial_versions(conn) -> int:
         "(SELECT 1 FROM inventory_record_versions v "
         "WHERE v.inventory_record_id=r.id)").fetchall()
     for row in rows:
+        try:
+            attributes = json.loads(row["attributes_json"] or "{}")
+        except (TypeError, json.JSONDecodeError):
+            attributes = {"_unparsed_source_attributes": row["attributes_json"]}
+        try:
+            geometry = (json.loads(row["geometry_json"])
+                        if row["geometry_json"] else None)
+        except (TypeError, json.JSONDecodeError):
+            geometry = {"_unparsed_source_geometry": row["geometry_json"]}
+        # Older databases hashed attributes only. Recompute the combined
+        # source-state hash during baseline migration to avoid a false
+        # "changed" version on the first post-migration inventory scan.
+        state_hash = hashlib.sha256(json.dumps(
+            {"attributes": attributes, "geometry": geometry},
+            sort_keys=True, separators=(",", ":"), default=str
+        ).encode()).hexdigest()
         values = {key: row[key] for key in (
             "district", "source_key", "source_record_id", "permit_no",
             "sequence", "title", "applicant", "status", "county",
             "issue_date", "expiry_date", "received_date", "attributes_json",
-            "geometry_json", "vertex_count", "bbox_json", "attr_hash",
-            "source_url")}
+            "geometry_json", "vertex_count", "bbox_json", "source_url")}
+        values["attr_hash"] = state_hash
+        conn.execute("UPDATE inventory_records SET attr_hash=? WHERE id=?",
+                     (state_hash, row["id"]))
         _append_record_version(conn, row["id"], values, row["first_seen"])
     return len(rows)
 
