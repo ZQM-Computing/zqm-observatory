@@ -378,7 +378,8 @@ def verify_page_checkpoints(run_dir, manifest, object_ids, batch_size):
         features = payload.get("features") if isinstance(payload, dict) else None
         if not isinstance(features, list) or payload.get("exceededTransferLimit") is True:
             raise ValueError("checkpoint page has invalid features or a transfer-limit flag")
-        object_id_field = manifest.get("metadata_facts", {}).get("object_id_field")
+        metadata_facts_record = manifest.get("metadata_facts")
+        object_id_field = metadata_facts_record.get("object_id_field") if isinstance(metadata_facts_record, dict) else None
         if not isinstance(object_id_field, str) or not object_id_field:
             raise ValueError("checkpoint manifest has no validated object ID field")
         returned_ids = []
