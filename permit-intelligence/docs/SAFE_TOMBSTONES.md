@@ -52,4 +52,4 @@ PYTHONPATH=src python3 -m unittest tests.test_history -v
 PYTHONPATH=src python3 -m unittest discover -s tests -v
 ```
 
-Tests added for short pages, duplicate source IDs, changing source counts, source-scope changes, out-of-order replay rejection, partial-scan rejection, two-scan tombstone confirmation, and restoration after reappearance. Tests and CI have not been run as part of this change.
+Tests added for short pages, malformed feature payloads, duplicate source IDs, failed-page rollback and counter restoration on resume, changing source counts, source-scope changes, out-of-order replay rejection, partial-scan rejection, two-scan tombstone confirmation, and restoration after reappearance. Tests and CI have not been run as part of this change.
