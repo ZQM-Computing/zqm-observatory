@@ -7,7 +7,7 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 from scripts.collect_arcgis_records import (
-    ALLOWED_ENDPOINTS, RequestPacer, build_where_clause, collect, metadata_facts, retry_after_seconds, stable_batches, request_json, validate_authorization, validate_private_root, validate_source, verify_page_checkpoints,
+    ALLOWED_ENDPOINTS, RequestPacer, build_where_clause, collect, metadata_facts, retry_after_seconds, stable_batches, request_json, validate_authorization, validate_private_root, validate_source, verify_page_checkpoints, verify_resume,
 )
 
 
@@ -152,6 +152,38 @@ class ArcgisRecordCollectorTests(unittest.TestCase):
         batches = stable_batches(values, 500)
         self.assertEqual([len(batch) for batch in batches], [500, 500, 3])
         self.assertEqual([value for batch in batches for value in batch], values)
+
+    def test_resume_rejects_source_or_run_identity_mismatch(self):
+        from scripts.collect_arcgis_records import sha256
+        with tempfile.TemporaryDirectory() as temp:
+            run_dir = Path(temp)
+            ids_raw = b'{"object_ids":[1,2]}\\n'
+            (run_dir / "object-ids.json").write_bytes(ids_raw)
+            manifest = {
+                "source_id": "source-a", "run_id": "run-a",
+                "metadata_sha256": "metadata-hash",
+                "object_ids_sha256": sha256(ids_raw), "object_id_count": 2,
+                "pages": [],
+            }
+            (run_dir / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "source or run identity"):
+                verify_resume(run_dir, "metadata-hash", source_id="source-b", run_id="run-a")
+
+    def test_resume_rejects_malformed_or_duplicate_object_ids(self):
+        from scripts.collect_arcgis_records import sha256
+        with tempfile.TemporaryDirectory() as temp:
+            run_dir = Path(temp)
+            ids_raw = b'{"object_ids":[1,1]}\\n'
+            (run_dir / "object-ids.json").write_bytes(ids_raw)
+            manifest = {
+                "source_id": "source-a", "run_id": "run-a",
+                "metadata_sha256": "metadata-hash",
+                "object_ids_sha256": sha256(ids_raw), "object_id_count": 2,
+                "pages": [],
+            }
+            (run_dir / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "malformed or does not match"):
+                verify_resume(run_dir, "metadata-hash", source_id="source-a", run_id="run-a")
 
     def test_checkpoint_verification_reconciles_page_ids_and_counts(self):
         from scripts.collect_arcgis_records import sha256, write_json
