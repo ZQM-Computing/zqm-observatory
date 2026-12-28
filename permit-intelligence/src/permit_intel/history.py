@@ -87,6 +87,16 @@ CREATE TABLE IF NOT EXISTS inventory_record_versions (
 );
 CREATE INDEX IF NOT EXISTS idx_inventory_versions_record
     ON inventory_record_versions(inventory_record_id, version_no);
+CREATE TRIGGER IF NOT EXISTS inventory_record_versions_no_update
+BEFORE UPDATE ON inventory_record_versions
+BEGIN
+    SELECT RAISE(ABORT, 'inventory record versions are immutable');
+END;
+CREATE TRIGGER IF NOT EXISTS inventory_record_versions_no_delete
+BEFORE DELETE ON inventory_record_versions
+BEGIN
+    SELECT RAISE(ABORT, 'inventory record versions are immutable');
+END;
 CREATE INDEX IF NOT EXISTS idx_inv_district_permit
     ON inventory_records(district, permit_no, sequence);
 CREATE TABLE IF NOT EXISTS backfill_runs (
