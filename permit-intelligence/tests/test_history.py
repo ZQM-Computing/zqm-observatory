@@ -384,3 +384,21 @@ class TestSafeTombstoneReconciliation(unittest.TestCase):
         with self.assertRaises(HistoryError):
             history.reconcile_missing_records(
                 self.conn, SOURCE["source_key"], 999999)
+
+
+    def test_source_scope_change_resets_absence_streak(self):
+        backfill_source(self.conn, SOURCE, FakeClient(3), page_size=3)
+        scope_a = {**SOURCE, "layer_url": SOURCE["layer_url"] + "/scope-a"}
+        first = backfill_source(
+            self.conn, scope_a, FakeClient(2), page_size=2)
+        self.assertEqual(first["reconciliation"]["tombstoned"], 0)
+        scope_b = {**SOURCE, "layer_url": SOURCE["layer_url"] + "/scope-b"}
+        second = backfill_source(
+            self.conn, scope_b, FakeClient(2), page_size=2)
+        self.assertEqual(second["reconciliation"]["tombstoned"], 0)
+        row = self.conn.execute(
+            "SELECT miss_count, scope_hash FROM "
+            "inventory_record_missing_observations WHERE source_key=? "
+            "AND source_record_id='2'", (SOURCE["source_key"],)).fetchone()
+        self.assertEqual(row["miss_count"], 1)
+        self.assertTrue(row["scope_hash"])
