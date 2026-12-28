@@ -402,3 +402,14 @@ class TestSafeTombstoneReconciliation(unittest.TestCase):
             "AND source_record_id='2'", (SOURCE["source_key"],)).fetchone()
         self.assertEqual(row["miss_count"], 1)
         self.assertTrue(row["scope_hash"])
+
+
+    def test_out_of_order_completed_run_cannot_change_lifecycle(self):
+        first = backfill_source(
+            self.conn, SOURCE, FakeClient(3), page_size=3)
+        second = backfill_source(
+            self.conn, SOURCE, FakeClient(3), page_size=3)
+        with self.assertRaisesRegex(HistoryError, "most recent source scan"):
+            history.reconcile_missing_records(
+                self.conn, SOURCE["source_key"], first["id"])
+        self.assertEqual(second["status"], "complete")
