@@ -104,6 +104,24 @@ class TestHistoryBackfill(unittest.TestCase):
         self.assertEqual(summary["next_offset"], 4)
         self.assertFalse(summary["reconciled"])
 
+    def test_resume_restarts_when_source_count_changes(self):
+        with self.assertRaises(HistoryError):
+            backfill_source(
+                self.conn, SOURCE, FakeClient(5, fail_at_offset=2),
+                page_size=2)
+        old = self.conn.execute(
+            "SELECT * FROM backfill_runs ORDER BY id DESC LIMIT 1"
+        ).fetchone()
+        self.assertEqual(old["status"], "failed")
+
+        restarted = FakeClient(6)
+        summary = backfill_source(self.conn, SOURCE, restarted,
+                                  page_size=2)
+        self.assertEqual(restarted.pages_requested[0], 0)
+        self.assertNotEqual(summary["id"], old["id"])
+        self.assertEqual(summary["source_total"], 6)
+        self.assertTrue(summary["snapshot_reconciliation"]["snapshot_eligible"])
+
     def test_snapshot_reconciliation_compares_ids_and_hashes(self):
         class FeatureClient(FakeClient):
             def __init__(self, features):

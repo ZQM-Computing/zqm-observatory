@@ -385,6 +385,15 @@ def backfill_source(conn, source: dict, client: ArcGISInventoryClient,
             "ORDER BY id DESC LIMIT 1",
             (source["source_key"],)).fetchone()
     total = client.count(source["layer_url"])
+    if run is not None and run["source_total"] != total:
+        conn.execute(
+            "UPDATE backfill_runs SET status='failed', finished_at=?, error=? "
+            "WHERE id=?",
+            (now_iso(),
+             "source total changed since checkpoint; refusing to mix captures",
+             run["id"]))
+        conn.commit()
+        run = None
     checked = now_iso()
     conn.execute(
         "UPDATE inventory_sources SET source_total=?, "
