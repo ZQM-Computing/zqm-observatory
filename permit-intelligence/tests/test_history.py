@@ -101,6 +101,20 @@ class TestHistoryBackfill(unittest.TestCase):
         ).fetchone()
         self.assertEqual(current["applicant"], "Applicant B")
 
+    def test_geometry_only_change_creates_a_new_version(self):
+        original = feature(9)
+        history.upsert_record(
+            self.conn, SOURCE, original, "2026-12-28T11:00:00+00:00")
+        revised = feature(9)
+        revised["geometry"]["coordinates"][0][1][0] = -81.05
+        self.assertEqual(history.upsert_record(
+            self.conn, SOURCE, revised, "2026-12-28T11:01:00+00:00"), "changed")
+        versions = record_versions(self.conn, "SJRWMD", "test-erp", "9")
+        self.assertEqual([v["version_no"] for v in versions], [1, 2])
+        old_geometry = json.loads(versions[0]["snapshot_json"])["geometry_json"]
+        new_geometry = json.loads(versions[1]["snapshot_json"])["geometry_json"]
+        self.assertNotEqual(old_geometry, new_geometry)
+
     def test_existing_inventory_rows_get_one_baseline_version(self):
         # Simulate a database created before the version-history migration.
         self.conn.execute("DROP TABLE inventory_record_versions")
