@@ -619,7 +619,13 @@ def backfill_source(conn, source: dict, client: ArcGISInventoryClient,
                     f"{expected} features, received {len(features)}")
             retrieved = now_iso()
             for feature in features:
+                if not isinstance(feature, dict):
+                    raise HistoryError(
+                        f"{source['source_key']}: page feature must be a JSON object")
                 attrs = feature.get("properties") or {}
+                if not isinstance(attrs, dict):
+                    raise HistoryError(
+                        f"{source['source_key']}: feature properties must be a JSON object")
                 source_record_id = _pick(
                     attrs, source["field_map"].get("record_id"))
                 if source_record_id is None:
