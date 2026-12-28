@@ -64,6 +64,24 @@ Then open <http://127.0.0.1:8765/>.
 Other CLI verbs: `ingest`, `monitor`, `report` (see
 `PYTHONPATH=src python3 -m permit_intel.cli --help`).
 
+## Inventory snapshot reconciliation
+
+After at least two completed ArcGIS inventory backfills, compare the latest
+count-complete capture with its preceding eligible capture:
+
+```bash
+PYTHONPATH=permit-intelligence/src python3 scripts/reconcile_permit_inventory.py \
+  --db data/permit_history.db --source <source-key>
+```
+
+The report compares per-run source record IDs and attribute hashes, exposing
+new, changed, and previously observed IDs absent from the latest capture.
+It refuses to compare partial/failed runs or legacy runs without per-run ID
+membership. An absent ID is reported as **unobserved**, never automatically
+tombstoned or labeled deleted. ArcGIS count and paginated reads are not an
+atomic snapshot, so even a count-complete comparison is evidence of observed
+differences, not proof of deletion.
+
 Run the tests:
 
 ```bashbash

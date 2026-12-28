@@ -93,6 +93,15 @@ CREATE TABLE IF NOT EXISTS backfill_runs (
     records_changed INTEGER NOT NULL DEFAULT 0,
     error TEXT
 );
+CREATE TABLE IF NOT EXISTS backfill_run_records (
+    run_id INTEGER NOT NULL REFERENCES backfill_runs(id),
+    source_key TEXT NOT NULL,
+    source_record_id TEXT NOT NULL,
+    attr_hash TEXT NOT NULL,
+    PRIMARY KEY(run_id, source_key, source_record_id)
+);
+CREATE INDEX IF NOT EXISTS idx_backfill_run_records_source
+    ON backfill_run_records(source_key, run_id);
 CREATE TABLE IF NOT EXISTS document_index (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     district TEXT NOT NULL,
@@ -417,6 +426,20 @@ def backfill_source(conn, source: dict, client: ArcGISInventoryClient,
             retrieved = now_iso()
             for feature in features:
                 result = upsert_record(conn, source, feature, retrieved)
+                attrs = feature.get("properties") or {}
+                record_id = _pick(attrs, source["field_map"].get("record_id"))
+                if record_id is None:
+                    record_id = feature.get("id")
+                if record_id is None:
+                    raise HistoryError(
+                        f"{source['source_key']}: feature without record id")
+                attr_hash = hashlib.sha256(json.dumps(
+                    attrs, sort_keys=True, default=str).encode()).hexdigest()
+                conn.execute(
+                    "INSERT OR IGNORE INTO backfill_run_records "
+                    "(run_id, source_key, source_record_id, attr_hash) "
+                    "VALUES (?,?,?,?)",
+                    (run_id, source["source_key"], str(record_id), attr_hash))
                 seen += 1
                 if result == "new":
                     new += 1
@@ -450,15 +473,124 @@ def backfill_source(conn, source: dict, client: ArcGISInventoryClient,
     return _run_summary(conn, run_id, total)
 
 
+def _snapshot_is_count_complete(conn, run) -> bool:
+    if run is None or run["status"] != "complete":
+        return False
+    expected = run["source_total"]
+    if not isinstance(expected, int) or expected < 0:
+        return False
+    membership = conn.execute(
+        "SELECT COUNT(*) n, COUNT(DISTINCT source_record_id) distinct_n "
+        "FROM backfill_run_records WHERE run_id=? AND source_key=?",
+        (run["id"], run["source_key"])).fetchone()
+    return (run["records_seen"] == expected
+            and membership["n"] == expected
+            and membership["distinct_n"] == expected)
+
+
+def snapshot_reconciliation(conn, source_key: str,
+                            run_id: int | None = None) -> dict:
+    """Compare two count-complete inventory captures without tombstoning.
+
+    A run is eligible only when it completed and its unique captured record
+    IDs equal both the run's source count and records_seen. Older runs made
+    before run-membership tracking was installed are intentionally ineligible.
+    Missing IDs are reported as unobserved, never as deleted.
+    """
+    if run_id is None:
+        current = conn.execute(
+            "SELECT * FROM backfill_runs WHERE source_key=? "
+            "ORDER BY id DESC LIMIT 1", (source_key,)).fetchone()
+    else:
+        current = conn.execute(
+            "SELECT * FROM backfill_runs WHERE source_key=? AND id=?",
+            (source_key, run_id)).fetchone()
+    if current is None:
+        raise HistoryError(f"no backfill run found for source {source_key!r}")
+    base = {
+        "source_key": source_key,
+        "run_id": current["id"],
+        "run_status": current["status"],
+        "source_total": current["source_total"],
+        "records_seen": current["records_seen"],
+        "snapshot_eligible": _snapshot_is_count_complete(conn, current),
+        "baseline_run_id": None,
+        "new_since_baseline": 0,
+        "unobserved_since_baseline": 0,
+        "changed_since_baseline": 0,
+        "new_ids_sample": [],
+        "unobserved_ids_sample": [],
+        "changed_ids_sample": [],
+        "deletion_inference": "NOT_MADE",
+    }
+    if not base["snapshot_eligible"]:
+        base["comparison_state"] = "incomplete_capture"
+        base["limitation"] = (
+            "Run is partial, failed, count-mismatched, or lacks complete "
+            "per-run ID membership; no absence comparison is safe.")
+        return base
+
+    candidates = conn.execute(
+        "SELECT * FROM backfill_runs WHERE source_key=? AND id<? "
+        "AND status='complete' ORDER BY id DESC",
+        (source_key, current["id"])).fetchall()
+    previous = next((candidate for candidate in candidates
+                     if _snapshot_is_count_complete(conn, candidate)), None)
+    if previous is None:
+        base["comparison_state"] = "baseline_unavailable"
+        base["limitation"] = (
+            "No earlier count-complete run with captured ID membership "
+            "exists; legacy runs are not retroactively treated as baselines.")
+        return base
+
+    old_rows = conn.execute(
+        "SELECT source_record_id, attr_hash FROM backfill_run_records "
+        "WHERE run_id=? AND source_key=?",
+        (previous["id"], source_key)).fetchall()
+    new_rows = conn.execute(
+        "SELECT source_record_id, attr_hash FROM backfill_run_records "
+        "WHERE run_id=? AND source_key=?",
+        (current["id"], source_key)).fetchall()
+    old = {row["source_record_id"]: row["attr_hash"] for row in old_rows}
+    new = {row["source_record_id"]: row["attr_hash"] for row in new_rows}
+    added = sorted(new.keys() - old.keys())
+    missing = sorted(old.keys() - new.keys())
+    changed = sorted(key for key in old.keys() & new.keys()
+                     if old[key] != new[key])
+    base.update({
+        "comparison_state": "compared",
+        "baseline_run_id": previous["id"],
+        "new_since_baseline": len(added),
+        "unobserved_since_baseline": len(missing),
+        "changed_since_baseline": len(changed),
+        "new_ids_sample": added[:100],
+        "unobserved_ids_sample": missing[:100],
+        "changed_ids_sample": changed[:100],
+        "limitation": (
+            "ArcGIS count and paginated reads are not an atomic snapshot. "
+            "These are observed membership differences, not proof of "
+            "deletion; source-side edits during pagination may affect results.")
+    })
+    return base
+
+
 def _run_summary(conn, run_id, total):
     row = conn.execute(
         "SELECT * FROM backfill_runs WHERE id=?", (run_id,)).fetchone()
     ingested = conn.execute(
         "SELECT COUNT(*) FROM inventory_records WHERE source_key=?",
         (row["source_key"],)).fetchone()[0]
+    membership = conn.execute(
+        "SELECT COUNT(*) FROM backfill_run_records "
+        "WHERE run_id=? AND source_key=?",
+        (run_id, row["source_key"])).fetchone()[0]
+    complete = _snapshot_is_count_complete(conn, row)
     return {**dict(row), "source_total_now": total,
             "ingested_total": ingested,
-            "reconciled": ingested == total}
+            "run_membership_records": membership,
+            "reconciled": bool(complete and ingested == total),
+            "snapshot_reconciliation": snapshot_reconciliation(
+                conn, row["source_key"], run_id)}
 
 
 def coverage_report(conn) -> list[dict]:

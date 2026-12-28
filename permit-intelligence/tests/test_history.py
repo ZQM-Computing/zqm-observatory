@@ -104,6 +104,54 @@ class TestHistoryBackfill(unittest.TestCase):
         self.assertEqual(summary["next_offset"], 4)
         self.assertFalse(summary["reconciled"])
 
+    def test_snapshot_reconciliation_compares_ids_and_hashes(self):
+        class FeatureClient(FakeClient):
+            def __init__(self, features):
+                super().__init__(total=len(features))
+                self.features = features
+
+            def page(self, layer_url, offset, page_size,
+                     order_field="OBJECTID", where="1=1"):
+                return {"type": "FeatureCollection",
+                        "features": self.features[offset:offset + page_size]}
+
+        first = [feature(1), feature(2), feature(3)]
+        initial = backfill_source(self.conn, SOURCE, FeatureClient(first),
+                                  page_size=10)
+        self.assertEqual(
+            initial["snapshot_reconciliation"]["comparison_state"],
+            "baseline_unavailable")
+
+        second = [feature(1), feature(2, applicant="Changed Applicant"),
+                  feature(4)]
+        updated = backfill_source(self.conn, SOURCE, FeatureClient(second),
+                                  page_size=10, resume=False)
+        report = updated["snapshot_reconciliation"]
+        self.assertEqual(report["comparison_state"], "compared")
+        self.assertEqual(report["new_since_baseline"], 1)
+        self.assertEqual(report["unobserved_since_baseline"], 1)
+        self.assertEqual(report["changed_since_baseline"], 1)
+        self.assertEqual(report["new_ids_sample"], ["4"])
+        self.assertEqual(report["unobserved_ids_sample"], ["3"])
+        self.assertEqual(report["changed_ids_sample"], ["2"])
+        self.assertEqual(report["deletion_inference"], "NOT_MADE")
+
+    def test_partial_capture_never_claims_snapshot_completeness(self):
+        partial = backfill_source(self.conn, SOURCE, FakeClient(9),
+                                  page_size=2, max_pages=1)
+        report = partial["snapshot_reconciliation"]
+        self.assertFalse(report["snapshot_eligible"])
+        self.assertEqual(report["comparison_state"], "incomplete_capture")
+        self.assertEqual(report["deletion_inference"], "NOT_MADE")
+
+    def test_legacy_complete_run_without_membership_is_not_baseline(self):
+        backfill_source(self.conn, SOURCE, FakeClient(3), page_size=10)
+        self.conn.execute("DELETE FROM backfill_run_records")
+        self.conn.commit()
+        report = history.snapshot_reconciliation(self.conn, "test-erp")
+        self.assertFalse(report["snapshot_eligible"])
+        self.assertEqual(report["comparison_state"], "incomplete_capture")
+
     def test_coverage_report(self):
         backfill_source(self.conn, SOURCE, FakeClient(4), page_size=10)
         report = coverage_report(self.conn)
