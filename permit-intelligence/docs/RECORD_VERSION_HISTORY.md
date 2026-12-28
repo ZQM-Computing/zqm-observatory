@@ -20,7 +20,7 @@ This key identifies one source feature, not a permit-wide case. Permit number an
 4. Snapshots preserve the source attributes, source URL, normalized fields, full geometry, vertex count, and bounding box as observed.
 5. Version rows are append-only by application contract. No update/delete path is added.
 6. A version's `captured_at` is the collector's retrieval timestamp, not an agency-authored effective date.
-7. `attr_hash` currently fingerprints the ArcGIS properties/attributes object. Geometry-only changes are therefore not guaranteed to create a version unless the geometry change is also reflected in the attributes. This is a known limitation requiring a future combined content fingerprint.
+7. The legacy `attr_hash` column now fingerprints the canonical pair of source attributes and geometry. Geometry-only changes therefore create a new version. The column name is retained for compatibility; semantically it is a full source-state hash.
 
 ## Migration behavior
 
