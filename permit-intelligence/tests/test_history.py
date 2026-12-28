@@ -296,7 +296,7 @@ class TestSafeTombstoneReconciliation(unittest.TestCase):
                 self.pages_requested.append(offset)
                 return {"features": [feature(1), None]}
 
-        with self.assertRaises(AttributeError):
+        with self.assertRaisesRegex(HistoryError, "page feature must be a JSON object"):
             backfill_source(
                 self.conn, SOURCE, MidPageFailureClient(2), page_size=2)
 
