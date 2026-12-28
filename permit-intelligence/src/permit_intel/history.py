@@ -411,7 +411,7 @@ def upsert_record(conn, source: dict, feature: dict, retrieved_at: str):
     if changed:
         _append_record_version(conn, existing["id"], values, retrieved_at)
     conn.execute(
-        "UPDATE inventory_records SET permit_no=?, sequence=?, title=?, 
+        "UPDATE inventory_records SET permit_no=?, sequence=?, title=?, "
         "applicant=?, status=?, county=?, issue_date=?, expiry_date=?, "
         "received_date=?, attributes_json=?, geometry_json=?, "
         "vertex_count=?, bbox_json=?, attr_hash=?, last_seen=? "
