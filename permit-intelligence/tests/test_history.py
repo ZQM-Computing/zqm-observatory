@@ -294,11 +294,9 @@ class TestSafeTombstoneReconciliation(unittest.TestCase):
             def page(self, layer_url, offset, page_size,
                      order_field="OBJECTID", where="1=1"):
                 self.pages_requested.append(offset)
-                broken = feature(2)
-                broken["geometry"] = {"type": "Point", "coordinates": {1, 2}}
-                return {"features": [feature(1), broken]}
+                return {"features": [feature(1), None]}
 
-        with self.assertRaises(TypeError):
+        with self.assertRaises(AttributeError):
             backfill_source(
                 self.conn, SOURCE, MidPageFailureClient(2), page_size=2)
 
