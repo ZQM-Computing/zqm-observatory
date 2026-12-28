@@ -622,7 +622,9 @@ def backfill_source(conn, source: dict, client: ArcGISInventoryClient,
                 if not isinstance(feature, dict):
                     raise HistoryError(
                         f"{source['source_key']}: page feature must be a JSON object")
-                attrs = feature.get("properties") or {}
+                attrs = feature.get("properties")
+                if attrs is None:
+                    attrs = {}
                 if not isinstance(attrs, dict):
                     raise HistoryError(
                         f"{source['source_key']}: feature properties must be a JSON object")
