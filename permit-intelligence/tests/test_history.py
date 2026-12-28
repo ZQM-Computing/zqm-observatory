@@ -324,6 +324,28 @@ class TestSafeTombstoneReconciliation(unittest.TestCase):
         self.assertEqual(resumed["records_seen"], 2)
         self.assertEqual(resumed["records_new"], 2)
 
+    def test_non_object_feature_properties_fail_closed(self):
+        class MalformedPropertiesClient(FakeClient):
+            def page(self, layer_url, offset, page_size,
+                     order_field="OBJECTID", where="1=1"):
+                self.pages_requested.append(offset)
+                malformed = feature(2)
+                malformed["properties"] = []
+                return {"features": [feature(1), malformed]}
+
+        with self.assertRaisesRegex(
+                HistoryError, "feature properties must be a JSON object"):
+            backfill_source(
+                self.conn, SOURCE, MalformedPropertiesClient(2), page_size=2)
+        run = self.conn.execute(
+            "SELECT * FROM backfill_runs ORDER BY id DESC LIMIT 1"
+        ).fetchone()
+        self.assertEqual(run["status"], "failed")
+        self.assertEqual(run["records_seen"], 0)
+        self.assertEqual(self.conn.execute(
+            "SELECT COUNT(*) FROM inventory_records"
+        ).fetchone()[0], 0)
+
     def test_short_page_fails_closed_and_does_not_create_tombstones(self):
         class ShortPageClient(FakeClient):
             def page(self, layer_url, offset, page_size,
