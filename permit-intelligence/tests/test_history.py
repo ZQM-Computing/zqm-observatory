@@ -3,7 +3,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 from permit_intel import history
 from permit_intel.history import (
     ArcGISInventoryClient, HistoryError, backfill_source,
-    connect_history, coverage_report, count_vertices)
+    connect_history, coverage_report, count_vertices, record_versions)
 
 SOURCE = {
     "source_key": "test-erp", "district": "SJRWMD",
@@ -70,6 +70,56 @@ class TestHistoryBackfill(unittest.TestCase):
         self.assertEqual(row["issue_date"], "2024-01-01")
         self.assertEqual(row["vertex_count"], 5)
         self.assertIsNotNone(row["geometry_json"])
+
+    def test_inventory_record_versions_preserve_each_distinct_state(self):
+        first = feature(1, applicant="Applicant A")
+        self.assertEqual(history.upsert_record(
+            self.conn, SOURCE, first, "2026-12-28T10:00:00+00:00"), "new")
+        versions = record_versions(self.conn, "SJRWMD", "test-erp", "1")
+        self.assertEqual(len(versions), 1)
+        self.assertEqual(versions[0]["version_no"], 1)
+        first_snapshot = json.loads(versions[0]["snapshot_json"])
+        self.assertEqual(first_snapshot["applicant"], "Applicant A")
+
+        # Same source attributes do not create a redundant version.
+        self.assertEqual(history.upsert_record(
+            self.conn, SOURCE, first, "2026-12-28T10:01:00+00:00"), "seen")
+        self.assertEqual(len(record_versions(
+            self.conn, "SJRWMD", "test-erp", "1")), 1)
+
+        revised = feature(1, applicant="Applicant B")
+        self.assertEqual(history.upsert_record(
+            self.conn, SOURCE, revised, "2026-12-28T10:02:00+00:00"), "changed")
+        versions = record_versions(self.conn, "SJRWMD", "test-erp", "1")
+        self.assertEqual([v["version_no"] for v in versions], [1, 2])
+        self.assertEqual(
+            json.loads(versions[0]["snapshot_json"])["applicant"], "Applicant A")
+        self.assertEqual(
+            json.loads(versions[1]["snapshot_json"])["applicant"], "Applicant B")
+        current = self.conn.execute(
+            "SELECT applicant FROM inventory_records WHERE source_record_id='1'"
+        ).fetchone()
+        self.assertEqual(current["applicant"], "Applicant B")
+
+    def test_existing_inventory_rows_get_one_baseline_version(self):
+        # Simulate a database created before the version-history migration.
+        self.conn.execute("DROP TABLE inventory_record_versions")
+        row = self.conn.execute(
+            "SELECT * FROM inventory_records LIMIT 1").fetchone()
+        self.assertIsNone(row)
+        self.conn.execute(
+            "INSERT INTO inventory_records (district, source_key, source_record_id, "
+            "attributes_json, attr_hash, source_url, first_seen, last_seen) "
+            "VALUES ('SJRWMD','test-erp','legacy-1','{}','legacy-hash',"
+            "'https://example.test/layer','2026-12-01T00:00:00Z',"
+            "'2026-12-02T00:00:00Z')")
+        # Re-run schema initialization and migration helper through reconnect.
+        self.conn.executescript(history.SCHEMA)
+        history._backfill_initial_versions(self.conn)
+        versions = record_versions(self.conn, "SJRWMD", "test-erp", "legacy-1")
+        self.assertEqual(len(versions), 1)
+        self.assertEqual(versions[0]["version_no"], 1)
+        self.assertEqual(versions[0]["captured_at"], "2026-12-01T00:00:00Z")
 
     def test_dedupe_and_change_detection(self):
         backfill_source(self.conn, SOURCE, FakeClient(3), page_size=10)
