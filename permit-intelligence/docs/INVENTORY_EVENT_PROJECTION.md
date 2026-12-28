@@ -18,7 +18,9 @@ document-index ingestion.
   in the later capture. These events remain unverified.
 - **verified_deletion**: an explicit human assertion with verifier, rationale,
   and evidence reference. The API requires a prior complete-capture absence
-  event and rejects verification if the record was observed again afterward.
+  event and rejects verification if the record was observed again afterward. The
+  verifier value is operator-supplied metadata, not an authenticated identity;
+  the current local dashboard has no reviewer authentication.
 
 An absence event is named \`not_observed_in_complete_capture\`. It never
 deletes the permit, changes its status, or creates a verified-deletion event.
