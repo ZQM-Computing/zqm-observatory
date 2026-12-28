@@ -129,7 +129,7 @@ migrate to PostGIS (see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)).
 
 | Layer | Module(s) | Responsibility |
 | --- | --- | --- |
-| Core store | `db.py`, `ingest.py`, `changes.py`, `history.py` | Schema, upserts, source-scoped inventory history, immutable record versions, SHA-256 fingerprints, change detection, status history |
+| Core store | `db.py`, `ingest.py`, `changes.py`, `history.py` | Schema, upserts, source-scoped inventory history, immutable record versions, verified scan coverage, soft tombstones, SHA-256 fingerprints, change detection, status history |
 | Collection | `collector.py` | Polite agency fetching: robots check, rate limit, identifying user-agent, provenance on every record, failures recorded as monitor runs |
 | RAI engine | `classify.py`, `rai.py` | Document classification (fee-receipt-conservative), RAI item extraction, response reconciliation |
 | Graph / evidence / geo | `graph.py`, `evidence.py`, `geo.py`, `opportunities.py` | Consultant graph with uncertainty flags, claim lifecycle, geo overlay summary, opportunity radar |
@@ -137,7 +137,7 @@ migrate to PostGIS (see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)).
 | Dashboard | `dashboard.py` | Stdlib HTTP server, inline CSS/JS, no CDN or map tiles, read-only queries |
 | Observatory | `observatory.py` | Open-layer outputs: GeoJSON layers, STAC-ready catalog, dated intel digest (see [docs/OBSERVATORY.md](docs/OBSERVATORY.md)) |
 
-The [permit inventory record-version contract](docs/RECORD_VERSION_HISTORY.md) describes immutable source-record snapshots, migration behavior, and the distinction between current-state inventory and historical observations.
+The [permit inventory record-version contract](docs/RECORD_VERSION_HISTORY.md) describes immutable source-record snapshots, migration behavior, and the distinction between current-state inventory and historical observations. The [safe tombstone contract](docs/SAFE_TOMBSTONES.md) defines complete-scan evidence, consecutive-absence confirmation, and restoration behavior.
 
 This product is the **ZQM Observatory's regulatory-records line**
 (OSINT) with a GEOINT overlay, and its first real data product
