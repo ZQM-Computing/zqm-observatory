@@ -671,6 +671,19 @@ def backfill_source(conn, source: dict, client: ArcGISInventoryClient,
             return _run_summary(conn, run_id, ending_total)
     except Exception as exc:  # recorded, never silent
         conn.rollback()  # discard the incomplete page; keep prior checkpoints
+        # The Python counters may include records from the page just rolled
+        # back. Restore the last committed checkpoint before persisting the
+        # failed run, so a retry does not double-count discarded writes.
+        checkpoint = conn.execute(
+            "SELECT records_seen, records_new, records_changed, pages, "
+            "next_offset FROM backfill_runs WHERE id=?",
+            (run_id,)).fetchone()
+        if checkpoint is not None:
+            seen = int(checkpoint["records_seen"])
+            new = int(checkpoint["records_new"])
+            changed = int(checkpoint["records_changed"])
+            pages = int(checkpoint["pages"])
+            offset = int(checkpoint["next_offset"])
         conn.execute(
             "UPDATE backfill_runs SET status='failed', error=?, "
             "next_offset=?, pages=?, records_seen=?, records_new=?, "
