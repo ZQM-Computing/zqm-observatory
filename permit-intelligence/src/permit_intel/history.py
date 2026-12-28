@@ -133,6 +133,51 @@ CREATE INDEX IF NOT EXISTS idx_docidx_permit
 """
 
 
+SCAN_RECONCILIATION_SCHEMA = """
+CREATE TABLE IF NOT EXISTS backfill_run_records (
+    run_id INTEGER NOT NULL REFERENCES backfill_runs(id) ON DELETE CASCADE,
+    source_record_id TEXT NOT NULL,
+    PRIMARY KEY(run_id, source_record_id)
+);
+CREATE TABLE IF NOT EXISTS inventory_record_missing_observations (
+    source_key TEXT NOT NULL,
+    source_record_id TEXT NOT NULL,
+    miss_count INTEGER NOT NULL DEFAULT 0,
+    last_complete_run_id INTEGER NOT NULL,
+    first_missing_at TEXT NOT NULL,
+    last_missing_at TEXT NOT NULL,
+    PRIMARY KEY(source_key, source_record_id)
+);
+CREATE TABLE IF NOT EXISTS inventory_record_lifecycle_events (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    source_key TEXT NOT NULL,
+    district TEXT NOT NULL,
+    source_record_id TEXT NOT NULL,
+    event_type TEXT NOT NULL CHECK(event_type IN ('tombstoned','restored')),
+    observed_at TEXT NOT NULL,
+    confirming_run_id INTEGER NOT NULL REFERENCES backfill_runs(id),
+    reason TEXT NOT NULL,
+    UNIQUE(source_key, source_record_id, event_type, confirming_run_id)
+);
+CREATE INDEX IF NOT EXISTS idx_lifecycle_record
+    ON inventory_record_lifecycle_events(source_key, source_record_id, id);
+CREATE TRIGGER IF NOT EXISTS inventory_record_lifecycle_no_update
+BEFORE UPDATE ON inventory_record_lifecycle_events
+BEGIN
+    SELECT RAISE(ABORT, 'inventory lifecycle events are immutable');
+END;
+CREATE TRIGGER IF NOT EXISTS inventory_record_lifecycle_no_delete
+BEFORE DELETE ON inventory_record_lifecycle_events
+BEGIN
+    SELECT RAISE(ABORT, 'inventory lifecycle events are immutable');
+END;
+"""
+
+
+def ensure_scan_reconciliation_schema(conn) -> None:
+    conn.executescript(SCAN_RECONCILIATION_SCHEMA)
+
+
 def now_iso() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
@@ -146,6 +191,7 @@ def connect_history(path: str | Path | None = None) -> sqlite3.Connection:
     conn = sqlite3.connect(path)
     conn.row_factory = sqlite3.Row
     conn.executescript(SCHEMA)
+    ensure_scan_reconciliation_schema(conn)
     _backfill_initial_versions(conn)
     conn.commit()
     return conn
@@ -462,7 +508,16 @@ def backfill_source(conn, source: dict, client: ArcGISInventoryClient,
                     page_size: int = 1000, resume: bool = True,
                     max_pages: int | None = None,
                     sleep=time.sleep) -> dict:
-    """Backfill one source; checkpoint after every page; resumable."""
+    """Backfill one source; only verified full scans become complete.
+
+    A complete scan must consume the exact initial count, contain exactly
+    that many unique source IDs, and match a second count query at the end.
+    Any short/empty page before the expected end is incomplete, never a
+    deletion signal. Run membership is persisted for resumability.
+    """
+    if page_size <= 0:
+        raise ValueError("page_size must be positive")
+    ensure_scan_reconciliation_schema(conn)
     conn.execute(
         "INSERT INTO inventory_sources (source_key, district, kind, "
         "layer_url, description, notes) VALUES (?,?,?,?,?,?) "
@@ -476,7 +531,7 @@ def backfill_source(conn, source: dict, client: ArcGISInventoryClient,
     if resume:
         run = conn.execute(
             "SELECT * FROM backfill_runs WHERE source_key=? AND "
-            "status IN ('running','failed','partial') "
+            "status IN ('running','failed','partial','incomplete') "
             "ORDER BY id DESC LIMIT 1",
             (source["source_key"],)).fetchone()
     total = client.count(source["layer_url"])
@@ -485,6 +540,14 @@ def backfill_source(conn, source: dict, client: ArcGISInventoryClient,
         "UPDATE inventory_sources SET source_total=?, "
         "total_checked_at=? WHERE source_key=?",
         (total, checked, source["source_key"]))
+    if run is not None and run["source_total"] != total:
+        conn.execute(
+            "UPDATE backfill_runs SET status='incomplete', finished_at=?, "
+            "error=? WHERE id=?",
+            (checked, "source count changed since checkpoint; restart required",
+             run["id"]))
+        conn.commit()
+        run = None
     if run is None:
         cur = conn.execute(
             "INSERT INTO backfill_runs (source_key, district, started_at,"
@@ -498,7 +561,7 @@ def backfill_source(conn, source: dict, client: ArcGISInventoryClient,
         changed, pages = run["records_changed"], run["pages"]
         conn.execute(
             "UPDATE backfill_runs SET status='running', error=NULL, "
-            "source_total=? WHERE id=?", (total, run_id))
+            "finished_at=NULL WHERE id=?", (run_id,))
     conn.commit()
 
     order_field = source["field_map"].get("order_field", "OBJECTID")
@@ -515,11 +578,33 @@ def backfill_source(conn, source: dict, client: ArcGISInventoryClient,
             data = client.page(source["layer_url"], offset, page_size,
                                order_field=order_field)
             features = data.get("features")
-            if features is None:
+            if not isinstance(features, list):
                 raise HistoryError(
-                    f"page at offset {offset} has no features key")
+                    f"page at offset {offset} has no valid features list")
+            expected = min(page_size, total - offset)
+            if len(features) != expected:
+                raise HistoryError(
+                    f"incomplete page at offset {offset}: expected "
+                    f"{expected} features, received {len(features)}")
             retrieved = now_iso()
             for feature in features:
+                attrs = feature.get("properties") or {}
+                source_record_id = _pick(
+                    attrs, source["field_map"].get("record_id"))
+                if source_record_id is None:
+                    source_record_id = feature.get("id")
+                if source_record_id is None:
+                    raise HistoryError(
+                        f"{source['source_key']}: page feature has no source ID")
+                source_record_id = str(source_record_id)
+                cur_observation = conn.execute(
+                    "INSERT OR IGNORE INTO backfill_run_records "
+                    "(run_id, source_record_id) VALUES (?,?)",
+                    (run_id, source_record_id))
+                if cur_observation.rowcount != 1:
+                    raise HistoryError(
+                        f"duplicate source record ID {source_record_id!r} "
+                        f"within scan {run_id}")
                 result = upsert_record(conn, source, feature, retrieved)
                 seen += 1
                 if result == "new":
@@ -534,8 +619,25 @@ def backfill_source(conn, source: dict, client: ArcGISInventoryClient,
                 "WHERE id=?",
                 (offset, pages, seen, new, changed, run_id))
             conn.commit()
-            if not features:
-                break
+
+        observed_count = conn.execute(
+            "SELECT COUNT(*) FROM backfill_run_records WHERE run_id=?",
+            (run_id,)).fetchone()[0]
+        ending_total = client.count(source["layer_url"])
+        if not (offset == total and seen == total and
+                observed_count == total and ending_total == total):
+            reason = (
+                "scan coverage not proven: "
+                f"initial_count={total}, ending_count={ending_total}, "
+                f"offset={offset}, records_seen={seen}, "
+                f"unique_source_ids={observed_count}")
+            conn.execute(
+                "UPDATE backfill_runs SET status='incomplete', error=?, "
+                "finished_at=?, next_offset=?, pages=?, records_seen=?, "
+                "records_new=?, records_changed=? WHERE id=?",
+                (reason, now_iso(), offset, pages, seen, new, changed, run_id))
+            conn.commit()
+            return _run_summary(conn, run_id, ending_total)
     except Exception as exc:  # recorded, never silent
         conn.execute(
             "UPDATE backfill_runs SET status='failed', error=?, "
@@ -553,6 +655,125 @@ def backfill_source(conn, source: dict, client: ArcGISInventoryClient,
     conn.commit()
     return _run_summary(conn, run_id, total)
 
+
+def reconcile_missing_records(conn, source_key: str, run_id: int,
+                               min_consecutive_misses: int = 2) -> dict:
+    """Record soft tombstones only after repeated absence in complete scans.
+
+    A scan must be marked complete and have exact count/offset/unique-ID
+    coverage. Presence in any complete scan resets a pending absence.
+    Lifecycle events are append-only; restoration never deletes a tombstone.
+    """
+    if min_consecutive_misses < 2:
+        raise ValueError("min_consecutive_misses must be at least 2")
+    ensure_scan_reconciliation_schema(conn)
+    run = conn.execute(
+        "SELECT * FROM backfill_runs WHERE id=? AND source_key=?",
+        (run_id, source_key)).fetchone()
+    if run is None or run["status"] != "complete":
+        raise HistoryError("reconciliation requires a completed source scan")
+    observed_count = conn.execute(
+        "SELECT COUNT(*) FROM backfill_run_records WHERE run_id=?",
+        (run_id,)).fetchone()[0]
+    if (run["source_total"] is None or run["next_offset"] != run["source_total"]
+            or run["records_seen"] != run["source_total"]
+            or observed_count != run["source_total"]):
+        raise HistoryError("scan does not satisfy exact full-coverage checks")
+
+    now = now_iso()
+    present_rows = conn.execute(
+        "SELECT source_record_id FROM backfill_run_records WHERE run_id=?",
+        (run_id,)).fetchall()
+    present = {row["source_record_id"] for row in present_rows}
+    for record_id in present:
+        conn.execute(
+            "DELETE FROM inventory_record_missing_observations "
+            "WHERE source_key=? AND source_record_id=?",
+            (source_key, record_id))
+        latest = conn.execute(
+            "SELECT event_type FROM inventory_record_lifecycle_events "
+            "WHERE source_key=? AND source_record_id=? ORDER BY id DESC LIMIT 1",
+            (source_key, record_id)).fetchone()
+        if latest and latest["event_type"] == "tombstoned":
+            district_row = conn.execute(
+                "SELECT district FROM inventory_records WHERE source_key=? "
+                "AND source_record_id=? LIMIT 1", (source_key, record_id)
+            ).fetchone()
+            conn.execute(
+                "INSERT OR IGNORE INTO inventory_record_lifecycle_events "
+                "(source_key,district,source_record_id,event_type,observed_at,"
+                "confirming_run_id,reason) VALUES (?,?,?,'restored',?,?,?)",
+                (source_key, district_row["district"], record_id, now, run_id,
+                 "record reappeared in a verified complete source scan"))
+
+    candidates = conn.execute(
+        "SELECT r.source_record_id, r.district FROM inventory_records r "
+        "WHERE r.source_key=? AND NOT EXISTS (SELECT 1 FROM "
+        "backfill_run_records o WHERE o.run_id=? AND "
+        "o.source_record_id=r.source_record_id)",
+        (source_key, run_id)).fetchall()
+    tombstoned = 0
+    for candidate in candidates:
+        record_id = candidate["source_record_id"]
+        prior = conn.execute(
+            "SELECT * FROM inventory_record_missing_observations "
+            "WHERE source_key=? AND source_record_id=?",
+            (source_key, record_id)).fetchone()
+        if prior and prior["last_complete_run_id"] != run_id:
+            misses = prior["miss_count"] + 1
+            conn.execute(
+                "UPDATE inventory_record_missing_observations SET miss_count=?, "
+                "last_complete_run_id=?, last_missing_at=? WHERE source_key=? "
+                "AND source_record_id=?",
+                (misses, run_id, now, source_key, record_id))
+        elif not prior:
+            misses = 1
+            conn.execute(
+                "INSERT INTO inventory_record_missing_observations "
+                "(source_key,source_record_id,miss_count,last_complete_run_id,"
+                "first_missing_at,last_missing_at) VALUES (?,?,1,?,?,?)",
+                (source_key, record_id, run_id, now, now))
+        else:
+            misses = prior["miss_count"]
+        latest = conn.execute(
+            "SELECT event_type FROM inventory_record_lifecycle_events "
+            "WHERE source_key=? AND source_record_id=? ORDER BY id DESC LIMIT 1",
+            (source_key, record_id)).fetchone()
+        if misses >= min_consecutive_misses and not (
+                latest and latest["event_type"] == "tombstoned"):
+            conn.execute(
+                "INSERT OR IGNORE INTO inventory_record_lifecycle_events "
+                "(source_key,district,source_record_id,event_type,observed_at,"
+                "confirming_run_id,reason) VALUES (?,?,?,'tombstoned',?,?,?)",
+                (source_key, candidate["district"], record_id, now, run_id,
+                 f"absent from {misses} consecutive verified complete scans"))
+            tombstoned += 1
+    conn.commit()
+    return {"source_key": source_key, "run_id": run_id,
+            "present": len(present), "missing_candidates": len(candidates),
+            "tombstoned": tombstoned,
+            "minimum_consecutive_misses": min_consecutive_misses}
+
+
+def record_lifecycle(conn, source_key: str, source_record_id: str) -> list[dict]:
+    """Return append-only tombstone/restoration events for one source record."""
+    ensure_scan_reconciliation_schema(conn)
+    return [dict(row) for row in conn.execute(
+        "SELECT event_type, observed_at, confirming_run_id, reason "
+        "FROM inventory_record_lifecycle_events WHERE source_key=? "
+        "AND source_record_id=? ORDER BY id",
+        (source_key, str(source_record_id)))]
+
+
+def active_inventory_records(conn, source_key: str) -> list[dict]:
+    """Return current inventory rows not presently tombstoned."""
+    ensure_scan_reconciliation_schema(conn)
+    return [dict(row) for row in conn.execute(
+        "SELECT r.* FROM inventory_records r WHERE r.source_key=? AND "
+        "COALESCE((SELECT e.event_type FROM inventory_record_lifecycle_events e "
+        "WHERE e.source_key=r.source_key AND "
+        "e.source_record_id=r.source_record_id ORDER BY e.id DESC LIMIT 1),"
+        "'active') != 'tombstoned' ORDER BY r.id", (source_key,))]
 
 def _run_summary(conn, run_id, total):
     row = conn.execute(
