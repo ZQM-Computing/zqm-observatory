@@ -28,7 +28,7 @@ Run membership is persisted in `backfill_run_records`, so a resumed scan can con
 - `inventory_record_missing_observations` stores a mutable count of consecutive completed-scan absences.
 - `inventory_record_lifecycle_events` stores immutable `tombstoned` and `restored` events.
 - Reconciliation runs automatically after a scan is marked complete.
-- A repeated call for the same run is idempotent.
+- Reconciliation is limited to the most recent source run, preventing out-of-order replay; a repeated call for that same run is idempotent.
 - A partial or unverified run is rejected by the reconciliation API.
 - `active_inventory_records(conn, source_key)` returns rows whose latest lifecycle event is not `tombstoned`.
 - `record_lifecycle(conn, source_key, source_record_id)` returns the append-only lifecycle history.
@@ -52,4 +52,4 @@ PYTHONPATH=src python3 -m unittest tests.test_history -v
 PYTHONPATH=src python3 -m unittest discover -s tests -v
 ```
 
-Tests added for short pages, duplicate source IDs, changing source counts, source-scope changes, partial-scan rejection, two-scan tombstone confirmation, and restoration after reappearance. Tests and CI have not been run as part of this change.
+Tests added for short pages, duplicate source IDs, changing source counts, source-scope changes, out-of-order replay rejection, partial-scan rejection, two-scan tombstone confirmation, and restoration after reappearance. Tests and CI have not been run as part of this change.
