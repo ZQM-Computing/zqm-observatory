@@ -639,6 +639,7 @@ def backfill_source(conn, source: dict, client: ArcGISInventoryClient,
             conn.commit()
             return _run_summary(conn, run_id, ending_total)
     except Exception as exc:  # recorded, never silent
+        conn.rollback()  # discard the incomplete page; keep prior checkpoints
         conn.execute(
             "UPDATE backfill_runs SET status='failed', error=?, "
             "next_offset=?, pages=?, records_seen=?, records_new=?, "
@@ -653,7 +654,11 @@ def backfill_source(conn, source: dict, client: ArcGISInventoryClient,
         "records_changed=? WHERE id=?",
         (now_iso(), offset, pages, seen, new, changed, run_id))
     conn.commit()
-    return _run_summary(conn, run_id, total)
+    reconciliation = reconcile_missing_records(
+        conn, source["source_key"], run_id)
+    summary = _run_summary(conn, run_id, total)
+    summary["reconciliation"] = reconciliation
+    return summary
 
 
 def reconcile_missing_records(conn, source_key: str, run_id: int,
@@ -781,9 +786,18 @@ def _run_summary(conn, run_id, total):
     ingested = conn.execute(
         "SELECT COUNT(*) FROM inventory_records WHERE source_key=?",
         (row["source_key"],)).fetchone()[0]
+    scan_records = conn.execute(
+        "SELECT COUNT(*) FROM backfill_run_records WHERE run_id=?",
+        (run_id,)).fetchone()[0]
+    complete_scan = (
+        row["status"] == "complete"
+        and row["source_total"] == total
+        and row["next_offset"] == row["source_total"]
+        and row["records_seen"] == row["source_total"]
+        and scan_records == row["source_total"])
     return {**dict(row), "source_total_now": total,
-            "ingested_total": ingested,
-            "reconciled": ingested == total}
+            "ingested_total": ingested, "scan_record_count": scan_records,
+            "complete_scan": complete_scan, "reconciled": complete_scan}
 
 
 def coverage_report(conn) -> list[dict]:
