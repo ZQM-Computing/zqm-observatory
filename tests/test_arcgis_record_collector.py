@@ -157,7 +157,7 @@ class ArcgisRecordCollectorTests(unittest.TestCase):
         from scripts.collect_arcgis_records import sha256
         with tempfile.TemporaryDirectory() as temp:
             run_dir = Path(temp)
-            ids_raw = b'{"object_ids":[1,2]}\\n'
+            ids_raw = b'{"object_ids":[1,2]}\n'
             (run_dir / "object-ids.json").write_bytes(ids_raw)
             manifest = {
                 "source_id": "source-a", "run_id": "run-a",
@@ -173,7 +173,7 @@ class ArcgisRecordCollectorTests(unittest.TestCase):
         from scripts.collect_arcgis_records import sha256
         with tempfile.TemporaryDirectory() as temp:
             run_dir = Path(temp)
-            ids_raw = b'{"object_ids":[1,1]}\\n'
+            ids_raw = b'{"object_ids":[1,1]}\n'
             (run_dir / "object-ids.json").write_bytes(ids_raw)
             manifest = {
                 "source_id": "source-a", "run_id": "run-a",
