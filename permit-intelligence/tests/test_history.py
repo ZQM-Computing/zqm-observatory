@@ -289,6 +289,43 @@ class TestSafeTombstoneReconciliation(unittest.TestCase):
     def setUp(self):
         self.conn = connect_history(":memory:")
 
+    def test_failed_page_rollback_restores_counters_for_resume(self):
+        class MidPageFailureClient(FakeClient):
+            def page(self, layer_url, offset, page_size,
+                     order_field="OBJECTID", where="1=1"):
+                self.pages_requested.append(offset)
+                broken = feature(2)
+                broken["geometry"] = {"type": "Point", "coordinates": {1, 2}}
+                return {"features": [feature(1), broken]}
+
+        with self.assertRaises(TypeError):
+            backfill_source(
+                self.conn, SOURCE, MidPageFailureClient(2), page_size=2)
+
+        failed = self.conn.execute(
+            "SELECT * FROM backfill_runs ORDER BY id DESC LIMIT 1"
+        ).fetchone()
+        self.assertEqual(failed["status"], "failed")
+        self.assertEqual(failed["next_offset"], 0)
+        self.assertEqual(failed["pages"], 0)
+        self.assertEqual(failed["records_seen"], 0)
+        self.assertEqual(failed["records_new"], 0)
+        self.assertEqual(failed["records_changed"], 0)
+        self.assertEqual(self.conn.execute(
+            "SELECT COUNT(*) FROM backfill_run_records WHERE run_id=?",
+            (failed["id"],)
+        ).fetchone()[0], 0)
+        self.assertEqual(self.conn.execute(
+            "SELECT COUNT(*) FROM inventory_records"
+        ).fetchone()[0], 0)
+
+        resumed = backfill_source(
+            self.conn, SOURCE, FakeClient(2), page_size=2)
+        self.assertEqual(resumed["status"], "complete")
+        self.assertTrue(resumed["complete_scan"])
+        self.assertEqual(resumed["records_seen"], 2)
+        self.assertEqual(resumed["records_new"], 2)
+
     def test_short_page_fails_closed_and_does_not_create_tombstones(self):
         class ShortPageClient(FakeClient):
             def page(self, layer_url, offset, page_size,
