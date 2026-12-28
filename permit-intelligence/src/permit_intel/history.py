@@ -144,6 +144,7 @@ CREATE TABLE IF NOT EXISTS inventory_record_missing_observations (
     source_record_id TEXT NOT NULL,
     miss_count INTEGER NOT NULL DEFAULT 0,
     last_complete_run_id INTEGER NOT NULL,
+    scope_hash TEXT NOT NULL DEFAULT '',
     first_missing_at TEXT NOT NULL,
     last_missing_at TEXT NOT NULL,
     PRIMARY KEY(source_key, source_record_id)
@@ -176,6 +177,16 @@ END;
 
 def ensure_scan_reconciliation_schema(conn) -> None:
     conn.executescript(SCAN_RECONCILIATION_SCHEMA)
+    run_columns = {row[1] for row in conn.execute(
+        "PRAGMA table_info(backfill_runs)")}
+    if "scope_hash" not in run_columns:
+        conn.execute("ALTER TABLE backfill_runs ADD COLUMN scope_hash TEXT")
+    missing_columns = {row[1] for row in conn.execute(
+        "PRAGMA table_info(inventory_record_missing_observations)")}
+    if "scope_hash" not in missing_columns:
+        conn.execute(
+            "ALTER TABLE inventory_record_missing_observations "
+            "ADD COLUMN scope_hash TEXT NOT NULL DEFAULT ''")
 
 
 def now_iso() -> str:
@@ -527,6 +538,19 @@ def backfill_source(conn, source: dict, client: ArcGISInventoryClient,
          source["layer_url"], source["description"], source["notes"]))
     conn.commit()
 
+    order_field = source["field_map"].get("order_field", "OBJECTID")
+    scope_descriptor = {
+        "source_key": source["source_key"],
+        "district": source["district"],
+        "layer_url": source["layer_url"],
+        "where": "1=1",
+        "record_id_fields": source["field_map"].get("record_id") or [],
+        "order_field": order_field,
+    }
+    scope_hash = hashlib.sha256(json.dumps(
+        scope_descriptor, sort_keys=True, separators=(",", ":")
+    ).encode()).hexdigest()
+
     run = None
     if resume:
         run = conn.execute(
@@ -540,19 +564,25 @@ def backfill_source(conn, source: dict, client: ArcGISInventoryClient,
         "UPDATE inventory_sources SET source_total=?, "
         "total_checked_at=? WHERE source_key=?",
         (total, checked, source["source_key"]))
-    if run is not None and run["source_total"] != total:
+    if run is not None and (
+            run["source_total"] != total or run["scope_hash"] != scope_hash):
+        reason = (
+            "source count changed since checkpoint; restart required"
+            if run["source_total"] != total else
+            "source scope changed since checkpoint; restart required")
         conn.execute(
             "UPDATE backfill_runs SET status='incomplete', finished_at=?, "
             "error=? WHERE id=?",
-            (checked, "source count changed since checkpoint; restart required",
-             run["id"]))
+            (checked, reason, run["id"]))
         conn.commit()
         run = None
     if run is None:
         cur = conn.execute(
             "INSERT INTO backfill_runs (source_key, district, started_at,"
-            " status, source_total) VALUES (?,?,?,'running',?)",
-            (source["source_key"], source["district"], checked, total))
+            " status, source_total, scope_hash) "
+            "VALUES (?,?,?,'running',?,?)",
+            (source["source_key"], source["district"], checked, total,
+             scope_hash))
         run_id, offset = cur.lastrowid, 0
         seen = new = changed = pages = 0
     else:
@@ -564,7 +594,6 @@ def backfill_source(conn, source: dict, client: ArcGISInventoryClient,
             "finished_at=NULL WHERE id=?", (run_id,))
     conn.commit()
 
-    order_field = source["field_map"].get("order_field", "OBJECTID")
     try:
         while offset < total:
             if max_pages is not None and pages >= max_pages:
@@ -680,7 +709,8 @@ def reconcile_missing_records(conn, source_key: str, run_id: int,
     observed_count = conn.execute(
         "SELECT COUNT(*) FROM backfill_run_records WHERE run_id=?",
         (run_id,)).fetchone()[0]
-    if (run["source_total"] is None or run["next_offset"] != run["source_total"]
+    if (not run["scope_hash"] or run["source_total"] is None
+            or run["next_offset"] != run["source_total"]
             or run["records_seen"] != run["source_total"]
             or observed_count != run["source_total"]):
         raise HistoryError("scan does not satisfy exact full-coverage checks")
@@ -724,22 +754,31 @@ def reconcile_missing_records(conn, source_key: str, run_id: int,
             "SELECT * FROM inventory_record_missing_observations "
             "WHERE source_key=? AND source_record_id=?",
             (source_key, record_id)).fetchone()
-        if prior and prior["last_complete_run_id"] != run_id:
+        if prior and prior["last_complete_run_id"] == run_id:
+            misses = prior["miss_count"]
+        elif prior and prior["scope_hash"] == run["scope_hash"]:
             misses = prior["miss_count"] + 1
             conn.execute(
                 "UPDATE inventory_record_missing_observations SET miss_count=?, "
                 "last_complete_run_id=?, last_missing_at=? WHERE source_key=? "
                 "AND source_record_id=?",
                 (misses, run_id, now, source_key, record_id))
-        elif not prior:
+        elif prior:
+            # A changed layer/query/identity scope starts a new absence streak.
+            misses = 1
+            conn.execute(
+                "UPDATE inventory_record_missing_observations SET miss_count=1, "
+                "last_complete_run_id=?, scope_hash=?, first_missing_at=?, "
+                "last_missing_at=? WHERE source_key=? AND source_record_id=?",
+                (run_id, run["scope_hash"], now, now, source_key, record_id))
+        else:
             misses = 1
             conn.execute(
                 "INSERT INTO inventory_record_missing_observations "
                 "(source_key,source_record_id,miss_count,last_complete_run_id,"
-                "first_missing_at,last_missing_at) VALUES (?,?,1,?,?,?)",
-                (source_key, record_id, run_id, now, now))
-        else:
-            misses = prior["miss_count"]
+                "scope_hash,first_missing_at,last_missing_at) "
+                "VALUES (?,?,1,?,?,?,?)",
+                (source_key, record_id, run_id, run["scope_hash"], now, now))
         latest = conn.execute(
             "SELECT event_type FROM inventory_record_lifecycle_events "
             "WHERE source_key=? AND source_record_id=? ORDER BY id DESC LIMIT 1",
