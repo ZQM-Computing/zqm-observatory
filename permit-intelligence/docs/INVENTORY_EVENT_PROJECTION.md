@@ -22,7 +22,7 @@ document-index ingestion.
   verifier value is operator-supplied metadata, not an authenticated identity;
   the current local dashboard has no reviewer authentication.
 
-An absence event is named \`not_observed_in_complete_capture\`. It never
+An absence event is named `not_observed_in_complete_capture`. It never
 deletes the permit, changes its status, or creates a verified-deletion event.
 No automatic tombstone path exists.
 
@@ -50,16 +50,18 @@ history database.
 
 After the inventory database and Permit Intelligence database both exist:
 
-\`\`\`bash
-PYTHONPATH=permit-intelligence/src python3 scripts/project_permit_inventory.py \\
-  --history-db data/permit_history.db \\
-  --permit-db permit-intelligence/data/permit_intel.db \\
+```bash
+PYTHONPATH=permit-intelligence/src python3 scripts/project_permit_inventory.py \
+  --history-db data/permit_history.db \
+  --permit-db permit-intelligence/data/permit_intel.db \
   --source sjrwmd-erp-boundaries
-\`\`\`
+```
 
-Use \`--run-id\` to project a specific capture. Projection is idempotent by
-source key, source record ID, run ID, event class, and event kind. It performs
-no network requests and does not start collection.
+Use `--run-id` to project a specific capture. Project captures in ascending
+source-run ID order; the projector refuses to apply an older run after a
+newer run has already been projected. Projection is idempotent by source key,
+source record ID, run ID, event class, and event kind. It performs no network
+requests and does not start collection.
 
 The permit detail API and dashboard expose the source event ledger. Status
 changes continue to populate the existing status timeline, with a note
