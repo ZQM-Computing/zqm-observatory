@@ -74,7 +74,7 @@ PYTHONPATH=permit-intelligence/src python3 scripts/reconcile_permit_inventory.py
   --db data/permit_history.db --source <source-key>
 ```
 
-The report compares per-run source record IDs and attribute hashes, exposing
+The report compares per-run source record IDs and attribute-plus-geometry hashes, exposing
 new, changed, and previously observed IDs absent from the latest capture.
 It refuses to compare partial/failed runs or legacy runs without per-run ID
 membership. An absent ID is reported as **unobserved**, never automatically

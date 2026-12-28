@@ -97,7 +97,7 @@ CREATE TABLE IF NOT EXISTS backfill_run_records (
     run_id INTEGER NOT NULL REFERENCES backfill_runs(id),
     source_key TEXT NOT NULL,
     source_record_id TEXT NOT NULL,
-    attr_hash TEXT NOT NULL,
+    record_hash TEXT NOT NULL,
     PRIMARY KEY(run_id, source_key, source_record_id)
 );
 CREATE INDEX IF NOT EXISTS idx_backfill_run_records_source
@@ -433,13 +433,14 @@ def backfill_source(conn, source: dict, client: ArcGISInventoryClient,
                 if record_id is None:
                     raise HistoryError(
                         f"{source['source_key']}: feature without record id")
-                attr_hash = hashlib.sha256(json.dumps(
-                    attrs, sort_keys=True, default=str).encode()).hexdigest()
+                record_hash = hashlib.sha256(json.dumps(
+                    {"attributes": attrs, "geometry": feature.get("geometry")},
+                    sort_keys=True, default=str).encode()).hexdigest()
                 conn.execute(
                     "INSERT OR IGNORE INTO backfill_run_records "
-                    "(run_id, source_key, source_record_id, attr_hash) "
+                    "(run_id, source_key, source_record_id, record_hash) "
                     "VALUES (?,?,?,?)",
-                    (run_id, source["source_key"], str(record_id), attr_hash))
+                    (run_id, source["source_key"], str(record_id), record_hash))
                 seen += 1
                 if result == "new":
                     new += 1
@@ -544,15 +545,15 @@ def snapshot_reconciliation(conn, source_key: str,
         return base
 
     old_rows = conn.execute(
-        "SELECT source_record_id, attr_hash FROM backfill_run_records "
+        "SELECT source_record_id, record_hash FROM backfill_run_records "
         "WHERE run_id=? AND source_key=?",
         (previous["id"], source_key)).fetchall()
     new_rows = conn.execute(
         "SELECT source_record_id, attr_hash FROM backfill_run_records "
         "WHERE run_id=? AND source_key=?",
         (current["id"], source_key)).fetchall()
-    old = {row["source_record_id"]: row["attr_hash"] for row in old_rows}
-    new = {row["source_record_id"]: row["attr_hash"] for row in new_rows}
+    old = {row["source_record_id"]: row["record_hash"] for row in old_rows}
+    new = {row["source_record_id"]: row["record_hash"] for row in new_rows}
     added = sorted(new.keys() - old.keys())
     missing = sorted(old.keys() - new.keys())
     changed = sorted(key for key in old.keys() & new.keys()

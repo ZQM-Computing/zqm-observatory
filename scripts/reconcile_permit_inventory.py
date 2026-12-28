@@ -11,7 +11,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "permit-intelligence" / "src"))
 
-from permit_intel.history import snapshot_reconciliation  # noqa: E402
+from permit_intel.history import connect_history, snapshot_reconciliation  # noqa: E402
 
 
 def main() -> int:
@@ -25,6 +25,10 @@ def main() -> int:
     db_path = Path(args.db).expanduser().resolve()
     if not db_path.is_file():
         parser.error(f"database does not exist: {db_path}")
+    # Additive schema initialization creates the per-run membership table
+    # for an existing history database; the report query itself is read-only.
+    initialized = connect_history(db_path)
+    initialized.close()
     uri = db_path.as_uri() + "?mode=ro"
     conn = sqlite3.connect(uri, uri=True)
     conn.row_factory = sqlite3.Row
