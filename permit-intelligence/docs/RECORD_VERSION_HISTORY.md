@@ -18,7 +18,7 @@ This key identifies one source feature, not a permit-wide case. Permit number an
 2. Re-observing an identical source-state hash updates only `last_seen`; it does not create a version.
 3. A changed source-state hash appends the next sequential version before updating the current-state row.
 4. Snapshots preserve the source attributes, source URL, normalized fields, full geometry, vertex count, and bounding box as observed.
-5. Version rows are append-only by application contract. No update/delete path is added.
+5. Version rows are append-only and SQLite triggers reject UPDATE and DELETE statements.
 6. A version's `captured_at` is the collector's retrieval timestamp, not an agency-authored effective date.
 7. The legacy `attr_hash` column now fingerprints the canonical pair of source attributes and geometry. Geometry-only changes therefore create a new version. The column name is retained for compatibility; semantically it is a full source-state hash.
 
