@@ -283,3 +283,104 @@ class TestDocIndexQueue(unittest.TestCase):
             "SELECT status, last_error FROM doc_index_queue "
             "WHERE status='failed'").fetchone()
         self.assertIn("boom", row["last_error"])
+
+
+class TestSafeTombstoneReconciliation(unittest.TestCase):
+    def setUp(self):
+        self.conn = connect_history(":memory:")
+
+    def test_short_page_fails_closed_and_does_not_create_tombstones(self):
+        class ShortPageClient(FakeClient):
+            def page(self, layer_url, offset, page_size,
+                     order_field="OBJECTID", where="1=1"):
+                self.pages_requested.append(offset)
+                return {"features": [feature(offset)]}
+
+        with self.assertRaisesRegex(HistoryError, "incomplete page"):
+            backfill_source(self.conn, SOURCE, ShortPageClient(5), page_size=2)
+        run = self.conn.execute(
+            "SELECT * FROM backfill_runs ORDER BY id DESC LIMIT 1").fetchone()
+        self.assertEqual(run["status"], "failed")
+        self.assertEqual(self.conn.execute(
+            "SELECT COUNT(*) FROM backfill_run_records WHERE run_id=?",
+            (run["id"],)).fetchone()[0], 0)
+        self.assertEqual(self.conn.execute(
+            "SELECT COUNT(*) FROM inventory_record_lifecycle_events").fetchone()[0], 0)
+
+    def test_duplicate_ids_fail_closed(self):
+        class DuplicateClient(FakeClient):
+            def page(self, layer_url, offset, page_size,
+                     order_field="OBJECTID", where="1=1"):
+                self.pages_requested.append(offset)
+                return {"features": [feature(1), feature(1)]}
+
+        with self.assertRaisesRegex(HistoryError, "duplicate source record ID"):
+            backfill_source(self.conn, SOURCE, DuplicateClient(2), page_size=2)
+        run = self.conn.execute(
+            "SELECT * FROM backfill_runs ORDER BY id DESC LIMIT 1").fetchone()
+        self.assertEqual(run["status"], "failed")
+        self.assertEqual(self.conn.execute(
+            "SELECT COUNT(*) FROM backfill_run_records WHERE run_id=?",
+            (run["id"],)).fetchone()[0], 0)
+
+    def test_changed_end_count_marks_scan_incomplete(self):
+        class ChangingCountClient(FakeClient):
+            def __init__(self):
+                super().__init__(3)
+                self.count_calls = 0
+
+            def count(self, layer_url, where="1=1"):
+                self.count_calls += 1
+                return 3 if self.count_calls == 1 else 4
+
+        summary = backfill_source(
+            self.conn, SOURCE, ChangingCountClient(), page_size=3)
+        self.assertEqual(summary["status"], "incomplete")
+        self.assertFalse(summary["complete_scan"])
+        self.assertEqual(summary["error"] is None, False)
+        self.assertEqual(self.conn.execute(
+            "SELECT COUNT(*) FROM inventory_record_lifecycle_events").fetchone()[0], 0)
+
+    def test_two_complete_absences_tombstone_then_reappearance_restores(self):
+        initial = backfill_source(
+            self.conn, SOURCE, FakeClient(3), page_size=3)
+        self.assertTrue(initial["complete_scan"])
+        self.assertEqual(initial["reconciliation"]["tombstoned"], 0)
+
+        first_absence = backfill_source(
+            self.conn, SOURCE, FakeClient(2), page_size=2)
+        self.assertTrue(first_absence["complete_scan"])
+        self.assertEqual(first_absence["reconciliation"]["tombstoned"], 0)
+        self.assertEqual(self.conn.execute(
+            "SELECT miss_count FROM inventory_record_missing_observations "
+            "WHERE source_key=? AND source_record_id='2'",
+            (SOURCE["source_key"],)).fetchone()["miss_count"], 1)
+
+        second_absence = backfill_source(
+            self.conn, SOURCE, FakeClient(2), page_size=2)
+        self.assertEqual(second_absence["reconciliation"]["tombstoned"], 1)
+        lifecycle = history.record_lifecycle(self.conn, SOURCE["source_key"], "2")
+        self.assertEqual([item["event_type"] for item in lifecycle], ["tombstoned"])
+        self.assertEqual(len(history.active_inventory_records(
+            self.conn, SOURCE["source_key"])), 2)
+
+        restored = backfill_source(
+            self.conn, SOURCE, FakeClient(3), page_size=3)
+        self.assertTrue(restored["complete_scan"])
+        lifecycle = history.record_lifecycle(self.conn, SOURCE["source_key"], "2")
+        self.assertEqual(
+            [item["event_type"] for item in lifecycle],
+            ["tombstoned", "restored"])
+        self.assertEqual(len(history.active_inventory_records(
+            self.conn, SOURCE["source_key"])), 3)
+
+    def test_reconciliation_rejects_partial_or_unknown_runs(self):
+        partial = backfill_source(
+            self.conn, SOURCE, FakeClient(4), page_size=2, max_pages=1)
+        run_id = partial["id"]
+        with self.assertRaisesRegex(HistoryError, "completed source scan"):
+            history.reconcile_missing_records(
+                self.conn, SOURCE["source_key"], run_id)
+        with self.assertRaises(HistoryError):
+            history.reconcile_missing_records(
+                self.conn, SOURCE["source_key"], 999999)
