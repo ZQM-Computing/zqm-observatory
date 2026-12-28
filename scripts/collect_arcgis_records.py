@@ -296,7 +296,7 @@ def stable_batches(values, size):
     return [values[i:i + size] for i in range(0, len(values), size)]
 
 
-def verify_resume(run_dir, metadata_sha):
+def verify_resume(run_dir, metadata_sha, source_id=None, run_id=None):
     manifest_path, ids_path = run_dir / "manifest.json", run_dir / "object-ids.json"
     if not manifest_path.is_file() or not ids_path.is_file():
         raise ValueError("resume requires manifest and object ID snapshot")
@@ -306,10 +306,16 @@ def verify_resume(run_dir, metadata_sha):
         raise ValueError("object ID snapshot checksum mismatch")
     if manifest.get("metadata_sha256") != metadata_sha:
         raise ValueError("source metadata changed; start a new capture")
-    ids = json.loads(ids_raw.decode("utf-8")).get("object_ids")
+    ids_payload = json.loads(ids_raw.decode("utf-8"))
+    ids = ids_payload.get("object_ids") if isinstance(ids_payload, dict) else None
     if not isinstance(ids, list):
         raise ValueError("object ID snapshot is malformed")
-    for page in manifest.get("pages", []):
+    pages = manifest.get("pages")
+    if not isinstance(pages, list):
+        raise ValueError("resume manifest pages must be an array")
+    for page in pages:
+        if not isinstance(page, dict) or not isinstance(page.get("path"), str):
+            raise ValueError("resume manifest contains a malformed page entry")
         path = (run_dir / page["path"]).resolve()
         try:
             path.relative_to(run_dir.resolve())
@@ -318,6 +324,87 @@ def verify_resume(run_dir, metadata_sha):
         if not path.is_file() or sha256(path.read_bytes()) != page["sha256"]:
             raise ValueError("existing page checksum mismatch: " + page.get("path", "unknown"))
     return manifest, ids
+
+
+def verify_page_checkpoints(run_dir, manifest, object_ids, batch_size):
+    """Validate checkpoint structure and page contents against the immutable ID snapshot.
+
+    The manifest is a recovery index, not a trust root: every page is re-read,
+    parsed, and reconciled to the exact deterministic batch before it is skipped
+    on resume or counted toward completion.
+    """
+    if not isinstance(manifest, dict) or not isinstance(manifest.get("pages"), list):
+        raise ValueError("checkpoint manifest pages must be an array")
+    batches = stable_batches(object_ids, batch_size)
+    expected_by_page = {number: batch for number, batch in enumerate(batches, start=1)}
+    seen_pages = set()
+    seen_paths = set()
+    verified = {}
+    total_records = 0
+
+    for entry in manifest["pages"]:
+        if not isinstance(entry, dict):
+            raise ValueError("checkpoint page entry must be an object")
+        number = entry.get("page_number")
+        if type(number) is not int or number not in expected_by_page:
+            raise ValueError("checkpoint page number is invalid or outside the expected batch range")
+        if number in seen_pages:
+            raise ValueError("duplicate checkpoint page number")
+        seen_pages.add(number)
+        expected_path = Path("pages") / ("page-%06d.json" % number)
+        if entry.get("path") != str(expected_path):
+            raise ValueError("checkpoint page path does not match its deterministic page number")
+        if str(expected_path) in seen_paths:
+            raise ValueError("duplicate checkpoint page path")
+        seen_paths.add(str(expected_path))
+        expected_ids = expected_by_page[number]
+        if type(entry.get("requested_ids")) is not int or entry["requested_ids"] != len(expected_ids):
+            raise ValueError("checkpoint requested ID count does not match the immutable ID batch")
+        if type(entry.get("returned_records")) is not int or entry["returned_records"] != len(expected_ids):
+            raise ValueError("checkpoint returned record count does not match the immutable ID batch")
+        digest = entry.get("sha256")
+        if not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest):
+            raise ValueError("checkpoint page SHA-256 is malformed")
+        page_path = run_dir / expected_path
+        if not page_path.is_file():
+            raise ValueError("checkpoint page file is missing: " + str(expected_path))
+        raw = page_path.read_bytes()
+        if sha256(raw) != digest:
+            raise ValueError("checkpoint page checksum mismatch: " + str(expected_path))
+        try:
+            payload = json.loads(raw.decode("utf-8"))
+        except (UnicodeError, json.JSONDecodeError) as exc:
+            raise ValueError("checkpoint page is not valid UTF-8 JSON: " + str(expected_path)) from exc
+        features = payload.get("features") if isinstance(payload, dict) else None
+        if not isinstance(features, list) or payload.get("exceededTransferLimit") is True:
+            raise ValueError("checkpoint page has invalid features or a transfer-limit flag")
+        object_id_field = manifest.get("metadata_facts", {}).get("object_id_field")
+        if not isinstance(object_id_field, str) or not object_id_field:
+            raise ValueError("checkpoint manifest has no validated object ID field")
+        returned_ids = []
+        for feature in features:
+            attrs = feature.get("attributes") if isinstance(feature, dict) else None
+            value = attrs.get(object_id_field) if isinstance(attrs, dict) else None
+            if (not isinstance(attrs, dict) or object_id_field not in attrs
+                    or isinstance(value, bool) or not isinstance(value, (int, str))
+                    or (isinstance(value, str) and not value.strip())):
+                raise ValueError("checkpoint feature lacks a valid object ID")
+            returned_ids.append(value)
+        if len(returned_ids) != len(set(returned_ids)) or set(returned_ids) != set(expected_ids):
+            raise ValueError("checkpoint feature IDs do not exactly match the immutable page batch")
+        verified[number] = entry
+        total_records += len(features)
+
+    pages_dir = run_dir / "pages"
+    if pages_dir.exists():
+        actual_pages = {path.name for path in pages_dir.iterdir() if path.is_file()}
+        expected_files = {Path(path).name for path in seen_paths}
+        if actual_pages != expected_files:
+            raise ValueError("orphan or untracked files exist in the pages directory; manual recovery required")
+    declared_total = manifest.get("records_captured")
+    if type(declared_total) is not int or declared_total != total_records:
+        raise ValueError("manifest records_captured does not reconcile with verified page contents")
+    return verified
 
 
 def build_where_clause(source, modified_since_epoch_ms=None, overlap_seconds=None):
@@ -382,7 +469,7 @@ def collect(source, private_root, run_id, resume=False, opener=None, max_records
     facts = metadata_facts(metadata, source["layer_id"])
     metadata_sha = sha256(metadata_raw)
     if resume:
-        manifest, object_ids = verify_resume(run_dir, metadata_sha)
+        manifest, object_ids = verify_resume(run_dir, metadata_sha, source_id=source["id"], run_id=run_id)
         if manifest.get("requested_record_cap") != max_records:
             raise ValueError("resume max-records setting differs from the original run")
         if manifest.get("where_clause") != where_clause or manifest.get("delta_requested_since_epoch_ms") != modified_since_epoch_ms:
@@ -425,7 +512,7 @@ def collect(source, private_root, run_id, resume=False, opener=None, max_records
         manifest["requested_record_cap"] = max_records
     batch_size = min(facts["max_record_count"], 500)
     batches = stable_batches(object_ids, batch_size)
-    completed = {item["page_number"] for item in manifest.get("pages", [])}
+    completed = set(verify_page_checkpoints(run_dir, manifest, object_ids, batch_size))
     for page_number, batch in enumerate(batches, start=1):
         if page_number in completed:
             continue
@@ -472,7 +559,7 @@ def collect(source, private_root, run_id, resume=False, opener=None, max_records
     timestamp_available = start_marker is not None and end_marker is not None
     changed = timestamp_available and end_marker != start_marker
     expected = len(object_ids)
-    captured = sum(item["returned_records"] for item in manifest.get("pages", []))
+    verified_pages = verify_page_checkpoints(run_dir, manifest, object_ids, batch_size)\n    captured = sum(item["returned_records"] for item in verified_pages.values())
     capped = max_records is not None and max_records < manifest.get("object_id_count", 0)
     complete = not capped and captured == expected and timestamp_available and not changed
     manifest.update({
