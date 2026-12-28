@@ -132,24 +132,32 @@ class TestHistoryBackfill(unittest.TestCase):
         self.assertNotEqual(old_geometry, new_geometry)
 
     def test_existing_inventory_rows_get_one_baseline_version(self):
-        # Simulate a database created before the version-history migration.
+        # Simulate a pre-migration row whose fingerprint covered attributes only.
+        source_feature = feature(11, applicant="Legacy Applicant")
+        history.upsert_record(
+            self.conn, SOURCE, source_feature, "2026-12-01T00:00:00Z")
         self.conn.execute("DROP TABLE inventory_record_versions")
-        row = self.conn.execute(
-            "SELECT * FROM inventory_records LIMIT 1").fetchone()
-        self.assertIsNone(row)
+        legacy_hash = __import__("hashlib").sha256(json.dumps(
+            source_feature["properties"], sort_keys=True, default=str
+        ).encode()).hexdigest()
         self.conn.execute(
-            "INSERT INTO inventory_records (district, source_key, source_record_id, "
-            "attributes_json, attr_hash, source_url, first_seen, last_seen) "
-            "VALUES ('SJRWMD','test-erp','legacy-1','{}','legacy-hash',"
-            "'https://example.test/layer','2026-12-01T00:00:00Z',"
-            "'2026-12-02T00:00:00Z')")
-        # Re-run schema initialization and migration helper through reconnect.
+            "UPDATE inventory_records SET attr_hash=? "
+            "WHERE source_record_id='11'", (legacy_hash,))
+        # Re-run schema initialization and migration helper.
         self.conn.executescript(history.SCHEMA)
         history._backfill_initial_versions(self.conn)
-        versions = record_versions(self.conn, "SJRWMD", "test-erp", "legacy-1")
+        versions = record_versions(self.conn, "SJRWMD", "test-erp", "11")
         self.assertEqual(len(versions), 1)
         self.assertEqual(versions[0]["version_no"], 1)
         self.assertEqual(versions[0]["captured_at"], "2026-12-01T00:00:00Z")
+        current_hash = self.conn.execute(
+            "SELECT attr_hash FROM inventory_records WHERE source_record_id='11'"
+        ).fetchone()["attr_hash"]
+        self.assertEqual(current_hash, versions[0]["attr_hash"])
+        self.assertEqual(history.upsert_record(
+            self.conn, SOURCE, source_feature, "2026-12-02T00:00:00Z"), "seen")
+        self.assertEqual(len(record_versions(
+            self.conn, "SJRWMD", "test-erp", "11")), 1)
 
     def test_dedupe_and_change_detection(self):
         backfill_source(self.conn, SOURCE, FakeClient(3), page_size=10)
