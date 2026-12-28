@@ -587,9 +587,12 @@ def permit_history(conn: sqlite3.Connection, permit_id: str) -> dict:
     change_events = [dict(r) for r in conn.execute(
         "SELECT * FROM change_events WHERE permit_id = ? ORDER BY id",
         (permit_id,))]
-    source_events = [dict(r) for r in conn.execute(
-        "SELECT * FROM permit_source_events WHERE permit_id=? "
-        "ORDER BY observed_at, id", (permit_id,))]
+    try:
+        source_events = [dict(r) for r in conn.execute(
+            "SELECT * FROM permit_source_events WHERE permit_id=? "
+            "ORDER BY observed_at, id", (permit_id,))]
+    except sqlite3.Error:
+        source_events = []
     return {"permit": dict(row), "status_events": status_events,
             "documents": documents, "change_events": change_events,
             "source_events": source_events}

@@ -283,7 +283,8 @@ def project_inventory_run(history_conn: sqlite3.Connection,
         "inferred_changes": inferred_count,
         "permits_upserted": permits_upserted,
         "unmapped_records": unmapped_records,
-        "deletions_created": 0,
+        "records_deleted": 0,
+        "verified_deletion_events_created": 0,
     }
 
 

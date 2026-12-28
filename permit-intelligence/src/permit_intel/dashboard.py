@@ -818,7 +818,7 @@ def render_permit(detail) -> str:
             f"<td>{esc(event.get('event_kind'))}</td>"
             f"<td>{esc(event.get('source_key'))}</td>"
             f"<td>{esc(event.get('verification_state'))}</td>"
-            f"<td>{esc(', '.join(json.loads(event.get('changed_fields_json') or '[]')))}</td>"
+            f"<td>{esc(event.get('changed_fields_json'))}</td>"
             "</tr>"
             for event in detail["source_events"]
         )

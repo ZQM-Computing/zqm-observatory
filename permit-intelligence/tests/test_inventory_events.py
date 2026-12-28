@@ -105,7 +105,7 @@ class InventoryEventProjectionTests(unittest.TestCase):
             self.history, self.permits, SOURCE["source_key"], second["id"])
         self.assertEqual(projected["agency_observations"], 3)
         self.assertEqual(projected["inferred_changes"], 2)
-        self.assertEqual(projected["deletions_created"], 0)
+        self.assertEqual(projected["records_deleted"], 0)
 
         status_events = permit_history(
             self.permits, "SJRWMD-1002-1")["status_events"]
