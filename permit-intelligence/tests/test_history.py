@@ -1,4 +1,4 @@
-import json, os, sys, unittest
+import hashlib, json, os, sys, unittest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 from permit_intel import history
 from permit_intel.history import (
@@ -137,7 +137,7 @@ class TestHistoryBackfill(unittest.TestCase):
         history.upsert_record(
             self.conn, SOURCE, source_feature, "2026-12-01T00:00:00Z")
         self.conn.execute("DROP TABLE inventory_record_versions")
-        legacy_hash = __import__("hashlib").sha256(json.dumps(
+        legacy_hash = hashlib.sha256(json.dumps(
             source_feature["properties"], sort_keys=True, default=str
         ).encode()).hexdigest()
         self.conn.execute(
