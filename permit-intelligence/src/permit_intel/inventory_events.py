@@ -113,6 +113,13 @@ def project_inventory_run(history_conn: sqlite3.Connection,
         (reconciliation["run_id"], source_key)).fetchone()
     if run is None:
         raise InventoryProjectionError("source run disappeared during projection")
+    latest_projected = permit_conn.execute(
+        "SELECT MAX(source_run_id) FROM permit_source_events "
+        "WHERE source_key=? AND event_class='agency_observation'",
+        (source_key,)).fetchone()[0]
+    if latest_projected is not None and run["id"] < latest_projected:
+        raise InventoryProjectionError(
+            "cannot project an older source run after a newer run")
     current_rows = history_conn.execute(
         "SELECT source_record_id, record_hash, snapshot_json, observed_at, "
         "source_url FROM backfill_run_records "
@@ -299,6 +306,8 @@ def verify_inventory_deletion(permit_conn: sqlite3.Connection, *,
                               verified_by: str, evidence_ref: str,
                               rationale: str) -> int:
     """Append a human-verified deletion assertion; never removes a permit."""
+    if source_record_id is None:
+        raise ValueError("source_record_id is required")
     required = {
         "source_key": source_key,
         "source_record_id": str(source_record_id),

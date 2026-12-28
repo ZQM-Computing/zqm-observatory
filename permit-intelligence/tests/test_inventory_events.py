@@ -172,6 +172,15 @@ class InventoryEventProjectionTests(unittest.TestCase):
         self.assertEqual(self.permits.execute(
             "SELECT COUNT(*) FROM permits").fetchone()[0], 0)
 
+    def test_projection_refuses_out_of_order_runs(self):
+        first = self.capture([feature(1)])
+        second = self.capture([feature(1, status="Issued")])
+        project_inventory_run(
+            self.history, self.permits, SOURCE["source_key"], second["id"])
+        with self.assertRaises(InventoryProjectionError):
+            project_inventory_run(
+                self.history, self.permits, SOURCE["source_key"], first["id"])
+
     def test_verified_deletion_requires_human_evidence_and_no_reappearance(self):
         self.capture([feature(1), feature(2)])
         second = self.capture([feature(1)])

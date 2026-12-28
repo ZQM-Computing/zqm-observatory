@@ -821,18 +821,19 @@ def render_permit(detail) -> str:
             f"<td>{esc(event.get('event_class'))}</td>"
             f"<td>{esc(event.get('event_kind'))}</td>"
             f"<td>{esc(event.get('source_key'))}</td>"
+            f"<td>{esc(event.get('source_record_id'))}</td>"
             f"<td>{esc(event.get('verification_state'))}</td>"
             f"<td>{esc(event.get('changed_fields_json'))}</td>"
             "</tr>"
             for event in detail["source_events"]
         )
         parts.append(
-            '<h3>Agency inventory observations</h3>'
+            '<h3>Source inventory event timeline</h3>'
             '<p class="small">Agency observations are captured source states; '
             'inferred changes are snapshot comparisons. An unobserved record '
             'is not a verified deletion.</p>'
             '<table><thead><tr><th>Observed</th><th>Evidence class</th>'
-            '<th>Event</th><th>Source</th><th>Verification</th>'
+            '<th>Event</th><th>Source</th><th>Record ID</th><th>Verification</th>'
             '<th>Changed fields</th></tr></thead>'
             f'<tbody>{source_rows}</tbody></table>'
         )
