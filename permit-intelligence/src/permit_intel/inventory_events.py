@@ -272,6 +272,11 @@ def project_inventory_run(history_conn: sqlite3.Connection,
         "SELECT COUNT(*) FROM permit_source_events WHERE source_key=? "
         "AND source_run_id=? AND event_class='inferred_change'",
         (source_key, run["id"])).fetchone()[0]
+    unobserved_count = permit_conn.execute(
+        "SELECT COUNT(*) FROM permit_source_events WHERE source_key=? "
+        "AND source_run_id=? AND event_kind="
+        "'not_observed_in_complete_capture'",
+        (source_key, run["id"])).fetchone()[0]
     return {
         "source_key": source_key,
         "source_run_id": run["id"],
@@ -281,6 +286,7 @@ def project_inventory_run(history_conn: sqlite3.Connection,
         "baseline_state": baseline_state,
         "agency_observations": agency_count,
         "inferred_changes": inferred_count,
+        "unobserved_records": unobserved_count,
         "permits_upserted": permits_upserted,
         "unmapped_records": unmapped_records,
         "records_deleted": 0,

@@ -311,7 +311,11 @@ def load_permit_detail(conn, tables, permit_id):
         conn,
         tables,
         "permit_source_events",
-        "SELECT * FROM permit_source_events WHERE permit_id = ? "
+        "SELECT id, event_class, event_kind, source_key, source_record_id, "
+        "source_run_id, observed_at, source_url, prior_record_hash, "
+        "record_hash, changed_fields_json, verification_state, verified_by, "
+        "verified_at, evidence_ref, rationale FROM permit_source_events "
+        "WHERE permit_id = ? "
         "ORDER BY COALESCE(observed_at,''), id",
         (permit_id,),
     )
