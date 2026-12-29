@@ -117,9 +117,7 @@ export function positions(geometry: Geometry): Position[] {
 export function geometryErrors(geometry: unknown, wgs84 = true): string[] {
   if (!isRecord(geometry) || typeof geometry.type !== "string")
     return ["Missing geometry."];
-  let count = 0;
   const point = (v: unknown) => {
-    count++;
     return (
       Array.isArray(v) &&
       v.length >= 2 &&
