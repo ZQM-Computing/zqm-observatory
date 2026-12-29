@@ -1,4 +1,4 @@
-import hashlib, json, os, sys, unittest
+import hashlib, json, os, sys, tempfile, unittest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 from permit_intel import history
 from permit_intel.history import (
@@ -164,6 +164,53 @@ class TestHistoryBackfill(unittest.TestCase):
         old_geometry = json.loads(versions[0]["snapshot_json"])["geometry_json"]
         new_geometry = json.loads(versions[1]["snapshot_json"])["geometry_json"]
         self.assertNotEqual(old_geometry, new_geometry)
+
+    def test_connect_history_migrates_persisted_legacy_version_table(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            db_path = os.path.join(temp_dir, "legacy-history.sqlite3")
+            conn = connect_history(db_path)
+            history.upsert_record(
+                conn, SOURCE, feature(13), "2026-12-01T00:00:00Z")
+            conn.execute("DROP TABLE inventory_record_versions")
+            conn.execute(
+                "CREATE TABLE inventory_record_versions ("
+                "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                "inventory_record_id INTEGER NOT NULL REFERENCES inventory_records(id) "
+                "ON DELETE RESTRICT, version_no INTEGER NOT NULL, "
+                "captured_at TEXT NOT NULL, attr_hash TEXT NOT NULL, "
+                "snapshot_json TEXT NOT NULL, "
+                "UNIQUE(inventory_record_id, version_no))")
+            record_id = conn.execute(
+                "SELECT id FROM inventory_records WHERE source_record_id='13'"
+            ).fetchone()["id"]
+            conn.execute(
+                "INSERT INTO inventory_record_versions "
+                "(inventory_record_id, version_no, captured_at, attr_hash, snapshot_json) "
+                "VALUES (?,1,?,?,?)",
+                (record_id, "2026-12-01T00:00:00Z", "b" * 64, "{}"))
+            conn.commit()
+            conn.close()
+
+            migrated = connect_history(db_path)
+            try:
+                columns = {row["name"] for row in migrated.execute(
+                    "PRAGMA table_info(inventory_record_versions)")}
+                self.assertIn("capture_run_id", columns)
+                version = migrated.execute(
+                    "SELECT capture_run_id FROM inventory_record_versions "
+                    "WHERE inventory_record_id=?", (record_id,)).fetchone()
+                self.assertIsNone(version["capture_run_id"])
+                foreign_keys = migrated.execute(
+                    "PRAGMA foreign_key_list(inventory_record_versions)").fetchall()
+                self.assertTrue(any(
+                    row["table"] == "backfill_runs"
+                    and row["from"] == "capture_run_id"
+                    and row["to"] == "id"
+                    for row in foreign_keys))
+                self.assertEqual(
+                    migrated.execute("PRAGMA foreign_key_check").fetchall(), [])
+            finally:
+                migrated.close()
 
     def test_legacy_version_table_gets_nullable_capture_run_foreign_key(self):
         history.upsert_record(
