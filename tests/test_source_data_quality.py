@@ -14,7 +14,7 @@ class SourceDataQualityTests(unittest.TestCase):
             "source_id": "fixture-source",
             "record_class": "issued_permit",
             "required_properties": ["permit_id", "status", "effective_date"],
-            "expected_properties": ["permit_id", "status", "effective_date", "optional_note"],
+            "expected_properties": ["permit_id", "status", "effective_date"],
             "identifier_fields": ["permit_id"],
             "allowed_geometry_types": ["Point"],
             "geographic_extent": [-82.0, 28.0, -80.0, 30.0],
@@ -43,8 +43,10 @@ class SourceDataQualityTests(unittest.TestCase):
 
     def test_duplicate_and_missing_identifiers_fail(self):
         broken = json.loads(json.dumps(self.good))
-        broken["features"][0]["properties"]["permit_id"] = ""
         broken["features"][1]["properties"]["permit_id"] = "P-1"
+        missing = json.loads(json.dumps(broken["features"][0]))
+        missing["properties"]["permit_id"] = ""
+        broken["features"].append(missing)
         report = self.run_assessment(broken)
         self.assertEqual(report["counts"]["missing_identifiers"], 1)
         self.assertEqual(report["counts"]["duplicate_identifiers"], 1)
