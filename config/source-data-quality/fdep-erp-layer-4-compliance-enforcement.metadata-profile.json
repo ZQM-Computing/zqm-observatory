@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "profile_id": "fdep-erp-compliance-enforcement-layer-v1",
+  "source_id": "fdep-erp-opendata-mapserver",
+  "record_class": "DEP OpenData ERP layer 4: COMET-derived ERP compliance and enforcement facilities subset; not a complete COMET export or permit lifecycle table",
+  "required_properties": [],
+  "identifier_fields": [],
+  "expected_properties": [
+    "SIT_SITE_ID",
+    "LONG_DD",
+    "LONG_MM",
+    "LONG_SS",
+    "DIRECTIONS",
+    "WATER_BODY",
+    "WATER_BASIN",
+    "TOWNSHIP_DIRECTION",
+    "TOWNSHIP",
+    "RANGE_DIRECTION",
+    "TS_RANGE",
+    "APPRAISAL",
+    "METHOD",
+    "DATUM",
+    "DETERMINATION_DATE",
+    "GEO_FEATURES",
+    "WATER_BODY_CLASS_ID",
+    "WATER_BODY_TYPE_ID",
+    "SPECIAL_HYDROLOGIC_BASIN",
+    "DETAILS",
+    "SITE_APPRAISER",
+    "GIS_ALBX",
+    "GIS_ALBY",
+    "OBJECTID",
+    "SECTION_",
+    "DOCUMENTS",
+    "REPORTS"
+  ],
+  "allowed_geometry_types": [
+    "Point"
+  ],
+  "allow_unexpected_properties": true,
+  "geographic_extent": null,
+  "temporal": {
+    "field": "DETERMINATION_DATE"
+  },
+  "allowed_values": {}
+}
