@@ -81,6 +81,11 @@ def _health_index(
     sources = health_report.get("sources")
     if not isinstance(sources, list):
         raise ValueError("source-health report must contain a sources array")
+    reconciliation = health_report.get("reconciliation")
+    if not isinstance(reconciliation, dict) or reconciliation.get("status") not in {"CONSISTENT", "ISSUES"}:
+        raise ValueError("source-health report must contain a valid reconciliation status")
+    if not isinstance(reconciliation.get("issues"), list):
+        raise ValueError("source-health report reconciliation.issues must be an array")
     index: dict[str, dict[str, Any]] = {}
     for item in sources:
         if not isinstance(item, dict):
@@ -304,6 +309,8 @@ def build_profiles(
                 "observed_at_utc": health.get("retrieved_at_utc"),
                 "report_generated_at_utc": health_report["generated_at_utc"],
                 "report_sha256": health_report_sha256,
+                "report_reconciliation_status": health_report["reconciliation"]["status"],
+                "report_reconciliation_issue_count": len(health_report["reconciliation"]["issues"]),
             }
 
         errors = validate_profile(profile)
