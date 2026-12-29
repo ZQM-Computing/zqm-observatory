@@ -73,6 +73,16 @@ class SourceDataQualityTests(unittest.TestCase):
         self.assertEqual(report["counts"]["features_outside_declared_extent"], 1)
         self.assertFalse(report["checks"]["geometry_structure"])
 
+    def test_unhashable_geometry_type_values_are_reported_not_raised(self):
+        broken = json.loads(json.dumps(self.good))
+        broken["features"][0]["geometry"]["type"] = []
+        broken["features"][1]["geometry"]["type"] = {"unexpected": "object"}
+        report = self.run_assessment(broken)
+        self.assertEqual(report["counts"]["invalid_geometries"], 2)
+        self.assertIn("[]", report["counts"]["unexpected_geometry_types"])
+        self.assertIn("{'unexpected': 'object'}", report["counts"]["unexpected_geometry_types"])
+        self.assertFalse(report["checks"]["geometry_structure"])
+
     def test_null_required_values_and_nonfinite_extra_ordinate_fail(self):
         broken = json.loads(json.dumps(self.good))
         broken["features"][0]["properties"]["status"] = None
