@@ -101,7 +101,7 @@ def _health_index(
     return index
 
 
-def _capture_state(run: sqlite3.Row | None, membership_count: int) -> tuple[str, list[str]]:
+def _capture_state(run: sqlite3.Row | None, membership_count: int, stored_record_count: int) -> tuple[str, list[str]]:
     if run is None:
         return "not_attempted", ["No backfill run exists for this source."]
     status = run["status"]
@@ -115,9 +115,10 @@ def _capture_state(run: sqlite3.Row | None, membership_count: int) -> tuple[str,
             or run["next_offset"] != total
             or run["records_seen"] != total
             or membership_count != total
+            or stored_record_count != total
             or not run["finished_at"]
         ):
-            issues.append("Run is marked complete but its persisted count, scope, membership, or finish evidence does not reconcile.")
+            issues.append("Run is marked complete but its persisted count, scope, membership, current-record projection, or finish evidence does not reconcile.")
             return "incomplete", issues
         return "complete", issues
     if status in {"partial", "running", "incomplete"}:
@@ -159,12 +160,20 @@ def build_profiles(
         source_key = source["source_key"]
         run = _latest_run(conn, source_key)
         membership_count = 0
+        stored_record_count = 0
         if run is not None:
             membership_count = int(conn.execute(
                 "SELECT COUNT(*) FROM backfill_run_records WHERE run_id=?",
                 (run["id"],),
             ).fetchone()[0])
-        capture_status, limitations = _capture_state(run, membership_count)
+            stored_record_count = int(conn.execute(
+                "SELECT COUNT(*) FROM backfill_run_records o "
+                "JOIN inventory_records r ON r.source_key=? AND r.district=? "
+                "AND r.source_record_id=o.source_record_id "
+                "WHERE o.run_id=?",
+                (source["source_key"], source["district"], run["id"]),
+            ).fetchone()[0])
+        capture_status, limitations = _capture_state(run, membership_count, stored_record_count)
 
         denominator_status = "unknown"
         denominator_count = None
@@ -263,7 +272,7 @@ def build_profiles(
                 "rejected_count": rejected_count,
                 "checks": [
                     "Capture-run membership is counted from persisted backfill_run_records.",
-                    "Complete scans require exact source count, offset, records_seen, unique membership, and a finish timestamp.",
+                    "Complete scans require exact source count, offset, records_seen, unique membership, matching current inventory rows, and a finish timestamp.",
                     "Source feature schema and geometry validity are not assessed by this report.",
                 ],
             },
