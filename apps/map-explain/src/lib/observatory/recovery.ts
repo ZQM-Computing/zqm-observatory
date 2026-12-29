@@ -44,7 +44,7 @@ export function readRecoveryCopies(value: unknown): RecoveryCopy[] {
   return value as RecoveryCopy[];
 }
 
-/** Keep the latest replacement, then prune the oldest copies to both limits. */
+/** Keep replacement history until the aggregate local-storage budget requires pruning. */
 export function archiveProject(
   project: Project,
   reason: string,
@@ -66,7 +66,7 @@ export function recoveredProject(copy: RecoveryCopy): Project {
   project.id = id();
   if (bytes(project) > MAX_BYTES)
     throw new Error(
-      "A new project ID would exceed the 8 MB limit. Export this recovery copy, then import that file to restore its original project ID.",
+      "A new project ID would exceed the 8 MB project storage budget. Export this recovery copy, then import that file to restore its original project ID.",
     );
   const history = [
     ...project.history,
