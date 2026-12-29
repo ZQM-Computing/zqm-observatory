@@ -53,12 +53,32 @@ def validate_matrix(matrix: object, authorities: object, source_catalog: object,
     if not all(isinstance(items, list) for items in (authority_items, catalog_items, rights_items)):
         return errors + ["supporting registers must contain arrays"]
 
-    authority_ids = {item.get("id") for item in authority_items if isinstance(item, dict)}
-    catalog_ids = {item.get("id") for item in catalog_items if isinstance(item, dict)}
-    catalog_by_id = {item.get("id"): item for item in catalog_items if isinstance(item, dict)}
-    rights_by_id = {item.get("id"): item for item in rights_items if isinstance(item, dict)}
+    authority_ids: set[str] = set()
+    for index, item in enumerate(authority_items):
+        if not isinstance(item, dict) or not isinstance(item.get("id"), str) or not item["id"]:
+            errors.append(f"authorities[{index}].id must be a non-empty string")
+        else:
+            authority_ids.add(item["id"])
+
+    catalog_ids: set[str] = set()
+    catalog_by_id: dict[str, dict] = {}
+    for index, item in enumerate(catalog_items):
+        if not isinstance(item, dict) or not isinstance(item.get("id"), str) or not item["id"]:
+            errors.append(f"catalog.sources[{index}].id must be a non-empty string")
+        else:
+            catalog_ids.add(item["id"])
+            catalog_by_id[item["id"]] = item
+
+    rights_by_id: dict[str, dict] = {}
+    for index, item in enumerate(rights_items):
+        if not isinstance(item, dict) or not isinstance(item.get("id"), str) or not item["id"]:
+            errors.append(f"rights.sources[{index}].id must be a non-empty string")
+        else:
+            rights_by_id[item["id"]] = item
+
     for index, catalog_source in enumerate(catalog_items):
-        if not isinstance(catalog_source, dict) or catalog_source.get("authority_id") not in authority_ids:
+        authority_ref = catalog_source.get("authority_id") if isinstance(catalog_source, dict) else None
+        if not isinstance(authority_ref, str) or authority_ref not in authority_ids:
             errors.append(f"catalog.sources[{index}].authority_id does not resolve to an authority")
     seen: set[str] = set()
 
@@ -72,14 +92,17 @@ def validate_matrix(matrix: object, authorities: object, source_catalog: object,
             errors.append(f"{label}.id must be unique lowercase kebab-case")
         else:
             seen.add(sid)
-        if source.get("authority_id") not in authority_ids:
+        authority_ref = source.get("authority_id")
+        if not isinstance(authority_ref, str) or authority_ref not in authority_ids:
             errors.append(f"{label}.authority_id does not resolve to an authority")
         if not _https(source.get("source_url")):
             errors.append(f"{label}.source_url must be an HTTPS URL")
         catalog_id = source.get("source_catalog_id")
-        if catalog_id is not None and catalog_id not in catalog_ids:
+        if catalog_id is not None and (
+            not isinstance(catalog_id, str) or catalog_id not in catalog_ids
+        ):
             errors.append(f"{label}.source_catalog_id does not resolve")
-        elif catalog_id is not None and catalog_by_id[catalog_id].get("authority_id") != source.get("authority_id"):
+        elif catalog_id is not None and catalog_by_id[catalog_id].get("authority_id") != authority_ref:
             errors.append(f"{label}.authority_id does not match its source-catalog authority")
         rights_ids = source.get("rights_register_source_ids")
         if rights_ids is not None:
@@ -99,7 +122,7 @@ def validate_matrix(matrix: object, authorities: object, source_catalog: object,
             if source.get("rights_status") != "not_registered_blocked":
                 errors.append(f"{label} without a rights ID must remain not_registered_blocked")
         else:
-            rights_record = rights_by_id.get(rights_id)
+            rights_record = rights_by_id.get(rights_id) if isinstance(rights_id, str) else None
             if rights_record is None:
                 errors.append(f"{label}.rights_register_source_id does not resolve")
             elif rights_record.get("decision") != "BLOCKED_PENDING_REVIEW":
