@@ -127,6 +127,31 @@ def validate_profile(profile: object) -> list[str]:
         errors.append("scope.record_class is required")
     if not isinstance(coverage.get("limitations"), list):
         errors.append("coverage.limitations must be an array")
+    if quality.get("duplicate_count") is not None and (
+        not isinstance(quality.get("duplicate_count"), int)
+        or isinstance(quality.get("duplicate_count"), bool)
+        or quality["duplicate_count"] < 0
+    ):
+        errors.append("quality.duplicate_count must be null or a non-negative integer")
+    if quality.get("rejected_count") is not None and (
+        not isinstance(quality.get("rejected_count"), int)
+        or isinstance(quality.get("rejected_count"), bool)
+        or quality["rejected_count"] < 0
+    ):
+        errors.append("quality.rejected_count must be null or a non-negative integer")
+    operational = profile.get("operational_health")
+    if operational is not None:
+        if not isinstance(operational, dict):
+            errors.append("operational_health must be an object when supplied")
+        else:
+            states = {"CURRENT", "STALE", "SOURCE_ERROR", "SKIPPED", "MISSING", "INVALID_TIMESTAMP", "FUTURE_TIMESTAMP"}
+            if operational.get("freshness_state") not in states:
+                errors.append("operational_health.freshness_state is not recognized")
+            if not isinstance(operational.get("source_health_id"), str) or not operational["source_health_id"].strip():
+                errors.append("operational_health.source_health_id is required")
+            digest = operational.get("report_sha256")
+            if not isinstance(digest, str) or len(digest) != 64 or any(ch not in "0123456789abcdef" for ch in digest):
+                errors.append("operational_health.report_sha256 must be a lowercase SHA-256 digest")
     return errors
 
 
