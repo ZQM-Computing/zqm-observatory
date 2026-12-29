@@ -347,6 +347,24 @@ def assess(snapshot: Any, profile: dict[str, Any], snapshot_bytes: bytes, as_of:
     }
 
 
+def _ensure_distinct_output(output_path: Path, protected_paths: list[Path]) -> None:
+    """Prevent a report path from replacing an input snapshot or QA profile."""
+    output_resolved = output_path.resolve()
+    for protected_path in protected_paths:
+        protected_resolved = protected_path.resolve()
+        same_file = output_resolved == protected_resolved
+        try:
+            if output_path.exists() and protected_path.exists():
+                same_file = same_file or output_path.samefile(protected_path)
+        except OSError:
+            # Resolution equality remains the conservative fallback.
+            pass
+        if same_file:
+            raise ValueError(
+                f"report output path must differ from protected input: {protected_path}"
+            )
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, help="Local GeoJSON FeatureCollection snapshot")
@@ -364,6 +382,8 @@ def main() -> int:
             return 0
         if args.input is None:
             parser.error("--input is required unless --validate-profile-only is used")
+        if args.output is not None:
+            _ensure_distinct_output(args.output, [args.input, args.profile])
         raw = args.input.read_bytes()
         snapshot = json.loads(raw.decode("utf-8"))
         report = assess(snapshot, profile, raw)
