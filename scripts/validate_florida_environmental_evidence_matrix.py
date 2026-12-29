@@ -58,6 +58,8 @@ def validate_matrix(matrix: object, authorities: object, source_catalog: object,
         if not isinstance(item, dict) or not isinstance(item.get("id"), str) or not item["id"]:
             errors.append(f"authorities[{index}].id must be a non-empty string")
         else:
+            if item["id"] in authority_ids:
+                errors.append(f"authorities[{index}].id duplicates {item['id']!r}")
             authority_ids.add(item["id"])
 
     catalog_ids: set[str] = set()
@@ -66,6 +68,8 @@ def validate_matrix(matrix: object, authorities: object, source_catalog: object,
         if not isinstance(item, dict) or not isinstance(item.get("id"), str) or not item["id"]:
             errors.append(f"catalog.sources[{index}].id must be a non-empty string")
         else:
+            if item["id"] in catalog_ids:
+                errors.append(f"catalog.sources[{index}].id duplicates {item['id']!r}")
             catalog_ids.add(item["id"])
             catalog_by_id[item["id"]] = item
 
@@ -74,6 +78,8 @@ def validate_matrix(matrix: object, authorities: object, source_catalog: object,
         if not isinstance(item, dict) or not isinstance(item.get("id"), str) or not item["id"]:
             errors.append(f"rights.sources[{index}].id must be a non-empty string")
         else:
+            if item["id"] in rights_by_id:
+                errors.append(f"rights.sources[{index}].id duplicates {item['id']!r}")
             rights_by_id[item["id"]] = item
 
     for index, catalog_source in enumerate(catalog_items):
