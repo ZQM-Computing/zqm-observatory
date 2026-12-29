@@ -37,8 +37,10 @@ class SourceDataQualityProfileInventoryTests(unittest.TestCase):
             self.assertTrue(profile["allow_unexpected_properties"])
 
     def test_easement_areas_profile_is_separate_from_open_data_points(self):
-        areas = json.loads((PROFILE_DIR / "fdep-mapdirect-erp-conservation-easement-areas.metadata-profile.json").read_text(encoding="utf-8"))
-        points = json.loads((PROFILE_DIR / "fdep-erp-layer-5-easement-events.metadata-profile.json").read_text(encoding="utf-8"))
+        areas_path = PROFILE_DIR / "fdep-mapdirect-erp-conservation-easement-areas.metadata-profile.json"
+        points_path = PROFILE_DIR / "fdep-erp-layer-5-easement-events.metadata-profile.json"
+        areas = json.loads(areas_path.read_text(encoding="utf-8"))
+        points = json.loads(points_path.read_text(encoding="utf-8"))
         self.assertNotEqual(areas["source_id"], points["source_id"])
         self.assertEqual(areas["allowed_geometry_types"], ["Polygon"])
         self.assertEqual(points["allowed_geometry_types"], ["Point"])
@@ -46,11 +48,19 @@ class SourceDataQualityProfileInventoryTests(unittest.TestCase):
         self.assertIsNone(points["temporal"])
 
     def test_rights_register_and_matrix_keep_every_erp_layer_blocked(self):
-        matrix = json.loads((ROOT / "config" / "florida-environmental-evidence-matrix.json").read_text(encoding="utf-8"))
-        rights = json.loads((ROOT / "config" / "source-rights.json").read_text(encoding="utf-8"))
-        source = next(item for item in matrix["sources"] if item["id"] == "fdep-erp-opendata-mapserver")
+        matrix_path = ROOT / "config" / "florida-environmental-evidence-matrix.json"
+        rights_path = ROOT / "config" / "source-rights.json"
+        matrix = json.loads(matrix_path.read_text(encoding="utf-8"))
+        rights = json.loads(rights_path.read_text(encoding="utf-8"))
+        source = next(
+            item for item in matrix["sources"]
+            if item["id"] == "fdep-erp-opendata-mapserver"
+        )
         linked = set(source["rights_register_source_ids"])
-        companion = next(item for item in matrix["sources"] if item["id"] == "fdep-mapdirect-program-support-mapserver")
+        companion = next(
+            item for item in matrix["sources"]
+            if item["id"] == "fdep-mapdirect-program-support-mapserver"
+        )
         linked.update(companion["rights_register_source_ids"])
         rights_by_id = {item["id"]: item for item in rights["sources"]}
         self.assertEqual(len(source["rights_register_source_ids"]), 8)
