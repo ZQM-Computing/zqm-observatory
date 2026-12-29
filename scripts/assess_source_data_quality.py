@@ -413,7 +413,7 @@ def main() -> int:
         raw = args.input.read_bytes()
         snapshot = json.loads(raw.decode("utf-8"))
         report = assess(snapshot, profile, raw)
-    except (OSError, UnicodeError, json.JSONDecodeError, ValueError) as exc:
+    except (OSError, UnicodeError, json.JSONDecodeError, ValueError, RecursionError) as exc:
         print(f"ERROR: source QA failed closed: {exc}", file=sys.stderr)
         return 2
     serialized = json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True, allow_nan=False) + "\n"
