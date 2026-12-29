@@ -96,6 +96,13 @@ class SourceCoverageLedgerIntegrationTests(unittest.TestCase):
         self.assertIsNone(profile["coverage"]["percentage"])
         self.assertIsNone(profile["quality"]["duplicate_count"])
 
+    def test_failed_run_is_unknown_not_empty(self) -> None:
+        self.add_run(status="failed", total=2, seen=1, members=("A",), finished_at=None)
+        profile = build_profiles(self.conn)[0]
+        self.assertEqual(profile["observation"]["capture_status"], "failed")
+        self.assertEqual(profile["coverage"]["status"], "unknown")
+        self.assertIsNone(profile["coverage"]["percentage"])
+
     def test_complete_flag_with_bad_membership_fails_closed(self) -> None:
         self.add_run(total=2, seen=2, members=("A",))
         profile = build_profiles(self.conn)[0]
