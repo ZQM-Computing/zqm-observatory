@@ -34,10 +34,14 @@ def _xml(data: bytes, suffix: str) -> dict:
     features = []
     if suffix == ".gpx":
         for element in root.iter():
-            if tag(element) in {"wpt", "rtept"}:
+            if tag(element) == "wpt":
                 coords = [float(element.attrib["lon"]), float(element.attrib["lat"])]
-                name = next((e.text for e in element if tag(e) == "name"), "GPX point")
+                name = next((e.text for e in element if tag(e) == "name"), "GPX waypoint")
                 features.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": coords}, "properties": {"name": name}})
+            if tag(element) == "rte":
+                coords = [[float(e.attrib["lon"]), float(e.attrib["lat"])] for e in element if tag(e) == "rtept"]
+                name = next((e.text for e in element if tag(e) == "name"), "GPX route")
+                features.append({"type": "Feature", "geometry": {"type": "LineString", "coordinates": coords}, "properties": {"name": name}})
             if tag(element) == "trkseg":
                 coords = [[float(e.attrib["lon"]), float(e.attrib["lat"])] for e in element if tag(e) == "trkpt"]
                 features.append({"type": "Feature", "geometry": {"type": "LineString", "coordinates": coords}, "properties": {"name": "GPX track"}})
