@@ -152,6 +152,11 @@ def validate_profile(profile: object) -> list[str]:
             digest = operational.get("report_sha256")
             if not isinstance(digest, str) or len(digest) != 64 or any(ch not in "0123456789abcdef" for ch in digest):
                 errors.append("operational_health.report_sha256 must be a lowercase SHA-256 digest")
+            if operational.get("report_reconciliation_status") not in {"CONSISTENT", "ISSUES"}:
+                errors.append("operational_health.report_reconciliation_status is not recognized")
+            issue_count = operational.get("report_reconciliation_issue_count")
+            if not isinstance(issue_count, int) or isinstance(issue_count, bool) or issue_count < 0:
+                errors.append("operational_health.report_reconciliation_issue_count must be a non-negative integer")
     return errors
 
 
