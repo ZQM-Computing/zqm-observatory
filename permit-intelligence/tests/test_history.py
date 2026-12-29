@@ -86,11 +86,16 @@ class TestHistoryBackfill(unittest.TestCase):
             (versions[0]["capture_run_id"],)).fetchone()
         self.assertEqual(run["status"], "complete")
         self.assertEqual(run["source_key"], "test-erp")
-        with self.assertRaises(Exception):
+        record_id = self.conn.execute(
+            "SELECT id FROM inventory_records WHERE source_record_id='1'"
+        ).fetchone()["id"]
+        with self.assertRaisesRegex(Exception, "FOREIGN KEY"):
             self.conn.execute(
-                "UPDATE inventory_record_versions SET capture_run_id=999999 "
-                "WHERE inventory_record_id=(SELECT id FROM inventory_records "
-                "WHERE source_record_id='1')")
+                "INSERT INTO inventory_record_versions "
+                "(inventory_record_id, version_no, captured_at, capture_run_id, "
+                "attr_hash, snapshot_json) VALUES (?,99,?,?,?,?)",
+                (record_id, "2026-12-28T12:00:00+00:00", 999999,
+                 "0" * 64, "{}"))
 
     def test_inventory_record_versions_preserve_each_distinct_state(self):
         first = feature(1, applicant="Applicant A")
