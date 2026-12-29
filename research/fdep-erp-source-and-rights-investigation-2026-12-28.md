@@ -161,3 +161,21 @@ This is a metadata conformance profile, not a validated record profile. It must 
 - [DEP easement event points](https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/5)
 - [DEP inspection status layer](https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/6)
 - [DEP Broward delegation layer](https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/7)
+
+
+## 8. Metadata-only profile addendum (2026-12-28)
+
+Eight additional source-specific profiles have been added alongside the existing layer 1 profile:
+
+- Layer 0 SPGP eligible projects — Point; DEP and Corps status fields remain separate; no identifier or temporal field asserted.
+- Layer 2 historic ERP — MultiPoint; `STATUS_DATE` selected as the source-native status date; no identifier asserted. `PATS_DATA_ID` and `OBJECTID` are not assumed stable or unique.
+- Layer 3 PA applications — Point; `RCVD_DATE` selected; `APP_NO` remains a candidate, not a verified unique key.
+- Layer 4 COMET-derived compliance/enforcement facilities — Point; `DETERMINATION_DATE` selected; subset/work-in-progress limitations remain material.
+- Layer 5 easement event points — Point; no temporal field selected because numeric date encoding is not established; event and feature keys are not assumed unique.
+- Layer 6 inspection workflow — Point; no single temporal field selected because received, begin, due and end dates have different meanings; workflow status is not a violation finding.
+- Layer 7 Broward delegation areas — Polygon; no effective-date field asserted; geometry vintage and legal authority remain unresolved.
+- Map Direct Program_Support layer 16 easement Areas — Polygon; separate source-inventory and rights-register linkage; no date units or event-to-area cardinality assumed.
+
+All profiles use empty required-property and identifier lists, allow unexpected properties, and omit domains/extents/ranges unless supported. The companion Map Direct source has been added as a distinct source entry in the environmental evidence matrix. All nine linked ERP rights entries remain blocked. Profiles are metadata conformance templates only; no records were queried or assessed. The profile assessor requires CRS84 GeoJSON and does not reproject. The profile set does not validate topology, legal boundaries, completeness, source freshness or point-to-area linkage.
+
+This addendum supersedes the earlier QA-readiness statements that described layers 0, 2, 3, 5, 6 and 7 as awaiting profile creation. Record-level validation remains blocked pending rights authorization and steward confirmation.
