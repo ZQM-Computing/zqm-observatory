@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "profile_id": "fdep-mapdirect-erp-easement-areas-layer-v1",
+  "source_id": "fdep-mapdirect-program-support-mapserver",
+  "record_class": "DEP Map Direct Program_Support layer 16: ERP conservation-easement Areas polygons; separate endpoint from ERP OpenData layer 5 points and independently rights-gated",
+  "required_properties": [],
+  "identifier_fields": [],
+  "expected_properties": [
+    "OBJECTID",
+    "EVENTKEY",
+    "EVENTNAME",
+    "FEATKEY",
+    "FEATGROUP",
+    "FEATNAME",
+    "ENTRYDATE",
+    "ENTRYUSER",
+    "ENTRYMETH",
+    "DEP_CONSERVATION_EASEMENTS_ARE",
+    "SITE_ID",
+    "PROJ_NO",
+    "TYPE",
+    "LEG_ACRE",
+    "REC_DATE",
+    "BOOKNO",
+    "PAGENO",
+    "COUNTY",
+    "METHOD",
+    "SHAPE",
+    "SHAPE.AREA",
+    "SHAPE.LEN"
+  ],
+  "allowed_geometry_types": [
+    "Polygon"
+  ],
+  "allow_unexpected_properties": true,
+  "geographic_extent": null,
+  "temporal": null,
+  "allowed_values": {}
+}
