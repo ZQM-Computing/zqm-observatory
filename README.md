@@ -73,7 +73,7 @@ included.
 
 ## Florida environmental evidence inventory
 
-The [Florida environmental evidence matrix](config/florida-environmental-evidence-matrix.json) is the machine-readable Florida coverage inventory for DEP, the five water management districts, USACE, EPA, USFWS, NOAA Fisheries, NOAA Office for Coastal Management, FEMA, and USGS, including source exclusions, native identifiers/CRS, provenance requirements, rights status, QA state, and next validation. Its [JSON Schema](schemas/florida-environmental-evidence-matrix.schema.json) and [validator](scripts/validate_florida_environmental_evidence_matrix.py) check register references and fail-closed controls. It is a research inventory, not source validation or permission to collect or publish.
+The [Florida environmental evidence matrix](config/florida-environmental-evidence-matrix.json) is the machine-readable Florida coverage inventory for DEP, the five water management districts, USACE, EPA, USFWS, NOAA Fisheries, NOAA Office for Coastal Management, FEMA, and USGS, including source exclusions, native identifiers/CRS, provenance requirements, rights status, QA state, and next validation. Its [JSON Schema](schemas/florida-environmental-evidence-matrix.schema.json) and [validator](scripts/validate_florida_environmental_evidence_matrix.py) check register references and fail-closed controls. It is a research inventory, not source validation or permission to collect or publish. The [source coverage profile](docs/source-coverage-profile.md) defines denominator provenance, capture-state accounting, data-quality observations, and fail-closed coverage percentages; an unknown universe remains unknown rather than being reported as zero or complete.
 
 ## Mission and focus
 
