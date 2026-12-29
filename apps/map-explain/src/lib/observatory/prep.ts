@@ -6,7 +6,6 @@ import {
   makeLayer,
   MAX_BYTES,
   now,
-  positions,
   type Feature,
   type Geometry,
   type Json,
