@@ -9,6 +9,7 @@ from scripts.assess_source_data_quality import assess, validate_profile
 class SourceDataQualityTests(unittest.TestCase):
     def setUp(self) -> None:
         self.profile = {
+            "schema_version": 1,
             "profile_id": "fixture-permit-layer",
             "source_id": "fixture-source",
             "record_class": "issued_permit",
