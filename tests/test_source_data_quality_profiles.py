@@ -53,10 +53,19 @@ class SourceDataQualityProfileInventoryTests(unittest.TestCase):
         companion = next(item for item in matrix["sources"] if item["id"] == "fdep-mapdirect-program-support-mapserver")
         linked.update(companion["rights_register_source_ids"])
         rights_by_id = {item["id"]: item for item in rights["sources"]}
+        self.assertEqual(len(source["rights_register_source_ids"]), 8)
+        self.assertEqual(
+            companion["rights_register_source_ids"],
+            ["fdep-mapdirect-erp-conservation-easement-areas-layer"],
+        )
         self.assertEqual(len(linked), 9)
         for source_id in linked:
             self.assertIn(source_id, rights_by_id)
             self.assertEqual(rights_by_id[source_id]["decision"], "BLOCKED_PENDING_REVIEW")
+            self.assertTrue(all(
+                value is None
+                for value in rights_by_id[source_id]["permitted_uses"].values()
+            ))
 
 
 if __name__ == "__main__":
