@@ -240,10 +240,10 @@ class GeospatialTests(unittest.TestCase):
         csv = b"name,lon,lat\n" + b"invalid,bad,unknown\n" * 2001
         with self.assertRaises(ValueError): prepare_vector(payload("large.csv",csv,source_crs="EPSG:4326",drop_invalid=True))
 
-    def test_xml_feature_limit_and_non_geopackage_sqlite_are_rejected(self):
+    def test_xml_feature_count_above_former_limit_and_non_geopackage_sqlite(self):
         gpx = ("<gpx>" + '<wpt lon="1" lat="2"/>' * 2001 + "</gpx>").encode()
-        with self.assertRaisesRegex(ValueError, "XML input exceeds 2,000 features"):
-            prepare_vector(payload("many.gpx", gpx))
+        result = prepare_vector(payload("many.gpx", gpx))
+        self.assertEqual(len(result["collection"]["features"]), 2001)
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "not-a-gpkg.sqlite"
             with sqlite3.connect(path) as database:
