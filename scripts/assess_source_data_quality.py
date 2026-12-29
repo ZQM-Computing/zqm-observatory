@@ -55,6 +55,10 @@ def _positions(coords: Any, path: str, errors: list[str]) -> list[tuple[float, f
     return found
 
 
+def _valid_position(value: Any) -> bool:
+    return isinstance(value, list) and len(value) >= 2 and all(_is_number(ordinate) for ordinate in value)
+
+
 def _geometry_issues(geometry: Any, label: str) -> tuple[list[str], list[tuple[float, float]]]:
     issues: list[str] = []
     positions: list[tuple[float, float]] = []
@@ -75,22 +79,28 @@ def _geometry_issues(geometry: Any, label: str) -> tuple[list[str], list[tuple[f
 
     coords = geometry.get("coordinates")
     positions = _positions(coords, f"{label}.coordinates", issues)
-    if kind == "Point" and len(positions) != 1:
-        issues.append(f"{label}: Point must contain exactly one position")
-    elif kind == "MultiPoint" and len(positions) < 1:
-        issues.append(f"{label}: MultiPoint must contain at least one position")
-    elif kind == "LineString" and len(positions) < 2:
-        issues.append(f"{label}: LineString must contain at least two positions")
+    if kind == "Point":
+        if not _valid_position(coords):
+            issues.append(f"{label}: Point coordinates must be one numeric position")
+    elif kind == "MultiPoint":
+        if not isinstance(coords, list) or not coords or any(not _valid_position(point) for point in coords):
+            issues.append(f"{label}: MultiPoint must contain numeric positions")
+    elif kind == "LineString":
+        if not isinstance(coords, list) or len(coords) < 2 or any(not _valid_position(point) for point in coords):
+            issues.append(f"{label}: LineString must contain at least two numeric positions")
     elif kind == "MultiLineString":
-        if not isinstance(coords, list) or not coords or any(not isinstance(line, list) or len(line) < 2 for line in coords):
-            issues.append(f"{label}: every MultiLineString part must contain at least two positions")
+        if not isinstance(coords, list) or not coords or any(
+            not isinstance(line, list) or len(line) < 2 or any(not _valid_position(point) for point in line)
+            for line in coords
+        ):
+            issues.append(f"{label}: every MultiLineString part must contain at least two numeric positions")
     elif kind == "Polygon":
         if not isinstance(coords, list) or not coords:
             issues.append(f"{label}: Polygon must contain at least one linear ring")
         else:
             for ring_index, ring in enumerate(coords):
-                if not isinstance(ring, list) or len(ring) < 4:
-                    issues.append(f"{label}: Polygon ring {ring_index} must contain at least four positions")
+                if not isinstance(ring, list) or len(ring) < 4 or any(not _valid_position(point) for point in ring):
+                    issues.append(f"{label}: Polygon ring {ring_index} must contain at least four numeric positions")
                 elif ring[0] != ring[-1]:
                     issues.append(f"{label}: Polygon ring {ring_index} is not closed")
     elif kind == "MultiPolygon":
@@ -102,8 +112,8 @@ def _geometry_issues(geometry: Any, label: str) -> tuple[list[str], list[tuple[f
                     issues.append(f"{label}: MultiPolygon part {polygon_index} has no rings")
                     continue
                 for ring_index, ring in enumerate(polygon):
-                    if not isinstance(ring, list) or len(ring) < 4:
-                        issues.append(f"{label}: MultiPolygon part {polygon_index} ring {ring_index} needs at least four positions")
+                    if not isinstance(ring, list) or len(ring) < 4 or any(not _valid_position(point) for point in ring):
+                        issues.append(f"{label}: MultiPolygon part {polygon_index} ring {ring_index} needs at least four numeric positions")
                     elif ring[0] != ring[-1]:
                         issues.append(f"{label}: MultiPolygon part {polygon_index} ring {ring_index} is not closed")
     return issues, positions
@@ -121,6 +131,18 @@ def validate_profile(profile: Any) -> list[str]:
             errors.append(f"{key} must be an array of non-empty strings")
     if profile.get("identifier_fields") and len(profile["identifier_fields"]) != 1:
         errors.append("identifier_fields must contain exactly one authoritative identifier field")
+    for key in ("required_properties", "identifier_fields", "expected_properties", "allowed_geometry_types"):
+        values = profile.get(key, [])
+        if isinstance(values, list) and len(values) != len(set(values)):
+            errors.append(f"{key} must not contain duplicates")
+    if any(value not in GEOMETRY_TYPES for value in profile.get("allowed_geometry_types", []) if isinstance(value, str)):
+        errors.append("allowed_geometry_types contains an unsupported GeoJSON geometry type")
+    expected_fields = set(profile.get("expected_properties", []))
+    required_fields = set(profile.get("required_properties", []))
+    if expected_fields and not required_fields.issubset(expected_fields):
+        errors.append("expected_properties must include every required property")
+    if expected_fields and profile.get("identifier_fields") and profile["identifier_fields"][0] not in expected_fields:
+        errors.append("expected_properties must include the authoritative identifier field")
     if not profile.get("allowed_geometry_types"):
         errors.append("allowed_geometry_types must name at least one reviewed geometry type")
     if profile.get("allow_unexpected_properties") is False and not profile.get("expected_properties"):
@@ -142,6 +164,8 @@ def validate_profile(profile: Any) -> list[str]:
             for key in ("minimum", "maximum"):
                 if temporal.get(key) is not None and _parse_temporal(temporal[key]) is None:
                     errors.append(f"temporal.{key} must be an ISO date or timezone-aware datetime")
+            if temporal.get("minimum") and temporal.get("maximum") and _parse_temporal(temporal["minimum"]) and _parse_temporal(temporal["maximum"]) and _parse_temporal(temporal["minimum"]) > _parse_temporal(temporal["maximum"]):
+                errors.append("temporal.minimum must not be later than temporal.maximum")
             if temporal.get("max_gap_days") is not None and (
                 not isinstance(temporal["max_gap_days"], int) or isinstance(temporal["max_gap_days"], bool) or temporal["max_gap_days"] < 1
             ):
@@ -169,7 +193,10 @@ def assess(snapshot: Any, profile: dict[str, Any], snapshot_bytes: bytes, as_of:
     allow_extra = profile.get("allow_unexpected_properties", True)
     extent = profile.get("geographic_extent")
     temporal = profile.get("temporal")
-    observed_at = (as_of or datetime.now(timezone.utc)).astimezone(timezone.utc).isoformat()
+    timestamp = as_of or datetime.now(timezone.utc)
+    if timestamp.tzinfo is None or timestamp.utcoffset() is None:
+        raise ValueError("as_of must be timezone-aware")
+    observed_at = timestamp.astimezone(timezone.utc).isoformat()
 
     missing_required = 0
     missing_expected = 0
