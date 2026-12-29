@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "profile_id": "fdep-erp-inspection-status-layer-v1",
+  "source_id": "fdep-erp-opendata-mapserver",
+  "record_class": "DEP OpenData ERP layer 6: site-inspection scheduling workflow status; overdue/due/pending/completed values are not violations or permit lifecycle states",
+  "required_properties": [],
+  "identifier_fields": [],
+  "expected_properties": [
+    "PROJECT_NAME",
+    "PROCESSOR_USER_ID",
+    "APPLICATION_RECEIVED_DATE",
+    "BEGIN_DATE",
+    "PROCESSING_PERIOD",
+    "DUE_DATE",
+    "END_DATE",
+    "SITE_INSP_STATUS",
+    "SITE_INSP_STATUS_RANK",
+    "PP_PROJECT_ID",
+    "SITE_ID",
+    "DCD_DATUM_ID",
+    "DATUM",
+    "OBJECTID"
+  ],
+  "allowed_geometry_types": [
+    "Point"
+  ],
+  "allow_unexpected_properties": true,
+  "geographic_extent": null,
+  "temporal": null,
+  "allowed_values": {}
+}
