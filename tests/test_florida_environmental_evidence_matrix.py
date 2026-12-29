@@ -47,6 +47,22 @@ class FloridaEnvironmentalEvidenceMatrixTests(unittest.TestCase):
         matrix["sources"].append(copy.deepcopy(matrix["sources"][0]))
         self.assertTrue(any("unique" in error for error in validate_matrix(matrix, AUTHORITIES, CATALOG, RIGHTS)))
 
+
+    def test_duplicate_authority_ids_are_rejected(self):
+        authorities = copy.deepcopy(AUTHORITIES)
+        authorities["authorities"].append(copy.deepcopy(authorities["authorities"][0]))
+        self.assertTrue(any("authorities[" in error and "duplicates" in error for error in validate_matrix(MATRIX, authorities, CATALOG, RIGHTS)))
+
+    def test_duplicate_catalog_ids_are_rejected(self):
+        catalog = copy.deepcopy(CATALOG)
+        catalog["sources"].append(copy.deepcopy(catalog["sources"][0]))
+        self.assertTrue(any("catalog.sources[" in error and "duplicates" in error for error in validate_matrix(MATRIX, AUTHORITIES, catalog, RIGHTS)))
+
+    def test_duplicate_rights_ids_are_rejected(self):
+        rights = copy.deepcopy(RIGHTS)
+        rights["sources"].append(copy.deepcopy(rights["sources"][0]))
+        self.assertTrue(any("rights.sources[" in error and "duplicates" in error for error in validate_matrix(MATRIX, AUTHORITIES, CATALOG, rights)))
+
     def test_catalog_authority_mismatch_is_rejected(self):
         matrix = copy.deepcopy(MATRIX)
         source = matrix["sources"][0]
