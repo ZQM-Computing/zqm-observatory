@@ -954,6 +954,7 @@ def run_doc_index_batch(conn, district: str, fetch_index,
     done = failed = docs = 0
     for item in pending:
         permit_no, sequence = item["permit_no"], item["sequence"]
+        conn.execute("SAVEPOINT doc_index_item")
         try:
             source_url, rows = fetch_index(permit_no, sequence)
             retrieved = now_iso()
@@ -976,9 +977,14 @@ def run_doc_index_batch(conn, district: str, fetch_index,
                 "attempts=attempts+1, last_error=NULL, completed_at=? "
                 "WHERE district=? AND permit_no=? AND sequence=?",
                 (len(rows), retrieved, district, permit_no, sequence))
+            conn.execute("RELEASE SAVEPOINT doc_index_item")
             docs += len(rows)
             done += 1
         except Exception as exc:  # recorded per sequence, batch continues
+            # A failed sequence is atomic: do not retain a partial document
+            # index when a later row or queue update fails.
+            conn.execute("ROLLBACK TO SAVEPOINT doc_index_item")
+            conn.execute("RELEASE SAVEPOINT doc_index_item")
             conn.execute(
                 "UPDATE doc_index_queue SET status='failed', "
                 "attempts=attempts+1, last_error=? WHERE district=? "
