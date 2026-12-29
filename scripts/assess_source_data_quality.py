@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import Any
 
 GEOMETRY_TYPES = {"Point", "MultiPoint", "LineString", "MultiLineString", "Polygon", "MultiPolygon", "GeometryCollection"}
+MAX_GEOMETRY_NESTING_DEPTH = 32
 
 
 def _is_number(value: Any) -> bool:
@@ -43,8 +44,13 @@ def _parse_temporal(value: Any) -> date | None:
         return None
 
 
-def _positions(coords: Any, path: str, errors: list[str]) -> list[tuple[float, float]]:
+def _positions(
+    coords: Any, path: str, errors: list[str], depth: int = 0
+) -> list[tuple[float, float]]:
     found: list[tuple[float, float]] = []
+    if depth > MAX_GEOMETRY_NESTING_DEPTH:
+        errors.append(f"{path}: coordinate nesting exceeds the safety limit")
+        return found
     if not isinstance(coords, list) or not coords:
         errors.append(f"{path}: coordinates must be a non-empty array")
         return found
@@ -58,7 +64,7 @@ def _positions(coords: Any, path: str, errors: list[str]) -> list[tuple[float, f
         found.append((float(coords[0]), float(coords[1])))
         return found
     for index, child in enumerate(coords):
-        found.extend(_positions(child, f"{path}[{index}]", errors))
+        found.extend(_positions(child, f"{path}[{index}]", errors, depth + 1))
     return found
 
 
@@ -66,8 +72,12 @@ def _valid_position(value: Any) -> bool:
     return isinstance(value, list) and len(value) >= 2 and all(_is_number(ordinate) for ordinate in value)
 
 
-def _geometry_issues(geometry: Any, label: str) -> tuple[list[str], list[tuple[float, float]]]:
+def _geometry_issues(
+    geometry: Any, label: str, depth: int = 0
+) -> tuple[list[str], list[tuple[float, float]]]:
     issues: list[str] = []
+    if depth > MAX_GEOMETRY_NESTING_DEPTH:
+        return [f"{label}: geometry nesting exceeds the safety limit"], []
     positions: list[tuple[float, float]] = []
     if not isinstance(geometry, dict):
         return [f"{label}: geometry must be an object (null geometry is not assessable)"], positions
@@ -79,7 +89,7 @@ def _geometry_issues(geometry: Any, label: str) -> tuple[list[str], list[tuple[f
         if not isinstance(items, list):
             return [f"{label}: GeometryCollection.geometries must be an array"], positions
         for index, item in enumerate(items):
-            child_issues, child_positions = _geometry_issues(item, f"{label}.geometries[{index}]")
+            child_issues, child_positions = _geometry_issues(item, f"{label}.geometries[{index}]", depth + 1)
             issues.extend(child_issues)
             positions.extend(child_positions)
         return issues, positions
