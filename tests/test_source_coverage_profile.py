@@ -40,6 +40,28 @@ class SourceCoverageProfileTests(unittest.TestCase):
         self.assertTrue(any("explicitly be comparable" in error for error in errors))
         self.assertTrue(any("measured, comparable denominator" in error for error in errors))
 
+    def test_valid_measured_coverage_reconciles(self) -> None:
+        profile = copy.deepcopy(self.profile)
+        profile["universe"].update({
+            "denominator_status": "measured",
+            "denominator_count": 100,
+            "denominator_source": "agency published total",
+            "denominator_method": "same layer, same filters, same date",
+            "denominator_observed_at": "2026-12-28T00:00:00Z",
+            "comparable": True
+        })
+        profile["observation"].update({
+            "capture_id": "capture-001",
+            "capture_status": "complete",
+            "captured_at": "2026-12-28T00:00:00Z",
+            "record_count": 40,
+            "unique_record_count": 40,
+            "lineage_reference": "capture-ledger:capture-001",
+            "lineage_reference": "capture-ledger:capture-001"
+        })
+        profile["coverage"].update({"status": "incomplete", "percentage": 40.0})
+        self.assertEqual(validate_profile(profile), [])
+
     def test_percentage_must_reconcile_to_unique_records(self) -> None:
         profile = copy.deepcopy(self.profile)
         profile["universe"].update({
@@ -47,6 +69,7 @@ class SourceCoverageProfileTests(unittest.TestCase):
             "denominator_count": 100,
             "denominator_source": "agency published total",
             "denominator_method": "same layer, same filters, same date",
+            "denominator_observed_at": "2026-12-28T00:00:00Z",
             "comparable": True
         })
         profile["observation"].update({
