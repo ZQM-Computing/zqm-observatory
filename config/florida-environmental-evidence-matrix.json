@@ -101,6 +101,17 @@
         "Verify the current Broward operating agreement and retained-jurisdiction exceptions against the 2016 polygon description.",
         "Keep inspection scheduling status separate from compliance/enforcement events and permit lifecycle.",
         "Only after rights authorization, use approved bounded queries to test pagination, object-ID stability and count reconciliation."
+      ],
+      "rights_register_source_ids": [
+        "fdep-open-data-erp-spgp-layer",
+        "fdep-open-data-erp-issued-permits-layer",
+        "fdep-open-data-erp-historic-layer",
+        "fdep-open-data-erp-pa-layer",
+        "fdep-open-data-erp-compliance-enforcement-layer",
+        "fdep-open-data-erp-easement-points-layer",
+        "fdep-open-data-erp-inspection-status-layer",
+        "fdep-open-data-erp-delegation-areas-layer",
+        "fdep-mapdirect-erp-conservation-easement-areas-layer"
       ]
     },
     {
