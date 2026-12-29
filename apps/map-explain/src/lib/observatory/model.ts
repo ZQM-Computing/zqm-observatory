@@ -74,7 +74,6 @@ export type PendingSend = {
   ops: string[];
   operation: string;
 };
-export const MAX_FEATURES = 2000;
 export const MAX_BYTES = 8_000_000;
 export const id = () => crypto.randomUUID();
 export const clone = <T>(value: T): T => structuredClone(value);
@@ -165,7 +164,6 @@ export function geometryErrors(geometry: unknown, wgs84 = true): string[] {
         "Unsupported geometry. Use Point, LineString, Polygon, or their Multi variants.",
       ];
   }
-  if (count > 20000) return ["Geometry exceeds 20,000 coordinates."];
   return valid
     ? []
     : ["Invalid, unclosed, nonfinite, or out-of-range geometry coordinates."];
