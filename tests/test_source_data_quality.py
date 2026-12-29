@@ -1,9 +1,11 @@
 from __future__ import annotations
 
 import json
+import tempfile
 import unittest
+from pathlib import Path
 
-from scripts.assess_source_data_quality import assess, validate_profile
+from scripts.assess_source_data_quality import _ensure_distinct_output, assess, validate_profile
 
 
 class SourceDataQualityTests(unittest.TestCase):
@@ -112,6 +114,31 @@ class SourceDataQualityTests(unittest.TestCase):
         profile = dict(self.profile)
         profile["identifier_fields"] = ["permit_id", "other_id"]
         self.assertTrue(validate_profile(profile))
+
+    def test_report_output_cannot_overwrite_snapshot_or_profile(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            snapshot = root / "snapshot.geojson"
+            profile = root / "profile.json"
+            snapshot.write_text("snapshot", encoding="utf-8")
+            profile.write_text("profile", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "differ from protected input"):
+                _ensure_distinct_output(snapshot, [snapshot, profile])
+            with self.assertRaisesRegex(ValueError, "differ from protected input"):
+                _ensure_distinct_output(profile, [snapshot, profile])
+
+    def test_report_output_cannot_alias_snapshot_through_symlink(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            snapshot = root / "snapshot.geojson"
+            alias = root / "report.json"
+            snapshot.write_text("snapshot", encoding="utf-8")
+            try:
+                alias.symlink_to(snapshot)
+            except (OSError, NotImplementedError):
+                self.skipTest("symlinks are unavailable in this environment")
+            with self.assertRaisesRegex(ValueError, "differ from protected input"):
+                _ensure_distinct_output(alias, [snapshot])
 
     def test_snapshot_hash_is_exact_input_bytes(self):
         raw = json.dumps(self.good, separators=(",", ":")).encode()
