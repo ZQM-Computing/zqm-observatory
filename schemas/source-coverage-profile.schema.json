@@ -4,115 +4,38 @@
   "title": "Source coverage profile",
   "type": "object",
   "additionalProperties": false,
-  "required": [
-    "schema_version",
-    "profile_id",
-    "generated_at",
-    "status",
-    "scope",
-    "universe",
-    "observation",
-    "quality",
-    "coverage"
-  ],
+  "required": ["schema_version", "profile_id", "generated_at", "status", "scope", "universe", "observation", "quality", "coverage"],
   "properties": {
-    "schema_version": {
-      "const": 1
-    },
-    "profile_id": {
-      "type": "string",
-      "minLength": 1
-    },
-    "generated_at": {
-      "type": "string",
-      "format": "date-time"
-    },
-    "status": {
-      "const": "offline_assessment"
-    },
+    "schema_version": { "const": 1 },
+    "profile_id": { "type": "string", "minLength": 1 },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "status": { "const": "offline_assessment" },
     "scope": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "source_id",
-        "authority_id",
-        "record_class",
-        "geography",
-        "period"
-      ],
+      "required": ["source_id", "authority_id", "record_class", "geography", "period"],
       "properties": {
-        "source_id": {
-          "type": "string",
-          "minLength": 1
-        },
-        "authority_id": {
-          "type": "string",
-          "minLength": 1
-        },
-        "record_class": {
-          "type": "string",
-          "minLength": 1
-        },
+        "source_id": { "type": "string", "minLength": 1 },
+        "authority_id": { "type": "string", "minLength": 1 },
+        "record_class": { "type": "string", "minLength": 1 },
         "geography": {
           "type": "object",
           "additionalProperties": false,
-          "required": [
-            "description",
-            "boundary_status"
-          ],
+          "required": ["description", "boundary_status"],
           "properties": {
-            "description": {
-              "type": "string",
-              "minLength": 1
-            },
-            "boundary_status": {
-              "enum": [
-                "defined",
-                "partial",
-                "unknown",
-                "not_applicable"
-              ]
-            },
-            "boundary_reference": {
-              "type": [
-                "string",
-                "null"
-              ]
-            }
+            "description": { "type": "string", "minLength": 1 },
+            "boundary_status": { "enum": ["defined", "partial", "unknown", "not_applicable"] },
+            "boundary_reference": { "type": ["string", "null"] }
           }
         },
         "period": {
           "type": "object",
           "additionalProperties": false,
-          "required": [
-            "start",
-            "end",
-            "temporal_basis"
-          ],
+          "required": ["start", "end", "temporal_basis"],
           "properties": {
-            "start": {
-              "type": [
-                "string",
-                "null"
-              ],
-              "format": "date"
-            },
-            "end": {
-              "type": [
-                "string",
-                "null"
-              ],
-              "format": "date"
-            },
-            "temporal_basis": {
-              "enum": [
-                "agency_effective_date",
-                "source_created_date",
-                "capture_window",
-                "unknown",
-                "not_applicable"
-              ]
-            }
+            "start": { "type": ["string", "null"], "format": "date" },
+            "end": { "type": ["string", "null"], "format": "date" },
+            "temporal_basis": { "enum": ["agency_effective_date", "source_created_date", "capture_window", "unknown", "not_applicable"] }
           }
         }
       }
@@ -120,230 +43,62 @@
     "universe": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "definition",
-        "denominator_status",
-        "denominator_count",
-        "denominator_source",
-        "denominator_method",
-        "comparable"
-      ],
+      "required": ["definition", "denominator_status", "denominator_count", "denominator_source", "denominator_method", "comparable"],
       "properties": {
-        "definition": {
-          "type": "string",
-          "minLength": 1
-        },
-        "denominator_status": {
-          "enum": [
-            "measured",
-            "unknown",
-            "not_applicable"
-          ]
-        },
-        "denominator_count": {
-          "type": [
-            "integer",
-            "null"
-          ],
-          "minimum": 0
-        },
-        "denominator_source": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "denominator_method": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "denominator_observed_at": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "format": "date-time"
-        },
-        "comparable": {
-          "type": "boolean"
-        }
+        "definition": { "type": "string", "minLength": 1 },
+        "denominator_status": { "enum": ["measured", "unknown", "not_applicable"] },
+        "denominator_count": { "type": ["integer", "null"], "minimum": 0 },
+        "denominator_source": { "type": ["string", "null"] },
+        "denominator_method": { "type": ["string", "null"] },
+        "denominator_observed_at": { "type": ["string", "null"], "format": "date-time" },
+        "comparable": { "type": "boolean" }
       }
     },
     "observation": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "capture_id",
-        "capture_status",
-        "captured_at",
-        "record_count",
-        "unique_record_count",
-        "lineage_reference"
-      ],
+      "required": ["capture_id", "capture_status", "captured_at", "record_count", "unique_record_count", "lineage_reference"],
       "properties": {
-        "capture_id": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "capture_status": {
-          "enum": [
-            "complete",
-            "incomplete",
-            "failed",
-            "stale",
-            "inaccessible",
-            "out_of_scope",
-            "not_attempted"
-          ]
-        },
-        "captured_at": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "format": "date-time"
-        },
-        "record_count": {
-          "type": "integer",
-          "minimum": 0
-        },
-        "unique_record_count": {
-          "type": "integer",
-          "minimum": 0
-        },
-        "lineage_reference": {
-          "type": [
-            "string",
-            "null"
-          ]
-        }
+        "capture_id": { "type": ["string", "null"] },
+        "capture_status": { "enum": ["complete", "incomplete", "failed", "stale", "inaccessible", "out_of_scope", "not_attempted"] },
+        "captured_at": { "type": ["string", "null"], "format": "date-time" },
+        "record_count": { "type": "integer", "minimum": 0 },
+        "unique_record_count": { "type": "integer", "minimum": 0 },
+        "lineage_reference": { "type": ["string", "null"] }
       }
     },
     "quality": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "schema_conformance",
-        "duplicate_count",
-        "rejected_count",
-        "checks"
-      ],
+      "required": ["schema_conformance", "duplicate_count", "rejected_count", "checks"],
       "properties": {
-        "schema_conformance": {
-          "enum": [
-            "pass",
-            "fail",
-            "not_assessed"
-          ]
-        },
-        "duplicate_count": {
-          "type": [
-            "integer",
-            "null"
-          ],
-          "minimum": 0
-        },
-        "rejected_count": {
-          "type": [
-            "integer",
-            "null"
-          ],
-          "minimum": 0
-        },
-        "checks": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        }
+        "schema_conformance": { "enum": ["pass", "fail", "not_assessed"] },
+        "duplicate_count": { "type": ["integer", "null"], "minimum": 0 },
+        "rejected_count": { "type": ["integer", "null"], "minimum": 0 },
+        "checks": { "type": "array", "items": { "type": "string" } }
       }
     },
     "coverage": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "status",
-        "percentage",
-        "basis",
-        "limitations"
-      ],
+      "required": ["status", "percentage", "basis", "limitations"],
       "properties": {
-        "status": {
-          "enum": [
-            "complete",
-            "incomplete",
-            "unknown",
-            "stale",
-            "inaccessible",
-            "out_of_scope",
-            "not_applicable"
-          ]
-        },
-        "percentage": {
-          "type": [
-            "number",
-            "null"
-          ],
-          "minimum": 0,
-          "maximum": 100
-        },
-        "basis": {
-          "type": "string",
-          "minLength": 1
-        },
-        "limitations": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        }
+        "status": { "enum": ["complete", "incomplete", "unknown", "stale", "inaccessible", "out_of_scope", "not_applicable"] },
+        "percentage": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
+        "basis": { "type": "string", "minLength": 1 },
+        "limitations": { "type": "array", "items": { "type": "string" } }
       }
     },
     "operational_health": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "source_health_id",
-        "freshness_state",
-        "observed_at_utc",
-        "report_generated_at_utc",
-        "report_sha256"
-      ],
+      "required": ["source_health_id", "freshness_state", "observed_at_utc", "report_generated_at_utc", "report_sha256"],
       "properties": {
-        "source_health_id": {
-          "type": "string",
-          "minLength": 1
-        },
-        "freshness_state": {
-          "enum": [
-            "CURRENT",
-            "STALE",
-            "SOURCE_ERROR",
-            "SKIPPED",
-            "MISSING",
-            "INVALID_TIMESTAMP",
-            "FUTURE_TIMESTAMP"
-          ]
-        },
-        "observed_at_utc": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "format": "date-time"
-        },
-        "report_generated_at_utc": {
-          "type": "string",
-          "format": "date-time"
-        },
-        "report_sha256": {
-          "type": "string",
-          "pattern": "^[a-f0-9]{64}$"
-        }
+        "source_health_id": { "type": "string", "minLength": 1 },
+        "freshness_state": { "enum": ["CURRENT", "STALE", "SOURCE_ERROR", "SKIPPED", "MISSING", "INVALID_TIMESTAMP", "FUTURE_TIMESTAMP"] },
+        "observed_at_utc": { "type": ["string", "null"], "format": "date-time" },
+        "report_generated_at_utc": { "type": "string", "format": "date-time" },
+        "report_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
       }
     }
   }
