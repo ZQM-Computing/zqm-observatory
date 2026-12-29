@@ -72,7 +72,7 @@ def _geometry_issues(geometry: Any, label: str) -> tuple[list[str], list[tuple[f
     if not isinstance(geometry, dict):
         return [f"{label}: geometry must be an object (null geometry is not assessable)"], positions
     kind = geometry.get("type")
-    if kind not in GEOMETRY_TYPES:
+    if not isinstance(kind, str) or kind not in GEOMETRY_TYPES:
         return [f"{label}: unsupported or missing geometry type {kind!r}"], positions
     if kind == "GeometryCollection":
         items = geometry.get("geometries")
@@ -261,7 +261,7 @@ def assess(snapshot: Any, profile: dict[str, Any], snapshot_bytes: bytes, as_of:
                 seen_ids.add(stable_id)
         geometry = feature.get("geometry")
         kind = geometry.get("type") if isinstance(geometry, dict) else "missing"
-        if kind not in allowed_geometry:
+        if not isinstance(kind, str) or kind not in allowed_geometry:
             unexpected_geometry_types[str(kind)] = unexpected_geometry_types.get(str(kind), 0) + 1
         geometry_errors, positions = _geometry_issues(geometry, label)
         if geometry_errors or kind not in allowed_geometry:
