@@ -127,13 +127,15 @@ def validate_profile(profile: Any) -> list[str]:
         if not isinstance(profile.get(key), str) or not profile[key].strip():
             errors.append(f"{key} must be a non-empty string")
     for key in ("required_properties", "identifier_fields", "expected_properties", "allowed_geometry_types"):
-        if key in profile and (not isinstance(profile[key], list) or any(not isinstance(v, str) or not v for v in profile[key])):
+        if key not in profile or not isinstance(profile[key], list) or any(not isinstance(v, str) or not v for v in profile[key]):
             errors.append(f"{key} must be an array of non-empty strings")
+    if errors:
+        return errors
     if profile.get("identifier_fields") and len(profile["identifier_fields"]) != 1:
         errors.append("identifier_fields must contain exactly one authoritative identifier field")
     for key in ("required_properties", "identifier_fields", "expected_properties", "allowed_geometry_types"):
         values = profile.get(key, [])
-        if isinstance(values, list) and len(values) != len(set(values)):
+        if isinstance(values, list) and all(isinstance(value, str) for value in values) and len(values) != len(set(values)):
             errors.append(f"{key} must not contain duplicates")
     if any(value not in GEOMETRY_TYPES for value in profile.get("allowed_geometry_types", []) if isinstance(value, str)):
         errors.append("allowed_geometry_types contains an unsupported GeoJSON geometry type")
@@ -213,15 +215,18 @@ def assess(snapshot: Any, profile: dict[str, Any], snapshot_bytes: bytes, as_of:
     outside_time_window = 0
     temporal_dates: list[date] = []
     errors: list[str] = []
+    invalid_feature_records = 0
     feature_count = len(features)
 
     for index, feature in enumerate(features):
         label = f"features[{index}]"
         if not isinstance(feature, dict) or feature.get("type") != "Feature":
+            invalid_feature_records += 1
             errors.append(f"{label}: must be a GeoJSON Feature")
             continue
         props = feature.get("properties")
         if not isinstance(props, dict):
+            invalid_feature_records += 1
             errors.append(f"{label}: properties must be an object")
             continue
         keys = set(props)
@@ -278,6 +283,7 @@ def assess(snapshot: Any, profile: dict[str, Any], snapshot_bytes: bytes, as_of:
 
     quality_checks = {
         "feature_collection_structure": True,
+        "feature_records": invalid_feature_records == 0,
         "required_properties": missing_required == 0,
         "expected_schema": missing_expected == 0 and (allow_extra or not unexpected_fields),
         "identifier_presence": missing_ids == 0,
@@ -304,6 +310,7 @@ def assess(snapshot: Any, profile: dict[str, Any], snapshot_bytes: bytes, as_of:
             "crs_assumption": "OGC:CRS84 per RFC 7946; coordinates interpreted as longitude, latitude",
         },
         "counts": {
+            "invalid_feature_records": invalid_feature_records,
             "missing_required_property_values": missing_required,
             "missing_expected_properties": missing_expected,
             "unexpected_property_names": sorted(unexpected_fields),
