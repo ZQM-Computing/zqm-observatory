@@ -12,7 +12,7 @@ import tempfile
 import xml.etree.ElementTree as ET
 import zipfile
 
-MAX_FILE = 4_000_000
+MAX_FILE = 8_000_000
 
 
 def _members(archive: zipfile.ZipFile):
@@ -83,7 +83,7 @@ def prepare_vector(payload: dict) -> dict:
         raise ValueError("Supported formats: GeoJSON, coordinate CSV, zipped Shapefile, GeoPackage, KML/KMZ, GPX.")
     data = base64.b64decode(payload.get("content_base64", ""), validate=True)
     if not data or len(data) > MAX_FILE:
-        raise ValueError("Private preparation accepts files up to 4 MB.")
+        raise ValueError("Private preparation accepts files up to 8 MB.")
     source = payload.get("source_crs")
     if source is not None and not re.fullmatch(r"EPSG:[1-9][0-9]{2,6}", str(source)):
         raise ValueError("Source CRS must be an EPSG code; PROJ strings and URLs are not accepted.")
@@ -201,7 +201,7 @@ def prepare_vector(payload: dict) -> dict:
             raise ValueError("Repair produced a GeometryCollection. Review and separate its parts outside this bounded workspace; no part was silently discarded.")
         frame = frame.to_crs("EPSG:4326")
         coordinates = shapely.get_coordinates(frame.geometry)
-        if len(coordinates) > 40000 or not np.isfinite(coordinates).all() or (np.abs(coordinates[:, 0]) > 180).any() or (np.abs(coordinates[:, 1]) > 90).any():
+        if not np.isfinite(coordinates).all() or (np.abs(coordinates[:, 0]) > 180).any() or (np.abs(coordinates[:, 1]) > 90).any():
             raise ValueError("Output exceeds coordinate limits or is outside WGS84 bounds.")
         raw = json.loads(frame.to_json(na="null", drop_id=True))
         for i, feature in enumerate(raw["features"]):
