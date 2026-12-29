@@ -117,6 +117,8 @@ def validate_matrix(matrix: object, authorities: object, source_catalog: object,
             elif len(rights_ids) != len(set(rights_ids)):
                 errors.append(f"{label}.rights_register_source_ids must not contain duplicates")
             else:
+                if source.get("rights_status") != "blocked_pending_review":
+                    errors.append(f"{label} with rights-register IDs must remain blocked_pending_review")
                 for child_rights_id in rights_ids:
                     child_record = rights_by_id.get(child_rights_id)
                     if child_record is None:
@@ -124,6 +126,8 @@ def validate_matrix(matrix: object, authorities: object, source_catalog: object,
                     elif child_record.get("decision") != "BLOCKED_PENDING_REVIEW":
                         errors.append(f"{label}.rights_register_source_ids entry {child_rights_id!r} must remain BLOCKED_PENDING_REVIEW")
         rights_id = source.get("rights_register_source_id")
+        if isinstance(rights_ids, list) and isinstance(rights_id, str) and rights_id not in rights_ids:
+            errors.append(f"{label}.rights_register_source_id must be included in rights_register_source_ids")
         if rights_id is None:
             if source.get("rights_status") != "not_registered_blocked":
                 errors.append(f"{label} without a rights ID must remain not_registered_blocked")
