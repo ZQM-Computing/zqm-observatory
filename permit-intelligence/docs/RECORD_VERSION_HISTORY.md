@@ -1,6 +1,6 @@
 # Permit inventory record version history
 
-**Status:** implemented on `feat/permit-inventory-version-history`; local test execution and CI remain pending.
+**Status:** implemented across `feat/permit-inventory-version-history` and its stacked follow-up; local test execution and CI remain pending.
 
 ## Scope
 
@@ -20,13 +20,16 @@ This key identifies one source feature, not a permit-wide case. Permit number an
 4. Snapshots preserve the source attributes, source URL, normalized fields, full geometry, vertex count, and bounding box as observed.
 5. Version rows are append-only and SQLite triggers reject UPDATE and DELETE statements.
 6. A version's `captured_at` is the collector's retrieval timestamp, not an agency-authored effective date.
-7. The legacy `attr_hash` column now fingerprints the canonical pair of source attributes and geometry. Geometry-only changes therefore create a new version. The column name is retained for compatibility; semantically it is a full source-state hash.
+7. Versions observed during a paginated inventory backfill store the exact `backfill_runs.id` in nullable `capture_run_id`, with a foreign key to the run. This links a source-state snapshot to the scan that observed it; it does not claim the source state became effective at that time.
+8. Baseline versions created while migrating pre-existing inventory rows have `capture_run_id = NULL`: the migration cannot infer which historical scan produced the already-stored current row. Direct/manual `upsert_record` calls without a run context are likewise unlinked.
+9. Capture-run rows referenced by immutable versions must be retained. The foreign key uses `ON DELETE RESTRICT`; deleting a referenced run would destroy provenance and is intentionally rejected.
+10. The legacy `attr_hash` column now fingerprints the canonical pair of source attributes and geometry. Geometry-only changes therefore create a new version. The column name is retained for compatibility; semantically it is a full source-state hash.
 
 ## Migration behavior
 
 On opening the history database, existing inventory rows without version records receive one baseline version using their current values and `first_seen` as the baseline timestamp. This preserves the current state and explicitly does not claim to reconstruct earlier versions that were overwritten before this migration.
 
-The migration is idempotent: records that already have version rows are not backfilled again. It also recomputes the new combined source-state fingerprint for legacy current rows before the baseline is written, preventing a false revision event on the first subsequent scan.
+The migration is idempotent: records that already have version rows are not backfilled again. It adds the nullable `capture_run_id` foreign-key column to existing version tables without fabricating lineage for historical rows. It also recomputes the new combined source-state fingerprint for legacy current rows before the baseline is written, preventing a false revision event on the first subsequent scan.
 
 ## Query API
 
@@ -51,4 +54,4 @@ PYTHONPATH=src python3 -m unittest tests.test_history -v
 PYTHONPATH=src python3 -m unittest discover -s tests -v
 ```
 
-Acceptance tests cover first-version creation, no-op repeat observations, changed-state append, preservation of the prior snapshot, and baseline migration for pre-existing rows. The repository's full suite must pass before merge.
+Acceptance tests cover first-version creation, no-op repeat observations, changed-state append, preservation of the prior snapshot, baseline migration for pre-existing rows, adding the nullable foreign-key column to a legacy version table, rejection of invalid capture-run references, and retention of referenced run rows. The repository's full suite must pass before merge.
