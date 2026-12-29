@@ -38,8 +38,8 @@ def validate_profile(profile: object) -> list[str]:
     if denominator_status == "measured":
         if not isinstance(denominator, int) or isinstance(denominator, bool) or denominator < 0:
             errors.append("a measured denominator requires a non-negative integer denominator_count")
-        if not universe.get("denominator_source") or not universe.get("denominator_method"):
-            errors.append("a measured denominator requires denominator_source and denominator_method")
+        if not universe.get("denominator_source") or not universe.get("denominator_method") or not universe.get("denominator_observed_at"):
+            errors.append("a measured denominator requires denominator_source, denominator_method, and denominator_observed_at")
         if comparable is not True:
             errors.append("a measured denominator must explicitly be comparable")
     elif denominator_status in {"unknown", "not_applicable"}:
@@ -65,22 +65,36 @@ def validate_profile(profile: object) -> list[str]:
         if quality["rejected_count"] > record_count:
             errors.append("rejected_count cannot exceed record_count")
 
+    if capture_status == "complete":
+        if not observation.get("capture_id") or not observation.get("captured_at") or not observation.get("lineage_reference"):
+            errors.append("a complete capture requires capture_id, captured_at, and lineage_reference")
     if capture_status == "out_of_scope":
+        if percentage is not None:
+            errors.append("out_of_scope coverage must not include a percentage")
         if coverage_status != "out_of_scope":
             errors.append("out_of_scope capture must produce out_of_scope coverage")
     elif capture_status == "stale":
+        if percentage is not None:
+            errors.append("stale coverage must not include a percentage")
         if coverage_status != "stale":
             errors.append("stale capture must produce stale coverage")
     elif capture_status == "inaccessible":
+        if percentage is not None:
+            errors.append("inaccessible coverage must not include a percentage")
         if coverage_status != "inaccessible":
             errors.append("inaccessible capture must produce inaccessible coverage")
     elif capture_status in {"failed", "incomplete", "not_attempted"}:
+        expected_status = "incomplete" if capture_status == "incomplete" else "unknown"
+        if coverage_status != expected_status:
+            errors.append(f"{capture_status} capture must produce {expected_status} coverage")
         if coverage_status == "complete":
             errors.append("failed, incomplete, or unattempted capture cannot produce complete coverage")
         if percentage is not None:
             errors.append("partial or absent capture cannot claim a coverage percentage")
     elif capture_status == "complete":
         if denominator_status == "measured" and comparable is True and isinstance(denominator, int) and denominator > 0:
+            if isinstance(unique_count, int) and unique_count > denominator:
+                errors.append("unique_record_count cannot exceed the comparable denominator")
             expected = (unique_count / denominator) * 100 if isinstance(unique_count, int) else math.nan
             if percentage is None or not isinstance(percentage, (int, float)) or isinstance(percentage, bool):
                 errors.append("complete comparable capture requires a numeric coverage percentage")
