@@ -34,7 +34,7 @@ try {
     Invoke-Check "Changed source QA JSON parses" {
         foreach ($File in $JsonFiles) {
             python -c "import json,sys; json.load(open(sys.argv[1], encoding='utf-8'))" $File
-            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            if ($LASTEXITCODE -ne 0) { return }
         }
     }
 
