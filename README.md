@@ -187,6 +187,7 @@ Every question travels the same cycle: **Direction → Collection → Processing
 - [Release-history concurrency and external-anchor contract](docs/release-history-anchor-contract.md) — required writer locking, per-node trust roots, independent checkpoints, freshness/rollback handling, and fail-closed release behavior.
 - [Data product standard](docs/product-standard.md) — machine-checkable product-bundle contract.
 - [Data sources](docs/data-sources.md) — candidate source categories and the current Volusia research.
+- [Source-specific data quality assessment](docs/source-specific-data-quality.md) — offline, profile-driven checks for schema drift, identifiers, geometry, geographic extent, temporal values, and coded domains.
 - [Source rights review](docs/source-rights-review.md) — item-level rights-evidence workflow.
 - [Machine-readable source rights register](docs/source-rights-register.md) — conservative decisions and validation rules.
 - [Metadata-only source preflight](docs/metadata-only-source-preflight.md) — bounded ArcGIS metadata inspection; no feature collection.
