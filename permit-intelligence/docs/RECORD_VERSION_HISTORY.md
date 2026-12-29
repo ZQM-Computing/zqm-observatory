@@ -54,4 +54,4 @@ PYTHONPATH=src python3 -m unittest tests.test_history -v
 PYTHONPATH=src python3 -m unittest discover -s tests -v
 ```
 
-Acceptance tests cover first-version creation, no-op repeat observations, changed-state append, preservation of the prior snapshot, and baseline migration for pre-existing rows. The repository's full suite must pass before merge.
+Acceptance tests cover first-version creation, no-op repeat observations, changed-state append, preservation of the prior snapshot, baseline migration for pre-existing rows, adding the nullable foreign-key column to a legacy version table, rejection of invalid capture-run references, and retention of referenced run rows. The repository's full suite must pass before merge.
