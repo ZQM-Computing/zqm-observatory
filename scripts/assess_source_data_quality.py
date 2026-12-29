@@ -29,6 +29,8 @@ def _parse_temporal(value: Any) -> date | None:
         if len(value) == 10:
             return date.fromisoformat(value)
         parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        if parsed.tzinfo is None or parsed.utcoffset() is None:
+            return None
         return parsed.date()
     except ValueError:
         return None
@@ -41,6 +43,9 @@ def _positions(coords: Any, path: str, errors: list[str]) -> list[tuple[float, f
         return found
     # A position is a numeric coordinate tuple; otherwise recurse into nested arrays.
     if len(coords) >= 2 and _is_number(coords[0]) and _is_number(coords[1]):
+        if any(not _is_number(value) for value in coords):
+            errors.append(f"{path}: every coordinate ordinate must be a finite number")
+            return found
         if not (-180 <= coords[0] <= 180 and -90 <= coords[1] <= 90):
             errors.append(f"{path}: coordinate is outside CRS84 longitude/latitude bounds")
         found.append((float(coords[0]), float(coords[1])))
@@ -116,6 +121,10 @@ def validate_profile(profile: Any) -> list[str]:
             errors.append(f"{key} must be an array of non-empty strings")
     if profile.get("identifier_fields") and len(profile["identifier_fields"]) != 1:
         errors.append("identifier_fields must contain exactly one authoritative identifier field")
+    if not profile.get("allowed_geometry_types"):
+        errors.append("allowed_geometry_types must name at least one reviewed geometry type")
+    if profile.get("allow_unexpected_properties") is False and not profile.get("expected_properties"):
+        errors.append("expected_properties must be non-empty when unexpected properties are disallowed")
     if "allow_unexpected_properties" in profile and not isinstance(profile["allow_unexpected_properties"], bool):
         errors.append("allow_unexpected_properties must be boolean")
     extent = profile.get("geographic_extent")
@@ -191,6 +200,10 @@ def assess(snapshot: Any, profile: dict[str, Any], snapshot_bytes: bytes, as_of:
         keys = set(props)
         absent = required - keys
         missing_required += len(absent)
+        missing_required += sum(
+            1 for key in required & keys
+            if props.get(key) is None or (isinstance(props.get(key), str) and not props[key].strip())
+        )
         missing_expected += len(expected - keys)
         unexpected_fields.update(keys - expected if expected else set())
         for key, value in props.items():
