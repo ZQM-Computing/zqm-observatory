@@ -281,6 +281,11 @@ export function xmlToGeoJSON(text: string, extension: "kml" | "gpx"): string {
   const nodes = (root: Document | Element, tag: string) =>
     Array.from(root.getElementsByTagNameNS("*", tag));
   const features: unknown[] = [];
+  const addFeature = (feature: unknown) => {
+    if (features.length >= 2000)
+      throw new Error("XML input exceeds 2,000 features; split the source instead of truncating it.");
+    addFeature(feature);
+  };
   const gps = (p: Element) => {
     const lon = p.getAttribute("lon"),
       lat = p.getAttribute("lat");
