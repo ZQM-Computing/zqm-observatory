@@ -23,6 +23,13 @@ def _is_number(value: Any) -> bool:
 
 
 def _parse_temporal(value: Any) -> date | None:
+    # ArcGIS REST date attributes are commonly serialized as epoch milliseconds;
+    # RFC 7946 producers may instead emit ISO date/date-time strings.
+    if _is_number(value):
+        try:
+            return datetime.fromtimestamp(float(value) / 1000.0, tz=timezone.utc).date()
+        except (OverflowError, OSError, ValueError):
+            return None
     if not isinstance(value, str) or not value.strip():
         return None
     try:
@@ -123,8 +130,8 @@ def validate_profile(profile: Any) -> list[str]:
     if not isinstance(profile, dict):
         return ["profile must be an object"]
     errors: list[str] = []
-    if profile.get("schema_version") != 1:
-        errors.append("schema_version must equal 1")
+    if type(profile.get("schema_version")) is not int or profile.get("schema_version") != 1:
+        errors.append("schema_version must be integer 1")
     for key in ("profile_id", "source_id", "record_class"):
         if not isinstance(profile.get(key), str) or not profile[key].strip():
             errors.append(f"{key} must be a non-empty string")
