@@ -63,6 +63,15 @@ class SourceDataQualityTests(unittest.TestCase):
         ):
             self.assertIsNone(report["checks"][check], check)
 
+    def test_missing_or_null_configured_temporal_values_fail(self):
+        broken = json.loads(json.dumps(self.good))
+        del broken["features"][0]["properties"]["effective_date"]
+        broken["features"][1]["properties"]["effective_date"] = None
+        report = self.run_assessment(broken)
+        self.assertEqual(report["counts"]["missing_temporal_values"], 2)
+        self.assertEqual(report["counts"]["invalid_temporal_values"], 0)
+        self.assertFalse(report["checks"]["temporal_values"])
+
     def test_duplicate_and_missing_identifiers_fail(self):
         broken = json.loads(json.dumps(self.good))
         broken["features"][1]["properties"]["permit_id"] = "P-1"
