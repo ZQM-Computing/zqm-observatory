@@ -195,6 +195,32 @@ test("prep does not silently keep valid subsets or normalized field collisions",
   );
 });
 
+test("browser prep accepts more than the former feature ceiling", () => {
+  const source = JSON.stringify({
+    type: "FeatureCollection",
+    features: Array.from({ length: 2001 }, (_, i) => point(`large-${i}`, 1, 2)),
+  });
+  const result = prepare(source, "large.geojson");
+  assert.equal(result.layer?.features.length, 2001);
+});
+
+test("project validation accepts large collections, geometries, and histories within the byte budget", () => {
+  const project = clone(demoState().project);
+  const base = clone(project.layers[0]);
+  base.features = Array.from({ length: 2001 }, (_, i) => point(`feature-${i}`, 1, 2));
+  base.features.push({
+    type: "Feature",
+    id: "long-line",
+    geometry: { type: "LineString", coordinates: Array.from({ length: 40001 }, () => [1, 2]) },
+    properties: {},
+  });
+  base.steps = Array.from({ length: 101 }, () => ({ operation: "review", detail: "retained", at: "2026-12-29" }));
+  project.layers = Array.from({ length: 31 }, (_, i) => ({ ...clone(base), id: `layer-${i}`, name: `Layer ${i}` }));
+  project.comments = Array.from({ length: 501 }, (_, i) => ({ id: `comment-${i}`, text: "review", author: "tester", featureId: null, at: "2026-12-29" }));
+  project.history = Array.from({ length: 101 }, (_, i) => ({ id: `history-${i}`, at: "2026-12-29", summary: "retained" }));
+  validateProject(project);
+});
+
 test("shared project validation bounds geometry, source rights, duplicate layer names, and form configuration", () => {
   const doc = demoState().project;
   validateProject(doc);
