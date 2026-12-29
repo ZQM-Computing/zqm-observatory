@@ -267,7 +267,6 @@ export function validateProject(input: unknown): asserts input is Project {
     )
       throw new Error("Invalid source or processing history.");
     const featureIds = new Set<string>();
-    let coordinates = 0;
     for (const feature of layer.features) {
       if (
         !isRecord(feature) ||
@@ -280,7 +279,6 @@ export function validateProject(input: unknown): asserts input is Project {
       )
         throw new Error("Invalid feature, duplicate ID, or geometry.");
       featureIds.add(feature.id);
-      coordinates += positions(feature.geometry as Geometry).length;
     }
   }
   for (const c of input.comments)
