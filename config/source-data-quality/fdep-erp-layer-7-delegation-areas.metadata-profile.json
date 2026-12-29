@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "profile_id": "fdep-erp-broward-delegation-areas-layer-v1",
+  "source_id": "fdep-erp-opendata-mapserver",
+  "record_class": "DEP OpenData ERP layer 7: Broward County ERP delegation-area representation with retained-jurisdiction exceptions; 2016 geometry is not a current legal determination",
+  "required_properties": [],
+  "identifier_fields": [],
+  "expected_properties": [
+    "GLOBALID",
+    "PERMIT_AGE",
+    "NOTE",
+    "SHAPE.LEN",
+    "SHAPE.AREA",
+    "OBJECTID"
+  ],
+  "allowed_geometry_types": [
+    "Polygon"
+  ],
+  "allow_unexpected_properties": true,
+  "geographic_extent": null,
+  "temporal": null,
+  "allowed_values": {}
+}
