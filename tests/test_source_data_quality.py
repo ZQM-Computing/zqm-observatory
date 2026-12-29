@@ -1,0 +1,101 @@
+from __future__ import annotations
+
+import json
+import unittest
+
+from scripts.assess_source_data_quality import assess, validate_profile
+
+
+class SourceDataQualityTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.profile = {
+            "profile_id": "fixture-permit-layer",
+            "source_id": "fixture-source",
+            "record_class": "issued_permit",
+            "required_properties": ["permit_id", "status", "effective_date"],
+            "expected_properties": ["permit_id", "status", "effective_date", "optional_note"],
+            "identifier_fields": ["permit_id"],
+            "allowed_geometry_types": ["Point"],
+            "geographic_extent": [-82.0, 28.0, -80.0, 30.0],
+            "temporal": {"field": "effective_date", "minimum": "2020-01-01", "maximum": "2026-12-31", "max_gap_days": 365},
+            "allowed_values": {"status": ["issued", "closed"]},
+            "allow_unexpected_properties": False,
+        }
+        self.good = {
+            "type": "FeatureCollection",
+            "features": [
+                {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-81.0, 29.0]}, "properties": {"permit_id": "P-1", "status": "issued", "effective_date": "2024-01-01"}},
+                {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-81.1, 29.1]}, "properties": {"permit_id": "P-2", "status": "closed", "effective_date": "2025-01-01"}},
+            ],
+        }
+
+    def run_assessment(self, snapshot=None, profile=None):
+        raw = json.dumps(snapshot or self.good).encode("utf-8")
+        return assess(snapshot or self.good, profile or self.profile, raw)
+
+    def test_valid_fixture_passes_with_limitations(self):
+        report = self.run_assessment()
+        self.assertEqual(report["status"], "passed_with_limitations")
+        self.assertEqual(report["counts"]["missing_identifiers"], 0)
+        self.assertEqual(report["counts"]["duplicate_identifiers"], 0)
+        self.assertTrue(report["checks"]["geometry_structure"])
+
+    def test_duplicate_and_missing_identifiers_fail(self):
+        broken = json.loads(json.dumps(self.good))
+        broken["features"][0]["properties"]["permit_id"] = ""
+        broken["features"][1]["properties"]["permit_id"] = "P-1"
+        report = self.run_assessment(broken)
+        self.assertEqual(report["counts"]["missing_identifiers"], 1)
+        self.assertEqual(report["counts"]["duplicate_identifiers"], 1)
+        self.assertFalse(report["checks"]["identifier_presence"])
+        self.assertFalse(report["checks"]["identifier_uniqueness"])
+
+    def test_schema_drift_and_required_fields_fail(self):
+        broken = json.loads(json.dumps(self.good))
+        props = broken["features"][0]["properties"]
+        del props["status"]
+        props["unregistered_field"] = "unexpected"
+        report = self.run_assessment(broken)
+        self.assertEqual(report["counts"]["missing_required_property_values"], 1)
+        self.assertIn("unregistered_field", report["counts"]["unexpected_property_names"])
+        self.assertFalse(report["checks"]["expected_schema"])
+
+    def test_invalid_geometry_and_out_of_extent_fail(self):
+        broken = json.loads(json.dumps(self.good))
+        broken["features"][0]["geometry"]["coordinates"] = [-90.0, 29.0]
+        broken["features"][1]["geometry"]["coordinates"] = [float("nan"), 29.0]
+        report = self.run_assessment(broken)
+        self.assertEqual(report["counts"]["features_outside_declared_extent"], 1)
+        self.assertFalse(report["checks"]["geometry_structure"])
+
+    def test_domain_and_temporal_errors_fail(self):
+        broken = json.loads(json.dumps(self.good))
+        broken["features"][0]["properties"]["status"] = "unknown"
+        broken["features"][1]["properties"]["effective_date"] = "not-a-date"
+        report = self.run_assessment(broken)
+        self.assertEqual(report["counts"]["coded_value_domain_violations"], {"status": 1})
+        self.assertEqual(report["counts"]["invalid_temporal_values"], 1)
+        self.assertFalse(report["checks"]["coded_value_domains"])
+        self.assertFalse(report["checks"]["temporal_values"])
+
+    def test_temporal_gap_is_reported_not_promoted_to_missing_record_claim(self):
+        profile = dict(self.profile)
+        profile["temporal"] = {"field": "effective_date", "max_gap_days": 30}
+        report = self.run_assessment(profile=profile)
+        self.assertEqual(report["counts"]["temporal_gaps_exceeding_max_days"], 1)
+        self.assertIn("do not prove missing source records", " ".join(report["limitations"]))
+
+    def test_invalid_profile_rejected(self):
+        profile = dict(self.profile)
+        profile["identifier_fields"] = ["permit_id", "other_id"]
+        self.assertTrue(validate_profile(profile))
+
+    def test_snapshot_hash_is_exact_input_bytes(self):
+        raw = json.dumps(self.good, separators=(",", ":")).encode()
+        report = assess(self.good, self.profile, raw)
+        import hashlib
+        self.assertEqual(report["snapshot"]["sha256"], hashlib.sha256(raw).hexdigest())
+
+
+if __name__ == "__main__":
+    unittest.main()
