@@ -293,13 +293,22 @@ export function xmlToGeoJSON(text: string, extension: "kml" | "gpx"): string {
     return [Number(lon), Number(lat)];
   };
   if (extension === "gpx") {
-    for (const point of [...nodes(doc, "wpt"), ...nodes(doc, "rtept")])
+    for (const point of nodes(doc, "wpt"))
       features.push({
         type: "Feature",
         geometry: { type: "Point", coordinates: gps(point) },
         properties: {
-          name: nodes(point, "name")[0]?.textContent ?? "GPX point",
+          name: nodes(point, "name")[0]?.textContent ?? "GPX waypoint",
         },
+      });
+    for (const route of nodes(doc, "rte"))
+      features.push({
+        type: "Feature",
+        geometry: {
+          type: "LineString",
+          coordinates: nodes(route, "rtept").map(gps),
+        },
+        properties: { name: nodes(route, "name")[0]?.textContent ?? "GPX route" },
       });
     for (const segment of nodes(doc, "trkseg"))
       features.push({
