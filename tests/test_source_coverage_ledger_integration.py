@@ -129,6 +129,7 @@ class SourceCoverageLedgerIntegrationTests(unittest.TestCase):
         health = {
             "report_type": "source-health-and-reconciliation",
             "generated_at_utc": "2026-12-28T12:10:00+00:00",
+            "reconciliation": {"status": "ISSUES", "issues": ["example counter mismatch"]},
             "sources": [{
                 "source_id": "fdep-issued",
                 "freshness_state": "STALE",
