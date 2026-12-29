@@ -53,6 +53,24 @@ GeoJSON coordinates are interpreted as OGC:CRS84 longitude/latitude under RFC 79
 
 Temporal gaps are reported only when configured. The tool does not impute dates, infer cadence, infer missing records, or compare different source versions.
 
+## Metadata-only DEP profile inventory
+
+The following metadata-only profiles are now present under `config/source-data-quality/`. They are **not approved for record-level use**; all linked source-rights records remain `BLOCKED_PENDING_REVIEW`.
+
+| Source record class | Profile | Geometry | Temporal field | Identifier claim |
+|---|---|---|---|---|
+| OpenData ERP layer 0 — SPGP eligible | `fdep-erp-layer-0-spgp.metadata-profile.json` | Point | None selected; multiple agency dates have distinct meanings | None |
+| OpenData ERP layer 1 — published 2007+ | `fdep-erp-layer-1.metadata-profile.json` | Point | `AGENCY_ACTION_DATE` | None; `PERMIT_ID` uniqueness unverified |
+| OpenData ERP layer 2 — historic | `fdep-erp-layer-2-historic.metadata-profile.json` | MultiPoint | `STATUS_DATE` | None; `PATS_DATA_ID` and `OBJECTID` unverified |
+| OpenData ERP layer 3 — PA applications | `fdep-erp-layer-3-pa-applications.metadata-profile.json` | Point | `RCVD_DATE` | None; `APP_NO` uniqueness unverified |
+| OpenData ERP layer 4 — compliance/enforcement subset | `fdep-erp-layer-4-compliance-enforcement.metadata-profile.json` | Point | `DETERMINATION_DATE` | None; COMET subset identity not established |
+| OpenData ERP layer 5 — easement event points | `fdep-erp-layer-5-easement-events.metadata-profile.json` | Point | None; numeric date encoding not confirmed | None; event/feature keys are linkage candidates only |
+| OpenData ERP layer 6 — inspection workflow | `fdep-erp-layer-6-inspection-status.metadata-profile.json` | Point | None; received/begin/due/end dates are not interchangeable | None |
+| OpenData ERP layer 7 — Broward delegation | `fdep-erp-layer-7-delegation-areas.metadata-profile.json` | Polygon | None | None; GLOBALID not promoted to business identity |
+| Map Direct layer 16 — easement Areas companion | `fdep-mapdirect-erp-conservation-easement-areas.metadata-profile.json` | Polygon | None; numeric date encoding not confirmed | None; EVENTKEY/FEATKEY linkage unverified |
+
+All profiles intentionally leave `required_properties` and `identifier_fields` empty, permit unexpected properties, and omit geographic extent, status domains and temporal ranges unless those constraints are supported by reviewed metadata. Expected property names are a metadata snapshot, not a completeness guarantee. The Areas companion has a separate source-inventory entry because it is hosted by a different MapServer service. The profiles do not perform CRS transformation; inputs must be independently verified as RFC 7946 CRS84 GeoJSON before the assessor can be used.
+
 ## Current Observatory source readiness
 
 The Florida environmental evidence matrix is explicitly a research inventory; collection and publication are disabled, rights remain blocked, and record-level capture is not authorized by this feature. In particular:
@@ -61,7 +79,7 @@ The Florida environmental evidence matrix is explicitly a research inventory; co
 - The issued ERP layer's documented exclusions must remain visible in the profile and resulting coverage interpretation.
 - Historic ERP multipoint geometry and inspection workflow status require separate semantic treatment.
 - Layer-specific native identifiers, field types/domains, geometry, CRS, temporal semantics, and geographic scope must be reviewed before a production-quality profile can be authored.
-- No profile is supplied for a live DEP layer because the repository's current source-rights register blocks operations and the matrix does not yet contain verified record-level schemas.
+- Metadata-only profiles are supplied for DEP ERP layers 0–7 and the separate Map Direct Areas companion. They record documented field names and geometry classes but deliberately do not assert required values, unique identifiers, status domains, extents, completeness or update cadence. Rights remain blocked, so record-level QA is not authorized.
 
 A passing assessment means only that the supplied snapshot passed the configured screening rules. It does not establish source completeness, a complete permit universe, factual accuracy, positional accuracy, legal status, source rights, privacy safety, or publication eligibility.
 
