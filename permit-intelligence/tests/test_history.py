@@ -96,6 +96,13 @@ class TestHistoryBackfill(unittest.TestCase):
                 "attr_hash, snapshot_json) VALUES (?,99,?,?,?,?)",
                 (record_id, "2026-12-28T12:00:00+00:00", 999999,
                  "0" * 64, "{}"))
+        with self.assertRaisesRegex(Exception, "FOREIGN KEY"):
+            self.conn.execute(
+                "DELETE FROM backfill_runs WHERE id=?", (summary["id"],))
+        retained = self.conn.execute(
+            "SELECT id FROM backfill_runs WHERE id=?", (summary["id"],)
+        ).fetchone()
+        self.assertIsNotNone(retained)
 
     def test_inventory_record_versions_preserve_each_distinct_state(self):
         first = feature(1, applicant="Applicant A")
