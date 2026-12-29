@@ -8,7 +8,7 @@
 
 The DEP OpenData ERP MapServer is an eight-layer service, not a homogeneous permit table. Its child layers represent different legal and operational objects: eligible SPGP projects, a current published permit layer, historic multipoint sites, PA application records, a compliance/enforcement facilities subset, conservation-easement event points, inspection workflow status, and a Broward delegation boundary representation.
 
-These objects must not be collapsed into a single permit lifecycle or treated as a complete statewide permit universe. The current source-rights register correctly blocks the layer 1 and layer 3 records, but it does not yet contain distinct rights records for layers 0, 2, 4, 5, 6, and 7 or the separate conservation-easement Areas companion. That is a rights-register granularity gap, not permission to reuse another layer's approval.
+These objects must not be collapsed into a single permit lifecycle or treated as a complete statewide permit universe. The initial source-rights register blocked layers 1 and 3 but did not distinguish the other child layers or the separate conservation-easement Areas companion. This investigation added seven separate blocked records for layers 0, 2, 4, 5, 6, 7 and the Areas companion, then linked all nine rights records from the environmental evidence matrix. That closes the inventory-linkage gap, not the rights-review gap; every entry remains blocked.
 
 **No DEP record-level collection or publication is authorized.** All source-specific rights decisions remain BLOCKED_PENDING_REVIEW.
 
