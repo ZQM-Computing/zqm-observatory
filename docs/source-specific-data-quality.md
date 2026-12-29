@@ -67,10 +67,13 @@ A passing assessment means only that the supplied snapshot passed the configured
 
 ## Verification
 
-Run focused tests without GitHub Actions:
+Validate a completed profile without loading a snapshot, then run focused tests:
 
 ```sh
+python scripts/assess_source_data_quality.py --profile config/source-data-quality-profile.example.json --validate-profile-only
 python -m unittest tests.test_source_data_quality -v
 ```
+
+The blank example template is intentionally not semantically valid until its source-specific geometry rules are reviewed and filled. The profile validator checks semantic constraints; the JSON Schema is a separate machine-readable contract and still requires a JSON Schema validator for full schema validation.
 
 No live-source request is made by the tests. They use synthetic in-memory GeoJSON fixtures.
