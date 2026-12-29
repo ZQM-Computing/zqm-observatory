@@ -70,7 +70,7 @@ A passing assessment means only that the supplied snapshot passed the configured
 Validate a completed profile without loading a snapshot, then run focused tests:
 
 ```sh
-python scripts/assess_source_data_quality.py --profile config/source-data-quality-profile.example.json --validate-profile-only
+python scripts/assess_source_data_quality.py --profile path/to/completed-profile.json --validate-profile-only
 python -m unittest tests.test_source_data_quality -v
 ```
 
