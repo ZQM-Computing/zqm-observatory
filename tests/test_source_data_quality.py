@@ -68,6 +68,15 @@ class SourceDataQualityTests(unittest.TestCase):
         self.assertEqual(report["counts"]["features_outside_declared_extent"], 1)
         self.assertFalse(report["checks"]["geometry_structure"])
 
+    def test_null_required_values_and_nonfinite_extra_ordinate_fail(self):
+        broken = json.loads(json.dumps(self.good))
+        broken["features"][0]["properties"]["status"] = None
+        broken["features"][1]["geometry"]["coordinates"] = [-81.1, 29.1, float("nan")]
+        report = self.run_assessment(broken)
+        self.assertEqual(report["counts"]["missing_required_property_values"], 1)
+        self.assertFalse(report["checks"]["required_properties"])
+        self.assertFalse(report["checks"]["geometry_structure"])
+
     def test_domain_and_temporal_errors_fail(self):
         broken = json.loads(json.dumps(self.good))
         broken["features"][0]["properties"]["status"] = "unknown"
