@@ -235,7 +235,6 @@ export function validateProject(input: unknown): asserts input is Project {
       typeof layer.color !== "string" ||
       !/^#[a-fA-F0-9]{6}$/.test(layer.color) ||
       !Array.isArray(layer.features) ||
-      layer.features.length > MAX_FEATURES ||
       !isRecord(layer.source) ||
       layer.source.rights !== "unreviewed" ||
       !["synthetic", "user", "derived", "field"].includes(
@@ -285,8 +284,6 @@ export function validateProject(input: unknown): asserts input is Project {
       featureIds.add(feature.id);
       coordinates += positions(feature.geometry as Geometry).length;
     }
-    if (coordinates > 40000)
-      throw new Error("Layer exceeds 40,000 coordinates.");
   }
   for (const c of input.comments)
     if (
@@ -415,7 +412,7 @@ export function change(
       [...state.project.history, ...project.history].map((h) => [h.id, h]),
     ).values(),
   ];
-  project.history = [...history, { id: id(), at: now(), summary }].slice(-100);
+  project.history = [...history, { id: id(), at: now(), summary }];
   validateProject(project);
   const revision = state.revision + 1;
   return {
