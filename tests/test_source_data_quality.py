@@ -43,6 +43,26 @@ class SourceDataQualityTests(unittest.TestCase):
         self.assertEqual(report["counts"]["duplicate_identifiers"], 0)
         self.assertTrue(report["checks"]["geometry_structure"])
 
+    def test_empty_feature_collection_does_not_pass_assessment(self):
+        report = self.run_assessment({"type": "FeatureCollection", "features": []})
+        self.assertEqual(report["status"], "failed")
+        self.assertFalse(report["checks"]["nonempty_snapshot"])
+
+    def test_unconfigured_checks_are_marked_not_assessed(self):
+        profile = dict(self.profile)
+        profile["required_properties"] = []
+        profile["expected_properties"] = []
+        profile["identifier_fields"] = []
+        profile["allowed_values"] = {}
+        profile["temporal"] = None
+        profile["allow_unexpected_properties"] = True
+        report = self.run_assessment(profile=profile)
+        for check in (
+            "required_properties", "expected_schema", "identifier_presence",
+            "identifier_uniqueness", "coded_value_domains", "temporal_values",
+        ):
+            self.assertIsNone(report["checks"][check], check)
+
     def test_duplicate_and_missing_identifiers_fail(self):
         broken = json.loads(json.dumps(self.good))
         broken["features"][1]["properties"]["permit_id"] = "P-1"
