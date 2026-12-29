@@ -264,7 +264,7 @@ def assess(snapshot: Any, profile: dict[str, Any], snapshot_bytes: bytes, as_of:
         if not isinstance(kind, str) or kind not in allowed_geometry:
             unexpected_geometry_types[str(kind)] = unexpected_geometry_types.get(str(kind), 0) + 1
         geometry_errors, positions = _geometry_issues(geometry, label)
-        if geometry_errors or kind not in allowed_geometry:
+        if geometry_errors or not isinstance(kind, str) or kind not in allowed_geometry:
             invalid_geometries += 1
             errors.extend(geometry_errors[:5])
         if extent and positions:
