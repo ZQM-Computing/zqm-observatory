@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "profile_id": "fdep-erp-historic-layer-v1",
+  "source_id": "fdep-erp-opendata-mapserver",
+  "record_class": "DEP OpenData ERP layer 2: historic ERP records with legacy applicant/site attributes and MultiPoint geometry; not a project boundary",
+  "required_properties": [],
+  "identifier_fields": [],
+  "expected_properties": [
+    "PATS_DATA_ID",
+    "APPLICANT_NAME",
+    "PROJECT",
+    "DISTRICT",
+    "COUNTY",
+    "PROCESSOR",
+    "AGENT",
+    "APPLICATION_TYPE",
+    "APPLICATION_SUBTYPE",
+    "TYPE_SUBTYPE",
+    "STATUS_DATE",
+    "LAT_DD",
+    "LAT_MM",
+    "LAT_SS",
+    "LONG_DD",
+    "LONG_MM",
+    "LONG_SS",
+    "DATUM",
+    "NAME",
+    "STREET",
+    "CITY",
+    "STATE",
+    "ZIP",
+    "PHONE",
+    "SHAPE",
+    "OBJECTID"
+  ],
+  "allowed_geometry_types": [
+    "MultiPoint"
+  ],
+  "allow_unexpected_properties": true,
+  "geographic_extent": null,
+  "temporal": {
+    "field": "STATUS_DATE"
+  },
+  "allowed_values": {}
+}

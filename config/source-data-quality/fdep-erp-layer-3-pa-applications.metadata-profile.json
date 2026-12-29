@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "profile_id": "fdep-erp-pa-applications-layer-v1",
+  "source_id": "fdep-erp-opendata-mapserver",
+  "record_class": "DEP OpenData ERP layer 3: PA applications for Environmental Resource Permitting and Beaches and Coastal Systems; applications are not issued permits",
+  "required_properties": [],
+  "identifier_fields": [],
+  "expected_properties": [
+    "APP_NO",
+    "SITE_ID",
+    "PROJ_NO",
+    "PROJ_NAME",
+    "SITE_NAME",
+    "APP_NAME",
+    "COMPANY",
+    "ADDRESS",
+    "CITY",
+    "ZIP5",
+    "ZIP4",
+    "PER_TYPE",
+    "PER_SUB",
+    "PER_DESC",
+    "PROCESSOR",
+    "COUNTY_ID",
+    "OFFICE",
+    "DISTRICT",
+    "PROGRAM",
+    "RCVD_DATE",
+    "OBJECTID"
+  ],
+  "allowed_geometry_types": [
+    "Point"
+  ],
+  "allow_unexpected_properties": true,
+  "geographic_extent": null,
+  "temporal": {
+    "field": "RCVD_DATE"
+  },
+  "allowed_values": {}
+}

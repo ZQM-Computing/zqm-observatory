@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "profile_id": "fdep-erp-2007-present-published-layer-v1",
+  "source_id": "fdep-erp-opendata-mapserver",
+  "record_class": "ERP and Beaches and Coastal Systems records published in DEP OpenData ERP layer 1; not a complete permit universe",
+  "required_properties": [],
+  "identifier_fields": [],
+  "expected_properties": [
+    "DIVISION",
+    "PERMITTING_PROGRAM",
+    "DISTRICT",
+    "OFFICE_ABBREV",
+    "PROJECT_ID",
+    "PROJECT_NAME",
+    "APPLICANT_NAME",
+    "APPLICANT_COMPANY",
+    "PERMIT_TYPE",
+    "PERMIT_ID",
+    "APPLICATION_ID",
+    "PERMIT_STATUS",
+    "LOCATION_ID",
+    "LOCATION_NAME",
+    "STREET_ADDRESS",
+    "CITY",
+    "STATE",
+    "ZIP5",
+    "ZIP4",
+    "LATITUDE_DD",
+    "LATITUDE_MM",
+    "LATITUDE_SS",
+    "LONGITUDE_DD",
+    "LONGITUDE_MM",
+    "LONGITUDE_SS",
+    "DCD_DATUM_ID",
+    "RECEIVED_DATE",
+    "AGENCY_ACTION",
+    "AGENCY_ACTION_DATE",
+    "DEFINED_STATUS",
+    "DOCUMENTS"
+  ],
+  "allowed_geometry_types": [
+    "Point"
+  ],
+  "allow_unexpected_properties": true,
+  "geographic_extent": null,
+  "temporal": {
+    "field": "AGENCY_ACTION_DATE"
+  },
+  "allowed_values": {}
+}

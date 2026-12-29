@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "profile_id": "replace-with-reviewed-source-record-class",
+  "source_id": "replace-with-exact-source-matrix-id",
+  "record_class": "replace-with-source-native-record-class",
+  "required_properties": [],
+  "identifier_fields": [],
+  "expected_properties": [],
+  "allowed_geometry_types": [],
+  "allow_unexpected_properties": true,
+  "geographic_extent": null,
+  "temporal": null,
+  "allowed_values": {}
+}

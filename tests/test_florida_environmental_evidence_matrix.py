@@ -47,6 +47,46 @@ class FloridaEnvironmentalEvidenceMatrixTests(unittest.TestCase):
         matrix["sources"].append(copy.deepcopy(matrix["sources"][0]))
         self.assertTrue(any("unique" in error for error in validate_matrix(matrix, AUTHORITIES, CATALOG, RIGHTS)))
 
+
+    def test_duplicate_authority_ids_are_rejected(self):
+        authorities = copy.deepcopy(AUTHORITIES)
+        authorities["authorities"].append(copy.deepcopy(authorities["authorities"][0]))
+        self.assertTrue(any("authorities[" in error and "duplicates" in error for error in validate_matrix(MATRIX, authorities, CATALOG, RIGHTS)))
+
+    def test_duplicate_catalog_ids_are_rejected(self):
+        catalog = copy.deepcopy(CATALOG)
+        catalog["sources"].append(copy.deepcopy(catalog["sources"][0]))
+        self.assertTrue(any("catalog.sources[" in error and "duplicates" in error for error in validate_matrix(MATRIX, AUTHORITIES, catalog, RIGHTS)))
+
+    def test_grouped_rights_ids_require_blocked_status(self):
+        matrix = copy.deepcopy(MATRIX)
+        grouped = next(
+            source for source in matrix["sources"]
+            if source.get("rights_register_source_ids")
+        )
+        grouped["rights_status"] = "not_registered_blocked"
+        self.assertTrue(any(
+            "must remain blocked_pending_review" in error
+            for error in validate_matrix(matrix, AUTHORITIES, CATALOG, RIGHTS)
+        ))
+
+    def test_primary_rights_id_must_be_in_grouped_rights_ids(self):
+        matrix = copy.deepcopy(MATRIX)
+        grouped = next(
+            source for source in matrix["sources"]
+            if source.get("rights_register_source_ids")
+        )
+        grouped["rights_register_source_id"] = "volusia-park-locations-layer-4"
+        self.assertTrue(any(
+            "must be included in rights_register_source_ids" in error
+            for error in validate_matrix(matrix, AUTHORITIES, CATALOG, RIGHTS)
+        ))
+
+    def test_duplicate_rights_ids_are_rejected(self):
+        rights = copy.deepcopy(RIGHTS)
+        rights["sources"].append(copy.deepcopy(rights["sources"][0]))
+        self.assertTrue(any("rights.sources[" in error and "duplicates" in error for error in validate_matrix(MATRIX, AUTHORITIES, CATALOG, rights)))
+
     def test_catalog_authority_mismatch_is_rejected(self):
         matrix = copy.deepcopy(MATRIX)
         source = matrix["sources"][0]
