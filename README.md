@@ -1,4 +1,4 @@
-# ZQM Observatory
+# ZQM Observatory — spatial workbench for traceable location analysis
 
 **ZQM Observatory** is the spatial workbench from **ZQM Computing**: prepare
 geographic data, ask traceable location questions, capture field observations,
@@ -14,7 +14,17 @@ service is implemented or enabled.
 
 ![ZQM Observatory with five connected spatial workspaces](apps/map-explain/docs/qa/workspaces-desktop.jpg)
 
-## Start the local workspace
+## Purpose and scope
+
+The Observatory is a local-first spatial workbench and source-governance research repository. It covers preparation and review of geographic data, supported location questions, local field observations, point-based coverage comparisons, and map editing. Volusia County is the proving ground, not the geographic limit. This repository does not establish a live public service, a verified data product, source reuse rights, engineering determinations, or permission to publish imported records. ZQM Computing and ZQM Labs remain separate.
+
+## Prerequisites
+
+- Node.js 22.12+ and npm for the browser workspaces.
+- Python 3 for repository governance and product-validation scripts.
+- Optional private conversion/sync service: Python 3.11+ and the binary geospatial wheels listed in [its service guide](services/observatory/README.md).
+
+## Quickstart: local workspace
 
 Requires Node.js 22.12+ and npm. From the repository root:
 
@@ -93,7 +103,7 @@ evidence:
 
 Conservation and environmental conditions are in scope, but they are one use case rather than the entire mission.
 
-## Status: what exists and what does not
+## Status
 
 **In version control today:** repository standards, source-governance documentation, metadata-only source preflight tooling, an item-level Volusia source audit, a machine-readable source-rights register, data-product bundle validation standards, and five integrated local spatial workspaces with an optional private conversion/sync service.
 
@@ -204,11 +214,61 @@ The Observatory is intended to reuse methods from the independently maintained [
 
 The pinned QGIS dataset-QA, GeoParquet/DuckDB Spatial, disposable PostGIS loading, and pinned PostGIS row-level-security adapters are verified synthetic handoff paths, each with a distinct contract. Other links remain candidate methods, not shared runtime dependencies. These tests do not establish a production pipeline or authorize real-source publication. See the [integration map](docs/geospatial-repository-integration.md) for exact pins, evidence boundaries, and remaining work.
 
+## Validation
+
+From the repository root, run the governance checks:
+
+```sh
+python -m unittest discover -s tests -v
+python scripts/validate_source_rights.py
+python scripts/validate_florida_environmental_evidence_matrix.py
+python scripts/validate_products.py
+```
+
+For the browser application, run `npm test` and `npm run build` from `apps/map-explain`. The [verification record](apps/map-explain/QA.md) separates local test results, browser observations, remaining device checks, and GitHub CI status. Passing structural checks do not establish factual accuracy, source permission, privacy safety, deployment, or publication approval.
+
+## Coordinate reference systems and spatial semantics
+
+The application and service documentation define supported formats and CRS handling. The optional service returns prepared vector data in WGS 84 and accepts an explicit EPSG target for GeoPackage export; source CRS, repair, and invalid-feature handling are explicit choices. The Florida evidence matrix records source-native identifiers and CRS. CRS conversion or successful geometry validation does not establish positional accuracy, legal boundaries, access, or source fitness. See [application guide](apps/map-explain/README.md), [private service contract](services/observatory/README.md), and [source inventory](config/florida-environmental-evidence-matrix.json).
+
+## Data provenance and licensing
+
+Starter Providence records and the reproducible pipeline fixture are invented. User-supplied records remain unverified. Public accessibility is not a redistribution grant; capture, transformation, joins, display, and redistribution require source-specific rights review. The source-rights register and Florida evidence matrix are research/governance inventories, not source validation or collection permission. Code is Apache-2.0; future data products are only intended for CC BY 4.0 where upstream terms permit it. Upstream data retains its own terms. Publication remains blocked until rights, provenance, QA, privacy, and human release gates are satisfied.
+
+## Performance and operational limits
+
+The browser workspaces use local browser storage and optional bounded private conversion/sync. Recovery copies are convenience copies, not durable backups; export a project bundle for durable backup. The private service documents file, feature, coordinate, ZIP, request, and response limits in its [service guide](services/observatory/README.md). Mobile-device, GPS, camera, physical storage exhaustion, and long-running offline eviction checks remain incomplete as recorded in [QA](apps/map-explain/QA.md). No production capacity or availability claim is made.
+
+## Security
+
+Do not place credentials, private datasets, identifiable personal data, or children's data in public artifacts. The optional service uses a shared bearer token, stores SQLite and photos unencrypted, and is a private prototype—not an Internet-facing production gateway. Keep it loopback-only; do not enable the Permit Intelligence endpoints on a public-facing instance. Tokens remain memory-only in the browser. Source rights, privacy, security, factual review, and release gates remain mandatory; see [service security limits](services/observatory/README.md) and [methods](docs/methods.md).
+
+## Relationships
+
+- **Optional downstream consumer:** Utility Master may export reviewed files for later Observatory review; the handoff is not yet an implemented integration.
+- **Verified synthetic CI handoffs:** pinned QGIS dataset QA, GeoParquet/DuckDB Spatial analysis, and disposable PostGIS checks validate specific interfaces only.
+- **Documentation/pattern references:** GDAL, GeoPandas, DuckDB Spatial, PostGIS, QGIS, STAC, H3, pgRouting, and the geospatial API reference are independently maintained repositories; links alone do not create runtime dependencies.
+- **No ZQM Labs integration:** the two organizations remain separate.
+
+See the [geospatial repository integration map](docs/geospatial-repository-integration.md) for exact pins and evidence boundaries.
+
+## Maintenance
+
+The repository is maintained by ZQM Computing. The [verification record](apps/map-explain/QA.md), dated audit records, and current GitHub workflow runs are the sources of truth for the commit-specific checks. Re-run the documented checks after dependency, source-register, schema, or application changes. No production support or service-level commitment is established.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Contributions must preserve source-rights, privacy, factual-review, security, and release gates; distinguish synthetic fixtures from real data; and document the exact validation evidence and its limits.
+
+## License
+
+See [LICENSE](LICENSE) for the Apache License 2.0 governing code. Future data-product licensing remains conditional on upstream source terms as described above.
+
 ## Contact
 
 Questions or corrections: <zqmcomputing@gmail.com>.
 
-## Licensing
+## Existing licensing detail
 
 - **Code:** Apache License 2.0; see [LICENSE](LICENSE).
 - **Future data products:** intended to use CC BY 4.0 with attribution, but only where upstream source terms permit that output license and distribution.
