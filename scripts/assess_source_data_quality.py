@@ -292,16 +292,22 @@ def assess(snapshot: Any, profile: dict[str, Any], snapshot_bytes: bytes, as_of:
 
     quality_checks = {
         "feature_collection_structure": True,
+        "nonempty_snapshot": feature_count > 0,
         "feature_records": invalid_feature_records == 0,
-        "required_properties": missing_required == 0,
-        "expected_schema": missing_expected == 0 and (allow_extra or not unexpected_fields),
-        "identifier_presence": missing_ids == 0,
-        "identifier_uniqueness": duplicate_ids == 0,
+        "required_properties": missing_required == 0 if required else None,
+        "expected_schema": (
+            missing_expected == 0 and (allow_extra or not unexpected_fields)
+        ) if expected else None,
+        "identifier_presence": missing_ids == 0 if identifier else None,
+        "identifier_uniqueness": duplicate_ids == 0 if identifier else None,
         "geometry_structure": invalid_geometries == 0,
         "geographic_extent": outside_extent == 0 if extent else None,
-        "coded_value_domains": not domain_violations,
-        "temporal_values": invalid_dates == 0,
-        "temporal_window": outside_time_window == 0 if temporal and (temporal.get("minimum") or temporal.get("maximum")) else None,
+        "coded_value_domains": not domain_violations if domains else None,
+        "temporal_values": invalid_dates == 0 if temporal else None,
+        "temporal_window": (
+            outside_time_window == 0
+            if temporal and (temporal.get("minimum") or temporal.get("maximum")) else None
+        ),
     }
     hard_failures = [name for name, passed in quality_checks.items() if passed is False]
     return {
