@@ -123,6 +123,8 @@ def validate_profile(profile: Any) -> list[str]:
     if not isinstance(profile, dict):
         return ["profile must be an object"]
     errors: list[str] = []
+    if profile.get("schema_version") != 1:
+        errors.append("schema_version must equal 1")
     for key in ("profile_id", "source_id", "record_class"):
         if not isinstance(profile.get(key), str) or not profile[key].strip():
             errors.append(f"{key} must be a non-empty string")
@@ -149,8 +151,8 @@ def validate_profile(profile: Any) -> list[str]:
         errors.append("allowed_geometry_types must name at least one reviewed geometry type")
     if profile.get("allow_unexpected_properties") is False and not profile.get("expected_properties"):
         errors.append("expected_properties must be non-empty when unexpected properties are disallowed")
-    if "allow_unexpected_properties" in profile and not isinstance(profile["allow_unexpected_properties"], bool):
-        errors.append("allow_unexpected_properties must be boolean")
+    if not isinstance(profile.get("allow_unexpected_properties"), bool):
+        errors.append("allow_unexpected_properties must be a boolean")
     extent = profile.get("geographic_extent")
     if extent is not None and (
         not isinstance(extent, list) or len(extent) != 4 or not all(_is_number(v) for v in extent)
@@ -340,14 +342,23 @@ def assess(snapshot: Any, profile: dict[str, Any], snapshot_bytes: bytes, as_of:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--input", required=True, type=Path, help="Local GeoJSON FeatureCollection snapshot")
+    parser.add_argument("--input", type=Path, help="Local GeoJSON FeatureCollection snapshot")
     parser.add_argument("--profile", required=True, type=Path, help="Reviewed source-specific QA profile JSON")
     parser.add_argument("--output", type=Path, help="Write report JSON; stdout if omitted")
+    parser.add_argument("--validate-profile-only", action="store_true", help="Validate the profile contract without reading a snapshot")
     args = parser.parse_args()
     try:
+        profile = json.loads(args.profile.read_text(encoding="utf-8"))
+        profile_errors = validate_profile(profile)
+        if profile_errors:
+            raise ValueError("invalid QA profile: " + "; ".join(profile_errors))
+        if args.validate_profile_only:
+            print(f"OK: QA profile {profile['profile_id']} is semantically valid.")
+            return 0
+        if args.input is None:
+            parser.error("--input is required unless --validate-profile-only is used")
         raw = args.input.read_bytes()
         snapshot = json.loads(raw.decode("utf-8"))
-        profile = json.loads(args.profile.read_text(encoding="utf-8"))
         report = assess(snapshot, profile, raw)
     except (OSError, UnicodeError, json.JSONDecodeError, ValueError) as exc:
         print(f"ERROR: source QA failed closed: {exc}", file=sys.stderr)
