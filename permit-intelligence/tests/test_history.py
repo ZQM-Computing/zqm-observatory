@@ -71,12 +71,34 @@ class TestHistoryBackfill(unittest.TestCase):
         self.assertEqual(row["vertex_count"], 5)
         self.assertIsNotNone(row["geometry_json"])
 
+    def test_backfill_versions_link_to_their_capture_run(self):
+        summary = backfill_source(
+            self.conn, SOURCE, FakeClient(3), page_size=2)
+        self.assertEqual(summary["status"], "complete")
+        rows = self.conn.execute(
+            "SELECT DISTINCT capture_run_id FROM inventory_record_versions "
+            "ORDER BY capture_run_id").fetchall()
+        self.assertEqual([row["capture_run_id"] for row in rows], [summary["id"]])
+        versions = record_versions(self.conn, "SJRWMD", "test-erp", "1")
+        self.assertEqual(versions[0]["capture_run_id"], summary["id"])
+        run = self.conn.execute(
+            "SELECT status, source_key FROM backfill_runs WHERE id=?",
+            (versions[0]["capture_run_id"],)).fetchone()
+        self.assertEqual(run["status"], "complete")
+        self.assertEqual(run["source_key"], "test-erp")
+        with self.assertRaises(Exception):
+            self.conn.execute(
+                "UPDATE inventory_record_versions SET capture_run_id=999999 "
+                "WHERE inventory_record_id=(SELECT id FROM inventory_records "
+                "WHERE source_record_id='1')")
+
     def test_inventory_record_versions_preserve_each_distinct_state(self):
         first = feature(1, applicant="Applicant A")
         self.assertEqual(history.upsert_record(
             self.conn, SOURCE, first, "2026-12-28T10:00:00+00:00"), "new")
         versions = record_versions(self.conn, "SJRWMD", "test-erp", "1")
         self.assertEqual(len(versions), 1)
+        self.assertIsNone(versions[0]["capture_run_id"])
         self.assertEqual(versions[0]["version_no"], 1)
         first_snapshot = json.loads(versions[0]["snapshot_json"])
         self.assertEqual(first_snapshot["applicant"], "Applicant A")
