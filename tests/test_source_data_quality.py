@@ -97,6 +97,17 @@ class SourceDataQualityTests(unittest.TestCase):
         self.assertEqual(report["counts"]["temporal_gaps_exceeding_max_days"], 1)
         self.assertIn("do not prove missing source records", " ".join(report["limitations"]))
 
+    def test_arcgis_epoch_millisecond_temporal_values_are_supported(self):
+        broken = json.loads(json.dumps(self.good))
+        broken["features"][0]["properties"]["effective_date"] = 1704067200000
+        report = self.run_assessment(broken)
+        self.assertEqual(report["counts"]["invalid_temporal_values"], 0)
+
+    def test_boolean_schema_version_is_rejected(self):
+        profile = dict(self.profile)
+        profile["schema_version"] = True
+        self.assertTrue(validate_profile(profile))
+
     def test_invalid_profile_rejected(self):
         profile = dict(self.profile)
         profile["identifier_fields"] = ["permit_id", "other_id"]
