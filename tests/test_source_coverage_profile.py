@@ -36,7 +36,7 @@ class SourceCoverageProfileTests(unittest.TestCase):
         })
         profile["coverage"].update({"status": "incomplete", "percentage": 50.0})
         errors = validate_profile(profile)
-        self.assertTrue(any("denominator_source and denominator_method" in error for error in errors))
+        self.assertTrue(any("denominator_source, denominator_method, and denominator_observed_at" in error for error in errors))
         self.assertTrue(any("explicitly be comparable" in error for error in errors))
         self.assertTrue(any("measured, comparable denominator" in error for error in errors))
 
@@ -56,7 +56,6 @@ class SourceCoverageProfileTests(unittest.TestCase):
             "captured_at": "2026-12-28T00:00:00Z",
             "record_count": 40,
             "unique_record_count": 40,
-            "lineage_reference": "capture-ledger:capture-001",
             "lineage_reference": "capture-ledger:capture-001"
         })
         profile["coverage"].update({"status": "incomplete", "percentage": 40.0})
@@ -77,7 +76,8 @@ class SourceCoverageProfileTests(unittest.TestCase):
             "capture_status": "complete",
             "captured_at": "2026-12-28T00:00:00Z",
             "record_count": 40,
-            "unique_record_count": 40
+            "unique_record_count": 40,
+            "lineage_reference": "capture-ledger:capture-001"
         })
         profile["coverage"].update({"status": "incomplete", "percentage": 99.0})
         self.assertIn(
