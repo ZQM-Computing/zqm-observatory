@@ -102,6 +102,16 @@ class SourceDataQualityTests(unittest.TestCase):
         self.assertEqual(report["counts"]["features_outside_declared_extent"], 1)
         self.assertFalse(report["checks"]["geometry_structure"])
 
+    def test_deeply_nested_geometry_collection_fails_without_recursion_error(self):
+        broken = json.loads(json.dumps(self.good))
+        geometry = {"type": "Point", "coordinates": [-81.0, 29.0]}
+        for _ in range(40):
+            geometry = {"type": "GeometryCollection", "geometries": [geometry]}
+        broken["features"][0]["geometry"] = geometry
+        report = self.run_assessment(broken)
+        self.assertFalse(report["checks"]["geometry_structure"])
+        self.assertTrue(any("geometry nesting exceeds the safety limit" in item for item in report["errors"]))
+
     def test_unhashable_geometry_type_values_are_reported_not_raised(self):
         broken = json.loads(json.dumps(self.good))
         broken["features"][0]["geometry"]["type"] = []
