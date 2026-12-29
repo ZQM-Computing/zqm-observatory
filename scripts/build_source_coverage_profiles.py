@@ -322,9 +322,17 @@ def main() -> int:
             health_digest = hashlib.sha256(raw).hexdigest()
             health_report = json.loads(raw.decode("utf-8"))
         if args.health_map:
-            health_map = json.loads(args.health_map.read_text(encoding="utf-8"))
-            if not isinstance(health_map, dict):
+            mapping_document = json.loads(args.health_map.read_text(encoding="utf-8"))
+            if not isinstance(mapping_document, dict):
                 raise ValueError("health map must be a JSON object")
+            if "source_health_by_inventory_source_key" in mapping_document:
+                if mapping_document.get("schema_version") != 1:
+                    raise ValueError("health map schema_version must be 1")
+                health_map = mapping_document["source_health_by_inventory_source_key"]
+            else:
+                health_map = mapping_document
+            if not isinstance(health_map, dict):
+                raise ValueError("source_health_by_inventory_source_key must be a JSON object")
         as_of = parse_utc(args.as_of) if args.as_of else None
         if args.as_of and as_of is None:
             raise ValueError("--as-of must be a timezone-aware ISO-8601 timestamp")
