@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "purpose": "Explicit, human-reviewed joins from permit inventory source keys to metadata-only source-health IDs. Do not infer equivalence from similar names or geography.",
+  "source_health_by_inventory_source_key": {}
+}

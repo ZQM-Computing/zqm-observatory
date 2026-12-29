@@ -73,8 +73,8 @@
       "required": ["schema_conformance", "duplicate_count", "rejected_count", "checks"],
       "properties": {
         "schema_conformance": { "enum": ["pass", "fail", "not_assessed"] },
-        "duplicate_count": { "type": "integer", "minimum": 0 },
-        "rejected_count": { "type": "integer", "minimum": 0 },
+        "duplicate_count": { "type": ["integer", "null"], "minimum": 0 },
+        "rejected_count": { "type": ["integer", "null"], "minimum": 0 },
         "checks": { "type": "array", "items": { "type": "string" } }
       }
     },
@@ -87,6 +87,20 @@
         "percentage": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
         "basis": { "type": "string", "minLength": 1 },
         "limitations": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "operational_health": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_health_id", "freshness_state", "observed_at_utc", "report_generated_at_utc", "report_sha256", "report_reconciliation_status", "report_reconciliation_issue_count"],
+      "properties": {
+        "source_health_id": { "type": "string", "minLength": 1 },
+        "freshness_state": { "enum": ["CURRENT", "STALE", "SOURCE_ERROR", "SKIPPED", "MISSING", "INVALID_TIMESTAMP", "FUTURE_TIMESTAMP"] },
+        "observed_at_utc": { "type": ["string", "null"], "format": "date-time" },
+        "report_generated_at_utc": { "type": "string", "format": "date-time" },
+        "report_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "report_reconciliation_status": { "enum": ["CONSISTENT", "ISSUES"] },
+        "report_reconciliation_issue_count": { "type": "integer", "minimum": 0 }
       }
     }
   }

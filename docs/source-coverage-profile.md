@@ -59,3 +59,31 @@ python -m unittest tests.test_source_coverage_profile
 ```
 
 The validator checks cross-field consistency that JSON Schema alone cannot express. It is intentionally dependency-free. JSON Schema validation remains a separate check and is not claimed by the semantic validator.
+
+## Derive profiles from the permit capture ledger
+
+The integration command reads an existing `permit_history.db` in SQLite read-only mode. It does not call `connect_history()`, run migrations, contact an agency, or write to the source database.
+
+```sh
+python scripts/build_source_coverage_profiles.py \
+  --db permit-intelligence/data/permit_history.db \
+  --output-dir build/source-coverage
+```
+
+To include metadata freshness, provide a previously generated source-health report and a reviewed explicit mapping:
+
+```sh
+python scripts/build_source_coverage_profiles.py \
+  --db permit-intelligence/data/permit_history.db \
+  --health-report build/source-health.json \
+  --health-map config/source-health-source-map.json \
+  --output-dir build/source-coverage
+```
+
+The mapping file is an object with schema version 1 and a `source_health_by_inventory_source_key` dictionary. Each key is an exact `inventory_sources.source_key`; each value is an exact `source-health.sources[].source_id`. The example mapping is intentionally empty. Similar names, districts, or URLs are not sufficient evidence to join two source identities.
+
+The output writes one profile per registered inventory source and a bundle manifest. The capture numerator comes from persisted `backfill_run_records` membership for the latest `backfill_runs.id`, not from the current inventory table row count. The denominator comes from that run's recorded `source_total` and `scope_hash`. A run marked complete is independently rechecked against its stored source total, offset, record count, unique membership count, and finish timestamp; inconsistent evidence is downgraded to incomplete.
+
+Metadata freshness is emitted under optional `operational_health` with the source-health report's exact freshness state, report SHA-256, overall reconciliation status, and issue count. It never changes the capture status or coverage percentage. A source-level freshness value must therefore be interpreted alongside the source-health report's reconciliation warnings. A stale metadata snapshot can coexist with a complete historical capture; consumers must inspect both dimensions.
+
+The exporter requires the capture-ledger tables introduced by the stacked permit-intelligence work in PR #149 (which itself depends on PR #148); merge that dependency stack before running against the production history database. This exporter refuses to create or migrate those tables. Coverage-only output works without a source-health report; attaching metadata freshness additionally requires the report format produced by PR #143 and a reviewed explicit mapping. It does not infer missing source mappings, denominator values, geography boundaries, or date periods. Unknowns remain null/unknown. The exported profiles are offline assessments and do not authorize source collection, publication, or legal completeness claims.
