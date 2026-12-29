@@ -45,9 +45,9 @@ class ServiceTests(unittest.TestCase):
             "properties": {},
         })
         doc["layers"][0]["steps"] = [{"operation": "review", "detail": "retained", "at": "2026-12-29"} for _ in range(101)]
-        doc["layers"] = [
-            {**copy.deepcopy(doc["layers"][0]), "id": f"layer-{i}", "name": f"Layer {i}"}
-            for i in range(31)
+        doc["layers"] = [doc["layers"][0]] + [
+            {**layer(), "id": f"layer-{i}", "name": f"Layer {i}"}
+            for i in range(1, 31)
         ]
         doc["comments"] = [{"id": f"comment-{i}", "text": "review", "author": "tester", "featureId": None, "at": "2026-12-29"} for i in range(501)]
         doc["history"] = [{"id": f"history-{i}", "at": "2026-12-29", "summary": "retained"} for i in range(101)]
