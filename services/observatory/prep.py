@@ -41,20 +41,20 @@ def _xml(data: bytes, suffix: str) -> dict:
     def append_feature(feature):
         if len(features) >= MAX_FEATURES:
             raise ValueError("XML input exceeds 2,000 features; split the source instead of truncating it.")
-        append_feature(feature)
+        features.append(feature)
     if suffix == ".gpx":
         for element in root.iter():
             if tag(element) == "wpt":
                 coords = [float(element.attrib["lon"]), float(element.attrib["lat"])]
                 name = next((e.text for e in element if tag(e) == "name"), "GPX waypoint")
-                features.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": coords}, "properties": {"name": name}})
+                append_feature({"type": "Feature", "geometry": {"type": "Point", "coordinates": coords}, "properties": {"name": name}})
             if tag(element) == "rte":
                 coords = [[float(e.attrib["lon"]), float(e.attrib["lat"])] for e in element if tag(e) == "rtept"]
                 name = next((e.text for e in element if tag(e) == "name"), "GPX route")
-                features.append({"type": "Feature", "geometry": {"type": "LineString", "coordinates": coords}, "properties": {"name": name}})
+                append_feature({"type": "Feature", "geometry": {"type": "LineString", "coordinates": coords}, "properties": {"name": name}})
             if tag(element) == "trkseg":
                 coords = [[float(e.attrib["lon"]), float(e.attrib["lat"])] for e in element if tag(e) == "trkpt"]
-                features.append({"type": "Feature", "geometry": {"type": "LineString", "coordinates": coords}, "properties": {"name": "GPX track"}})
+                append_feature({"type": "Feature", "geometry": {"type": "LineString", "coordinates": coords}, "properties": {"name": "GPX track"}})
     else:
         for placemark in (e for e in root.iter() if tag(e) == "Placemark"):
             name = next((e.text for e in placemark if tag(e) == "name"), "KML feature")
@@ -66,7 +66,7 @@ def _xml(data: bytes, suffix: str) -> dict:
                 if not arrays:
                     continue
                 coords = arrays[0][0] if kind == "Point" else arrays[0] if kind == "LineString" else arrays
-                features.append({"type": "Feature", "geometry": {"type": kind, "coordinates": coords}, "properties": {"name": name}})
+                append_feature({"type": "Feature", "geometry": {"type": kind, "coordinates": coords}, "properties": {"name": name}})
     return {"type": "FeatureCollection", "features": features}
 
 
