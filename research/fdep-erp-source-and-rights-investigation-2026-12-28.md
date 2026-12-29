@@ -66,7 +66,7 @@ Layer 5 is explicitly a point layer intended to be used with an Areas companion.
 
 ### 2.6 Delegation is effective-dated legal authority
 
-Layer 7 is a Broward-focused delegation representation with a 2016 publication vintage. The current DEP operating-agreements index lists a Broward County ERP Delegation Agreement effective 2021-05-22. The layer description references a 1998 agreement. The available 2001 agreement identifies excluded special districts, drainage districts, water control districts, community development districts, the Everglades Buffer Strip, Water Conservation Areas and Seminole Tribe lands, and it separately describes authority retained by DEP/SFWMD.
+Layer 7 is a Broward-focused delegation representation with a 2016 publication vintage. The current DEP operating-agreements index lists a Broward County ERP Delegation Agreement effective 2001-05-22. The layer description references a 1998 agreement. The available 2001 agreement identifies excluded special districts, drainage districts, water control districts, community development districts, the Everglades Buffer Strip, Water Conservation Areas and Seminole Tribe lands, and it separately describes authority retained by DEP/SFWMD.
 
 This is a version/authority reconciliation issue. The map should not be used to route permits or state jurisdiction as current law until the agreement, amendments, effective dates, exhibits and current district/local arrangements have been checked. The layer is not a statewide delegation map.
 
