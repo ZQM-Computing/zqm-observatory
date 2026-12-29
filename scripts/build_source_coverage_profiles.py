@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sqlite3
 import sys
 from datetime import datetime, timezone
@@ -17,7 +18,10 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import quote
 
-from scripts.validate_source_coverage_profile import validate_profile
+try:
+    from scripts.validate_source_coverage_profile import validate_profile
+except ModuleNotFoundError:  # direct execution as python scripts/<tool>.py
+    from validate_source_coverage_profile import validate_profile
 
 
 DEFAULT_OUTPUT = Path("build/source-coverage")
@@ -224,7 +228,7 @@ def build_profiles(
             "scope": {
                 "source_id": source_key,
                 "authority_id": source["district"],
-                "record_class": source["kind"] or source["description"] or "source inventory records",
+                "record_class": source["description"] or source["kind"] or "source inventory records",
                 "geography": {
                     "description": f"Source inventory for district {source['district']}; no verified boundary is asserted by this report.",
                     "boundary_status": "unknown",
@@ -349,7 +353,9 @@ def main() -> int:
             "profiles": [],
         }
         for profile in profiles:
-            filename = profile["profile_id"].replace("/", "_") + ".json"
+            safe_name = re.sub(r"[^A-Za-z0-9._-]+", "_", profile["profile_id"]).strip("._") or "source"
+            suffix = hashlib.sha256(profile["profile_id"].encode("utf-8")).hexdigest()[:8]
+            filename = f"{safe_name}-{suffix}.json"
             target = args.output_dir / filename
             target.write_text(json.dumps(profile, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
             manifest["profiles"].append({"profile_id": profile["profile_id"], "file": filename})
