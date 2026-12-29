@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "matrix_id": "florida-environmental-evidence",
-  "reviewed_on": "2026-12-16",
+  "reviewed_on": "2026-12-28",
   "status": "research_inventory_not_source_validation",
   "scope": {
     "geography": "Florida statewide; environmental and water-management proving ground",
@@ -70,7 +70,10 @@
         "Layer 4 is a COMET subset; fields include facility/site identity, ownership type, address, waterbody/basin, appraisal, determination date, details and document/report links. It is not a complete COMET export.",
         "Layer 5 is point coverage only and explicitly requires companion ERP Conservation Easements (Areas); the companion is not listed as a child layer in this service root.",
         "Layer 6 is inspection workflow status, not a compliance violation or permit status. Categories include Overdue, Due, Pending, Completed; field schema includes processor user ID and site address.",
-        "Layer 7 description specifically discusses Broward County delegation and retained DEP/SFWMD areas; do not generalize it to all WMD delegation boundaries."
+        "Layer 7 description specifically discusses Broward County delegation and retained DEP/SFWMD areas; do not generalize it to all WMD delegation boundaries.",
+        "The conservation-easement Areas companion is a separate Map Direct Program_Support MapServer layer 16, not a child of this OpenData ERP service; its rights and lineage are separately registered.",
+        "Layer 5 item information explicitly states its point layer is non-comprehensive, excludes proprietary easements, has no established proportion of all permitted easements, and is not suitable for legal or cadastral use.",
+        "Layer 4 State 404 compliance metadata describes a COMET subset limited to M4/S4 program codes; it says data are pulled daily but warns the layer is work in progress and may contain missing features, overlaps, erroneous statuses and attribute errors."
       ],
       "known_exclusions": [
         "Issued ERP layer excludes DE, EE, ME, and FD-07.",
@@ -80,7 +83,8 @@
         "Layer 4 is a subset of COMET and does not establish completeness of the underlying compliance/enforcement system.",
         "Layer 5 point locations do not define conservation-easement legal boundaries; use the companion Areas layer where lawfully available.",
         "Layer 6 due/overdue inspection scheduling status is not proof of noncompliance or a violation.",
-        "Layer 7 is a Broward County delegation representation compiled/published in 2016, not a statewide current delegation authority register."
+        "Layer 7 is a Broward County delegation representation compiled/published in 2016, not a statewide current delegation authority register.",
+        "Layer 5 easement points are explicitly a tiny, non-comprehensive portion of easements; proprietary easements are excluded and the layer is not a legal/cadastral reference."
       ],
       "privacy_flags": [
         "Inspected child-layer schemas expose applicant/permittee names, site addresses, coordinate components, company fields, and document/report link fields in some layers.",
@@ -93,14 +97,15 @@
         "Preserve service URL, child layer ID, authority, native identifiers, source timestamps, retrieval method, query parameters, sourceSpatialReference, service/output spatial reference, provider, and capture time."
       ],
       "rights_status": "blocked_pending_review",
-      "rights_operations": "Linked source-rights record remains blocked pending operation-specific review.",
-      "qa_status": "Official root and all child-layer metadata reviewed (IDs 0–7). Layer 0–3, 4–7 record semantics, geometry, key fields, and exclusions documented. Metadata-only; no feature retrieval or attachments. Companion conservation-easement Areas layer not exposed as a child in this service.",
+      "rights_operations": "Each OpenData ERP child layer and the separate Map Direct easement Areas companion now has an individual linked rights record. All remain BLOCKED_PENDING_REVIEW; no capture, retention, transformation, display or redistribution is authorized.",
+      "qa_status": "Official root and all child-layer metadata reviewed (IDs 0–7). DEP item metadata and separate Map Direct easement Areas layer 16 reviewed. Layer 4 work-in-progress limitations and layer 5 explicit non-completeness warning recorded. Metadata-only; no feature retrieval or attachments. Individual rights records are linked and remain blocked.",
       "next_validation": [
-        "Find and assess the official companion ERP Conservation Easements (Areas) layer and its separate rights record.",
+        "Review the separate Map Direct Program_Support layer 16 Areas metadata, geometry and event linkage under its own blocked rights record.",
         "Inspect full metadata and CRS/sourceSpatialReference for each child layer, including whether layer 2 and 4–7 source CRS differ from service/output CRS.",
         "Verify the current Broward operating agreement and retained-jurisdiction exceptions against the 2016 polygon description.",
         "Keep inspection scheduling status separate from compliance/enforcement events and permit lifecycle.",
-        "Only after rights authorization, use approved bounded queries to test pagination, object-ID stability and count reconciliation."
+        "Only after rights authorization, use approved bounded queries to test pagination, object-ID stability and count reconciliation.",
+        "Resolve seven new per-layer blocked rights entries with authoritative stewards before any record-level operation."
       ],
       "rights_register_source_ids": [
         "fdep-open-data-erp-spgp-layer",
