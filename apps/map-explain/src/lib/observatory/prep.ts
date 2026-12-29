@@ -4,6 +4,7 @@ import {
   id,
   isRecord,
   makeLayer,
+  MAX_BYTES,
   now,
   positions,
   type Feature,
@@ -103,8 +104,8 @@ export function prepare(
   const features: Feature[] = [];
   let input: unknown[];
   let rejected = 0;
-  if (inputKind === "private-output" && new TextEncoder().encode(text).byteLength > 8_000_000)
-    throw new Error("Prepared output exceeds the 8 MB project storage budget.");
+  if (new TextEncoder().encode(text).byteLength > MAX_BYTES)
+    throw new Error("Data Prep input exceeds the 8 MB project storage budget.");
   if (/\.csv$/i.test(name)) {
     if (options.sourceCrs !== "EPSG:4326")
       throw new Error(
@@ -226,10 +227,6 @@ export function prepare(
   if (options.dropEmpty)
     for (const field of fields.filter((f) => f.missing === features.length))
       for (const feature of features) delete feature.properties[field.name];
-  if (
-    features.reduce((sum, f) => sum + positions(f.geometry).length, 0) > 40000
-  )
-    throw new Error("Layer exceeds 40,000 coordinates.");
   if (!features.length || (rejected > 0 && !options.dropInvalid))
     return {
       layer: null,
