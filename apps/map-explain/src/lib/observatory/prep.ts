@@ -215,7 +215,7 @@ export function prepare(
       if (!featureId || ids.has(featureId))
         throw new Error("Duplicate or empty feature ID.");
       ids.add(featureId);
-      features.push({ type: "Feature", id: featureId, properties, geometry });
+      addFeature({ type: "Feature", id: featureId, properties, geometry });
     } catch (error) {
       rejected++;
       diagnostics.push(
@@ -284,7 +284,7 @@ export function xmlToGeoJSON(text: string, extension: "kml" | "gpx"): string {
   const addFeature = (feature: unknown) => {
     if (features.length >= 2000)
       throw new Error("XML input exceeds 2,000 features; split the source instead of truncating it.");
-    addFeature(feature);
+    features.push(feature);
   };
   const gps = (p: Element) => {
     const lon = p.getAttribute("lon"),
@@ -299,7 +299,7 @@ export function xmlToGeoJSON(text: string, extension: "kml" | "gpx"): string {
   };
   if (extension === "gpx") {
     for (const point of nodes(doc, "wpt"))
-      features.push({
+      addFeature({
         type: "Feature",
         geometry: { type: "Point", coordinates: gps(point) },
         properties: {
@@ -307,7 +307,7 @@ export function xmlToGeoJSON(text: string, extension: "kml" | "gpx"): string {
         },
       });
     for (const route of nodes(doc, "rte"))
-      features.push({
+      addFeature({
         type: "Feature",
         geometry: {
           type: "LineString",
@@ -316,7 +316,7 @@ export function xmlToGeoJSON(text: string, extension: "kml" | "gpx"): string {
         properties: { name: nodes(route, "name")[0]?.textContent ?? "GPX route" },
       });
     for (const segment of nodes(doc, "trkseg"))
-      features.push({
+      addFeature({
         type: "Feature",
         geometry: {
           type: "LineString",
@@ -355,7 +355,7 @@ export function xmlToGeoJSON(text: string, extension: "kml" | "gpx"): string {
               }
             : null;
       if (geometry)
-        features.push({
+        addFeature({
           type: "Feature",
           geometry,
           properties: {
