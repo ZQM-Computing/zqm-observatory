@@ -158,6 +158,43 @@ class TestHistoryBackfill(unittest.TestCase):
         new_geometry = json.loads(versions[1]["snapshot_json"])["geometry_json"]
         self.assertNotEqual(old_geometry, new_geometry)
 
+    def test_legacy_version_table_gets_nullable_capture_run_foreign_key(self):
+        history.upsert_record(
+            self.conn, SOURCE, feature(12),
+            "2026-12-01T00:00:00Z")
+        self.conn.execute("DROP TABLE inventory_record_versions")
+        self.conn.execute(
+            "CREATE TABLE inventory_record_versions ("
+            "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+            "inventory_record_id INTEGER NOT NULL REFERENCES inventory_records(id) "
+            "ON DELETE RESTRICT, version_no INTEGER NOT NULL, "
+            "captured_at TEXT NOT NULL, attr_hash TEXT NOT NULL, "
+            "snapshot_json TEXT NOT NULL, "
+            "UNIQUE(inventory_record_id, version_no))")
+        record_id = self.conn.execute(
+            "SELECT id FROM inventory_records WHERE source_record_id='12'"
+        ).fetchone()["id"]
+        self.conn.execute(
+            "INSERT INTO inventory_record_versions "
+            "(inventory_record_id, version_no, captured_at, attr_hash, snapshot_json) "
+            "VALUES (?,1,?,?,?)",
+            (record_id, "2026-12-01T00:00:00Z", "a" * 64, "{}"))
+        history.ensure_version_lineage_schema(self.conn)
+        columns = {row["name"] for row in self.conn.execute(
+            "PRAGMA table_info(inventory_record_versions)")}
+        self.assertIn("capture_run_id", columns)
+        version = self.conn.execute(
+            "SELECT capture_run_id FROM inventory_record_versions "
+            "WHERE inventory_record_id=?", (record_id,)).fetchone()
+        self.assertIsNone(version["capture_run_id"])
+        foreign_keys = self.conn.execute(
+            "PRAGMA foreign_key_list(inventory_record_versions)").fetchall()
+        self.assertTrue(any(
+            row["table"] == "backfill_runs"
+            and row["from"] == "capture_run_id"
+            and row["to"] == "id"
+            for row in foreign_keys))
+
     def test_existing_inventory_rows_get_one_baseline_version(self):
         # Simulate a pre-migration row whose fingerprint covered attributes only.
         source_feature = feature(11, applicant="Legacy Applicant")
@@ -188,8 +225,8 @@ class TestHistoryBackfill(unittest.TestCase):
 
     def test_dedupe_and_change_detection(self):
         backfill_source(self.conn, SOURCE, FakeClient(3), page_size=10)
-        # Second full run (fresh run row): no duplicates.
-        self.conn.execute("DELETE FROM backfill_runs")
+        # A completed scan is retained because immutable versions now
+        # reference its run ID. A subsequent scan creates a new run row.
         summary = backfill_source(self.conn, SOURCE, FakeClient(3),
                                   page_size=10)
         self.assertEqual(summary["ingested_total"], 3)
