@@ -516,7 +516,7 @@ export function Observatory() {
                   Restore previous document
                 </button>
               </div>
-              <Field label="Import an Observatory project bundle (8 MB)">
+              <Field label="Import an Observatory project bundle">
                 <input
                   type="file"
                   accept=".json"
@@ -525,8 +525,6 @@ export function Observatory() {
                     const file = e.target.files?.[0];
                     if (file)
                       perform(async () => {
-                        if (file.size > 8_000_000)
-                          throw new Error("Project bundle exceeds 8 MB.");
                         const document: unknown = JSON.parse(await file.text());
                         validateProject(document);
                         setIncoming({
@@ -545,10 +543,11 @@ export function Observatory() {
                 <h3>Local recovery copies</h3>
                 <p className="small">
                   Opening another project keeps a copy of the current document,
-                  including photos. Up to three copies fit within 12 MB; older
-                  copies are removed first. These stay on this device and can be
-                  lost when browser data is cleared. Export a file for durable
-                  backup.
+                  including photos. Recovery copies are retained within the
+                  available 12 MB local storage budget; oldest copies are
+                  removed only when that budget is exceeded. These stay on this
+                  device and can be lost when browser data is cleared. Export a
+                  file for durable backup.
                 </p>
                 {recoveryError && (
                   <p role="alert">
