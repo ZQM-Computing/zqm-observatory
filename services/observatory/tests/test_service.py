@@ -244,6 +244,14 @@ class GeospatialTests(unittest.TestCase):
         archive = io.BytesIO()
         with zipfile.ZipFile(archive, "w") as z: z.writestr("../outside.kml", "<kml/>")
         with self.assertRaises(ValueError): prepare_vector(payload("unsafe.kmz",archive.getvalue()))
+        duplicate = io.BytesIO()
+        with zipfile.ZipFile(duplicate, "w") as z:
+            z.writestr("roads.shp", b"shape")
+            z.writestr("roads.shx", b"index")
+            z.writestr("roads.dbf", b"first")
+            z.writestr("roads.dbf", b"second")
+        with self.assertRaisesRegex(ValueError, "duplicate or case-colliding"):
+            prepare_vector(payload("duplicate.zip", duplicate.getvalue()))
         with self.assertRaises(ValueError): prepare_vector(payload("entity.gpx",b'<!DOCTYPE a [<!ENTITY x "text">]><gpx/>'))
         with self.assertRaises(ValueError): prepare_vector(payload("empty.csv",b"lon,lat\nbad,unknown\n",source_crs="EPSG:4326",drop_invalid=True))
         with self.assertRaises(ValueError): prepare_vector(payload("invalid.csv",b"lon,lat\nbad,unknown\n",source_crs="EPSG:4326"))
