@@ -5,6 +5,7 @@ import unittest
 from pathlib import Path
 
 from scripts.assess_source_data_quality import validate_profile
+from scripts.validate_florida_environmental_evidence_matrix import validate_matrix
 
 ROOT = Path(__file__).resolve().parents[1]
 PROFILE_DIR = ROOT / "config" / "source-data-quality"
@@ -35,6 +36,35 @@ class SourceDataQualityProfileInventoryTests(unittest.TestCase):
             self.assertEqual(profile["required_properties"], [])
             self.assertEqual(profile["identifier_fields"], [])
             self.assertTrue(profile["allow_unexpected_properties"])
+
+    def test_matrix_validator_reports_unhashable_register_ids_without_crashing(self):
+        matrix = {
+            "policy": {
+                "collection_authorized": False,
+                "publication_authorized": False,
+                "authenticated_automation_allowed": False,
+                "access_control_bypass_allowed": False,
+                "unlinked_identifier_enumeration_allowed": False,
+                "rights_register_is_authoritative": True,
+                "unknown_or_unregistered_rights_block_operations": True,
+            },
+            "sources": [{
+                "id": "test-source",
+                "authority_id": [],
+                "source_url": "https://example.com",
+                "rights_status": "not_registered_blocked",
+                "known_exclusions": ["unknown"],
+                "next_validation": "review",
+            }],
+        }
+        authorities = {"authorities": [{"id": []}]}
+        catalog = {"sources": [{"id": {}, "authority_id": []}]}
+        rights = {"sources": [{"id": []}]}
+        errors = validate_matrix(matrix, authorities, catalog, rights)
+        self.assertTrue(any("authorities[0].id" in item for item in errors))
+        self.assertTrue(any("catalog.sources[0].id" in item for item in errors))
+        self.assertTrue(any("rights.sources[0].id" in item for item in errors))
+        self.assertTrue(any("authority_id does not resolve" in item for item in errors))
 
     def test_easement_areas_profile_is_separate_from_open_data_points(self):
         areas_path = (
