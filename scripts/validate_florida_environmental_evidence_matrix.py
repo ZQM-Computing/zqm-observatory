@@ -81,6 +81,19 @@ def validate_matrix(matrix: object, authorities: object, source_catalog: object,
             errors.append(f"{label}.source_catalog_id does not resolve")
         elif catalog_id is not None and catalog_by_id[catalog_id].get("authority_id") != source.get("authority_id"):
             errors.append(f"{label}.authority_id does not match its source-catalog authority")
+        rights_ids = source.get("rights_register_source_ids")
+        if rights_ids is not None:
+            if not isinstance(rights_ids, list) or not rights_ids or any(not isinstance(value, str) or not value for value in rights_ids):
+                errors.append(f"{label}.rights_register_source_ids must be a non-empty array of IDs")
+            elif len(rights_ids) != len(set(rights_ids)):
+                errors.append(f"{label}.rights_register_source_ids must not contain duplicates")
+            else:
+                for child_rights_id in rights_ids:
+                    child_record = rights_by_id.get(child_rights_id)
+                    if child_record is None:
+                        errors.append(f"{label}.rights_register_source_ids contains unresolved ID {child_rights_id!r}")
+                    elif child_record.get("decision") != "BLOCKED_PENDING_REVIEW":
+                        errors.append(f"{label}.rights_register_source_ids entry {child_rights_id!r} must remain BLOCKED_PENDING_REVIEW")
         rights_id = source.get("rights_register_source_id")
         if rights_id is None:
             if source.get("rights_status") != "not_registered_blocked":
