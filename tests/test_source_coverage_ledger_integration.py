@@ -24,8 +24,8 @@ class SourceCoverageLedgerIntegrationTests(unittest.TestCase):
                 total_checked_at TEXT, notes TEXT
             );
             CREATE TABLE inventory_records (
-                id INTEGER PRIMARY KEY, source_key TEXT NOT NULL,
-                source_record_id TEXT NOT NULL
+                id INTEGER PRIMARY KEY, district TEXT NOT NULL,
+                source_key TEXT NOT NULL, source_record_id TEXT NOT NULL
             );
             CREATE TABLE backfill_runs (
                 id INTEGER PRIMARY KEY, source_key TEXT NOT NULL,
@@ -71,6 +71,10 @@ class SourceCoverageLedgerIntegrationTests(unittest.TestCase):
             "INSERT INTO backfill_run_records VALUES (1,?)",
             [(item,) for item in members],
         )
+        self.conn.executemany(
+            "INSERT INTO inventory_records (district,source_key,source_record_id) VALUES ('District A','district-a-erp',?)",
+            [(item,) for item in members],
+        )
         self.conn.commit()
 
     def test_complete_run_emits_reconciled_percentage(self) -> None:
@@ -97,6 +101,14 @@ class SourceCoverageLedgerIntegrationTests(unittest.TestCase):
         profile = build_profiles(self.conn)[0]
         self.assertEqual(profile["observation"]["capture_status"], "incomplete")
         self.assertEqual(profile["coverage"]["status"], "incomplete")
+        self.assertIsNone(profile["coverage"]["percentage"])
+
+    def test_missing_current_projection_row_downgrades_complete_run(self) -> None:
+        self.add_run()
+        self.conn.execute("DELETE FROM inventory_records WHERE source_record_id='B'")
+        self.conn.commit()
+        profile = build_profiles(self.conn)[0]
+        self.assertEqual(profile["observation"]["capture_status"], "incomplete")
         self.assertIsNone(profile["coverage"]["percentage"])
 
     def test_zero_record_universe_is_not_divided_by_zero(self) -> None:
