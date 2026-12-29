@@ -196,7 +196,7 @@ def build_profiles(
             capture_id = str(run["id"])
             captured_at = run["finished_at"] or run["started_at"]
             lineage_reference = f"backfill_runs:{run['id']};backfill_run_records:{run['id']}"
-            record_count = max(0, int(run["records_seen"] or 0))
+            record_count = int(run["records_seen"]) if run["records_seen"] is not None else -1
             unique_record_count = membership_count
             scope_hash = run["scope_hash"]
             if run["source_total"] is not None and int(run["source_total"]) >= 0 and scope_hash:
@@ -339,7 +339,7 @@ def main() -> int:
             if not isinstance(mapping_document, dict):
                 raise ValueError("health map must be a JSON object")
             if "source_health_by_inventory_source_key" in mapping_document:
-                if mapping_document.get("schema_version") != 1:
+                if type(mapping_document.get("schema_version")) is not int or mapping_document.get("schema_version") != 1:
                     raise ValueError("health map schema_version must be 1")
                 health_map = mapping_document["source_health_by_inventory_source_key"]
             else:
