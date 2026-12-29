@@ -19,8 +19,13 @@ def _members(archive: zipfile.ZipFile):
     infos = archive.infolist()
     if len(infos) > 100 or sum(i.file_size for i in infos) > 40_000_000:
         raise ValueError("Archive exceeds the 100-file / 40 MB expanded limit.")
+    seen_paths = set()
     for item in infos:
         path = PurePosixPath(item.filename.replace("\\", "/"))
+        normalized = path.as_posix().casefold()
+        if normalized in seen_paths:
+            raise ValueError("Archive contains duplicate or case-colliding paths.")
+        seen_paths.add(normalized)
         if path.is_absolute() or ".." in path.parts or any(":" in part for part in path.parts) or (item.external_attr >> 16) & 0o170000 == 0o120000:
             raise ValueError("Unsafe archive path or symbolic link.")
     return infos
