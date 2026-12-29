@@ -4,7 +4,6 @@ import {
   id,
   isRecord,
   makeLayer,
-  MAX_BYTES,
   now,
   positions,
   type Feature,
@@ -104,13 +103,8 @@ export function prepare(
   const features: Feature[] = [];
   let input: unknown[];
   let rejected = 0;
-  const limit = inputKind === "private-output" ? MAX_BYTES : 2_000_000;
-  if (new TextEncoder().encode(text).byteLength > limit)
-    throw new Error(
-      inputKind === "private-output"
-        ? "Prepared output exceeds the 8 MB project limit."
-        : "Browser Data Prep accepts files up to 2 MB.",
-    );
+  if (inputKind === "private-output" && new TextEncoder().encode(text).byteLength > 8_000_000)
+    throw new Error("Prepared output exceeds the 8 MB project storage budget.");
   if (/\.csv$/i.test(name)) {
     if (options.sourceCrs !== "EPSG:4326")
       throw new Error(
@@ -166,10 +160,6 @@ export function prepare(
     else if (parsed.type === "Feature") input = [parsed];
     else throw new Error("Expected a GeoJSON Feature or FeatureCollection.");
   }
-  if (input.length > 2000)
-    throw new Error(
-      "Data Prep is limited to 2,000 input features; split the source instead of truncating it.",
-    );
   const ids = new Set<string>();
   for (const [index, raw] of input.entries()) {
     try {
@@ -282,8 +272,6 @@ export function xmlToGeoJSON(text: string, extension: "kml" | "gpx"): string {
     Array.from(root.getElementsByTagNameNS("*", tag));
   const features: unknown[] = [];
   const addFeature = (feature: unknown) => {
-    if (features.length >= 2000)
-      throw new Error("XML input exceeds 2,000 features; split the source instead of truncating it.");
     features.push(feature);
   };
   const gps = (p: Element) => {
