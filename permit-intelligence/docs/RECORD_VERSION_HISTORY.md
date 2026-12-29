@@ -22,7 +22,8 @@ This key identifies one source feature, not a permit-wide case. Permit number an
 6. A version's `captured_at` is the collector's retrieval timestamp, not an agency-authored effective date.
 7. Versions observed during a paginated inventory backfill store the exact `backfill_runs.id` in nullable `capture_run_id`, with a foreign key to the run. This links a source-state snapshot to the scan that observed it; it does not claim the source state became effective at that time.
 8. Baseline versions created while migrating pre-existing inventory rows have `capture_run_id = NULL`: the migration cannot infer which historical scan produced the already-stored current row. Direct/manual `upsert_record` calls without a run context are likewise unlinked.
-9. The legacy `attr_hash` column now fingerprints the canonical pair of source attributes and geometry. Geometry-only changes therefore create a new version. The column name is retained for compatibility; semantically it is a full source-state hash.
+9. Capture-run rows referenced by immutable versions must be retained. The foreign key uses `ON DELETE RESTRICT`; deleting a referenced run would destroy provenance and is intentionally rejected.
+10. The legacy `attr_hash` column now fingerprints the canonical pair of source attributes and geometry. Geometry-only changes therefore create a new version. The column name is retained for compatibility; semantically it is a full source-state hash.
 
 ## Migration behavior
 
