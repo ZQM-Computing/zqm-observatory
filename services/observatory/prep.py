@@ -7,6 +7,7 @@ import json
 import math
 from pathlib import Path, PurePosixPath
 import re
+import sqlite3
 import tempfile
 import xml.etree.ElementTree as ET
 import zipfile
@@ -37,6 +38,10 @@ def _xml(data: bytes, suffix: str) -> dict:
     root = ET.fromstring(data)
     tag = lambda element: element.tag.rsplit("}", 1)[-1]
     features = []
+    def append_feature(feature):
+        if len(features) >= MAX_FEATURES:
+            raise ValueError("XML input exceeds 2,000 features; split the source instead of truncating it.")
+        append_feature(feature)
     if suffix == ".gpx":
         for element in root.iter():
             if tag(element) == "wpt":
@@ -160,6 +165,15 @@ def prepare_vector(payload: dict) -> dict:
             frame = gpd.GeoDataFrame(table, geometry=gpd.points_from_xy(x[good], y[good]), crs=source)
         elif suffix == ".gpkg":
             path = root / "input.gpkg"; path.write_bytes(data)
+            try:
+                with sqlite3.connect(f"file:{path}?mode=ro&immutable=1", uri=True) as database:
+                    application_id = database.execute("PRAGMA application_id").fetchone()[0]
+                    integrity = database.execute("PRAGMA quick_check").fetchone()[0]
+                    tables = {row[0] for row in database.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+                    if application_id != 0x47504B47 or integrity != "ok" or not {"gpkg_contents", "gpkg_spatial_ref_sys"}.issubset(tables):
+                        raise ValueError("Input is not an intact GeoPackage.")
+            except sqlite3.Error as exc:
+                raise ValueError("Input is not a readable, intact GeoPackage.") from exc
             layers = pyogrio.list_layers(path)
             requested = payload.get("layer")
             if len(layers) > 1 and not requested:
