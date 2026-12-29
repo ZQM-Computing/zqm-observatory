@@ -48,10 +48,7 @@ def safe_json(value, depth=0):
 def geometry(value):
     if not isinstance(value, dict):
         raise ValueError("Missing geometry.")
-    count = 0
     def point(p):
-        nonlocal count
-        count += 1
         return isinstance(p, list) and 2 <= len(p) <= 3 and all(type(n) in {float, int} and math.isfinite(n) for n in p) and abs(p[0]) <= 180 and abs(p[1]) <= 90
     def line(v):
         return isinstance(v, list) and len(v) >= 2 and all(point(p) for p in v)
@@ -63,7 +60,7 @@ def geometry(value):
     check = checks.get(value.get("type"))
     if check is None or not check(value.get("coordinates")):
         raise ValueError("Unsupported or invalid WGS84 geometry.")
-    return count
+    return None
 
 
 def validate_layer(layer):
@@ -80,12 +77,12 @@ def validate_layer(layer):
     features = layer.get("features")
     if not isinstance(features, list):
         raise ValueError("Layer features must be a list.")
-    ids, coordinates = set(), 0
+    ids = set()
     for feature in features:
         if not isinstance(feature, dict) or feature.get("type") != "Feature" or not isinstance(feature.get("id"), str) or not feature["id"] or feature["id"] in ids or not isinstance(feature.get("properties"), dict):
             raise ValueError("Invalid feature or duplicate identity.")
         ids.add(feature["id"])
-        coordinates += geometry(feature.get("geometry"))
+        geometry(feature.get("geometry"))
 
 
 def validate_project(doc):
