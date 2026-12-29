@@ -357,6 +357,7 @@ def main() -> int:
         if args.as_of and as_of is None:
             raise ValueError("--as-of must be a timezone-aware ISO-8601 timestamp")
         conn = open_history_readonly(args.db)
+        conn.execute("BEGIN")
         profiles = build_profiles(conn, health_report, health_digest, health_map, as_of)
         args.output_dir.mkdir(parents=True, exist_ok=True)
         manifest = {
