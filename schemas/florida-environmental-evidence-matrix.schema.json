@@ -118,7 +118,8 @@
           "rights_status",
           "rights_operations",
           "qa_status",
-          "next_validation"
+          "next_validation",
+          "rights_linkage"
         ],
         "properties": {
           "id": {
@@ -247,6 +248,43 @@
             "items": {
               "type": "string"
             }
+          },
+          "rights_linkage": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "type"
+                ],
+                "properties": {
+                  "type": {
+                    "enum": [
+                      "exact_service",
+                      "child_layer",
+                      "portal_resolves_to",
+                      "derived_from",
+                      "unresolved"
+                    ]
+                  },
+                  "layer_id": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "evidence_url": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "evidence_note": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
           }
         }
       }

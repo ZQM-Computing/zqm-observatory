@@ -101,7 +101,11 @@
         "Verify the current Broward operating agreement and retained-jurisdiction exceptions against the 2016 polygon description.",
         "Keep inspection scheduling status separate from compliance/enforcement events and permit lifecycle.",
         "Only after rights authorization, use approved bounded queries to test pagination, object-ID stability and count reconciliation."
-      ]
+      ],
+      "rights_linkage": {
+        "type": "unresolved",
+        "evidence_note": "The source-to-rights relationship has not been established. Keep all operations blocked pending explicit source-level review."
+      }
     },
     {
       "id": "fdep-fwpp-feature-layer",
@@ -156,7 +160,11 @@
         "Reconcile DEP-produced layer with the five WMD portal sources without duplicate counting.",
         "Identify older/historic ERP and exempt-project sources separately; preserve source-native status and agency.",
         "Verify source-specific refresh and update lag; no feature query until rights approval."
-      ]
+      ],
+      "rights_linkage": {
+        "type": "unresolved",
+        "evidence_note": "The source-to-rights relationship has not been established. Keep all operations blocked pending explicit source-level review."
+      }
     },
     {
       "id": "fdep-mapdirect-pa",
@@ -209,7 +217,11 @@
         "Compare FWPP, Map Direct, PA and EDMS with known examples.",
         "Record public-record request path and known gaps.",
         "Resolve Map Direct, PA, Nexus/EDMS and PASS to exact source interfaces, program scopes, record identifiers and permitted uses."
-      ]
+      ],
+      "rights_linkage": {
+        "type": "unresolved",
+        "evidence_note": "The source-to-rights relationship has not been established. Keep all operations blocked pending explicit source-level review."
+      }
     },
     {
       "id": "sjrwmd-erp",
@@ -262,7 +274,11 @@
         "Confirm layer 2 fields and current layer descriptions against the service item metadata.",
         "Establish actual coverage/vintage and 10/2 nightly replacement semantics from current operator documentation.",
         "Rights/terms and privacy review before record access; do not use applicant polygons as survey-grade boundaries."
-      ]
+      ],
+      "rights_linkage": {
+        "type": "unresolved",
+        "evidence_note": "The source-to-rights relationship has not been established. Keep all operations blocked pending explicit source-level review."
+      }
     },
     {
       "id": "nwfwmd-erp",
@@ -312,7 +328,10 @@
         "Determine whether NWFWMD exposes pending/historic records through another official source or portal; do not infer from this service.",
         "Validate the scope and meaning of compliance/status fields with NWFWMD documentation.",
         "Rights/terms/privacy review before any feature access."
-      ]
+      ],
+      "rights_linkage": {
+        "type": "exact_service"
+      }
     },
     {
       "id": "srwmd-erp",
@@ -364,7 +383,10 @@
         "Verify current data dictionary and definitions for permit lifecycle and compliance fields.",
         "Determine historic permit availability and any alternate official record search.",
         "Rights/terms/privacy review before record-level use."
-      ]
+      ],
+      "rights_linkage": {
+        "type": "exact_service"
+      }
     },
     {
       "id": "swfwmd-regulatory",
@@ -434,7 +456,10 @@
         "Inspect full field schemas for mitigation and exemption layers and determine how polygon representation is chosen.",
         "Confirm whether conservation easements are represented by another official source; layer 2 explicitly excludes ERP-required conservation easements.",
         "Review service-specific terms and non-interference limits before any feature-level requests."
-      ]
+      ],
+      "rights_linkage": {
+        "type": "exact_service"
+      }
     },
     {
       "id": "fdep-wms-monitoring",
@@ -485,7 +510,10 @@
         "Inventory layer metadata only.",
         "Separate agency monitoring stations from private wells.",
         "Create rights entry and privacy review before collection."
-      ]
+      ],
+      "rights_linkage": {
+        "type": "exact_service"
+      }
     },
     {
       "id": "sjrwmd-hydrology",
@@ -534,7 +562,10 @@
         "Document station metadata and query interface.",
         "Verify units, parameter dictionaries, time zones, provisional/approved flags and revisions.",
         "Measure station freshness by provider."
-      ]
+      ],
+      "rights_linkage": {
+        "type": "exact_service"
+      }
     },
     {
       "id": "swfwmd-edp",
@@ -587,7 +618,10 @@
         "Capture documented URL examples and response schemas.",
         "Verify units, qualifiers, time zones, sample methods and provisional flags.",
         "Validate metadata and time-series queries only after rights review."
-      ]
+      ],
+      "rights_linkage": {
+        "type": "exact_service"
+      }
     },
     {
       "id": "sfwmd-dbhydro",
@@ -638,7 +672,10 @@
         "Identify documented API/export and terms.",
         "Verify DBKEY, parameter dictionaries, units and provisional flags.",
         "Establish station history and update cadence."
-      ]
+      ],
+      "rights_linkage": {
+        "type": "exact_service"
+      }
     },
     {
       "id": "usace-saj-public-notices",
@@ -686,7 +723,10 @@
         "Resolve source page to exact stable notice identifiers and source datasets.",
         "Document public notice lifecycle and publication timing.",
         "Reconcile with DEP ERP/State 404 records using explicit cross-references, not spatial overlap alone."
-      ]
+      ],
+      "rights_linkage": {
+        "type": "exact_service"
+      }
     },
     {
       "id": "fdep-npdes-permit-lists",
@@ -735,7 +775,10 @@
         "Inventory exact linked lists, formats, record identifiers and vintage.",
         "Determine whether source provides facility, permit, NOI, and MS4 records separately.",
         "Review source-specific terms and public-record exclusions."
-      ]
+      ],
+      "rights_linkage": {
+        "type": "exact_service"
+      }
     },
     {
       "id": "epa-echo-web-services",
@@ -785,7 +828,10 @@
         "Choose program-specific services and official bulk downloads.",
         "Validate facility/permit crosswalks and refresh cadence.",
         "Distinguish reported values, calculated exceedances, inspections, enforcement actions, and final findings."
-      ]
+      ],
+      "rights_linkage": {
+        "type": "exact_service"
+      }
     },
     {
       "id": "usfws-ipac-location-api",
@@ -833,7 +879,10 @@
         "Verify current API-key requirements and terms.",
         "Document input geometry/area limits and returned product semantics.",
         "Review sensitive-species output handling and source freshness."
-      ]
+      ],
+      "rights_linkage": {
+        "type": "exact_service"
+      }
     },
     {
       "id": "usfws-ecosphere-data-services",
@@ -882,7 +931,10 @@
         "Inventory service endpoints and data dictionaries.",
         "Confirm source vintage, update cadence, precision, and suppression rules.",
         "Implement sensitive-location policy before any spatial enrichment."
-      ]
+      ],
+      "rights_linkage": {
+        "type": "exact_service"
+      }
     },
     {
       "id": "noaa-efh-mapper",
@@ -930,7 +982,11 @@
         "Inventory EFH layers, species, life stages, and vintage.",
         "Verify service endpoints, query limits, CRS, and attribution.",
         "Keep screening results distinct from consultation and agency determinations."
-      ]
+      ],
+      "rights_linkage": {
+        "type": "unresolved",
+        "evidence_note": "The source-to-rights relationship has not been established. Keep all operations blocked pending explicit source-level review."
+      }
     },
     {
       "id": "fema-nfhl-map-service",
@@ -980,7 +1036,10 @@
         "Inventory layer IDs, fields, map effective dates, LOMR status and panel IDs.",
         "Validate current-effective versus preliminary/revised products.",
         "Preserve map vintage and disclaimer in every derived result."
-      ]
+      ],
+      "rights_linkage": {
+        "type": "exact_service"
+      }
     },
     {
       "id": "fdep-stcm",
@@ -1035,7 +1094,10 @@
         "Inventory exact report fields and code lists.",
         "Test facility/discharge ID semantics using known official examples.",
         "Record historical gaps and FIRST transition boundary."
-      ]
+      ],
+      "rights_linkage": {
+        "type": "exact_service"
+      }
     },
     {
       "id": "epa-icis-npdes-dmr",
@@ -1089,7 +1151,10 @@
         "Validate FY file dictionary and status/qualifier semantics.",
         "Reconcile Florida jurisdiction file against ICIS/ECHO facility metadata.",
         "Separate reported value, calculated exceedance, inspection, enforcement and final finding."
-      ]
+      ],
+      "rights_linkage": {
+        "type": "exact_service"
+      }
     },
     {
       "id": "epa-attains-geospatial",
@@ -1142,7 +1207,10 @@
         "Inspect current ATTAINS geospatial service layers, fields, identifiers, and query limits.",
         "Capture state submission date, EPA final-action date, assessment cycle, and source vintage for representative Florida records.",
         "Validate waterbody-to-NHDPlus catchment associations as derived relationships; do not treat the two geometries as interchangeable."
-      ]
+      ],
+      "rights_linkage": {
+        "type": "exact_service"
+      }
     },
     {
       "id": "usfws-nwi",
@@ -1195,7 +1263,10 @@
         "Inventory Florida project metadata and imagery dates.",
         "Verify Cowardin codes and local source vintage.",
         "Add explicit warning against legal/jurisdictional conclusions."
-      ]
+      ],
+      "rights_linkage": {
+        "type": "exact_service"
+      }
     },
     {
       "id": "usgs-landsat-c2-dswe",
@@ -1250,7 +1321,10 @@
         "Build scene availability and usable-observation index for Florida tiles.",
         "Validate QA_PIXEL and each DSWE layer's class semantics.",
         "Test tide, season, clouds, shadows, and sensor changes before change claims."
-      ]
+      ],
+      "rights_linkage": {
+        "type": "exact_service"
+      }
     },
     {
       "id": "noaa-ccap-regional-land-cover",
@@ -1301,7 +1375,10 @@
         "Inventory Florida county/watershed coverage and product vintages.",
         "Validate class dictionary and accuracy metadata.",
         "Use with independent hydrology, permits and higher-resolution imagery; do not infer causation."
-      ]
+      ],
+      "rights_linkage": {
+        "type": "exact_service"
+      }
     },
     {
       "id": "swfwmd-permits-combined",
@@ -1366,7 +1443,10 @@
         "Compare overlapping ERP/self-certification/exemption layers with RegulationLayers and OpenData/Regulatory without assuming records are identical.",
         "Verify per-layer limits, refresh/vintage, IDs, and service operating window.",
         "Rights, privacy and non-interference review before record-level access."
-      ]
+      ],
+      "rights_linkage": {
+        "type": "exact_service"
+      }
     },
     {
       "id": "sfwmd-erp-permitting-portal",
@@ -1418,7 +1498,10 @@
         "Review field meanings and source geometry lineage; do not assume applicant polygon is agency-surveyed.",
         "Compare with SWFWMD and FWPP services for duplication and district/state attribution.",
         "Rights, privacy and document-link review before any record-level use."
-      ]
+      ],
+      "rights_linkage": {
+        "type": "exact_service"
+      }
     },
     {
       "id": "hillsborough-epc-public-data-portal",
@@ -1470,7 +1553,10 @@
         "Identify a documented API or bulk export if one exists; otherwise use manual public-record process.",
         "Determine records custodian and cross-agency referral rules.",
         "Rights, privacy, retention and attachment review before any record retrieval."
-      ]
+      ],
+      "rights_linkage": {
+        "type": "exact_service"
+      }
     },
     {
       "id": "broward-enviros-public-search",
@@ -1526,7 +1612,10 @@
         "Determine whether official documented API, export or bulk access exists; otherwise use the county public-records process.",
         "Verify current executed Broward ERP agreement, amendments, exclusions and retained DEP/SFWMD responsibilities.",
         "Obtain source-specific terms/privacy/copyright/attachment/retention/redistribution review before any record access."
-      ]
+      ],
+      "rights_linkage": {
+        "type": "exact_service"
+      }
     },
     {
       "id": "pinellas-county-access-portal",
@@ -1584,7 +1673,10 @@
         "Determine whether documented APIs or exports exist for each module; otherwise use county public-records request channels.",
         "Confirm module-specific terms, authentication, rate limits, exemptions, attachment rights, retention and redistribution before any retrieval.",
         "Resolve county/municipal/state/federal record custody and avoid assuming Pinellas County holds every record."
-      ]
+      ],
+      "rights_linkage": {
+        "type": "exact_service"
+      }
     },
     {
       "id": "pinellas-county-enterprise-gis-open-data",
@@ -1636,7 +1728,10 @@
         "Review item-level metadata, data dictionaries, update cadence, CRS, scale, geometry, lineage, license and restrictions.",
         "Assess whether each item is suitable for screening versus regulatory/legal/engineering claims.",
         "Obtain rights approval for each intended operation before download, transformation, spatial joining or public display."
-      ]
+      ],
+      "rights_linkage": {
+        "type": "exact_service"
+      }
     },
     {
       "id": "fdep-district-office-jurisdictions",
@@ -1689,7 +1784,10 @@
         "Verify prior boundary versions for historical permit routing.",
         "Add regression tests preventing DEP district office assignment from being treated as WMD or ERP issuer assignment.",
         "Review reuse rights before any geometry extraction or publication."
-      ]
+      ],
+      "rights_linkage": {
+        "type": "exact_service"
+      }
     },
     {
       "id": "swfwmd-appian-erp-epermitting",
@@ -1742,7 +1840,10 @@
         "Map Appian native identifiers and lifecycle events to legacy WMIS and SWFWMD GIS records.",
         "Validate cutover and migrated record coverage with published agency documentation or authorized records request.",
         "Complete terms, privacy, attachments, rate-limit and reuse review before any retrieval."
-      ]
+      ],
+      "rights_linkage": {
+        "type": "exact_service"
+      }
     },
     {
       "id": "swfwmd-wmis-legacy-permit-search",
@@ -1794,7 +1895,10 @@
         "Inspect public documentation for WUP and WCP search interfaces and export limits.",
         "Reconcile legacy ERP IDs with Appian and GIS references using explicit identifiers and source evidence.",
         "Rights and privacy review before any query or download."
-      ]
+      ],
+      "rights_linkage": {
+        "type": "exact_service"
+      }
     },
     {
       "id": "fdep-water-permitting-portal",
@@ -1846,7 +1950,10 @@
         "Reconcile 2007 cutoff, exemptions, DEP-issued records, delegated local programs and legacy source gaps.",
         "Inspect terms, privacy, API/export behavior and source attribution requirements.",
         "Create cross-source duplicate and case-link rules based on native IDs and explicit evidence."
-      ]
+      ],
+      "rights_linkage": {
+        "type": "exact_service"
+      }
     },
     {
       "id": "pinellas-water-quality-dashboard",
@@ -1900,7 +2007,10 @@
         "Determine download/API and source-specific reuse terms.",
         "Compare selected samples with DEP submissions and independent regional monitoring without assuming identical methods.",
         "Separate ambient, biological, benthic, phytoplankton and seagrass program data."
-      ]
+      ],
+      "rights_linkage": {
+        "type": "exact_service"
+      }
     },
     {
       "id": "tampa-bay-water-atlas",
@@ -1955,7 +2065,10 @@
         "Inspect provider-level data dictionaries, licenses, timestamps, units, QA and update cadence.",
         "Confirm whether historical Pinellas Water Atlas content was migrated, and identify gaps.",
         "Review terms separately for download, transformation, joins, display and redistribution."
-      ]
+      ],
+      "rights_linkage": {
+        "type": "exact_service"
+      }
     }
   ]
 }

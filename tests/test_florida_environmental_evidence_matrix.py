@@ -53,6 +53,57 @@ class FloridaEnvironmentalEvidenceMatrixTests(unittest.TestCase):
         source["authority_id"] = "sjrwmd"
         self.assertTrue(any("does not match its source-catalog authority" in error for error in validate_matrix(matrix, AUTHORITIES, CATALOG, RIGHTS)))
 
+
+    def test_rights_linkage_classifies_current_exact_and_unresolved_records(self):
+        rights_by_id = {item["id"]: item for item in RIGHTS["sources"]}
+        unresolved = set()
+        for source in MATRIX["sources"]:
+            rights_id = source["rights_register_source_id"]
+            if rights_id is None:
+                self.assertIsNone(source["rights_linkage"], source["id"])
+                continue
+            rights_record = rights_by_id[rights_id]
+            linkage = source["rights_linkage"]
+            self.assertIsInstance(linkage, dict, source["id"])
+            if linkage["type"] == "exact_service":
+                self.assertEqual(source["source_url"].rstrip("/").lower(), rights_record["service_url"].rstrip("/").lower())
+            elif linkage["type"] == "unresolved":
+                unresolved.add(source["id"])
+                self.assertEqual(source["rights_status"], "blocked_pending_review")
+            else:
+                self.fail(f"Unexpected unreviewed linkage type for {source['id']}: {linkage['type']}")
+        self.assertEqual(unresolved, {
+            "fdep-erp-opendata-mapserver",
+            "fdep-fwpp-feature-layer",
+            "fdep-mapdirect-pa",
+            "sjrwmd-erp",
+            "noaa-efh-mapper",
+        })
+
+    def test_exact_service_linkage_rejects_a_different_rights_service(self):
+        matrix = copy.deepcopy(MATRIX)
+        matrix["sources"][0]["rights_linkage"] = {"type": "exact_service"}
+        matrix["sources"][0]["source_url"] = "https://example.gov/other/MapServer"
+        self.assertTrue(any("exact_service linkage" in error for error in validate_matrix(matrix, AUTHORITIES, CATALOG, RIGHTS)))
+
+    def test_unresolved_linkage_cannot_be_unblocked(self):
+        matrix = copy.deepcopy(MATRIX)
+        source = next(item for item in matrix["sources"] if item["id"] == "fdep-erp-opendata-mapserver")
+        source["rights_status"] = "approved"
+        self.assertTrue(any("unresolved rights linkage must remain blocked" in error for error in validate_matrix(matrix, AUTHORITIES, CATALOG, RIGHTS)))
+
+    def test_child_layer_linkage_requires_matching_service_and_layer(self):
+        matrix = copy.deepcopy(MATRIX)
+        source = matrix["sources"][0]
+        source["rights_linkage"] = {"type": "child_layer", "layer_id": 1}
+        self.assertTrue(any("child_layer linkage" in error for error in validate_matrix(matrix, AUTHORITIES, CATALOG, RIGHTS)))
+
+    def test_portal_linkage_requires_explicit_evidence(self):
+        matrix = copy.deepcopy(MATRIX)
+        source = matrix["sources"][0]
+        source["rights_linkage"] = {"type": "portal_resolves_to", "evidence_note": "Claim without evidence URL"}
+        self.assertTrue(any("requires an HTTPS evidence_url" in error for error in validate_matrix(matrix, AUTHORITIES, CATALOG, RIGHTS)))
+
     def test_unknown_rights_reference_is_rejected(self):
         matrix = copy.deepcopy(MATRIX)
         matrix["sources"][0]["rights_register_source_id"] = "not-a-real-rights-record"

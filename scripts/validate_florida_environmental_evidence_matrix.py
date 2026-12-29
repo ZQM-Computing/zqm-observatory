@@ -9,6 +9,33 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 
+def _normalized_url(value: object) -> str | None:
+    """Normalize an HTTPS URL for strict source-identity comparison."""
+    if not _https(value):
+        return None
+    parsed = urlparse(value)
+    host = (parsed.hostname or "").lower()
+    port = parsed.port
+    if port == 443:
+        port = None
+    authority = f"{host}:{port}" if port is not None else host
+    path = parsed.path.rstrip("/") or "/"
+    return f"https://{authority}{path}{'?' + parsed.query if parsed.query else ''}"
+
+
+def _same_parent_service(source_url: object, rights_url: object, layer_id: object) -> bool:
+    """Return true only when a rights child-layer URL belongs to the source service."""
+    if not isinstance(layer_id, int) or isinstance(layer_id, bool):
+        return False
+    source = urlparse(source_url) if _https(source_url) else None
+    rights = urlparse(rights_url) if _https(rights_url) else None
+    if source is None or rights is None or rights.path.rstrip("/").split("/")[-1] != str(layer_id):
+        return False
+    source_base = _normalized_url(f"https://{source.netloc}{source.path}")
+    rights_parent = _normalized_url(f"https://{rights.netloc}{rights.path.rsplit('/', 1)[0]}")
+    return source_base == rights_parent
+
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -85,12 +112,37 @@ def validate_matrix(matrix: object, authorities: object, source_catalog: object,
         if rights_id is None:
             if source.get("rights_status") != "not_registered_blocked":
                 errors.append(f"{label} without a rights ID must remain not_registered_blocked")
+            if source.get("rights_linkage") is not None:
+                errors.append(f"{label} without a rights ID must have null rights_linkage")
         else:
             rights_record = rights_by_id.get(rights_id)
             if rights_record is None:
                 errors.append(f"{label}.rights_register_source_id does not resolve")
             elif rights_record.get("decision") != "BLOCKED_PENDING_REVIEW":
                 errors.append(f"{label} rights record must remain BLOCKED_PENDING_REVIEW")
+            linkage = source.get("rights_linkage")
+            if not isinstance(linkage, dict):
+                errors.append(f"{label}.rights_linkage must explicitly classify the source-to-rights relationship")
+            else:
+                linkage_type = linkage.get("type")
+                if linkage_type == "exact_service":
+                    if _normalized_url(source.get("source_url")) != _normalized_url(rights_record.get("service_url") if rights_record else None):
+                        errors.append(f"{label} exact_service linkage does not match the rights-register service URL")
+                elif linkage_type == "child_layer":
+                    if not rights_record or not _same_parent_service(source.get("source_url"), rights_record.get("service_url"), linkage.get("layer_id")):
+                        errors.append(f"{label} child_layer linkage does not match the rights-register service and layer")
+                    elif rights_record.get("layer_id") != linkage.get("layer_id"):
+                        errors.append(f"{label} child_layer linkage layer_id does not match the rights record")
+                elif linkage_type in {"portal_resolves_to", "derived_from"}:
+                    if not _https(linkage.get("evidence_url")) or not isinstance(linkage.get("evidence_note"), str) or not linkage.get("evidence_note", "").strip():
+                        errors.append(f"{label} {linkage_type} linkage requires an HTTPS evidence_url and non-empty evidence_note")
+                elif linkage_type == "unresolved":
+                    if source.get("rights_status") != "blocked_pending_review":
+                        errors.append(f"{label} unresolved rights linkage must remain blocked_pending_review")
+                    if not isinstance(linkage.get("evidence_note"), str) or not linkage.get("evidence_note", "").strip():
+                        errors.append(f"{label} unresolved rights linkage requires an explanatory evidence_note")
+                else:
+                    errors.append(f"{label}.rights_linkage.type is unsupported")
             if source.get("rights_status") != "blocked_pending_review":
                 errors.append(f"{label} with a rights ID must remain blocked_pending_review")
         if source.get("technical_validation") != "metadata_reviewed" and source.get("discovery_status") == "candidate":
