@@ -19,10 +19,10 @@ try {
         python scripts/validate_florida_environmental_evidence_matrix.py
     }
     Invoke-Check "Source data quality assessor tests" {
-        python -m unittest tests.test_source_data_quality -v
+        python -m unittest discover -s tests -p "test_source_data_quality.py" -v
     }
     Invoke-Check "Source data quality profile and rights tests" {
-        python -m unittest tests.test_source_data_quality_profiles -v
+        python -m unittest discover -s tests -p "test_source_data_quality_profiles.py" -v
     }
 
     $JsonFiles = @(
