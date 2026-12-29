@@ -98,14 +98,13 @@
       ],
       "rights_status": "blocked_pending_review",
       "rights_operations": "Each OpenData ERP child layer and the separate Map Direct easement Areas companion now has an individual linked rights record. All remain BLOCKED_PENDING_REVIEW; no capture, retention, transformation, display or redistribution is authorized.",
-      "qa_status": "Official root and all child-layer metadata reviewed (IDs 0–7). DEP item metadata and separate Map Direct easement Areas layer 16 reviewed. Layer 4 work-in-progress limitations and layer 5 explicit non-completeness warning recorded. Metadata-only; no feature retrieval or attachments. Individual rights records are linked and remain blocked.",
+      "qa_status": "Official root and all child-layer metadata reviewed. Metadata-only source-specific QA profiles are present for child layers 0–7; the separate Map Direct easement Areas companion has its own profile and source entry. All nine linked rights records remain blocked. No feature retrieval or record-level validation performed.",
       "next_validation": [
-        "Review the separate Map Direct Program_Support layer 16 Areas metadata, geometry and event linkage under its own blocked rights record.",
-        "Inspect full metadata and CRS/sourceSpatialReference for each child layer, including whether layer 2 and 4–7 source CRS differ from service/output CRS.",
-        "Verify the current Broward operating agreement and retained-jurisdiction exceptions against the 2016 polygon description.",
-        "Keep inspection scheduling status separate from compliance/enforcement events and permit lifecycle.",
-        "Only after rights authorization, use approved bounded queries to test pagination, object-ID stability and count reconciliation.",
-        "Resolve seven new per-layer blocked rights entries with authoritative stewards before any record-level operation."
+        "Resolve each per-layer rights record with the authoritative steward before any record-level operation.",
+        "Only after rights authorization, use approved bounded queries to test pagination, object-ID stability, count reconciliation, identifier uniqueness, null rates and refresh lag.",
+        "Validate CRS84 transformation and exact GeoJSON export contract before using the offline assessor; the assessor does not reproject.",
+        "Reconcile Broward delegation geometry against the operative agreement, amendments and retained-jurisdiction exhibits before any jurisdiction conclusion.",
+        "Keep layer 5 easement event points separate from the Areas companion polygons; no completeness or legal-boundary claim is supported."
       ],
       "rights_register_source_ids": [
         "fdep-open-data-erp-spgp-layer",
@@ -1971,6 +1970,63 @@
         "Inspect provider-level data dictionaries, licenses, timestamps, units, QA and update cadence.",
         "Confirm whether historical Pinellas Water Atlas content was migrated, and identify gaps.",
         "Review terms separately for download, transformation, joins, display and redistribution."
+      ]
+    },
+    {
+      "id": "fdep-mapdirect-program-support-mapserver",
+      "authority_id": "fdep",
+      "system": "DEP Map Direct Program_Support MapServer",
+      "source_url": "https://ca.dep.state.fl.us/arcgis/rest/services/Map_Direct/Program_Support/MapServer",
+      "source_family": "regulatory_geospatial",
+      "source_catalog_id": "fdep-mapdirect-program-support",
+      "rights_register_source_id": "fdep-mapdirect-erp-conservation-easement-areas-layer",
+      "discovery_status": "official_source_documented",
+      "interface_status": "documented_service",
+      "technical_validation": "metadata_reviewed",
+      "record_classes": [
+        "16 ERP Conservation Easements (areas): polygon representation with event/feature/site/project and recording-reference attributes"
+      ],
+      "lifecycle_states": [
+        "preserve_source_native_event_and_area_semantics"
+      ],
+      "geography": "Florida; observed polygon extent is statewide service coverage but no complete easement-universe claim is established.",
+      "date_coverage": "Not established; ENTRYDATE and REC_DATE are exposed as numeric fields whose epoch/unit semantics are not confirmed.",
+      "update_cadence": "Not established; Map Direct service states content may change without notice.",
+      "native_identifiers": [
+        "EVENTKEY and FEATKEY are linkage candidates; uniqueness, stability and relation cardinality are unverified.",
+        "OBJECTID is a service-scoped object identifier, not a business key."
+      ],
+      "native_crs": "Service reports WKID 102967 / latest WKID 6439; preserve service and child-layer CRS metadata and verify exact GeoJSON output CRS before any assessment.",
+      "interface_constraints": [
+        "Layer 16 is nested under Program Layers (14) in the separate Map_Direct/Program_Support MapServer; it is not a child of the OpenData ERP MapServer.",
+        "Polygon geometry and event/feature/site/project/recording-reference attributes are documented in public layer metadata.",
+        "The service description says content may change without notice.",
+        "No feature query, attachment request or record retrieval was performed.",
+        "The companion is independently rights-gated from OpenData ERP layer 5 event points."
+      ],
+      "known_exclusions": [
+        "Do not assume the Areas companion is complete or legally authoritative without steward confirmation.",
+        "Do not infer that absence of a polygon proves no conservation easement exists.",
+        "Do not treat event/feature keys as unique or stable until empirically and authoritatively verified."
+      ],
+      "privacy_flags": [
+        "Recording book/page references, site/project identifiers and user fields can create parcel/legal-record linkage; minimize and review before use.",
+        "No attachment rights or public display rights are established."
+      ],
+      "lineage_requirements": [
+        "Preserve exact service URL, layer ID 16, provider, metadata retrieval time, native identifiers, source and output CRS, source vintage, retrieval method and content hash."
+      ],
+      "rights_status": "blocked_pending_review",
+      "rights_operations": "The separate rights-register entry remains BLOCKED_PENDING_REVIEW; no capture, retention, transformation, spatial join, display, attachment extraction or redistribution is authorized.",
+      "qa_status": "Metadata-only profile added for polygon structure and documented property names. Identifier uniqueness, field semantics, date units, topology, completeness and point-to-area linkage remain unverified.",
+      "next_validation": [
+        "Obtain steward confirmation of permitted automated capture, retention, transformation, spatial joins, display, derived use and redistribution.",
+        "Confirm ENTRYDATE and REC_DATE numeric encoding and their business meanings.",
+        "Establish event/feature key cardinality and relationship to OpenData ERP layer 5 without assuming one-to-one matching.",
+        "After rights approval, validate polygon topology, geometry validity, CRS transformation and completeness against authoritative records."
+      ],
+      "rights_register_source_ids": [
+        "fdep-mapdirect-erp-conservation-easement-areas-layer"
       ]
     }
   ]
