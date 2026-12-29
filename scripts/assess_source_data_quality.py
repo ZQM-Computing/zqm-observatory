@@ -220,6 +220,7 @@ def assess(snapshot: Any, profile: dict[str, Any], snapshot_bytes: bytes, as_of:
     unexpected_geometry_types: dict[str, int] = {}
     outside_extent = 0
     domain_violations: dict[str, int] = {}
+    missing_temporal_values = 0
     invalid_dates = 0
     outside_time_window = 0
     temporal_dates: list[date] = []
@@ -274,16 +275,22 @@ def assess(snapshot: Any, profile: dict[str, Any], snapshot_bytes: bytes, as_of:
         for field, allowed in domains.items():
             if field in props and props[field] is not None and props[field] not in allowed:
                 domain_violations[field] = domain_violations.get(field, 0) + 1
-        if temporal and temporal["field"] in props and props[temporal["field"]] is not None:
-            parsed = _parse_temporal(props[temporal["field"]])
-            if parsed is None:
-                invalid_dates += 1
+        if temporal:
+            temporal_value = props.get(temporal["field"])
+            if temporal["field"] not in props or temporal_value is None or (
+                isinstance(temporal_value, str) and not temporal_value.strip()
+            ):
+                missing_temporal_values += 1
             else:
-                temporal_dates.append(parsed)
-                if temporal.get("minimum") and parsed < _parse_temporal(temporal["minimum"]):
-                    outside_time_window += 1
-                if temporal.get("maximum") and parsed > _parse_temporal(temporal["maximum"]):
-                    outside_time_window += 1
+                parsed = _parse_temporal(temporal_value)
+                if parsed is None:
+                    invalid_dates += 1
+                else:
+                    temporal_dates.append(parsed)
+                    if temporal.get("minimum") and parsed < _parse_temporal(temporal["minimum"]):
+                        outside_time_window += 1
+                    if temporal.get("maximum") and parsed > _parse_temporal(temporal["maximum"]):
+                        outside_time_window += 1
 
     temporal_gap_count = 0
     if temporal and temporal.get("max_gap_days") and temporal_dates:
@@ -303,7 +310,9 @@ def assess(snapshot: Any, profile: dict[str, Any], snapshot_bytes: bytes, as_of:
         "geometry_structure": invalid_geometries == 0,
         "geographic_extent": outside_extent == 0 if extent else None,
         "coded_value_domains": not domain_violations if domains else None,
-        "temporal_values": invalid_dates == 0 if temporal else None,
+        "temporal_values": (
+            missing_temporal_values == 0 and invalid_dates == 0
+        ) if temporal else None,
         "temporal_window": (
             outside_time_window == 0
             if temporal and (temporal.get("minimum") or temporal.get("maximum")) else None
@@ -336,6 +345,7 @@ def assess(snapshot: Any, profile: dict[str, Any], snapshot_bytes: bytes, as_of:
             "features_outside_declared_extent": outside_extent if extent else None,
             "null_or_blank_values_by_property": null_counts,
             "coded_value_domain_violations": domain_violations,
+            "missing_temporal_values": missing_temporal_values,
             "invalid_temporal_values": invalid_dates,
             "temporal_values_outside_window": outside_time_window,
             "temporal_gaps_exceeding_max_days": temporal_gap_count if temporal and temporal.get("max_gap_days") else None,
