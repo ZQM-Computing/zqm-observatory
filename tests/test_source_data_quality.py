@@ -140,6 +140,19 @@ class SourceDataQualityTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "differ from protected input"):
                 _ensure_distinct_output(alias, [snapshot])
 
+    def test_report_output_cannot_alias_snapshot_through_hardlink(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            snapshot = root / "snapshot.geojson"
+            alias = root / "report.json"
+            snapshot.write_text("snapshot", encoding="utf-8")
+            try:
+                alias.hardlink_to(snapshot)
+            except (OSError, NotImplementedError):
+                self.skipTest("hard links are unavailable in this environment")
+            with self.assertRaisesRegex(ValueError, "differ from protected input"):
+                _ensure_distinct_output(alias, [snapshot])
+
     def test_snapshot_hash_is_exact_input_bytes(self):
         raw = json.dumps(self.good, separators=(",", ":")).encode()
         report = assess(self.good, self.profile, raw)
