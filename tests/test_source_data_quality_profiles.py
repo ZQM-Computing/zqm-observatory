@@ -37,7 +37,9 @@ class SourceDataQualityProfileInventoryTests(unittest.TestCase):
             self.assertTrue(profile["allow_unexpected_properties"])
 
     def test_easement_areas_profile_is_separate_from_open_data_points(self):
-        areas_path = PROFILE_DIR / "fdep-mapdirect-erp-conservation-easement-areas.metadata-profile.json"
+        areas_path = (
+            PROFILE_DIR / "fdep-mapdirect-erp-conservation-easement-areas.metadata-profile.json"
+        )
         points_path = PROFILE_DIR / "fdep-erp-layer-5-easement-events.metadata-profile.json"
         areas = json.loads(areas_path.read_text(encoding="utf-8"))
         points = json.loads(points_path.read_text(encoding="utf-8"))
