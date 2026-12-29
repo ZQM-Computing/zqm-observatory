@@ -115,6 +115,11 @@ test("polygon count excludes a point in a hole and retains the polygon geometry"
   );
 });
 
+test("XML prep rejects feature counts above the shared 2,000-feature limit", () => {
+  const source = "<gpx>" + '<wpt lon="1" lat="2"/>' .repeat(2001) + "</gpx>";
+  assert.throws(() => xmlToGeoJSON(source, "gpx"), /exceeds 2,000 features/);
+});
+
 test("prep transforms known Web Mercator coordinates and records explicit fixes", () => {
   const transformed = reprojectGeometry(
     { type: "Point", coordinates: [111319.49079327357, 111325.1428663851] },
