@@ -14,14 +14,13 @@ export type RecoveryCopy = {
   reason: string;
   project: Project;
 };
-export const MAX_RECOVERY_COPIES = 3;
 export const MAX_RECOVERY_BYTES = 12_000_000;
 const bytes = (value: unknown) =>
   new TextEncoder().encode(JSON.stringify(value)).byteLength;
 
 export function readRecoveryCopies(value: unknown): RecoveryCopy[] {
   if (value === undefined) return [];
-  if (!Array.isArray(value) || value.length > MAX_RECOVERY_COPIES)
+  if (!Array.isArray(value))
     throw new Error("Local recovery copies could not be validated.");
   const seen = new Set<string>();
   for (const copy of value) {
@@ -55,7 +54,7 @@ export function archiveProject(
   const copies: RecoveryCopy[] = [
     { id: id(), savedAt: now(), reason, project: clone(project) },
     ...readRecoveryCopies(existing),
-  ].slice(0, MAX_RECOVERY_COPIES);
+  ];
   while (bytes(copies) > MAX_RECOVERY_BYTES && copies.length > 1) copies.pop();
   return readRecoveryCopies(copies);
 }
@@ -76,7 +75,7 @@ export function recoveredProject(copy: RecoveryCopy): Project {
       at: now(),
       summary: `Recovered local copy saved ${copy.savedAt}`,
     },
-  ].slice(-100);
+  ];
   // Preserve a valid project at the size ceiling; the recovery receipt itself
   // remains in the local queue if another history entry would exceed the limit.
   if (bytes({ ...project, history }) <= MAX_BYTES) project.history = history;
