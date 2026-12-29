@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "profile_id": "fdep-erp-easement-event-points-layer-v1",
+  "source_id": "fdep-erp-opendata-mapserver",
+  "record_class": "DEP OpenData ERP layer 5: regulatory conservation-easement event points; point locations are not legal boundaries and the source is explicitly non-comprehensive",
+  "required_properties": [],
+  "identifier_fields": [],
+  "expected_properties": [
+    "EVENTKEY",
+    "FEATKEY",
+    "SITE_ID",
+    "PROJ_NO",
+    "EVENTNAME",
+    "FEATGROUP",
+    "FEATNAME",
+    "ENTRYDATE",
+    "ENTRYUSER",
+    "ENTRYMETH",
+    "REC_DATE",
+    "BOOKNO",
+    "PAGENO",
+    "COUNTY",
+    "METHOD",
+    "LEG_ACRE",
+    "OBJECTID"
+  ],
+  "allowed_geometry_types": [
+    "Point"
+  ],
+  "allow_unexpected_properties": true,
+  "geographic_extent": null,
+  "temporal": null,
+  "allowed_values": {}
+}
