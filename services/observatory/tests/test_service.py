@@ -221,8 +221,12 @@ class GeospatialTests(unittest.TestCase):
                 for item in Path(directory).iterdir(): z.write(item, item.name)
             result = prepare_vector(payload("points.zip", archive.getvalue()))
             self.assertEqual(result["collection"]["features"][0]["geometry"]["coordinates"], [-71.4,41.8])
-        gpx = b'<gpx><wpt lon="1" lat="2"><name>GPS test</name></wpt></gpx>'
-        self.assertEqual(prepare_vector(payload("point.gpx",gpx))["collection"]["features"][0]["geometry"]["coordinates"], [1,2])
+        gpx = b'<gpx><wpt lon="1" lat="2"><name>GPS test</name></wpt><rte><name>Survey route</name><rtept lon="3" lat="4"/><rtept lon="5" lat="6"/></rte></gpx>'
+        gpx_features = prepare_vector(payload("route.gpx",gpx))["collection"]["features"]
+        self.assertEqual(gpx_features[0]["geometry"]["coordinates"], [1,2])
+        self.assertEqual(gpx_features[1]["geometry"]["type"], "LineString")
+        self.assertEqual(gpx_features[1]["geometry"]["coordinates"], [[3,4],[5,6]])
+        self.assertEqual(gpx_features[1]["properties"]["name"], "Survey route")
         kmz = io.BytesIO()
         with zipfile.ZipFile(kmz, "w") as z: z.writestr("doc.kml", '<kml><Placemark><name>KML test</name><Point><coordinates>1,2</coordinates></Point></Placemark></kml>')
         self.assertEqual(prepare_vector(payload("point.kmz",kmz.getvalue()))["collection"]["features"][0]["properties"]["name"], "KML test")
