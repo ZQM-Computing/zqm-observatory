@@ -15,6 +15,7 @@ import {
   DEFAULT_PREP,
   prepare,
   reprojectGeometry,
+  xmlToGeoJSON,
 } from "../src/lib/observatory/prep.js";
 import { mergeProjects } from "../src/lib/observatory/merge.js";
 import { layerCSV, projectBundle } from "../src/lib/observatory/export.js";
@@ -153,6 +154,16 @@ test("prep transforms known Web Mercator coordinates and records explicit fixes"
   );
   assert.equal(geometryErrors(result.layer!.features[0].geometry).length, 0);
   assert.match(result.layer!.steps[0].detail, /close rings=true/);
+});
+
+test("GPX routes remain ordered LineStrings instead of becoming unrelated waypoints", () => {
+  const source = `<gpx><wpt lon="9" lat="8"><name>Waypoint</name></wpt><rte><name>Survey route</name><rtept lon="1" lat="2"/><rtept lon="3" lat="4"/></rte></gpx>`;
+  const collection = JSON.parse(xmlToGeoJSON(source, "gpx"));
+  assert.equal(collection.features.length, 2);
+  assert.deepEqual(collection.features[0].geometry.coordinates, [9, 8]);
+  assert.equal(collection.features[1].geometry.type, "LineString");
+  assert.deepEqual(collection.features[1].geometry.coordinates, [[1, 2], [3, 4]]);
+  assert.equal(collection.features[1].properties.name, "Survey route");
 });
 
 test("prep does not silently keep valid subsets or normalized field collisions", () => {
