@@ -68,6 +68,10 @@ def _health_index(
         if health_map:
             raise ValueError("a source-health map was supplied without a source-health report")
         return {}
+    if not isinstance(health_report, dict):
+        raise ValueError("source-health report must be a JSON object")
+    if not isinstance(health_map, dict):
+        raise ValueError("source-health map must be a JSON object")
     if health_report.get("report_type") != "source-health-and-reconciliation":
         raise ValueError("unsupported source-health report_type")
     sources = health_report.get("sources")
