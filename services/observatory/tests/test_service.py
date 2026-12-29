@@ -240,6 +240,7 @@ class GeospatialTests(unittest.TestCase):
             archive = io.BytesIO()
             with zipfile.ZipFile(archive, "w") as z:
                 for item in Path(directory).iterdir(): z.write(item, item.name)
+                for index in range(101): z.writestr(f"metadata-{index}.txt", "retained")
             result = prepare_vector(payload("points.zip", archive.getvalue()))
             self.assertEqual(result["collection"]["features"][0]["geometry"]["coordinates"], [-71.4,41.8])
         gpx = b'<gpx><wpt lon="1" lat="2"><name>GPS test</name></wpt><rte><name>Survey route</name><rtept lon="3" lat="4"/><rtept lon="5" lat="6"/></rte></gpx>'
