@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import copy
 import hashlib
 import json
 import sqlite3
@@ -98,6 +97,12 @@ class SourceCoverageLedgerIntegrationTests(unittest.TestCase):
         profile = build_profiles(self.conn)[0]
         self.assertEqual(profile["observation"]["capture_status"], "incomplete")
         self.assertEqual(profile["coverage"]["status"], "incomplete")
+        self.assertIsNone(profile["coverage"]["percentage"])
+
+    def test_zero_record_universe_is_not_divided_by_zero(self) -> None:
+        self.add_run(total=0, seen=0, members=())
+        profile = build_profiles(self.conn)[0]
+        self.assertEqual(profile["coverage"]["status"], "not_applicable")
         self.assertIsNone(profile["coverage"]["percentage"])
 
     def test_source_health_is_separate_from_record_coverage(self) -> None:
