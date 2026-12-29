@@ -76,7 +76,7 @@ class FloridaEnvironmentalEvidenceMatrixTests(unittest.TestCase):
             source for source in matrix["sources"]
             if source.get("rights_register_source_ids")
         )
-        grouped["rights_register_source_id"] = "unrelated-existing-rights-id"
+        grouped["rights_register_source_id"] = "volusia-park-locations-layer-4"
         self.assertTrue(any(
             "must be included in rights_register_source_ids" in error
             for error in validate_matrix(matrix, AUTHORITIES, CATALOG, RIGHTS)
