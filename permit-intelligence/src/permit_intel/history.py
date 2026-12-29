@@ -81,6 +81,7 @@ CREATE TABLE IF NOT EXISTS inventory_record_versions (
     inventory_record_id INTEGER NOT NULL REFERENCES inventory_records(id) ON DELETE RESTRICT,
     version_no INTEGER NOT NULL,
     captured_at TEXT NOT NULL,
+    capture_run_id INTEGER REFERENCES backfill_runs(id) ON DELETE RESTRICT,
     attr_hash TEXT NOT NULL,
     snapshot_json TEXT NOT NULL,
     UNIQUE(inventory_record_id, version_no)
@@ -175,6 +176,21 @@ END;
 """
 
 
+def ensure_version_lineage_schema(conn) -> None:
+    """Add nullable capture-run lineage to existing version tables.
+
+    Baseline versions created before scan lineage remain explicitly
+    unlinked (NULL); new versions created by a backfill reference the
+    exact run that observed them.
+    """
+    columns = {row[1] for row in conn.execute(
+        "PRAGMA table_info(inventory_record_versions)")}
+    if "capture_run_id" not in columns:
+        conn.execute(
+            "ALTER TABLE inventory_record_versions ADD COLUMN "
+            "capture_run_id INTEGER REFERENCES backfill_runs(id) ON DELETE RESTRICT")
+
+
 def ensure_scan_reconciliation_schema(conn) -> None:
     conn.executescript(SCAN_RECONCILIATION_SCHEMA)
     run_columns = {row[1] for row in conn.execute(
@@ -201,7 +217,9 @@ def connect_history(path: str | Path | None = None) -> sqlite3.Connection:
             parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(path)
     conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA foreign_keys=ON")
     conn.executescript(SCHEMA)
+    ensure_version_lineage_schema(conn)
     ensure_scan_reconciliation_schema(conn)
     _backfill_initial_versions(conn)
     conn.commit()
@@ -361,7 +379,8 @@ def _version_snapshot(values: dict) -> str:
 
 
 def _append_record_version(conn, record_id: int, values: dict,
-                           captured_at: str) -> int:
+                           captured_at: str,
+                           capture_run_id: int | None = None) -> int:
     row = conn.execute(
         "SELECT COALESCE(MAX(version_no), 0) + 1 AS next_version "
         "FROM inventory_record_versions WHERE inventory_record_id=?",
@@ -369,10 +388,10 @@ def _append_record_version(conn, record_id: int, values: dict,
     version_no = int(row["next_version"])
     conn.execute(
         "INSERT INTO inventory_record_versions "
-        "(inventory_record_id, version_no, captured_at, attr_hash, snapshot_json) "
-        "VALUES (?,?,?,?,?)",
-        (record_id, version_no, captured_at, values["attr_hash"],
-         _version_snapshot(values)))
+        "(inventory_record_id, version_no, captured_at, capture_run_id, "
+        "attr_hash, snapshot_json) VALUES (?,?,?,?,?,?)",
+        (record_id, version_no, captured_at, capture_run_id,
+         values["attr_hash"], _version_snapshot(values)))
     return version_no
 
 
@@ -425,13 +444,14 @@ def record_versions(conn, district: str, source_key: str,
     if row is None:
         return []
     return [dict(item) for item in conn.execute(
-        "SELECT version_no, captured_at, attr_hash, snapshot_json "
+        "SELECT version_no, captured_at, capture_run_id, attr_hash, snapshot_json "
         "FROM inventory_record_versions WHERE inventory_record_id=? "
         "ORDER BY version_no",
         (row["id"],))]
 
 
-def upsert_record(conn, source: dict, feature: dict, retrieved_at: str):
+def upsert_record(conn, source: dict, feature: dict, retrieved_at: str,
+                  capture_run_id: int | None = None):
     attrs = feature.get("properties") or {}
     fm = source["field_map"]
     record_id = _pick(attrs, fm.get("record_id"))
@@ -490,11 +510,11 @@ def upsert_record(conn, source: dict, feature: dict, retrieved_at: str):
              values["vertex_count"], values["bbox_json"],
              values["attr_hash"], values["source_url"],
              retrieved_at, retrieved_at))
-        _append_record_version(conn, cur.lastrowid, values, retrieved_at)
+        _append_record_version(conn, cur.lastrowid, values, retrieved_at, capture_run_id)
         return "new"
     changed = existing["attr_hash"] != attr_hash
     if changed:
-        _append_record_version(conn, existing["id"], values, retrieved_at)
+        _append_record_version(conn, existing["id"], values, retrieved_at, capture_run_id)
     conn.execute(
         "UPDATE inventory_records SET permit_no=?, sequence=?, title=?, "
         "applicant=?, status=?, county=?, issue_date=?, expiry_date=?, "
@@ -644,7 +664,7 @@ def backfill_source(conn, source: dict, client: ArcGISInventoryClient,
                     raise HistoryError(
                         f"duplicate source record ID {source_record_id!r} "
                         f"within scan {run_id}")
-                result = upsert_record(conn, source, feature, retrieved)
+                result = upsert_record(conn, source, feature, retrieved, run_id)
                 seen += 1
                 if result == "new":
                     new += 1
