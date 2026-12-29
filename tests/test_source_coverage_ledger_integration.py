@@ -141,11 +141,14 @@ class SourceCoverageLedgerIntegrationTests(unittest.TestCase):
         )[0]
         self.assertEqual(profile["coverage"]["status"], "complete")
         self.assertEqual(profile["operational_health"]["freshness_state"], "STALE")
+        self.assertEqual(profile["operational_health"]["report_reconciliation_status"], "ISSUES")
+        self.assertEqual(profile["operational_health"]["report_reconciliation_issue_count"], 1)
 
     def test_health_mapping_must_resolve_exact_source_id(self) -> None:
         health = {
             "report_type": "source-health-and-reconciliation",
             "generated_at_utc": "2026-12-28T12:10:00+00:00",
+            "reconciliation": {"status": "CONSISTENT", "issues": []},
             "sources": [],
         }
         with self.assertRaisesRegex(ValueError, "was not found"):
