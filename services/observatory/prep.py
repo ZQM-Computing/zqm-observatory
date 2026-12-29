@@ -13,13 +13,12 @@ import xml.etree.ElementTree as ET
 import zipfile
 
 MAX_FILE = 4_000_000
-MAX_FEATURES = 2000
 
 
 def _members(archive: zipfile.ZipFile):
     infos = archive.infolist()
-    if len(infos) > 100 or sum(i.file_size for i in infos) > 40_000_000:
-        raise ValueError("Archive exceeds the 100-file / 40 MB expanded limit.")
+    if sum(i.file_size for i in infos) > 40_000_000:
+        raise ValueError("Archive expanded content exceeds the 40 MB safety budget.")
     seen_paths = set()
     for item in infos:
         path = PurePosixPath(item.filename.replace("\\", "/"))
@@ -39,8 +38,6 @@ def _xml(data: bytes, suffix: str) -> dict:
     tag = lambda element: element.tag.rsplit("}", 1)[-1]
     features = []
     def append_feature(feature):
-        if len(features) >= MAX_FEATURES:
-            raise ValueError("XML input exceeds 2,000 features; split the source instead of truncating it.")
         features.append(feature)
     if suffix == ".gpx":
         for element in root.iter():
@@ -96,8 +93,8 @@ def prepare_vector(payload: dict) -> dict:
         raise ValueError("Repair and drop-invalid must be explicit booleans.")
     diagnostics = []
     def input_features(features):
-        if not isinstance(features, list) or not 1 <= len(features) <= MAX_FEATURES:
-            raise ValueError("Input must contain 1–2,000 features.")
+        if not isinstance(features, list) or not features:
+            raise ValueError("Input must contain at least one feature.")
         closed = 0
         for feature in features:
             geom = feature.get("geometry") if isinstance(feature, dict) else None
@@ -135,7 +132,7 @@ def prepare_vector(payload: dict) -> dict:
                         destination.write_bytes(archive.read(item)); paths.append(destination.suffix)
                 if not {".shp", ".shx", ".dbf"}.issubset(paths):
                     raise ValueError("Shapefile requires .shp, .shx, and .dbf companions.")
-                frame = pyogrio.read_dataframe(root / "input.shp", max_features=MAX_FEATURES + 1)
+                frame = pyogrio.read_dataframe(root / "input.shp")
         if suffix in {".kml", ".gpx"}:
             if source and source != "EPSG:4326":
                 raise ValueError("KML and GPX use WGS84 longitude/latitude; select EPSG:4326.")
@@ -145,13 +142,11 @@ def prepare_vector(payload: dict) -> dict:
             if not isinstance(raw, dict) or "crs" in raw:
                 raise ValueError("Use RFC 7946-shaped GeoJSON without a legacy CRS member, then select source CRS explicitly.")
             features = raw.get("features") if raw.get("type") == "FeatureCollection" else [raw] if raw.get("type") == "Feature" else None
-            if not isinstance(features, list) or len(features) > MAX_FEATURES:
-                raise ValueError("Expected at most 2,000 GeoJSON features.")
+            if not isinstance(features, list) or not features:
+                raise ValueError("Expected a nonempty GeoJSON feature collection.")
             frame = gpd.GeoDataFrame.from_features(input_features(features), crs=source)
         elif suffix == ".csv":
-            table = pd.read_csv(io.BytesIO(data), nrows=MAX_FEATURES + 1)
-            if len(table) > MAX_FEATURES:
-                raise ValueError("CSV exceeds 2,000 input rows; split the source instead of truncating it.")
+            table = pd.read_csv(io.BytesIO(data))
             lat = [c for c in table.columns if c.lower().strip() in {"latitude", "lat", "y"}]
             lon = [c for c in table.columns if c.lower().strip() in {"longitude", "lon", "lng", "x"}]
             if len(lat) != 1 or len(lon) != 1:
@@ -180,9 +175,9 @@ def prepare_vector(payload: dict) -> dict:
                 return {"layers": [str(row[0]) for row in layers], "diagnostics": ["Choose one GeoPackage layer explicitly."]}
             if requested and requested not in {str(row[0]) for row in layers}:
                 raise ValueError("Requested GeoPackage layer does not exist.")
-            frame = pyogrio.read_dataframe(path, layer=requested, max_features=MAX_FEATURES + 1)
-        if len(frame) > MAX_FEATURES or len(frame) == 0:
-            raise ValueError("Input must contain 1–2,000 features; no silent truncation is performed.")
+            frame = pyogrio.read_dataframe(path, layer=requested)
+        if len(frame) == 0:
+            raise ValueError("Input must contain at least one feature.")
         if frame.crs is None:
             if not source:
                 raise ValueError("Missing source CRS. Specify an EPSG code; it will not be guessed.")
