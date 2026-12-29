@@ -30,8 +30,8 @@ If the optional schema tool is absent, the script explicitly reports a skip. It 
 
 ```powershell
 python scripts/validate_florida_environmental_evidence_matrix.py
-python -m unittest tests.test_source_data_quality -v
-python -m unittest tests.test_source_data_quality_profiles -v
+python -m unittest discover -s tests -p 'test_source_data_quality.py' -v
+python -m unittest discover -s tests -p 'test_source_data_quality_profiles.py' -v
 check-jsonschema --schemafile schemas/source-data-quality-profile.schema.json config/source-data-quality-profile.example.json config/source-data-quality/*.metadata-profile.json
 check-jsonschema --schemafile schemas/florida-environmental-evidence-matrix.schema.json config/florida-environmental-evidence-matrix.json
 ```
