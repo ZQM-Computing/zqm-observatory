@@ -14,9 +14,46 @@ service is implemented or enabled.
 
 ![ZQM Observatory with five connected spatial workspaces](apps/map-explain/docs/qa/workspaces-desktop.jpg)
 
+
 ## Purpose and scope
 
 The Observatory is a local-first spatial workbench and source-governance research repository. It covers preparation and review of geographic data, supported location questions, local field observations, point-based coverage comparisons, and map editing. Volusia County is the proving ground, not the geographic limit. This repository does not establish a live public service, a verified data product, source reuse rights, engineering determinations, or permission to publish imported records. ZQM Computing and ZQM Labs remain separate.
+
+### Mission and focus
+
+**Volusia County, Florida is the proving ground, not the boundary.** Alongside
+the workbench, the Observatory develops reproducible GEOINT and public-data
+research for residents, families, and practitioners using traceable public
+evidence:
+
+- **Safety context:** what available evidence says about places and routes—and what remains unverified.
+- **Situational awareness:** dated information about conditions and changes in a defined area.
+- **Operational awareness:** the documented state of public services, infrastructure, and systems.
+- **Security awareness:** public-source risk context within lawful, passive collection boundaries.
+- **Family life:** sourced public places and activities, with access details and conditions clearly distinguished from unverified map attributes.
+- **Geospatial engineering:** repeatable source capture, metadata preservation, CRS-aware processing, QA, and publication gates.
+
+Conservation and environmental conditions are in scope, but they are one use case rather than the entire mission.
+### Principles
+
+1. **Public and permitted sources only.** Public accessibility is not a license. Credentialed, paywalled, or private sources are outside scope.
+2. **Passive collection against third parties.** Active tests or scans are limited to owned or explicitly authorized systems.
+3. **Verify before claim.** Record source identity, retrieval date, version, method, and material limitations for every product.
+4. **Free and open-source stack.** No purchases are required as a project principle.
+5. **Privacy by design.** Publish only appropriately aggregated or generalized information. Never publish individual tracks, personal data, or identifiable children's data.
+6. **No silent corrections.** Material corrections to a published product must be dated and explained.
+7. **Fail closed.** Unknown source rights, missing provenance, unresolved privacy risks, or incomplete review block publication.
+### How questions flow
+
+Every question travels the same cycle: **Direction → Collection → Processing → Analysis → Dissemination → Feedback → Governance.** The software exists to serve the cycle, not the other way around.
+
+## Status
+
+**In version control today:** repository standards, source-governance documentation, metadata-only source preflight tooling, an item-level Volusia source audit, a machine-readable source-rights register, data-product bundle validation standards, and five integrated local spatial workspaces with an optional private conversion/sync service.
+
+**Not yet established:** a live public service; a released data product; a production data pipeline; a deployed Observatory PostGIS/GeoServer stack; an operational weekly digest; or a live STAC catalog. Three synthetic cross-repository handoffs are implemented in CI: pinned QGIS dataset QA, GeoParquet/DuckDB Spatial analysis, and a disposable PostGIS handoff that executes a pinned row-level-security pattern. They validate specific technical interfaces, not a production pipeline. Documentation and green CI checks are not proof of deployment, factual accuracy, or source permission.
+
+Real-source collection and publication remain gated by the exact source's rights decision, provenance, data QA, privacy review, and product-level human approval. While source permissions are unresolved, use deterministic synthetic fixtures for pipeline development.
 
 ## Prerequisites
 
@@ -24,7 +61,7 @@ The Observatory is a local-first spatial workbench and source-governance researc
 - Python 3 for repository governance and product-validation scripts.
 - Optional private conversion/sync service: Python 3.11+ and the binary geospatial wheels listed in [its service guide](services/observatory/README.md).
 
-## Quickstart: local workspace
+## Quickstart
 
 Requires Node.js 22.12+ and npm. From the repository root:
 
@@ -49,7 +86,9 @@ run passed all workspace checks and the full audit with zero vulnerabilities.
 See the [dated audit record](docs/dependency-audit-2026-11-17.md) for evidence,
 reproduction commands, and the retained security gate.
 
-## Integrated Observatory workspaces
+## Examples / Patterns
+
+### Integrated Observatory workspaces
 
 The [local application](apps/map-explain/README.md) connects five workspaces
 under **ZQM Observatory**, by **ZQM Computing**:
@@ -80,38 +119,12 @@ prototype, not a production service or an approved data-product pipeline. Existi
 source-rights, privacy, factual review, security, and release gates still apply.
 No production deployment, public data publication, or ZQM Labs integration is
 included.
-
-## Florida environmental evidence inventory
+### Florida environmental evidence inventory
 
 The [Florida environmental evidence matrix](config/florida-environmental-evidence-matrix.json) is the machine-readable Florida coverage inventory for DEP, the five water management districts, USACE, EPA, USFWS, NOAA Fisheries, NOAA Office for Coastal Management, FEMA, and USGS, including source exclusions, native identifiers/CRS, provenance requirements, rights status, QA state, and next validation. Its [JSON Schema](schemas/florida-environmental-evidence-matrix.schema.json) and [validator](scripts/validate_florida_environmental_evidence_matrix.py) check register references and fail-closed controls. It is a research inventory, not source validation or permission to collect or publish.
 
 **DEP ERP rights gap (2026-12-29 review):** the MapServer source row covers child layers 0–7 but currently references the blocked issued-permits layer-1 rights record. That reference is a fail-closed block, not evidence that layer 1's assessment applies to the other child layers. Layer 3 has a separate blocked record; distinct records remain outstanding for layers 0, 2, and 4–7, plus the separate conservation-easement Areas companion. No DEP record-level collection, attachment processing, or publication is authorized.
-
-## Mission and focus
-
-**Volusia County, Florida is the proving ground, not the boundary.** Alongside
-the workbench, the Observatory develops reproducible GEOINT and public-data
-research for residents, families, and practitioners using traceable public
-evidence:
-
-- **Safety context:** what available evidence says about places and routes—and what remains unverified.
-- **Situational awareness:** dated information about conditions and changes in a defined area.
-- **Operational awareness:** the documented state of public services, infrastructure, and systems.
-- **Security awareness:** public-source risk context within lawful, passive collection boundaries.
-- **Family life:** sourced public places and activities, with access details and conditions clearly distinguished from unverified map attributes.
-- **Geospatial engineering:** repeatable source capture, metadata preservation, CRS-aware processing, QA, and publication gates.
-
-Conservation and environmental conditions are in scope, but they are one use case rather than the entire mission.
-
-## Status
-
-**In version control today:** repository standards, source-governance documentation, metadata-only source preflight tooling, an item-level Volusia source audit, a machine-readable source-rights register, data-product bundle validation standards, and five integrated local spatial workspaces with an optional private conversion/sync service.
-
-**Not yet established:** a live public service; a released data product; a production data pipeline; a deployed Observatory PostGIS/GeoServer stack; an operational weekly digest; or a live STAC catalog. Three synthetic cross-repository handoffs are implemented in CI: pinned QGIS dataset QA, GeoParquet/DuckDB Spatial analysis, and a disposable PostGIS handoff that executes a pinned row-level-security pattern. They validate specific technical interfaces, not a production pipeline. Documentation and green CI checks are not proof of deployment, factual accuracy, or source permission.
-
-Real-source collection and publication remain gated by the exact source's rights decision, provenance, data QA, privacy review, and product-level human approval. While source permissions are unresolved, use deterministic synthetic fixtures for pipeline development.
-
-## Planned outputs — not live services
+### Planned outputs — not live services
 
 - **Evidence-backed research briefs** for open-ended questions, with a research plan, claim-level citations, counterevidence, uncertainty, and limitations; this capability remains specified, not implemented.
 - **Dated community briefs** with a defined question, geography, sources, methods, and limitations.
@@ -122,18 +135,39 @@ Real-source collection and publication remain gated by the exact source's rights
 - **Reusable methods and QA reports** so practitioners can reproduce and audit the workflow.
 
 Every future product must distinguish source-recorded facts, calculated values, analyst interpretation, and conditions that require field verification.
+### Reproducible synthetic pipeline
 
-## Principles
+A first offline end-to-end pipeline is available for engineering and CI validation. It uses an invented GeoJSON fixture only; it does not fetch real sources or authorize publication. Run it with:
 
-1. **Public and permitted sources only.** Public accessibility is not a license. Credentialed, paywalled, or private sources are outside scope.
-2. **Passive collection against third parties.** Active tests or scans are limited to owned or explicitly authorized systems.
-3. **Verify before claim.** Record source identity, retrieval date, version, method, and material limitations for every product.
-4. **Free and open-source stack.** No purchases are required as a project principle.
-5. **Privacy by design.** Publish only appropriately aggregated or generalized information. Never publish individual tracks, personal data, or identifiable children's data.
-6. **No silent corrections.** Material corrections to a published product must be dated and explained.
-7. **Fail closed.** Unknown source rights, missing provenance, unresolved privacy risks, or incomplete review block publication.
+```sh
+python scripts/build_synthetic_product.py --output-dir build/synthetic-product --bundle-dir build/synthetic-product-bundle
+```
 
-## Quick start: validate the repository
+It produces deterministic normalized GeoJSON, a QA report, and SHA-256 provenance under `build/synthetic-product/`, then packages a standards-shaped draft under `build/synthetic-product-bundle/`. The draft intentionally fails the publication gate until a human privacy review is recorded; it is not a publishable product. Run `python scripts/verify_synthetic_provenance.py --input tests/fixtures/synthetic-places.geojson --output-dir build/synthetic-product` to check that the recorded input, pipeline source, normalized output, and QA report hashes still match. Compare normalized runs with `scripts/compare_product_runs.py` to identify added, removed, and changed features by stable ID, including geometry and attribute differences plus extent changes. Its optional `--movement-threshold-meters` flag reports great-circle coordinate movement above a configurable review threshold, and `--rules-json config/change-review-rules.example.json` adds configurable attribute/geometry review severities. Both are triage aids, not positional-accuracy evidence or publication approval. Invalid input fails closed and emits no normalized product. See [synthetic pipeline quickstart](docs/synthetic-pipeline.md) for the contract and limitations.
+
+Pipeline reruns revoke any earlier draft review before replacing assets, and
+write passing QA only after data and provenance succeed. Canonical demo bundles
+require verified fixture content; custom inputs remain artifact-only. The
+[maintenance record](docs/observatory-maintenance-2026-11-17.md) maps the older
+PRs to their adopted fixes and retained publication protections.
+### First-product release workflow
+
+Start with a decision-relevant question and the smallest suitable product—not bulk collection.
+
+1. **Define the question and scope:** geography, audience, publication date, shelf life, owner, and reviewer.
+2. **Review each source item:** preserve authoritative terms and evidence; record permissions separately for capture, transformation, joins, display, and redistribution.
+3. **Keep unknown rights blocked:** a public URL, blank copyright field, or “as is” disclaimer is not a redistribution grant.
+4. **Develop on synthetic data** until the intended real-source operations are explicitly permitted.
+5. **Validate data and provenance:** schema, nulls, identifiers, geometry, CRS, units, temporal coverage, joins, and transformation lineage.
+6. **Review privacy and field conditions:** aggregation alone is not a privacy guarantee. State where on-the-ground verification has not occurred.
+7. **Validate the product bundle** and obtain independent human review at the exact proposed commit.
+8. **Publish only with approval:** keep a dated correction path and an appropriate review/expiry trigger.
+
+Use the [first-product release gate](docs/first-product-release-gate.md) as the execution checklist and the [data product standard](docs/product-standard.md) for bundle structure. No single script or CI badge can approve a product.
+
+## Validation
+
+### Repository governance checks
 
 The governance checks run locally without connecting to a data source or collecting source records. Requires Python 3.
 
@@ -153,68 +187,7 @@ python scripts/audit_source_metadata.py --output build/source-metadata-preflight
 ```
 
 This preflight is deliberately bounded to eligible layer metadata. It does not request feature records, authorize collection, establish a license, or approve publication. Review its output before committing a report; the exact network boundaries are documented in [metadata-only source preflight](docs/metadata-only-source-preflight.md).
-
-## Reproducible synthetic pipeline
-
-A first offline end-to-end pipeline is available for engineering and CI validation. It uses an invented GeoJSON fixture only; it does not fetch real sources or authorize publication. Run it with:
-
-```sh
-python scripts/build_synthetic_product.py --output-dir build/synthetic-product --bundle-dir build/synthetic-product-bundle
-```
-
-It produces deterministic normalized GeoJSON, a QA report, and SHA-256 provenance under `build/synthetic-product/`, then packages a standards-shaped draft under `build/synthetic-product-bundle/`. The draft intentionally fails the publication gate until a human privacy review is recorded; it is not a publishable product. Run `python scripts/verify_synthetic_provenance.py --input tests/fixtures/synthetic-places.geojson --output-dir build/synthetic-product` to check that the recorded input, pipeline source, normalized output, and QA report hashes still match. Compare normalized runs with `scripts/compare_product_runs.py` to identify added, removed, and changed features by stable ID, including geometry and attribute differences plus extent changes. Its optional `--movement-threshold-meters` flag reports great-circle coordinate movement above a configurable review threshold, and `--rules-json config/change-review-rules.example.json` adds configurable attribute/geometry review severities. Both are triage aids, not positional-accuracy evidence or publication approval. Invalid input fails closed and emits no normalized product. See [synthetic pipeline quickstart](docs/synthetic-pipeline.md) for the contract and limitations.
-
-Pipeline reruns revoke any earlier draft review before replacing assets, and
-write passing QA only after data and provenance succeed. Canonical demo bundles
-require verified fixture content; custom inputs remain artifact-only. The
-[maintenance record](docs/observatory-maintenance-2026-11-17.md) maps the older
-PRs to their adopted fixes and retained publication protections.
-
-## First-product release workflow
-
-Start with a decision-relevant question and the smallest suitable product—not bulk collection.
-
-1. **Define the question and scope:** geography, audience, publication date, shelf life, owner, and reviewer.
-2. **Review each source item:** preserve authoritative terms and evidence; record permissions separately for capture, transformation, joins, display, and redistribution.
-3. **Keep unknown rights blocked:** a public URL, blank copyright field, or “as is” disclaimer is not a redistribution grant.
-4. **Develop on synthetic data** until the intended real-source operations are explicitly permitted.
-5. **Validate data and provenance:** schema, nulls, identifiers, geometry, CRS, units, temporal coverage, joins, and transformation lineage.
-6. **Review privacy and field conditions:** aggregation alone is not a privacy guarantee. State where on-the-ground verification has not occurred.
-7. **Validate the product bundle** and obtain independent human review at the exact proposed commit.
-8. **Publish only with approval:** keep a dated correction path and an appropriate review/expiry trigger.
-
-Use the [first-product release gate](docs/first-product-release-gate.md) as the execution checklist and the [data product standard](docs/product-standard.md) for bundle structure. No single script or CI badge can approve a product.
-
-## How questions flow
-
-Every question travels the same cycle: **Direction → Collection → Processing → Analysis → Dissemination → Feedback → Governance.** The software exists to serve the cycle, not the other way around.
-
-## Repository guide
-
-- [Scope](docs/scope.md) — mission, intended users, and explicit boundaries.
-- [Methods](docs/methods.md) — evidence, repeatability, field verification, privacy, and corrections.
-- [Development resource catalog](docs/development-resource-catalog.md) — researched Florida and federal data sources, hydrology/imagery services, document processing, interoperability standards, and evaluation references; discovery only, not source approval.
-- [Open-ended research and evidence synthesis](docs/open-ended-research-synthesis.md) — question planning, retrieval, evidence ledger, claim support, contradiction handling, answer contract, and evaluation gates; proposed, not implemented.
-- [First-product release gate](docs/first-product-release-gate.md) — operational checklist from question selection through independent review and publication decision.
-- [Release-history concurrency and external-anchor contract](docs/release-history-anchor-contract.md) — required writer locking, per-node trust roots, independent checkpoints, freshness/rollback handling, and fail-closed release behavior.
-- [Data product standard](docs/product-standard.md) — machine-checkable product-bundle contract.
-- [Data sources](docs/data-sources.md) — candidate source categories and the current Volusia research.
-- [Source rights review](docs/source-rights-review.md) — item-level rights-evidence workflow.
-- [Machine-readable source rights register](docs/source-rights-register.md) — conservative decisions and validation rules.
-- [Metadata-only source preflight](docs/metadata-only-source-preflight.md) — bounded ArcGIS metadata inspection; no feature collection.
-- [Item-level Volusia source audit](docs/item-level-source-audit.md) — layer semantics, staleness, rights gaps, and exclusions.
-- [Geospatial repository integration map](docs/geospatial-repository-integration.md) — proposed handoffs and the evidence needed before calling them integrated.
-- [Roadmap](docs/roadmap.md) — stage gates completed by evidence, not calendar promise.
-- [Data directory](data/README.md) — confirms no verified product has been published yet.
-- [Contributing](CONTRIBUTING.md) — product proposal and review requirements.
-
-## ZQM Computing geospatial ecosystem
-
-The Observatory is intended to reuse methods from the independently maintained [ZQM Computing geospatial cookbooks](https://github.com/ZQM-Computing/geospatial-cookbooks), including [GDAL](https://github.com/ZQM-Computing/gdal-cookbook), [GeoPandas](https://github.com/ZQM-Computing/geopandas-cookbook), [GeoParquet](https://github.com/ZQM-Computing/geoparquet-cookbook), [DuckDB Spatial](https://github.com/ZQM-Computing/duckdb-spatial-cookbook), [PostGIS](https://github.com/ZQM-Computing/postgis-cookbook), [QGIS resources](https://github.com/ZQM-Computing/qgis-resources), [Cloud Optimized GeoTIFF](https://github.com/ZQM-Computing/cog-cookbook), [STAC](https://github.com/ZQM-Computing/stac-cookbook), [H3](https://github.com/ZQM-Computing/h3-cookbook), [pgRouting](https://github.com/ZQM-Computing/pgrouting-cookbook), and the [geospatial API reference](https://github.com/ZQM-Computing/geospatial-api-reference).
-
-The pinned QGIS dataset-QA, GeoParquet/DuckDB Spatial, disposable PostGIS loading, and pinned PostGIS row-level-security adapters are verified synthetic handoff paths, each with a distinct contract. Other links remain candidate methods, not shared runtime dependencies. These tests do not establish a production pipeline or authorize real-source publication. See the [integration map](docs/geospatial-repository-integration.md) for exact pins, evidence boundaries, and remaining work.
-
-## Validation
+### Application and workflow validation
 
 From the repository root, run the governance checks:
 
@@ -252,6 +225,30 @@ Do not place credentials, private datasets, identifiable personal data, or child
 
 See the [geospatial repository integration map](docs/geospatial-repository-integration.md) for exact pins and evidence boundaries.
 
+### Repository guide
+
+- [Scope](docs/scope.md) — mission, intended users, and explicit boundaries.
+- [Methods](docs/methods.md) — evidence, repeatability, field verification, privacy, and corrections.
+- [Development resource catalog](docs/development-resource-catalog.md) — researched Florida and federal data sources, hydrology/imagery services, document processing, interoperability standards, and evaluation references; discovery only, not source approval.
+- [Open-ended research and evidence synthesis](docs/open-ended-research-synthesis.md) — question planning, retrieval, evidence ledger, claim support, contradiction handling, answer contract, and evaluation gates; proposed, not implemented.
+- [First-product release gate](docs/first-product-release-gate.md) — operational checklist from question selection through independent review and publication decision.
+- [Release-history concurrency and external-anchor contract](docs/release-history-anchor-contract.md) — required writer locking, per-node trust roots, independent checkpoints, freshness/rollback handling, and fail-closed release behavior.
+- [Data product standard](docs/product-standard.md) — machine-checkable product-bundle contract.
+- [Data sources](docs/data-sources.md) — candidate source categories and the current Volusia research.
+- [Source rights review](docs/source-rights-review.md) — item-level rights-evidence workflow.
+- [Machine-readable source rights register](docs/source-rights-register.md) — conservative decisions and validation rules.
+- [Metadata-only source preflight](docs/metadata-only-source-preflight.md) — bounded ArcGIS metadata inspection; no feature collection.
+- [Item-level Volusia source audit](docs/item-level-source-audit.md) — layer semantics, staleness, rights gaps, and exclusions.
+- [Geospatial repository integration map](docs/geospatial-repository-integration.md) — proposed handoffs and the evidence needed before calling them integrated.
+- [Roadmap](docs/roadmap.md) — stage gates completed by evidence, not calendar promise.
+- [Data directory](data/README.md) — confirms no verified product has been published yet.
+- [Contributing](CONTRIBUTING.md) — product proposal and review requirements.
+### ZQM Computing geospatial ecosystem
+
+The Observatory is intended to reuse methods from the independently maintained [ZQM Computing geospatial cookbooks](https://github.com/ZQM-Computing/geospatial-cookbooks), including [GDAL](https://github.com/ZQM-Computing/gdal-cookbook), [GeoPandas](https://github.com/ZQM-Computing/geopandas-cookbook), [GeoParquet](https://github.com/ZQM-Computing/geoparquet-cookbook), [DuckDB Spatial](https://github.com/ZQM-Computing/duckdb-spatial-cookbook), [PostGIS](https://github.com/ZQM-Computing/postgis-cookbook), [QGIS resources](https://github.com/ZQM-Computing/qgis-resources), [Cloud Optimized GeoTIFF](https://github.com/ZQM-Computing/cog-cookbook), [STAC](https://github.com/ZQM-Computing/stac-cookbook), [H3](https://github.com/ZQM-Computing/h3-cookbook), [pgRouting](https://github.com/ZQM-Computing/pgrouting-cookbook), and the [geospatial API reference](https://github.com/ZQM-Computing/geospatial-api-reference).
+
+The pinned QGIS dataset-QA, GeoParquet/DuckDB Spatial, disposable PostGIS loading, and pinned PostGIS row-level-security adapters are verified synthetic handoff paths, each with a distinct contract. Other links remain candidate methods, not shared runtime dependencies. These tests do not establish a production pipeline or authorize real-source publication. See the [integration map](docs/geospatial-repository-integration.md) for exact pins, evidence boundaries, and remaining work.
+
 ## Maintenance
 
 The repository is maintained by ZQM Computing. The [verification record](apps/map-explain/QA.md), dated audit records, and current GitHub workflow runs are the sources of truth for the commit-specific checks. Re-run the documented checks after dependency, source-register, schema, or application changes. No production support or service-level commitment is established.
@@ -260,15 +257,15 @@ The repository is maintained by ZQM Computing. The [verification record](apps/ma
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Contributions must preserve source-rights, privacy, factual-review, security, and release gates; distinguish synthetic fixtures from real data; and document the exact validation evidence and its limits.
 
-## License
-
-See [LICENSE](LICENSE) for the Apache License 2.0 governing code. Future data-product licensing remains conditional on upstream source terms as described above.
-
 ## Contact
 
 Questions or corrections: <zqmcomputing@gmail.com>.
 
-## Existing licensing detail
+## License
+
+See [LICENSE](LICENSE) for the Apache License 2.0 governing code. Future data-product licensing remains conditional on upstream source terms as described above.
+
+### Existing licensing detail
 
 - **Code:** Apache License 2.0; see [LICENSE](LICENSE).
 - **Future data products:** intended to use CC BY 4.0 with attribution, but only where upstream source terms permit that output license and distribution.
