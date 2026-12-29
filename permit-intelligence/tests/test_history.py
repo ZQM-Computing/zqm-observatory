@@ -284,6 +284,28 @@ class TestDocIndexQueue(unittest.TestCase):
             "WHERE status='failed'").fetchone()
         self.assertIn("boom", row["last_error"])
 
+    def test_partial_document_page_rolls_back_before_marking_sequence_failed(self):
+        history.seed_doc_queue(self.conn, "SJRWMD")
+
+        def fetch(permit_no, sequence):
+            return ("https://example.test/index", [
+                {"doc_id": "first", "title": "RAI", "attributes": {}},
+                {"title": "malformed row without document ID", "attributes": {}},
+            ])
+
+        result = history.run_doc_index_batch(
+            self.conn, "SJRWMD", fetch, batch_size=1)
+        self.assertEqual(result["failed"], 1)
+        self.assertEqual(self.conn.execute(
+            "SELECT COUNT(*) FROM document_index"
+        ).fetchone()[0], 0)
+        row = self.conn.execute(
+            "SELECT status, attempts, last_error FROM doc_index_queue "
+            "WHERE status='failed'").fetchone()
+        self.assertEqual(row["status"], "failed")
+        self.assertEqual(row["attempts"], 1)
+        self.assertIn("doc_id", row["last_error"])
+
 
 class TestSafeTombstoneReconciliation(unittest.TestCase):
     def setUp(self):
