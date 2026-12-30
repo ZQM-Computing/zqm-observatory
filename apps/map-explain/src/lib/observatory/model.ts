@@ -74,7 +74,6 @@ export type PendingSend = {
   ops: string[];
   operation: string;
 };
-export const MAX_FEATURES = 2000;
 export const MAX_BYTES = 8_000_000;
 export const id = () => crypto.randomUUID();
 export const clone = <T>(value: T): T => structuredClone(value);
@@ -118,9 +117,7 @@ export function positions(geometry: Geometry): Position[] {
 export function geometryErrors(geometry: unknown, wgs84 = true): string[] {
   if (!isRecord(geometry) || typeof geometry.type !== "string")
     return ["Missing geometry."];
-  let count = 0;
   const point = (v: unknown) => {
-    count++;
     return (
       Array.isArray(v) &&
       v.length >= 2 &&
@@ -165,7 +162,6 @@ export function geometryErrors(geometry: unknown, wgs84 = true): string[] {
         "Unsupported geometry. Use Point, LineString, Polygon, or their Multi variants.",
       ];
   }
-  if (count > 20000) return ["Geometry exceeds 20,000 coordinates."];
   return valid
     ? []
     : ["Invalid, unclosed, nonfinite, or out-of-range geometry coordinates."];
@@ -208,11 +204,8 @@ export function validateProject(input: unknown): asserts input is Project {
     throw new Error("Invalid project identity.");
   if (
     !Array.isArray(input.layers) ||
-    input.layers.length > 30 ||
     !Array.isArray(input.comments) ||
-    input.comments.length > 500 ||
-    !Array.isArray(input.history) ||
-    input.history.length > 100
+    !Array.isArray(input.history)
   )
     throw new Error("Invalid project collections.");
   if (
@@ -237,7 +230,6 @@ export function validateProject(input: unknown): asserts input is Project {
       typeof layer.color !== "string" ||
       !/^#[a-fA-F0-9]{6}$/.test(layer.color) ||
       !Array.isArray(layer.features) ||
-      layer.features.length > MAX_FEATURES ||
       !isRecord(layer.source) ||
       layer.source.rights !== "unreviewed" ||
       !["synthetic", "user", "derived", "field"].includes(
@@ -246,7 +238,7 @@ export function validateProject(input: unknown): asserts input is Project {
       typeof layer.source.name !== "string" ||
       !Array.isArray(layer.steps)
     )
-      throw new Error("Invalid layer, source, or feature limit.");
+      throw new Error("Invalid layer or source.");
     if (
       layer.name.length > 120 ||
       layerNames.has(layer.name.trim().toLowerCase())
@@ -261,7 +253,6 @@ export function validateProject(input: unknown): asserts input is Project {
         layer.source.sourceDate === null ||
         typeof layer.source.sourceDate === "string"
       ) ||
-      layer.steps.length > 100 ||
       layer.steps.some(
         (s) =>
           !isRecord(s) ||
@@ -272,7 +263,6 @@ export function validateProject(input: unknown): asserts input is Project {
     )
       throw new Error("Invalid source or processing history.");
     const featureIds = new Set<string>();
-    let coordinates = 0;
     for (const feature of layer.features) {
       if (
         !isRecord(feature) ||
@@ -285,10 +275,7 @@ export function validateProject(input: unknown): asserts input is Project {
       )
         throw new Error("Invalid feature, duplicate ID, or geometry.");
       featureIds.add(feature.id);
-      coordinates += positions(feature.geometry as Geometry).length;
     }
-    if (coordinates > 40000)
-      throw new Error("Layer exceeds 40,000 coordinates.");
   }
   for (const c of input.comments)
     if (
@@ -417,7 +404,7 @@ export function change(
       [...state.project.history, ...project.history].map((h) => [h.id, h]),
     ).values(),
   ];
-  project.history = [...history, { id: id(), at: now(), summary }].slice(-100);
+  project.history = [...history, { id: id(), at: now(), summary }];
   validateProject(project);
   const revision = state.revision + 1;
   return {
