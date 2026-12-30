@@ -71,7 +71,7 @@ jobs:
         run: |
           python scripts/run_geoparquet_duckdb_handoff.py             --fixture tests/fixtures/synthetic-places.geojson             --output-dir build/geoparquet-duckdb-handoff             --geoparquet-commit 4433a6e561659e880d9e59529159ac4fe1d9c6fe             --duckdb-commit a38e038d2d02eb83b4b94690af7f9d4c885902ea
       - name: Upload reproducible handoff evidence
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         continue-on-error: true
         with:
           name: geoparquet-duckdb-handoff
