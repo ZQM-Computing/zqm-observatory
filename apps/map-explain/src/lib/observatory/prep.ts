@@ -258,19 +258,174 @@ export function prepare(
   };
 }
 
+type XmlNode = {
+  name: string;
+  attributes: Record<string, string>;
+  children: XmlNode[];
+  text: string;
+};
+type XmlElement = {
+  getAttribute: (name: string) => string | null;
+  textContent: string;
+  descendants: (tag: string) => XmlElement[];
+};
+
+function decodeXmlEntities(value: string): string {
+  if (/&(?!(?:#x[0-9a-fA-F]+|#\d+|lt|gt|amp|quot|apos);)/.test(value))
+    throw new Error("Invalid XML.");
+  return value.replace(
+    /&(#x[0-9a-fA-F]+|#\d+|lt|gt|amp|quot|apos);/g,
+    (_match, entity: string) => {
+      switch (entity) {
+        case "lt":
+          return "<";
+        case "gt":
+          return ">";
+        case "amp":
+          return "&";
+        case "quot":
+          return '"';
+        case "apos":
+          return "'";
+        default:
+          return String.fromCodePoint(
+            entity.startsWith("#x")
+              ? parseInt(entity.slice(2), 16)
+              : parseInt(entity.slice(1), 10),
+          );
+      }
+    },
+  );
+}
+
+/**
+ * Minimal fail-closed XML parser for environments without DOMParser (Node
+ * tests). Browsers keep using DOMParser; this path only replaces the
+ * ReferenceError those environments previously produced. DOCTYPE and ENTITY
+ * declarations are rejected by the caller before parsing.
+ */
+function parseXmlDocument(text: string): XmlNode {
+  const stack: XmlNode[] = [];
+  let root: XmlNode | null = null;
+  const fail = (): never => {
+    throw new Error("Invalid XML.");
+  };
+  const addText = (raw: string, rawText = false) => {
+    const value = rawText ? raw : decodeXmlEntities(raw);
+    if (stack.length) stack[stack.length - 1].text += value;
+    else if (value.trim()) fail();
+  };
+  let i = text.charCodeAt(0) === 0xfeff ? 1 : 0;
+  while (i < text.length) {
+    const lt = text.indexOf("<", i);
+    if (lt < 0) {
+      addText(text.slice(i));
+      break;
+    }
+    if (lt > i) addText(text.slice(i, lt));
+    if (text.startsWith("<!--", lt)) {
+      const end = text.indexOf("-->", lt + 4);
+      if (end < 0) fail();
+      i = end + 3;
+      continue;
+    }
+    if (text.startsWith("<![CDATA[", lt)) {
+      const end = text.indexOf("]]>", lt + 9);
+      if (end < 0) fail();
+      addText(text.slice(lt + 9, end), true);
+      i = end + 3;
+      continue;
+    }
+    if (text.startsWith("<?", lt)) {
+      const end = text.indexOf("?>", lt + 2);
+      if (end < 0) fail();
+      i = end + 2;
+      continue;
+    }
+    if (text.startsWith("<!", lt)) fail();
+    let j = lt + 1;
+    let quote = "";
+    while (j < text.length) {
+      const ch = text[j];
+      if (quote) {
+        if (ch === quote) quote = "";
+      } else if (ch === '"' || ch === "'") quote = ch;
+      else if (ch === ">") break;
+      j++;
+    }
+    if (j >= text.length || quote) fail();
+    const inside = text.slice(lt + 1, j);
+    i = j + 1;
+    if (inside.startsWith("/")) {
+      const node = stack.pop();
+      if (!node || node.name !== inside.slice(1).trim()) fail();
+      continue;
+    }
+    const selfClosing = /\/\s*$/.test(inside);
+    const body = selfClosing ? inside.replace(/\/\s*$/, "") : inside;
+    const match = /^([^\s/>]+)([\s\S]*)$/.exec(body.trim());
+    if (!match) fail();
+    const node: XmlNode = {
+      name: match[1],
+      attributes: {},
+      children: [],
+      text: "",
+    };
+    const attrPattern = /([^\s=/>]+)\s*=\s*("[^"]*"|'[^']*')/g;
+    if (match[2].replace(attrPattern, "").trim()) fail();
+    for (const attr of match[2].matchAll(attrPattern)) {
+      if (attr[1] in node.attributes) fail();
+      node.attributes[attr[1]] = decodeXmlEntities(attr[2].slice(1, -1));
+    }
+    if (stack.length) stack[stack.length - 1].children.push(node);
+    else if (root) fail();
+    else root = node;
+    if (!selfClosing) stack.push(node);
+  }
+  if (stack.length || !root) fail();
+  return root;
+}
+
+function parsedXmlElement(node: XmlNode): XmlElement {
+  return {
+    getAttribute: (name) => node.attributes[name] ?? null,
+    textContent:
+      node.text + node.children.map((c) => parsedXmlElement(c).textContent).join(""),
+    descendants: (tag) =>
+      node.children.flatMap((child) => [
+        ...(child.name.split(":").at(-1) === tag
+          ? [parsedXmlElement(child)]
+          : []),
+        ...parsedXmlElement(child).descendants(tag),
+      ]),
+  };
+}
+
+function domXmlElement(element: Element): XmlElement {
+  return {
+    getAttribute: (name) => element.getAttribute(name),
+    textContent: element.textContent ?? "",
+    descendants: (tag) =>
+      Array.from(element.getElementsByTagNameNS("*", tag)).map(domXmlElement),
+  };
+}
+
 /** XML is parsed as data; remote links, styles, scripts, and entities are not followed. */
 export function xmlToGeoJSON(text: string, extension: "kml" | "gpx"): string {
   if (/<!DOCTYPE|<!ENTITY/i.test(text) || text.includes("\0"))
     throw new Error("Use UTF-8 XML without DTDs or entities.");
-  const doc = new DOMParser().parseFromString(text, "application/xml");
-  if (doc.querySelector("parsererror")) throw new Error("Invalid XML.");
-  const nodes = (root: Document | Element, tag: string) =>
-    Array.from(root.getElementsByTagNameNS("*", tag));
+  let doc: XmlElement;
+  if (typeof DOMParser !== "undefined") {
+    const parsed = new DOMParser().parseFromString(text, "application/xml");
+    if (parsed.querySelector("parsererror")) throw new Error("Invalid XML.");
+    doc = domXmlElement(parsed.documentElement);
+  } else doc = parsedXmlElement(parseXmlDocument(text));
+  const nodes = (root: XmlElement, tag: string) => root.descendants(tag);
   const features: unknown[] = [];
   const addFeature = (feature: unknown) => {
     features.push(feature);
   };
-  const gps = (p: Element) => {
+  const gps = (p: XmlElement) => {
     const lon = p.getAttribute("lon"),
       lat = p.getAttribute("lat");
     if (

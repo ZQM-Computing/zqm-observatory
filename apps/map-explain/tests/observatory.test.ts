@@ -354,7 +354,7 @@ test("CSV preserves lineage and neutralizes formula-like attribute values", () =
   assert.ok(csv.endsWith("unreviewed,false"));
 });
 
-test("CSV prep preserves selected header spelling, reports rejected rows, and refuses truncation", () => {
+test("CSV prep preserves selected header spelling, reports rejected rows, and accepts rows beyond the former ceiling", () => {
   const csv = "Site Name,longitude,latitude\nTest,0,0\nInvalid,,1\n";
   assert.equal(
     prepare(csv, "file.csv", { ...DEFAULT_PREP, normalize: false }).layer,
@@ -368,14 +368,13 @@ test("CSV prep preserves selected header spelling, reports rejected rows, and re
   assert.equal(p.inputCount, 2);
   assert.equal(p.rejected, 1);
   assert.equal(p.layer?.features[0].properties["Site Name"], "Test");
-  assert.throws(() =>
-    prepare(
-      "name,lon,lat\n" +
-        Array.from({ length: 2001 }, (_, i) => `p${i},0,0`).join("\n"),
-      "too-many.csv",
-      { ...DEFAULT_PREP, dropInvalid: true },
-    ),
+  const large = prepare(
+    "name,lon,lat\n" +
+      Array.from({ length: 2001 }, (_, i) => `p${i},0,0`).join("\n"),
+    "large.csv",
+    { ...DEFAULT_PREP, dropInvalid: true },
   );
+  assert.equal(large.layer?.features.length, 2001);
 });
 
 test("restoring a prior document retains the existing audit trail", () => {
@@ -613,11 +612,15 @@ test("count preserves subject and target roles when both layers mix geometry typ
   assert.ok(counted.methods.some((m) => m.includes("Other geometries")));
 });
 
-test("private prep output can exceed browser upload size while preserving shared project limits", () => {
+test("prep accepts output above the former browser size while preserving the shared 8 MB budget", () => {
   const f = point("large", 0, 0);
   f.properties.description = "x".repeat(2_100_000);
   const source = JSON.stringify({ type: "FeatureCollection", features: [f] });
-  assert.throws(() => prepare(source, "large.geojson"), /2 MB/);
+  assert.equal(
+    prepare(source, "large.geojson").layer?.features[0].properties
+      .description,
+    f.properties.description,
+  );
   const prepared = prepare(
     source,
     "large.geojson",
