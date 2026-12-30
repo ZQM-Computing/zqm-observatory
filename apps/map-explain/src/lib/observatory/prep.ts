@@ -205,7 +205,7 @@ export function prepare(
       if (!featureId || ids.has(featureId))
         throw new Error("Duplicate or empty feature ID.");
       ids.add(featureId);
-      addFeature({ type: "Feature", id: featureId, properties, geometry });
+      features.push({ type: "Feature", id: featureId, properties, geometry });
     } catch (error) {
       rejected++;
       diagnostics.push(

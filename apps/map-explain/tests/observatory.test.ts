@@ -19,7 +19,12 @@ import {
 } from "../src/lib/observatory/prep.js";
 import { mergeProjects } from "../src/lib/observatory/merge.js";
 import { layerCSV, projectBundle } from "../src/lib/observatory/export.js";
-import { archiveProject, readRecoveryCopies, recoveredProject } from "../src/lib/observatory/recovery.js";
+import {
+  archiveProject,
+  readRecoveryCopies,
+  recoveredProject,
+  type RecoveryCopy,
+} from "../src/lib/observatory/recovery.js";
 const point = (id: string, x: number, y: number, demand = 1): Feature => ({
   type: "Feature",
   id,
@@ -203,7 +208,7 @@ test("recovery keeps more than three copies and preserves histories beyond 100 e
     at: "2026-12-29",
     summary: "retained",
   }));
-  let copies = [];
+  let copies: RecoveryCopy[] = [];
   for (let i = 0; i < 4; i++) copies = archiveProject(project, `replacement-${i}`, copies);
   assert.equal(readRecoveryCopies(copies).length, 4);
   const restored = recoveredProject(copies[0]);
