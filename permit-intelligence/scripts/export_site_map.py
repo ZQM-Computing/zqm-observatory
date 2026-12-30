@@ -12,7 +12,10 @@ Examples:
     PYTHONPATH=src python3 scripts/export_site_map.py --fetch \
         --out /tmp/observatory-map
 
-License: UNDECIDED. ZQM is Alex Zelenski's portfolio pen name.
+The 2026-12-14 site-map snapshot is authorized for public viewing only;
+redistribution/commercial use of its derived product requires an
+individual license. Other snapshot dates remain UNDECIDED. ZQM is
+Alex Zelenski's portfolio pen name.
 """
 from __future__ import annotations
 
