@@ -34,7 +34,7 @@ function replacement(previous: LocalState, name: string): LocalState {
   return next;
 }
 
-test("recovery copies keep immutable replaced documents and prune the oldest after three", () => {
+test("recovery copies keep immutable replaced documents beyond three copies within the byte budget", () => {
   const project = demoState().project;
   let copies = archiveProject(project, "Before replacement", undefined);
   const original = clone(copies[0].project);
@@ -42,9 +42,9 @@ test("recovery copies keep immutable replaced documents and prune the oldest aft
     project.name = `Replacement ${i}`;
     copies = archiveProject(project, "Before replacement", copies);
   }
-  assert.equal(copies.length, 3);
+  assert.equal(copies.length, 4);
   assert.deepEqual(
-    copies.map((c) => c.project.name),
+    copies.slice(0, 3).map((c) => c.project.name),
     ["Replacement 3", "Replacement 2", "Replacement 1"],
   );
   project.layers[0].features[0].properties.name = "Later unsaved mutation";

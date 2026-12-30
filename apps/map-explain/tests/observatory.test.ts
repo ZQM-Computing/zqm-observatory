@@ -15,9 +15,16 @@ import {
   DEFAULT_PREP,
   prepare,
   reprojectGeometry,
+  xmlToGeoJSON,
 } from "../src/lib/observatory/prep.js";
 import { mergeProjects } from "../src/lib/observatory/merge.js";
 import { layerCSV, projectBundle } from "../src/lib/observatory/export.js";
+import {
+  archiveProject,
+  readRecoveryCopies,
+  recoveredProject,
+  type RecoveryCopy,
+} from "../src/lib/observatory/recovery.js";
 const point = (id: string, x: number, y: number, demand = 1): Feature => ({
   type: "Feature",
   id,
@@ -114,6 +121,12 @@ test("polygon count excludes a point in a hole and retains the polygon geometry"
   );
 });
 
+test("XML prep preserves feature counts above the former 2,000-feature limit", () => {
+  const source = "<gpx>" + '<wpt lon="1" lat="2"/>'.repeat(2001) + "</gpx>";
+  const parsed = JSON.parse(xmlToGeoJSON(source, "gpx"));
+  assert.equal(parsed.features.length, 2001);
+});
+
 test("prep transforms known Web Mercator coordinates and records explicit fixes", () => {
   const transformed = reprojectGeometry(
     { type: "Point", coordinates: [111319.49079327357, 111325.1428663851] },
@@ -155,6 +168,16 @@ test("prep transforms known Web Mercator coordinates and records explicit fixes"
   assert.match(result.layer!.steps[0].detail, /close rings=true/);
 });
 
+test("GPX routes remain ordered LineStrings instead of becoming unrelated waypoints", () => {
+  const source = `<gpx><wpt lon="9" lat="8"><name>Waypoint</name></wpt><rte><name>Survey route</name><rtept lon="1" lat="2"/><rtept lon="3" lat="4"/></rte></gpx>`;
+  const collection = JSON.parse(xmlToGeoJSON(source, "gpx"));
+  assert.equal(collection.features.length, 2);
+  assert.deepEqual(collection.features[0].geometry.coordinates, [9, 8]);
+  assert.equal(collection.features[1].geometry.type, "LineString");
+  assert.deepEqual(collection.features[1].geometry.coordinates, [[1, 2], [3, 4]]);
+  assert.equal(collection.features[1].properties.name, "Survey route");
+});
+
 test("prep does not silently keep valid subsets or normalized field collisions", () => {
   const text = JSON.stringify({
     type: "FeatureCollection",
@@ -176,6 +199,47 @@ test("prep does not silently keep valid subsets or normalized field collisions",
   assert.throws(() =>
     reprojectGeometry({ type: "Point", coordinates: [0, 0] }, "EPSG:27700"),
   );
+});
+
+test("recovery keeps more than three copies and preserves histories beyond 100 entries", () => {
+  const project = clone(demoState().project);
+  project.history = Array.from({ length: 101 }, (_, i) => ({
+    id: `history-${i}`,
+    at: "2026-12-29",
+    summary: "retained",
+  }));
+  let copies: RecoveryCopy[] = [];
+  for (let i = 0; i < 4; i++) copies = archiveProject(project, `replacement-${i}`, copies);
+  assert.equal(readRecoveryCopies(copies).length, 4);
+  const restored = recoveredProject(copies[0]);
+  assert.equal(restored.history.length, 102);
+});
+
+test("browser prep accepts more than the former feature ceiling", () => {
+  const source = JSON.stringify({
+    type: "FeatureCollection",
+    features: Array.from({ length: 2001 }, (_, i) => point(`large-${i}`, 1, 2)),
+  });
+  const result = prepare(source, "large.geojson");
+  assert.equal(result.layer?.features.length, 2001);
+});
+
+test("project validation accepts large collections, geometries, and histories within the byte budget", () => {
+  const project = clone(demoState().project);
+  const original = clone(project.layers[0]);
+  const base = clone(original);
+  base.features = Array.from({ length: 2001 }, (_, i) => point(`feature-${i}`, 1, 2));
+  base.features.push({
+    type: "Feature",
+    id: "long-line",
+    geometry: { type: "LineString", coordinates: Array.from({ length: 40001 }, () => [1, 2]) },
+    properties: {},
+  });
+  base.steps = Array.from({ length: 101 }, () => ({ operation: "review", detail: "retained", at: "2026-12-29" }));
+  project.layers = [base, ...Array.from({ length: 30 }, (_, i) => ({ ...clone(original), id: `layer-${i+1}`, name: `Layer ${i+1}` }))];
+  project.comments = Array.from({ length: 501 }, (_, i) => ({ id: `comment-${i}`, text: "review", author: "tester", featureId: null, at: "2026-12-29" }));
+  project.history = Array.from({ length: 101 }, (_, i) => ({ id: `history-${i}`, at: "2026-12-29", summary: "retained" }));
+  validateProject(project);
 });
 
 test("shared project validation bounds geometry, source rights, duplicate layer names, and form configuration", () => {
@@ -290,7 +354,7 @@ test("CSV preserves lineage and neutralizes formula-like attribute values", () =
   assert.ok(csv.endsWith("unreviewed,false"));
 });
 
-test("CSV prep preserves selected header spelling, reports rejected rows, and refuses truncation", () => {
+test("CSV prep preserves selected header spelling, reports rejected rows, and accepts rows beyond the former ceiling", () => {
   const csv = "Site Name,longitude,latitude\nTest,0,0\nInvalid,,1\n";
   assert.equal(
     prepare(csv, "file.csv", { ...DEFAULT_PREP, normalize: false }).layer,
@@ -304,14 +368,13 @@ test("CSV prep preserves selected header spelling, reports rejected rows, and re
   assert.equal(p.inputCount, 2);
   assert.equal(p.rejected, 1);
   assert.equal(p.layer?.features[0].properties["Site Name"], "Test");
-  assert.throws(() =>
-    prepare(
-      "name,lon,lat\n" +
-        Array.from({ length: 2001 }, (_, i) => `p${i},0,0`).join("\n"),
-      "too-many.csv",
-      { ...DEFAULT_PREP, dropInvalid: true },
-    ),
+  const large = prepare(
+    "name,lon,lat\n" +
+      Array.from({ length: 2001 }, (_, i) => `p${i},0,0`).join("\n"),
+    "large.csv",
+    { ...DEFAULT_PREP, dropInvalid: true },
   );
+  assert.equal(large.layer?.features.length, 2001);
 });
 
 test("restoring a prior document retains the existing audit trail", () => {
@@ -549,11 +612,15 @@ test("count preserves subject and target roles when both layers mix geometry typ
   assert.ok(counted.methods.some((m) => m.includes("Other geometries")));
 });
 
-test("private prep output can exceed browser upload size while preserving shared project limits", () => {
+test("prep accepts output above the former browser size while preserving the shared 8 MB budget", () => {
   const f = point("large", 0, 0);
   f.properties.description = "x".repeat(2_100_000);
   const source = JSON.stringify({ type: "FeatureCollection", features: [f] });
-  assert.throws(() => prepare(source, "large.geojson"), /2 MB/);
+  assert.equal(
+    prepare(source, "large.geojson").layer?.features[0].properties
+      .description,
+    f.properties.description,
+  );
   const prepared = prepare(
     source,
     "large.geojson",

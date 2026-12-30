@@ -48,10 +48,7 @@ def safe_json(value, depth=0):
 def geometry(value):
     if not isinstance(value, dict):
         raise ValueError("Missing geometry.")
-    count = 0
     def point(p):
-        nonlocal count
-        count += 1
         return isinstance(p, list) and 2 <= len(p) <= 3 and all(type(n) in {float, int} and math.isfinite(n) for n in p) and abs(p[0]) <= 180 and abs(p[1]) <= 90
     def line(v):
         return isinstance(v, list) and len(v) >= 2 and all(point(p) for p in v)
@@ -61,9 +58,9 @@ def geometry(value):
         return isinstance(v, list) and len(v) > 0 and all(check(p) for p in v)
     checks = {"Point": point, "MultiPoint": lambda v: many(v, point), "LineString": line, "MultiLineString": lambda v: many(v, line), "Polygon": lambda v: many(v, ring), "MultiPolygon": lambda v: many(v, lambda p: many(p, ring))}
     check = checks.get(value.get("type"))
-    if check is None or not check(value.get("coordinates")) or count > 20000:
-        raise ValueError("Unsupported, invalid, or oversized WGS84 geometry.")
-    return count
+    if check is None or not check(value.get("coordinates")):
+        raise ValueError("Unsupported or invalid WGS84 geometry.")
+    return None
 
 
 def validate_layer(layer):
@@ -75,19 +72,17 @@ def validate_layer(layer):
     if not isinstance(source, dict) or source.get("rights") != "unreviewed" or source.get("kind") not in {"user", "derived", "synthetic", "field"} or any(not isinstance(source.get(k), str) for k in ["name", "importedAt", "note"]) or not (source.get("sourceDate") is None or isinstance(source["sourceDate"], str)):
         raise ValueError("Source metadata and unreviewed rights are required.")
     steps = layer.get("steps")
-    if not isinstance(steps, list) or len(steps) > 100 or any(not isinstance(s, dict) or any(not isinstance(s.get(k), str) for k in ["operation", "detail", "at"]) for s in steps):
+    if not isinstance(steps, list) or any(not isinstance(s, dict) or any(not isinstance(s.get(k), str) for k in ["operation", "detail", "at"]) for s in steps):
         raise ValueError("Invalid processing history.")
     features = layer.get("features")
-    if not isinstance(features, list) or len(features) > 2000:
-        raise ValueError("Layer limit is 2,000 features.")
-    ids, coordinates = set(), 0
+    if not isinstance(features, list):
+        raise ValueError("Layer features must be a list.")
+    ids = set()
     for feature in features:
         if not isinstance(feature, dict) or feature.get("type") != "Feature" or not isinstance(feature.get("id"), str) or not feature["id"] or feature["id"] in ids or not isinstance(feature.get("properties"), dict):
             raise ValueError("Invalid feature or duplicate identity.")
         ids.add(feature["id"])
-        coordinates += geometry(feature.get("geometry"))
-    if coordinates > 40000:
-        raise ValueError("Layer limit is 40,000 coordinates.")
+        geometry(feature.get("geometry"))
 
 
 def validate_project(doc):
@@ -99,8 +94,8 @@ def validate_project(doc):
     form = doc.get("fieldForm")
     if form is not None and (not isinstance(form, dict) or not isinstance(form.get("extraLabel"), str) or not 1 <= len(form["extraLabel"].strip()) <= 80 or type(form.get("extraRequired")) is not bool):
         raise ValueError("Invalid collection form.")
-    for key, maximum in [("layers", 30), ("comments", 500), ("history", 100)]:
-        if not isinstance(doc.get(key), list) or len(doc[key]) > maximum:
+    for key in ("layers", "comments", "history"):
+        if not isinstance(doc.get(key), list):
             raise ValueError("Invalid project collections.")
     ids, names = set(), set()
     for layer in doc["layers"]:
