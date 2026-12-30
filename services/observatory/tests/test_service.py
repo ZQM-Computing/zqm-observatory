@@ -33,6 +33,27 @@ def payload(name, data, **options):
     return {"filename": name, "content_base64": base64.b64encode(data).decode(), **options}
 
 class ServiceTests(unittest.TestCase):
+    def test_project_accepts_counts_above_former_collection_and_geometry_caps(self):
+        doc = document()
+        doc["layers"][0]["features"] = [
+            {"type": "Feature", "id": f"feature-{i}", "geometry": {"type": "Point", "coordinates": [1, 2]}, "properties": {}}
+            for i in range(2001)
+        ]
+        doc["layers"][0]["features"].append({
+            "type": "Feature", "id": "long-line",
+            "geometry": {"type": "LineString", "coordinates": [[1, 2]] * 40001},
+            "properties": {},
+        })
+        doc["layers"][0]["steps"] = [{"operation": "review", "detail": "retained", "at": "2026-12-29"} for _ in range(101)]
+        doc["layers"] = [doc["layers"][0]] + [
+            {**layer(), "id": f"layer-{i}", "name": f"Layer {i}"}
+            for i in range(1, 31)
+        ]
+        doc["comments"] = [{"id": f"comment-{i}", "text": "review", "author": "tester", "featureId": None, "at": "2026-12-29"} for i in range(501)]
+        doc["history"] = [{"id": f"history-{i}", "at": "2026-12-29", "summary": "retained"} for i in range(101)]
+        validate_project(doc)
+
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.store = Store(Path(self.temp.name) / "test.sqlite")
@@ -219,27 +240,52 @@ class GeospatialTests(unittest.TestCase):
             archive = io.BytesIO()
             with zipfile.ZipFile(archive, "w") as z:
                 for item in Path(directory).iterdir(): z.write(item, item.name)
+                for index in range(101): z.writestr(f"metadata-{index}.txt", "retained")
             result = prepare_vector(payload("points.zip", archive.getvalue()))
             self.assertEqual(result["collection"]["features"][0]["geometry"]["coordinates"], [-71.4,41.8])
-        gpx = b'<gpx><wpt lon="1" lat="2"><name>GPS test</name></wpt></gpx>'
-        self.assertEqual(prepare_vector(payload("point.gpx",gpx))["collection"]["features"][0]["geometry"]["coordinates"], [1,2])
+        gpx = b'<gpx><wpt lon="1" lat="2"><name>GPS test</name></wpt><rte><name>Survey route</name><rtept lon="3" lat="4"/><rtept lon="5" lat="6"/></rte></gpx>'
+        gpx_features = prepare_vector(payload("route.gpx",gpx))["collection"]["features"]
+        self.assertEqual(gpx_features[0]["geometry"]["coordinates"], [1,2])
+        self.assertEqual(gpx_features[1]["geometry"]["type"], "LineString")
+        self.assertEqual(gpx_features[1]["geometry"]["coordinates"], [[3,4],[5,6]])
+        self.assertEqual(gpx_features[1]["properties"]["name"], "Survey route")
         kmz = io.BytesIO()
         with zipfile.ZipFile(kmz, "w") as z: z.writestr("doc.kml", '<kml><Placemark><name>KML test</name><Point><coordinates>1,2</coordinates></Point></Placemark></kml>')
         self.assertEqual(prepare_vector(payload("point.kmz",kmz.getvalue()))["collection"]["features"][0]["properties"]["name"], "KML test")
-    def test_unclosed_geojson_and_oversized_csv_do_not_get_silently_fixed(self):
+    def test_unclosed_geojson_requires_explicit_repair_and_large_csv_is_preserved(self):
         unclosed = feature({"type": "Polygon", "coordinates": [[[0,0],[1,0],[1,1]]]})
         p = payload("open.geojson", json.dumps(unclosed).encode(), source_crs="EPSG:4326")
         with self.assertRaises(ValueError): prepare_vector(p)
         fixed = prepare_vector({**p, "repair": True})
         self.assertEqual(len(fixed["collection"]["features"][0]["geometry"]["coordinates"][0]), 4)
         self.assertIn("Explicitly closed 1 polygon rings.", fixed["diagnostics"])
-        csv = b"name,lon,lat\n" + b"invalid,bad,unknown\n" * 2001
-        with self.assertRaises(ValueError): prepare_vector(payload("large.csv",csv,source_crs="EPSG:4326",drop_invalid=True))
+        csv = b"name,lon,lat\n" + b"site,1,2\n" * 2001
+        result = prepare_vector(payload("large.csv", csv, source_crs="EPSG:4326"))
+        self.assertEqual(len(result["collection"]["features"]), 2001)
+
+    def test_xml_feature_count_above_former_limit_and_non_geopackage_sqlite(self):
+        gpx = ("<gpx>" + '<wpt lon="1" lat="2"/>' * 2001 + "</gpx>").encode()
+        result = prepare_vector(payload("many.gpx", gpx))
+        self.assertEqual(len(result["collection"]["features"]), 2001)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "not-a-gpkg.sqlite"
+            with sqlite3.connect(path) as database:
+                database.execute("CREATE TABLE ordinary (value TEXT)")
+            with self.assertRaisesRegex(ValueError, "not an intact GeoPackage"):
+                prepare_vector(payload("wrong.gpkg", path.read_bytes()))
 
     def test_unsafe_archives_xml_and_empty_subset_are_rejected(self):
         archive = io.BytesIO()
         with zipfile.ZipFile(archive, "w") as z: z.writestr("../outside.kml", "<kml/>")
         with self.assertRaises(ValueError): prepare_vector(payload("unsafe.kmz",archive.getvalue()))
+        duplicate = io.BytesIO()
+        with zipfile.ZipFile(duplicate, "w") as z:
+            z.writestr("roads.shp", b"shape")
+            z.writestr("roads.shx", b"index")
+            z.writestr("roads.dbf", b"first")
+            z.writestr("roads.dbf", b"second")
+        with self.assertRaisesRegex(ValueError, "duplicate or case-colliding"):
+            prepare_vector(payload("duplicate.zip", duplicate.getvalue()))
         with self.assertRaises(ValueError): prepare_vector(payload("entity.gpx",b'<!DOCTYPE a [<!ENTITY x "text">]><gpx/>'))
         with self.assertRaises(ValueError): prepare_vector(payload("empty.csv",b"lon,lat\nbad,unknown\n",source_crs="EPSG:4326",drop_invalid=True))
         with self.assertRaises(ValueError): prepare_vector(payload("invalid.csv",b"lon,lat\nbad,unknown\n",source_crs="EPSG:4326"))
