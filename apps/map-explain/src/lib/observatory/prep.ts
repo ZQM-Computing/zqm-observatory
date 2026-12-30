@@ -364,7 +364,7 @@ function parseXmlDocument(text: string): XmlNode {
     const selfClosing = /\/\s*$/.test(inside);
     const body = selfClosing ? inside.replace(/\/\s*$/, "") : inside;
     const match = /^([^\s/>]+)([\s\S]*)$/.exec(body.trim());
-    if (!match) fail();
+    if (!match) throw new Error("Invalid XML.");
     const node: XmlNode = {
       name: match[1],
       attributes: {},
@@ -382,7 +382,7 @@ function parseXmlDocument(text: string): XmlNode {
     else root = node;
     if (!selfClosing) stack.push(node);
   }
-  if (stack.length || !root) fail();
+  if (stack.length || !root) throw new Error("Invalid XML.");
   return root;
 }
 
@@ -465,7 +465,7 @@ export function xmlToGeoJSON(text: string, extension: "kml" | "gpx"): string {
       });
   } else
     for (const placemark of nodes(doc, "Placemark")) {
-      const coords = (node: Element) =>
+      const coords = (node: XmlElement) =>
         (nodes(node, "coordinates")[0]?.textContent ?? "")
           .trim()
           .split(/\s+/)
