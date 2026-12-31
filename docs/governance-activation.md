@@ -117,10 +117,15 @@ positions. Eligibility is not activation: voting remains
 not activated, tallies remain recommendations only, and the
 pre-activation prerequisites below (independent security review,
 infrastructure failure tests, recovery testing, trust-root decision,
-registry write protection) still apply. Autonomy configuration in the
-Chief repositories must be re-read and dormant
-`allow_merge`/`allow_deploy` flags normalized before any activation;
-seat approval enables none of them.
+registry write protection) still apply. Autonomy state was re-read
+on 2026-12-31: since 2026-12-30, by explicit human-operator
+directive, all three Chief repositories carry uniform autonomy
+configuration (`enabled`, `allow_merge`, and `allow_deploy` all
+true, with required checks), superseding the 2026-12-16 dormant-flag
+drift this document originally flagged. Effective autonomous
+merge/deploy remains fail-closed behind authenticated exact-head
+evidence gating. Seat approval itself enables none of this, and
+live autonomy state must still be re-read before any activation.
 
 This does not limit the human operator. Quorum governs only the
 validity of an AI recommendation; the human operator's independent
@@ -275,10 +280,12 @@ execution, if any, may ever be activated).
    agents, Hermes agents, external assistants) still requires its
    own individual human approval — canonical ID, owner, capabilities,
    domains, scope — after fleet reconciliation establishes which
-   candidates are real, distinct, and currently operated. Dormant
-   `allow_merge`/`allow_deploy` autonomy flags in Chief repositories
-   must be normalized and live autonomy state re-read before
-   activation.
+   candidates are real, distinct, and currently operated. The
+   2026-12-16 dormant-flag drift was resolved on 2026-12-30 by the
+   human operator's directive enabling uniform autonomy
+   configuration across all three Chief repositories (re-read and
+   confirmed 2026-12-31); live autonomy state must be re-read again
+   before activation.
 2. **Independent security review.** A reviewer independent of the
    implementation examines the registry trust boundary, identity
    attribution, history integrity, and this threat model, and the
