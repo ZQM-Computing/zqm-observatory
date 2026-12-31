@@ -26,6 +26,7 @@ concurrency:
 
 jobs:
   contract-tests:
+    if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
     timeout-minutes: 30
     runs-on: [self-hosted, Linux, X64, zqm-linux]
     steps:
@@ -37,6 +38,7 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_geoparquet_duckdb_handoff.py' -v
 
   pinned-geoparquet-duckdb-handoff:
+    if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
     runs-on: [self-hosted, Linux, X64, zqm-linux]
     timeout-minutes: 20
     steps:
