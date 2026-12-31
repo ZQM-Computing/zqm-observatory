@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "profile_id": "example-fdep-erp-issued-layer",
+  "generated_at": "2026-12-28T00:00:00Z",
+  "status": "offline_assessment",
+  "scope": {
+    "source_id": "fdep-erp-opendata-mapserver",
+    "authority_id": "fdep",
+    "record_class": "issued ERP layer 2007-present",
+    "geography": {
+      "description": "Florida statewide layer; known exclusions and layer-specific extent apply",
+      "boundary_status": "partial",
+      "boundary_reference": null
+    },
+    "period": {
+      "start": "2007-01-01",
+      "end": null,
+      "temporal_basis": "source_created_date"
+    }
+  },
+  "universe": {
+    "definition": "All in-scope issued ERP records represented by the agency's defined layer and date/geography scope",
+    "denominator_status": "unknown",
+    "denominator_count": null,
+    "denominator_source": null,
+    "denominator_method": null,
+    "denominator_observed_at": null,
+    "comparable": false
+  },
+  "observation": {
+    "capture_id": null,
+    "capture_status": "not_attempted",
+    "captured_at": null,
+    "record_count": 0,
+    "unique_record_count": 0,
+    "lineage_reference": null
+  },
+  "quality": {
+    "schema_conformance": "not_assessed",
+    "duplicate_count": 0,
+    "rejected_count": 0,
+    "checks": []
+  },
+  "coverage": {
+    "status": "unknown",
+    "percentage": null,
+    "basis": "No authorized record capture or defensible denominator is available.",
+    "limitations": [
+      "The source matrix describes known layer exclusions; it does not establish the complete permit universe.",
+      "Metadata review is not record-level validation.",
+      "No collection or publication is authorized by this profile."
+    ]
+  }
+}
