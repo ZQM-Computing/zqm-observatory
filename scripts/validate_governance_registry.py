@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from governance import tally, validate_decision, validate_registry, verify_history  # noqa: E402
+from governance import history_anchor, tally, validate_decision, validate_registry, verify_history  # noqa: E402
 
 
 def _load_strict(path: str):
@@ -29,8 +29,11 @@ def _load_strict(path: str):
                 raise ValueError(f"duplicate key {key!r}")
             obj[key] = value
         return obj
+    def no_constants(name):
+        raise ValueError(f"non-JSON constant {name}")
     return json.loads(Path(path).read_text(encoding="utf-8"),
-                      object_pairs_hook=no_duplicates)
+                      object_pairs_hook=no_duplicates,
+                      parse_constant=no_constants)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -39,11 +42,24 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--decision", help="decision JSON to validate")
     parser.add_argument("--tally", help="decision JSON to tally (prints JSON)")
     parser.add_argument("--verify-history", help="history JSONL to verify")
+    parser.add_argument("--expected-head",
+                        help="externally anchored history head hash")
+    parser.add_argument("--expected-count", type=int,
+                        help="externally anchored history entry count")
+    parser.add_argument("--history-anchor",
+                        help="print count/head_hash anchor for a history")
     args = parser.parse_args(argv)
 
     try:
+        if args.history_anchor:
+            print(json.dumps(history_anchor(args.history_anchor),
+                             sort_keys=True))
+            return 0
         if args.verify_history:
-            errors = verify_history(args.verify_history)
+            errors = verify_history(
+                args.verify_history,
+                expected_head_hash=args.expected_head,
+                expected_count=args.expected_count)
             for error in errors:
                 print(f"ERROR: {error}")
             if not errors:

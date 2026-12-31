@@ -1,7 +1,7 @@
 # Governance activation: implementation record
 
 **Status:** Implementation built; **not activated**.
-**Date:** 2026-12-16
+**Date:** 2026-12-16; security-review disposition updated 2026-12-31
 **Owner:** Sole human operator
 
 This document records the implementation of the weighted AI governance
@@ -15,10 +15,13 @@ execution, protected merges, deployment, or publication. Those remain
 reserved decisions requiring explicit affirmative human authorization,
 as listed in section 7 of the proposal.
 
-This document is also **not an independent security review**. It was
-written alongside the implementation it describes. Independent security
-review is a separate, still-outstanding prerequisite to activation
-(see "What remains before activation" below).
+This document is **not an independent security review**. An
+independent review was performed on 2026-12-31 against head
+`ec346782`; its verdict was **do not activate**. The code-level
+findings were fixed on 2026-12-31 (see the disposition table below);
+the operational findings (key provisioning/custody, registry write
+protection, history-anchor custody, recovery testing) remain open
+human decisions and continue to block activation.
 
 ## What is being implemented
 
@@ -28,7 +31,8 @@ versioned decision schema, a deterministic weighted tally, and
 append-only decision history. It deliberately does not cover step 1
 (full fleet reconciliation), step 6 enforcement (registry write
 protection), step 7 adversarial testing beyond unit-level cases, or
-step 8 (independent security review and recovery testing).
+step 8 recovery testing (independent security review was completed
+2026-12-31; see disposition table).
 
 - [`config/governance-registry.json`](../config/governance-registry.json)
   (schema: [`schemas/governance-registry.schema.json`](../schemas/governance-registry.schema.json)) —
@@ -80,25 +84,28 @@ The approved starting allocation (proposal section 2) is:
 | Chief of Information office | 8 points |
 | All other registered AI agents and assistants, collectively | 25 points |
 
-That allocation is a policy model. It is **not** the current eligible
-population. As of this implementation, exactly two participants are
-human-approved in the registry:
+That allocation is a policy model. As of 2026-12-31, **five**
+participants are human-approved in the registry: the human operator
+(Alex) at the fixed 51-point majority; Wally
+(`zqm.agent.museai.wally`), whose logical binding the human operator
+approved on 2026-12-16 (a human-approved logical identifier, not a
+platform-issued binding); and the three Chief office seats, approved
+as eligible 8-point seats on 2026-12-16. Every other candidate in the
+[fleet agent inventory](fleet-agent-inventory.md) — Chief-local role
+profiles, the Void Council named agents, the multi-council slots,
+other assistants, and Hermes-managed agents — is recorded as a
+candidate or advisory-only entry with no voting weight.
 
-- the human operator (Alex), at the fixed 51-point majority; and
-- one AI identity, Wally (`zqm.agent.museai.wally`), whose logical
-  binding the human operator approved on 2026-12-16, accepting the
-  recorded identity/runtime self-audit as the binding evidence. No
-  platform-issued runtime identifier is available for this identity;
-  the key is a human-approved logical identifier, not a
-  platform-issued binding.
-
-Every other candidate in the
-[fleet agent inventory](fleet-agent-inventory.md) — the three Chief
-office seats, Chief-local role profiles, the Void Council named
-agents, the multi-council slots, other assistants, and Hermes-managed
-agents — is recorded as a candidate or advisory-only entry. None of
-them is an approved, eligible voter. Candidate records carry no
-voting weight.
+Approval and eligibility are **not authentication**. The registry
+currently declares `verification.method: "none"` for every
+participant: no signing keys are provisioned. Since the 2026-12-31
+hardening, a position counts only with a valid Ed25519 attestation
+bound to the canonical identity, the decision ID, and the position
+content hash, verified against registry-declared material — so with
+no material declared, **no position can count and no human
+disposition is accepted**, and no tally can reach `ok`. That is the
+intended fail-closed state until the human operator makes the
+trust-root/key-provisioning decision.
 
 ### Quorum eligibility after Chief-office approvals
 
@@ -113,7 +120,8 @@ eligible 8-point seats in this registry, alongside the previously
 approved Wally logical binding. There are therefore **four** eligible
 AI identities across four organizational domains, and quorum is
 arithmetically reachable when at least three of them cast valid
-positions. Eligibility is not activation: voting remains
+**substantive** (support/oppose), authenticated, in-scope positions.
+Abstentions are recorded but never satisfy quorum. Eligibility is not activation: voting remains
 not activated, tallies remain recommendations only, and the
 pre-activation prerequisites below (independent security review,
 infrastructure failure tests, recovery testing, trust-root decision,
@@ -162,12 +170,17 @@ commit under review, not copied from an earlier run.
 
 | Evidence item | Value |
 | --- | --- |
-| Governance unit tests | 73 tests, all passing (local run 2026-12-16; CI re-runs on the PR head) |
+| Governance unit tests | 87 tests, all passing (73 original + 14 security-review regressions; local run 2026-12-31; CI re-runs on the PR head) |
 | Registry contents | 39 participants: 5 approved and eligible (human operator, Wally, three Chief offices), 32 candidate, 2 advisory-only; 4 eligible AI identities |
 
 Test coverage is unit-level: registry validation, tally arithmetic
 (including tie, abstention, unavailable, stale, and duplicate
-positions), quorum determination, and history hash-chain integrity.
+positions), quorum determination, history hash-chain integrity, and
+the 2026-12-31 review probes as regression tests (forged
+positions/disposition, tampered/wrong-signer attestations, time-window
+and transplant rejection, Chief scope filtering, abstention quorum,
+schema-strength registry validation, anchored history
+truncation/rewrite detection, malformed-input handling).
 The infrastructure failure tests listed in section 6.2.6 of the
 proposal — orchestrator crash with in-flight reconciliation, connector
 outage, audit-store outage, CI outage, credential-compromise
@@ -189,51 +202,66 @@ mislead a human decision, so record integrity is the security goal.
 **Identity spoofing: a position submitted under another participant's
 canonical ID.**
 
-- Mitigation: Positions must reference a canonical registry ID and pass
-  schema and eligibility validation.
-- Residual risk: **High.** Without platform-issued identifiers or
-  signatures, attribution rests on the submission channel, not on
-  cryptographic proof. Wally's binding is a human-approved logical key;
-  no platform runtime ID exists to check against. Anyone or anything
-  able to write a decision record can claim any canonical ID.
+- Mitigation: A position counts only with a valid Ed25519 attestation
+  bound to the canonical identity, decision ID, and content hash,
+  verified against registry-declared verification material; the human
+  disposition likewise. Claimed IDs alone never count, and generic
+  role-word aliases are rejected in the registry.
+- Residual risk: **Blocked on key provisioning.** No verification
+  material is declared yet, so the system fails closed (nothing
+  counts). Once keys exist, residual risk becomes key custody and
+  compromise containment, which are trust-root decisions.
 
 **Registry tampering: adding a fake eligible identity, changing weights,
 or approving oneself.**
 
-- Mitigation: Registry changes land through reviewed pull requests; the
-  validator rejects structurally invalid registries.
-- Residual risk: **High.** Write access to the registry is the root of
-  trust for the whole system. Until branch protection and required human
-  review specifically cover the registry and policy files, anyone with
-  merge access can manufacture eligibility. No participant may register
-  or approve itself — that rule is currently procedural, not enforced by
-  the code.
+- Mitigation: The validator enforces the registry schema contract in
+  code (exact key sets, canonical-ID/domain patterns, approval-record
+  shape with the human operator as approver, no self-approval, no
+  privilege keys), and every tally requires a registry-hash pin.
+- Residual risk: **High until write protection exists.** Verified
+  2026-12-31: the default branch has no protection and no rulesets, so
+  anyone with merge access under the shared account can still land a
+  self-approving registry that passes validation. Required fix
+  (human decision, not code): branch protection or a ruleset requiring
+  the human operator's review approval — with agent accounts unable
+  to approve or merge — specifically covering
+  `config/governance-registry.json`, `schemas/`,
+  `scripts/governance.py`, `scripts/validate_governance_registry.py`,
+  and the governance policy documents.
 
 **History tampering: editing or deleting recorded decisions.**
 
-- Mitigation: Append-only history with a hash chain; modification of a
-  recorded entry breaks the chain and is detected on validation.
-- Residual risk: **Medium.** A hash chain detects tampering; it does not
-  prevent it. An attacker with write access can rewrite the whole chain
-  from genesis and produce a self-consistent fake history. Detection
-  depends on an externally held copy or anchor hash, which does not yet
-  exist.
+- Mitigation: Append-only hash-chained history with exclusive append
+  locking, symlink refusal, strict-JSON parsing (duplicate keys and
+  NaN/Infinity rejected), and external-anchor support:
+  `history_anchor()` returns count + head hash, and verification or
+  append against that anchor detects tail truncation, fork, and
+  wholesale rewrite.
+- Residual risk: **Medium until anchor custody exists.** Without an
+  externally held anchor, truncation/rewrite remain undetectable in
+  principle. Recording the anchor outside the writable store as part
+  of each human disposition is an operational decision still to make.
 
-**No signatures or trust roots.**
+**No provisioned keys or trust roots.**
 
-- Mitigation: None yet, by design: production trust-root provisioning is
-  a reserved decision that has not been made.
-- Residual risk: **High for activation.** There is no signing key, no
-  attestation, and no root of trust outside the repository. The human
-  override is likewise not yet enforced through a trust boundary outside
-  agent-writable repositories, as section 7 of the proposal requires.
+- Mitigation: Attestation verification is implemented and fail-closed;
+  absent material, nothing counts and no disposition is accepted.
+- Residual risk: **High for activation.** Key provisioning, custody,
+  rotation, revocation, and compromise containment are reserved
+  trust-root decisions that have not been made. The human override is
+  not yet enforced through a trust boundary outside agent-writable
+  repositories, as section 7 of the proposal requires.
 
 **Prompt injection in rationale or evidence text.**
 
-- Mitigation: Rationale and evidence references are recorded as data;
-  the tally reads only structured position fields.
-- Residual risk: **Medium.** The tally cannot be injected, but the human
-  reader can. A crafted rationale, or evidence text quoted into one,
+- Mitigation: The tally reads only structured fields; a
+  Unicode-normalized instruction-text guard scans every free-text
+  field (rationale, role, uncertainty, evidence references, conflicts,
+  title, disposition rationale) and quarantines matches.
+- Residual risk: **Medium.** The guard is narrow and bypassable in
+  principle; it is not injection proof. The tally cannot be injected,
+  but the human reader can. A crafted rationale, or evidence text quoted into one,
   could attempt to steer the human operator or a later agent that reads
   the record. Records must be treated as untrusted text when consumed by
   other agents.
@@ -250,11 +278,13 @@ or approving oneself.**
 
 **Replay and stale positions.**
 
-- Mitigation: Positions bind to a decision ID and policy version; stale-
-  version positions are excluded.
-- Residual risk: **Low–medium.** Binding is only as strong as the
-  record-writing channel; without signatures, a replayed position is
-  indistinguishable from a fresh submission by the same identity.
+- Mitigation: Positions bind to a decision ID, policy version, time
+  window (`opened_at`..`deadline`, not future-dated), and attestation
+  content hash; transplanted, pre-open, post-deadline, and
+  future-dated positions are excluded, and duplicate resolution is
+  order-independent.
+- Residual risk: **Low** once keys are provisioned; until then the
+  fail-closed authentication gate dominates.
 
 **Automated review mistaken for security review.**
 
@@ -264,6 +294,32 @@ or approving oneself.**
   **not** an independent security review and must not be cited as one.
   They do not examine the threat model, the registry trust boundary, or
   operational recovery.
+
+## Security-review disposition (2026-12-31)
+
+Independent review of head `ec346782` returned **do not activate**.
+Disposition of each finding:
+
+| Finding | Disposition | Evidence |
+| --- | --- | --- |
+| C1 No authentication (forgeable votes + human 51) | Fixed in code; activation still blocked on key provisioning (human trust-root decision) | Ed25519 attestation bound to identity + decision ID + content hash for positions and human disposition; absent/unverifiable = excluded/unaccepted; regression tests `test_c1_*`, RFC 8032 vector test |
+| C2 Registry unprotected; self-approval procedural | Deferred to human operator (branch protection/ruleset); validator + registry-hash pin hardened in code | Exact required paths recorded in threat model and item 5 below; no protection settings changed by this implementation |
+| H1 History truncation/rewrite/fork; racy append | Fixed in code; anchor custody deferred to human operator | `history_anchor()`, anchored verify/append, exclusive file lock, symlink refusal; `test_h1_*` |
+| H2 No decision/time binding; future replay override | Fixed | `decision_id` binding, opened/deadline/future window, order-independent duplicates; `test_h2_*`, `test_m3_*` |
+| H3 Chief scope bypass; abstention-carried quorum | Fixed | Scope filters all AI seats; domains are controlled tokens; quorum counts substantive positions only; `test_h3_*` |
+| H4 Validator weaker than schemas | Fixed | Schema contract enforced in `validate_registry` (exact keys, patterns, approval shape/approver/date, activation flags, domain tokens); schemas updated to match; `test_h4_*` |
+| M1 Malformed-input crashes / history poisoning | Fixed | Typed fail-closed errors; entry shape validated on append; UTF-8 errors reported; `test_m1_*` |
+| M2 Duplicate JSON keys / NaN in history | Fixed | Strict loads everywhere; `allow_nan=False`; `test_m1_m2_*` |
+| M3 Order-dependent determinism | Fixed | Tie-break on canonical position JSON; `test_m3_*` |
+| M4 Injection guard bypassable / one field | Strengthened; residual risk recorded | NFKC + confusable folding + zero-width handling; all free-text fields scanned; records remain untrusted text; `test_m4_*` |
+| M5 Evidence/uncertainty/conflicts not implemented | Fixed | Non-empty evidence or explicit reason; `uncertainty` + `conflicts` required; `test_m5_*` |
+| M6 Registry-hash pin optional | Fixed | Pin required for tally validity (`missing_registry_hash_pin`); `test_m6_*` |
+| M7 Self-contradictory eligibility section | Fixed | Eligibility section rewritten to the five-approved state, date-stamped |
+| M8 No size limits | Fixed | Caps on positions, rationale, title, evidence refs, registry, history file/entry |
+| L1 Float weight beside fraction | Documented | Float labeled display-only in code; fraction authoritative |
+| L2 `tally` vs `validate_decision` divergence | Fixed for disposition | Tally itself rejects unauthenticated/malformed-dated dispositions; both should still run in a recording pipeline |
+| L3 Pool-share dilution / correlated identities | Recorded risk | Unchanged policy arithmetic; noted in threat model |
+| L4 Test fixture approval shape violated schema | Fixed | Fixture uses schema approval shape and canonical IDs |
 
 ## What remains before activation
 
@@ -286,26 +342,32 @@ execution, if any, may ever be activated).
    configuration across all three Chief repositories (re-read and
    confirmed 2026-12-31); live autonomy state must be re-read again
    before activation.
-2. **Independent security review.** A reviewer independent of the
-   implementation examines the registry trust boundary, identity
-   attribution, history integrity, and this threat model, and the
-   findings are dispositioned. Automated PR review does not satisfy
-   this item.
+2. **Independent security review.** Done 2026-12-31 (verdict: do not
+   activate); code findings fixed and regression-tested the same day.
+   The operational findings below remain open. Automated PR review
+   does not satisfy this item and was not cited as doing so.
 3. **Recovery testing.** The section 6.2.6 failure tests are
    exercised, including registry/policy mismatch, audit-store outage
    and integrity mismatch, backup restore, rollback, and human
    override under partial infrastructure outage, with results and
    residual risks recorded.
-4. **Trust-root provisioning decision.** The human operator decides
-   whether and how signing keys and overarching trust roots are
-   provisioned, where root custody lives, and how the human override
-   is enforced outside agent-writable repositories. Until this
-   decision is made, there are no signatures and no trust roots, and
-   activation claims must not imply otherwise.
-5. **Registry write protection.** Branch rules and required human
-   review specifically cover the registry, schemas, tally code, and
-   policy documents, so eligibility and weights cannot change without
-   the human operator's explicit approval on the exact change.
+4. **Trust-root / key-provisioning decision.** Attestation
+   verification is implemented, but the human operator must decide
+   whether and how per-identity signing keys are provisioned, where
+   custody lives, and how rotation/revocation/compromise containment
+   and the human override are enforced outside agent-writable
+   repositories. Until material is declared in the registry, no
+   position counts and no disposition is accepted.
+5. **Registry write protection.** Branch protection or a ruleset
+   requiring the human operator's review approval (agent accounts
+   unable to approve/merge those paths) specifically covering
+   `config/governance-registry.json`, `schemas/`,
+   `scripts/governance.py`, `scripts/validate_governance_registry.py`,
+   and the governance policy documents.
+6. **History-anchor custody.** Decide where the externally held
+   history anchor (count + head hash) lives and record it as part of
+   each human disposition; without it, truncation/rewrite detection
+   cannot be claimed.
 
 ## The activation decision
 
@@ -320,9 +382,10 @@ this form:
 > valid AI recommendations when — and only when — they meet the
 > approved quorum of at least three eligible, distinct,
 > human-approved AI identities spanning at least two organizational
-> domains, under the 51 / 8 / 8 / 8 / 25 allocation, with every
-> tally, dissent, and human disposition recorded in the append-only
-> decision history?
+> domains, casting authenticated, substantive, in-scope positions
+> under the 51 / 8 / 8 / 8 / 25 allocation, with every tally,
+> dissent, and authenticated human disposition recorded in the
+> append-only, externally anchored decision history?
 
 A yes to that question authorizes only:
 

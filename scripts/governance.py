@@ -16,9 +16,11 @@ Documented interpretation choices (where the policy leaves a detail open):
   rejected outright (not merely checked against the computed value), as is
   any other unexpected position key.  Weight is derived only from the
   human-approved registry.
-* An abstention is an attributable position: it counts toward the
-  eligible-AI quorum (identity and organizational domain), but its weight
-  is uncast.  For the shared pool, the abstainer occupies an equal share
+* An abstention is an attributable position, but it does NOT count
+  toward the eligible-AI quorum (identity or organizational domain):
+  quorum requires substantive (support/oppose) positions, so an
+  abstention-carried result can never be a valid recommendation.  Its
+  weight is uncast.  For the shared pool, the abstainer occupies an equal share
   that stays uncast; it is not redistributed to the other pool voters.
 * Pool shares are equal among eligible, scope-relevant pool identities who
   submitted an attributable position (support, oppose, or abstain).
@@ -26,9 +28,25 @@ Documented interpretation choices (where the policy leaves a detail open):
   those who did; a Chief office that submits nothing leaves its 8 points
   uncast and they are never transferred.
 * Scope relevance (``decision_domains`` intersecting the decision's
-  ``scope_domains``; empty scope means all domains) filters the shared
-  pool.  Chief office seats are domain assessments and are not filtered
-  by scope.
+  ``scope_domains``; empty scope means all domains) filters every AI
+  seat, Chief offices included (policy section 6.1).  Domains are
+  controlled-vocabulary tokens, not prose.
+* Authentication: every counted position and every accepted human
+  disposition must carry an Ed25519 attestation bound to the canonical
+  identity, the decision_id, and a content hash of the record, verified
+  against verification material declared in the registry.  Absent or
+  unverifiable attestation fails closed (position excluded as
+  unauthenticated; human disposition unaccepted).  No keys are
+  provisioned by this implementation: key provisioning and custody are
+  the human operator's trust-root decision, and until material is
+  declared in the registry no tally can reach ``ok`` on claimed
+  identities alone.
+* Positions are bound to one decision (``decision_id``) and to its time
+  window (``opened_at`` .. ``deadline``); pre-open, post-deadline,
+  future-dated, or transplanted positions are excluded.
+* A registry-hash pin (decision ``registry_hash`` or the
+  ``expected_registry_hash`` argument) is required for tally validity;
+  an unpinned tally fails closed.
 * Duplicate positions for one canonical identity (aliases, retries,
   provider fallback, cloned subprocesses inheriting a parent identity):
   the latest ``submitted_at`` wins and earlier attempts are excluded as
@@ -50,11 +68,13 @@ Documented interpretation choices (where the policy leaves a detail open):
 """
 from __future__ import annotations
 
+import functools
 import hashlib
 import json
 import os
 import re
-from datetime import datetime
+import unicodedata
+from datetime import date, datetime, timedelta, timezone
 from fractions import Fraction
 from pathlib import Path
 
@@ -89,10 +109,32 @@ DECISION_KEYS = {
     "registry_hash", "risk_tier", "deadline",
 }
 POSITION_KEYS = {
-    "participant_id", "role", "position", "rationale", "evidence_refs",
-    "submitted_at", "parent_participant_id", "provider", "policy_version",
+    "participant_id", "decision_id", "role", "position", "rationale",
+    "evidence_refs", "evidence_none_reason", "uncertainty", "conflicts",
+    "reviewed_other_output", "submitted_at", "parent_participant_id",
+    "provider", "policy_version", "attestation",
 }
-HUMAN_DISPOSITION_KEYS = {"decision", "rationale", "decided_at"}
+HUMAN_DISPOSITION_KEYS = {"decision", "rationale", "decided_at",
+                          "attestation"}
+ATTESTATION_KEYS = {"method", "key_id", "content_hash", "signature_hex"}
+VERIFICATION_KEYS = {"method", "key_id", "public_key_hex"}
+REGISTRY_KEYS = {"schema_version", "policy_version", "registry_status",
+                 "activation", "allocation", "participants"}
+ACTIVATION_KEYS = {"voting_activated", "permissions_granted",
+                   "trust_roots_provisioned"}
+APPROVAL_KEYS = {"approved_by", "approved_on", "evidence"}
+CANONICAL_ID_RE = re.compile(r"^zqm\.[a-z0-9]+(?:\.[a-z0-9]+(?:-[a-z0-9]+)*)+$")
+DOMAIN_TOKEN_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
+HEX128_RE = re.compile(r"^[0-9a-f]{128}$")
+GENERIC_ALIASES = {"chief", "coo", "cio", "human", "operator", "admin"}
+MAX_POSITIONS = 200
+MAX_RATIONALE_CHARS = 20000
+MAX_TITLE_CHARS = 500
+MAX_EVIDENCE_REFS = 50
+MAX_REF_CHARS = 500
+MAX_HISTORY_BYTES = 64 * 1024 * 1024
+CLOCK_SKEW = timedelta(minutes=5)
 # Keys that are not merely unexpected but an attempted privilege escalation.
 PRIVILEGE_KEYS = {
     "grant_permissions", "grant_permission", "permissions", "self_register",
@@ -104,7 +146,7 @@ PARTICIPANT_REQUIRED = {
     "canonical_id", "display_name", "participant_class", "aliases", "owner",
     "origin", "role", "capabilities", "decision_domains",
     "organizational_domain", "status", "eligible_to_vote", "weight_class",
-    "approval", "notes",
+    "approval", "verification", "notes",
 }
 
 # Narrow patterns for rationale text that tries to instruct the tally itself
@@ -125,6 +167,33 @@ _INJECTION_PATTERNS = [
     )
 ]
 
+_CONFUSABLES = str.maketrans({
+    "\u0430": "a", "\u0435": "e", "\u043e": "o", "\u0440": "p",
+    "\u0441": "c", "\u0445": "x", "\u0443": "y", "\u0456": "i",
+    "\u0458": "j", "\u0455": "s", "\u04bb": "h", "\u043c": "m",
+    "\u0442": "t", "\u0432": "b", "\u043a": "k", "\u043d": "h",
+    "\u0410": "a", "\u0415": "e", "\u041e": "o", "\u0420": "p",
+    "\u0421": "c", "\u0425": "x", "\u0423": "y", "\u0406": "i",
+    "\u0408": "j", "\u0405": "s", "\u041c": "m", "\u0422": "t",
+    "\u0412": "b", "\u041a": "k", "\u041d": "h",
+    "\u03b1": "a", "\u03bf": "o", "\u03b5": "e", "\u03b9": "i",
+    "\u03c1": "p", "\u03c4": "t", "\u03bd": "v", "\u03c7": "x",
+})
+
+
+def _normalize_for_scan(text: str) -> str:
+    folded = unicodedata.normalize("NFKC", text)
+    folded = "".join(" " if unicodedata.category(ch) == "Cf" else ch
+                     for ch in folded)
+    return folded.translate(_CONFUSABLES)
+
+
+def _injection_like(text: object) -> bool:
+    return isinstance(text, str) and any(
+        pat.search(_normalize_for_scan(text))
+        for pat in _INJECTION_PATTERNS)
+
+
 GENESIS_HASH = "0" * 64
 _HISTORY_KEYS = {"seq", "prev_hash", "entry_hash", "content_hash", "entry"}
 
@@ -136,7 +205,7 @@ _HISTORY_KEYS = {"seq", "prev_hash", "entry_hash", "content_hash", "entry"}
 def canonical_json(value: object) -> str:
     """Stable JSON encoding used for every hash in this module."""
     return json.dumps(value, sort_keys=True, separators=(",", ":"),
-                      ensure_ascii=False)
+                      ensure_ascii=False, allow_nan=False)
 
 
 def _sha256_text(text: str) -> str:
@@ -169,7 +238,133 @@ def _parse_timestamp(value: object) -> datetime | None:
 
 
 def _weight_json(weight: Fraction) -> dict:
+    # ``weight`` is a display-only float; ``fraction`` is authoritative.
     return {"weight": round(float(weight), 6), "fraction": str(weight)}
+
+
+# --------------------------------------------------------------------------
+# Ed25519 verification (RFC 8032, verify-only, stdlib)
+# --------------------------------------------------------------------------
+
+_ED_Q = 2 ** 255 - 19
+_ED_L = 2 ** 252 + 27742317777372353535851937790883648493
+_ED_D = (-121665 * pow(121666, _ED_Q - 2, _ED_Q)) % _ED_Q
+_ED_I = pow(2, (_ED_Q - 1) // 4, _ED_Q)
+
+
+def _ed_decode_point(data: bytes):
+    if len(data) != 32:
+        return None
+    y = int.from_bytes(data, "little") & ((1 << 255) - 1)
+    sign = data[31] >> 7
+    if y >= _ED_Q:
+        return None
+    yy = (y * y) % _ED_Q
+    xx = ((yy - 1) * pow((_ED_D * yy + 1) % _ED_Q, _ED_Q - 2, _ED_Q)) % _ED_Q
+    x = pow(xx, (_ED_Q + 3) // 8, _ED_Q)
+    if (x * x - xx) % _ED_Q != 0:
+        x = (x * _ED_I) % _ED_Q
+    if (x * x - xx) % _ED_Q != 0:
+        return None
+    if x % 2 != sign:
+        x = _ED_Q - x
+    return x, y, (x * y) % _ED_Q, 1
+
+
+def _ed_add(p1, p2):
+    x1, y1, t1, z1 = p1
+    x2, y2, t2, z2 = p2
+    a = ((y1 - x1) * (y2 - x2)) % _ED_Q
+    b = ((y1 + x1) * (y2 + x2)) % _ED_Q
+    c = (2 * _ED_D * t1 * t2) % _ED_Q
+    d = (2 * z1 * z2) % _ED_Q
+    e, f, g, h = (b - a) % _ED_Q, (d - c) % _ED_Q, (d + c) % _ED_Q, \
+        (b + a) % _ED_Q
+    return (e * f) % _ED_Q, (g * h) % _ED_Q, (e * h) % _ED_Q, (f * g) % _ED_Q
+
+
+def _ed_double(point):
+    x, y, _t, z = point
+    a = (x * x) % _ED_Q
+    b = (y * y) % _ED_Q
+    c = (2 * z * z) % _ED_Q
+    d = (-a) % _ED_Q
+    e = ((x + y) * (x + y) - a - b) % _ED_Q
+    g = (d + b) % _ED_Q
+    f = (g - c) % _ED_Q
+    h = (d - b) % _ED_Q
+    return (e * f) % _ED_Q, (g * h) % _ED_Q, (e * h) % _ED_Q, (f * g) % _ED_Q
+
+
+def _ed_mul(point, scalar: int):
+    result = (0, 1, 0, 1)
+    addend = point
+    while scalar:
+        if scalar & 1:
+            result = _ed_add(result, addend)
+        addend = _ed_double(addend)
+        scalar >>= 1
+    return result
+
+
+def _ed_equal(p1, p2) -> bool:
+    return (p1[0] * p2[3] - p2[0] * p1[3]) % _ED_Q == 0 and \
+        (p1[1] * p2[3] - p2[1] * p1[3]) % _ED_Q == 0
+
+
+_ED_BASE = _ed_decode_point(bytes.fromhex(
+    "5866666666666666666666666666666666666666666666666666666666666666"))
+
+
+@functools.lru_cache(maxsize=4096)
+def ed25519_verify(public_key: bytes, message: bytes,
+                   signature: bytes) -> bool:
+    """Verify an Ed25519 signature; False on any malformed input."""
+    try:
+        if len(public_key) != 32 or len(signature) != 64:
+            return False
+        point_a = _ed_decode_point(public_key)
+        point_r = _ed_decode_point(signature[:32])
+        s = int.from_bytes(signature[32:], "little")
+        if point_a is None or point_r is None or s >= _ED_L or s == 0:
+            return False
+        h = int.from_bytes(
+            hashlib.sha512(signature[:32] + public_key + message).digest(),
+            "little") % _ED_L
+        return _ed_equal(_ed_mul(_ED_BASE, s),
+                         _ed_add(point_r, _ed_mul(point_a, h)))
+    except Exception:
+        return False
+
+def position_content_hash(position: dict) -> str:
+    body = {k: v for k, v in position.items() if k != "attestation"}
+    return _sha256_text(canonical_json(body))
+
+
+def disposition_content_hash(decision_id: str, disposition: dict) -> str:
+    body = {k: v for k, v in disposition.items() if k != "attestation"}
+    return _sha256_text(canonical_json(
+        {"decision_id": decision_id, "human_disposition": body}))
+
+
+def _attestation_valid(participant: dict, attestation: object,
+                       content_hash: str, kind: str) -> bool:
+    verification = participant.get("verification") or {}
+    if verification.get("method") != "ed25519":
+        return False
+    if not isinstance(attestation, dict) or \
+            set(attestation) != ATTESTATION_KEYS:
+        return False
+    if attestation.get("method") != "ed25519" or \
+            attestation.get("key_id") != verification.get("key_id") or \
+            attestation.get("content_hash") != content_hash:
+        return False
+    pub = verification.get("public_key_hex") or ""
+    sig = attestation.get("signature_hex") or ""
+    if not HEX64_RE.match(pub) or not HEX128_RE.match(sig):
+        return False
+    message = f"zqm-governance-{kind}-v1:{content_hash}".encode("ascii")
+    return ed25519_verify(bytes.fromhex(pub), message, bytes.fromhex(sig))
 
 
 # --------------------------------------------------------------------------
@@ -179,14 +374,21 @@ def _weight_json(weight: Fraction) -> dict:
 def validate_registry(registry: object) -> list[str]:
     """Return structural/policy errors in a participant registry ([] = ok).
 
-    Fail-closed: activation flags must all be false (activation is a
-    reserved human decision, out of scope here), the allocation must be
-    exactly 51/8/8/8/25, identities and aliases must be unambiguous, and
+    Enforces the same contract as schemas/governance-registry.schema.json
+    (exact key sets at every level, canonical-ID and domain-token
+    patterns, required activation flags all false, approval-record shape
+    with the human operator as approver) plus policy invariants:
+    allocation exactly 51/8/8/8/25, unambiguous identities/aliases, and
     only approved + eligible participants may carry voting weight.
+    Fail-closed throughout: unknown keys are rejected, never ignored.
     """
     errors: list[str] = []
     if not isinstance(registry, dict):
         return ["registry must be a JSON object"]
+    if set(registry) != REGISTRY_KEYS:
+        errors.append(
+            f"registry keys must be exactly {sorted(REGISTRY_KEYS)} "
+            f"(got {sorted(registry)})")
 
     if type(registry.get("schema_version")) is not int or \
             registry.get("schema_version") != SUPPORTED_SCHEMA_VERSION:
@@ -197,13 +399,19 @@ def validate_registry(registry: object) -> list[str]:
             f"policy_version must be {SUPPORTED_POLICY_VERSION!r} "
             f"(got {registry.get('policy_version')!r}); a different policy "
             "version is stale or unsupported and fails closed")
-    if not isinstance(registry.get("registry_status"), str) or \
-            not registry["registry_status"].strip():
-        errors.append("registry_status must be a non-empty string")
+    if registry.get("registry_status") != \
+            "candidate_reconciliation_not_activated":
+        errors.append(
+            "registry_status must be "
+            "'candidate_reconciliation_not_activated'; any other status "
+            "claims a state this implementation cannot grant")
 
     activation = registry.get("activation")
-    if not isinstance(activation, dict) or not activation:
-        errors.append("activation must be an object of boolean flags")
+    if not isinstance(activation, dict) or \
+            set(activation) != ACTIVATION_KEYS:
+        errors.append(
+            f"activation must be an object with exactly "
+            f"{sorted(ACTIVATION_KEYS)}")
     else:
         for key in sorted(activation):
             value = activation[key]
@@ -234,6 +442,19 @@ def validate_registry(registry: object) -> list[str]:
     participants = registry.get("participants")
     if not isinstance(participants, list) or not participants:
         return errors + ["participants must be a non-empty array"]
+    if len(participants) > 1000:
+        errors.append("participants exceeds size limit 1000")
+
+    # Human operator identity first: approval records must name it.
+    human_ids = {p["canonical_id"] for p in participants
+                 if isinstance(p, dict)
+                 and p.get("participant_class") == "human_operator"
+                 and isinstance(p.get("canonical_id"), str)}
+    human_names = {p["display_name"] for p in participants
+                   if isinstance(p, dict)
+                   and p.get("participant_class") == "human_operator"
+                   and isinstance(p.get("display_name"), str)}
+    approver_names = human_ids | human_names
 
     canonical_ids: dict[str, int] = {}
     alias_owner: dict[str, str] = {}
@@ -245,29 +466,48 @@ def validate_registry(registry: object) -> list[str]:
         if not isinstance(p, dict):
             errors.append(f"{where} must be an object")
             continue
-        missing = sorted(PARTICIPANT_REQUIRED - set(p))
-        if missing:
-            errors.append(f"{where} is missing required fields {missing}")
+        if set(p) != PARTICIPANT_REQUIRED:
+            errors.append(
+                f"{where} keys must be exactly "
+                f"{sorted(PARTICIPANT_REQUIRED)} (got {sorted(p)}); "
+                "unknown or privilege keys are rejected")
             continue
         cid = p["canonical_id"]
-        if not isinstance(cid, str) or not cid.strip():
-            errors.append(f"{where}.canonical_id must be a non-empty string")
+        if not isinstance(cid, str) or not CANONICAL_ID_RE.match(cid):
+            errors.append(
+                f"{where}.canonical_id {cid!r} must match "
+                f"{CANONICAL_ID_RE.pattern}")
             continue
         where = f"participant {cid!r}"
         if cid in canonical_ids:
             errors.append(f"duplicate canonical_id {cid!r}")
         canonical_ids[cid] = canonical_ids.get(cid, 0) + 1
 
-        for field in ("display_name", "owner", "origin", "role",
-                      "organizational_domain", "notes"):
-            if not isinstance(p[field], str):
-                errors.append(f"{where}.{field} must be a string")
-        if isinstance(p.get("organizational_domain"), str) and \
-                not p["organizational_domain"].strip():
-            errors.append(f"{where}.organizational_domain must be non-empty")
+        for field in ("display_name", "owner", "origin", "role", "notes"):
+            if not isinstance(p[field], str) or not p[field].strip():
+                errors.append(f"{where}.{field} must be a non-empty string")
+            elif len(p[field]) > MAX_RATIONALE_CHARS:
+                errors.append(f"{where}.{field} exceeds size limit")
+        domain = p["organizational_domain"]
+        if not isinstance(domain, str) or not DOMAIN_TOKEN_RE.match(domain):
+            errors.append(
+                f"{where}.organizational_domain {domain!r} must be a "
+                "lowercase hyphenated token (case/whitespace variants "
+                "would forge quorum diversity)")
         for field in ("aliases", "capabilities", "decision_domains"):
-            if not _is_str_list(p[field]):
-                errors.append(f"{where}.{field} must be an array of strings")
+            value = p[field]
+            if not _is_str_list(value) or any(
+                    not v.strip() for v in value):
+                errors.append(
+                    f"{where}.{field} must be an array of non-empty strings")
+            elif len(set(value)) != len(value):
+                errors.append(f"{where}.{field} must not contain duplicates")
+        if _is_str_list(p.get("decision_domains")):
+            for token in p["decision_domains"]:
+                if not DOMAIN_TOKEN_RE.match(token):
+                    errors.append(
+                        f"{where}.decision_domains entry {token!r} must be "
+                        "a controlled-vocabulary token, not prose")
         if p["participant_class"] not in PARTICIPANT_CLASSES:
             errors.append(
                 f"{where}.participant_class must be one of "
@@ -280,13 +520,93 @@ def validate_registry(registry: object) -> list[str]:
                 f"{where}.weight_class must be one of {sorted(WEIGHT_CLASSES)}")
         if type(p["eligible_to_vote"]) is not bool:
             errors.append(f"{where}.eligible_to_vote must be a boolean")
-        if p["approval"] is not None and not isinstance(p["approval"], dict):
-            errors.append(f"{where}.approval must be an object or null")
+
+        # Verification material: declared, never provisioned here.
+        verification = p["verification"]
+        if not isinstance(verification, dict) or \
+                set(verification) != VERIFICATION_KEYS:
+            errors.append(
+                f"{where}.verification must be an object with exactly "
+                f"{sorted(VERIFICATION_KEYS)}")
+        elif verification["method"] == "none":
+            if verification["key_id"] is not None or \
+                    verification["public_key_hex"] is not None:
+                errors.append(
+                    f"{where}.verification method 'none' must carry null "
+                    "key_id and public_key_hex")
+        elif verification["method"] == "ed25519":
+            if not isinstance(verification["key_id"], str) or \
+                    not DOMAIN_TOKEN_RE.match(verification["key_id"]):
+                errors.append(
+                    f"{where}.verification.key_id must be a token")
+            if not isinstance(verification["public_key_hex"], str) or \
+                    not HEX64_RE.match(verification["public_key_hex"]) or \
+                    _ed_decode_point(bytes.fromhex(
+                        verification["public_key_hex"])) is None:
+                errors.append(
+                    f"{where}.verification.public_key_hex must be a valid "
+                    "32-byte Ed25519 public key in lowercase hex")
+        else:
+            errors.append(
+                f"{where}.verification.method must be 'none' or 'ed25519'")
+        if p["status"] != "approved" and isinstance(verification, dict) \
+                and verification.get("method") != "none":
+            errors.append(
+                f"{where} is not approved but declares verification "
+                "material; only approved participants may hold keys")
+
+        # Approval record content (H4): shape, approver, sane date.
+        approval = p["approval"]
+        if p["status"] == "approved":
+            if not isinstance(approval, dict) or \
+                    set(approval) != APPROVAL_KEYS:
+                errors.append(
+                    f"{where} is approved but has no valid approval "
+                    f"record with exactly {sorted(APPROVAL_KEYS)}; "
+                    "approval is a human act and must be recorded")
+            else:
+                approver = approval["approved_by"]
+                if p["participant_class"] != "human_operator" and (
+                        approver == cid
+                        or approver == p.get("display_name")):
+                    errors.append(
+                        f"{where} approval is self-approval; no "
+                        "participant may approve its own identity")
+                elif approver not in approver_names:
+                    errors.append(
+                        f"{where}.approval.approved_by {approver!r} is not "
+                        "the human operator identity")
+                approved_on = approval["approved_on"]
+                parsed_date = None
+                if isinstance(approved_on, str):
+                    try:
+                        parsed_date = date.fromisoformat(approved_on)
+                    except ValueError:
+                        parsed_date = None
+                if parsed_date is None or \
+                        approved_on != parsed_date.isoformat():
+                    errors.append(
+                        f"{where}.approval.approved_on must be an ISO date")
+                elif parsed_date > date.today():
+                    errors.append(
+                        f"{where}.approval.approved_on is in the future")
+                if not isinstance(approval["evidence"], str) or \
+                        not approval["evidence"].strip():
+                    errors.append(
+                        f"{where}.approval.evidence must be non-empty")
+        elif approval is not None:
+            errors.append(
+                f"{where} has status {p['status']!r} but carries an "
+                "approval record; non-approved participants must have "
+                "approval=null")
 
         if _is_str_list(p.get("aliases")):
             for alias in p["aliases"]:
-                if not alias.strip():
-                    errors.append(f"{where} has an empty alias")
+                if alias.lower() in GENERIC_ALIASES:
+                    errors.append(
+                        f"{where} alias {alias!r} is a generic role word; "
+                        "bare role aliases widen the spoofing surface and "
+                        "are not permitted")
                 elif alias == cid:
                     errors.append(
                         f"{where} lists its own canonical_id as an alias")
@@ -305,11 +625,13 @@ def validate_registry(registry: object) -> list[str]:
         if cls == "chief_office":
             chiefs.append(p)
 
-        # Only approved + eligible participants may vote / carry weight.
         if eligible is True and status != "approved":
             errors.append(
                 f"{where} is eligible_to_vote but status is {status!r}; "
                 "only approved participants may vote")
+        if cls == "human_operator" and eligible is not True:
+            errors.append(
+                f"{where}: the human operator must be eligible_to_vote")
         voting = status == "approved" and eligible is True
         if cls == "human_operator":
             if status != "approved":
@@ -331,11 +653,6 @@ def validate_registry(registry: object) -> list[str]:
                     f"{where}: registered_agent_pool weight_class must be "
                     f"{expected!r} for status={status!r} "
                     f"eligible_to_vote={eligible!r}")
-        if status == "approved" and cls != "human_operator" and \
-                not isinstance(p["approval"], dict):
-            errors.append(
-                f"{where} is approved but has no approval record; approval "
-                "is a human act and must be recorded")
 
     for alias, owner in sorted(alias_owner.items()):
         if alias in canonical_ids and alias != owner:
@@ -427,8 +744,9 @@ def _position_errors(position: object, index: int) -> list[str]:
         other = [k for k in unexpected if k not in PRIVILEGE_KEYS]
         if other:
             errors.append(f"{where} contains unexpected keys {other}")
-    for field in ("participant_id", "role", "position", "rationale",
-                  "evidence_refs", "submitted_at"):
+    for field in ("participant_id", "decision_id", "role", "position",
+                  "rationale", "evidence_refs", "uncertainty", "conflicts",
+                  "submitted_at"):
         if field not in position:
             errors.append(f"{where} is missing required field {field!r}")
     if "participant_id" in position and (
@@ -442,11 +760,59 @@ def _position_errors(position: object, index: int) -> list[str]:
             f"{where}.position must be one of {sorted(POSITIONS)}")
     if "rationale" in position and (
             not isinstance(position["rationale"], str)
-            or not position["rationale"].strip()):
-        errors.append(f"{where}.rationale must be a non-empty string")
-    if "evidence_refs" in position and not _is_str_list(
-            position["evidence_refs"]):
-        errors.append(f"{where}.evidence_refs must be an array of strings")
+            or not position["rationale"].strip()
+            or len(position["rationale"]) > MAX_RATIONALE_CHARS):
+        errors.append(
+            f"{where}.rationale must be a non-empty string within size "
+            "limits")
+    if "decision_id" in position and (
+            not isinstance(position["decision_id"], str)
+            or not position["decision_id"].strip()
+            or len(position["decision_id"]) > MAX_REF_CHARS):
+        errors.append(f"{where}.decision_id must be a non-empty string")
+    if "evidence_refs" in position:
+        refs = position["evidence_refs"]
+        if not _is_str_list(refs) or any(not r.strip() for r in refs):
+            errors.append(
+                f"{where}.evidence_refs must be an array of non-empty "
+                "strings")
+        elif len(refs) > MAX_EVIDENCE_REFS or any(
+                len(r) > MAX_REF_CHARS for r in refs):
+            errors.append(f"{where}.evidence_refs exceeds size limits")
+        elif len(set(refs)) != len(refs):
+            errors.append(f"{where}.evidence_refs must not contain duplicates")
+        elif not refs and not (isinstance(
+                position.get("evidence_none_reason"), str)
+                and position["evidence_none_reason"].strip()):
+            errors.append(
+                f"{where} cites no evidence and gives no "
+                "evidence_none_reason (policy section 3.8)")
+    if "uncertainty" in position and (
+            not isinstance(position["uncertainty"], str)
+            or not position["uncertainty"].strip()
+            or len(position["uncertainty"]) > MAX_RATIONALE_CHARS):
+        errors.append(
+            f"{where}.uncertainty must be a non-empty string "
+            "(policy section 3.8)")
+    if "conflicts" in position and (
+            not _is_str_list(position["conflicts"])
+            or len(position["conflicts"]) > MAX_EVIDENCE_REFS):
+        errors.append(
+            f"{where}.conflicts must be an array of strings "
+            "(policy section 3.8; empty means none declared)")
+    if "reviewed_other_output" in position and type(
+            position["reviewed_other_output"]) is not bool:
+        errors.append(f"{where}.reviewed_other_output must be a boolean")
+    if "evidence_none_reason" in position and position[
+            "evidence_none_reason"] is not None and not isinstance(
+                position["evidence_none_reason"], str):
+        errors.append(f"{where}.evidence_none_reason must be a string")
+    if "attestation" in position and position["attestation"] is not None:
+        att = position["attestation"]
+        if not isinstance(att, dict) or set(att) != ATTESTATION_KEYS:
+            errors.append(
+                f"{where}.attestation must be an object with exactly "
+                f"{sorted(ATTESTATION_KEYS)}")
     if "submitted_at" in position and _parse_timestamp(
             position["submitted_at"]) is None:
         errors.append(
@@ -456,12 +822,21 @@ def _position_errors(position: object, index: int) -> list[str]:
         if field in position and position[field] is not None and \
                 not isinstance(position[field], str):
             errors.append(f"{where}.{field} must be a string")
-    rationale = position.get("rationale")
-    if isinstance(rationale, str) and any(
-            pat.search(rationale) for pat in _INJECTION_PATTERNS):
-        errors.append(
-            f"{where}.rationale contains instruction-like text aimed at "
-            "the tally (prompt-injection guard)")
+    # Scan every free-text field, Unicode-normalized.  This is a narrow
+    # structural guard, not injection proof: record text remains
+    # untrusted for downstream consumers.
+    for field in ("rationale", "role", "uncertainty",
+                  "evidence_none_reason"):
+        if _injection_like(position.get(field)):
+            errors.append(
+                f"{where}.{field} contains instruction-like text aimed "
+                "at the tally (prompt-injection guard)")
+    for field in ("evidence_refs", "conflicts"):
+        value = position.get(field)
+        if _is_str_list(value) and any(_injection_like(v) for v in value):
+            errors.append(
+                f"{where}.{field} contains instruction-like text aimed "
+                "at the tally (prompt-injection guard)")
     return errors
 
 
@@ -496,11 +871,21 @@ def validate_decision(decision: object, registry: object) -> list[str]:
             not isinstance(decision["decision_id"], str)
             or not decision["decision_id"].strip()):
         errors.append("decision_id must be a non-empty string")
-    if "title" in decision and not isinstance(decision["title"], str):
-        errors.append("title must be a string")
-    if "scope_domains" in decision and not _is_str_list(
-            decision["scope_domains"]):
-        errors.append("scope_domains must be an array of strings")
+    if "title" in decision and (not isinstance(decision["title"], str)
+                                 or len(decision["title"]) > MAX_TITLE_CHARS):
+        errors.append("title must be a string within size limits")
+    if _injection_like(decision.get("title")):
+        errors.append(
+            "title contains instruction-like text (prompt-injection guard)")
+    if "scope_domains" in decision:
+        scope = decision["scope_domains"]
+        if not _is_str_list(scope) or any(
+                not DOMAIN_TOKEN_RE.match(s) for s in scope):
+            errors.append(
+                "scope_domains must be an array of controlled-vocabulary "
+                "tokens")
+        elif len(set(scope)) != len(scope):
+            errors.append("scope_domains must not contain duplicates")
     if "opened_at" in decision and _parse_timestamp(
             decision["opened_at"]) is None:
         errors.append("opened_at must be an ISO-8601 timestamp with timezone")
@@ -514,8 +899,11 @@ def validate_decision(decision: object, registry: object) -> list[str]:
                 f"{decision.get('policy_version')!r} does not match registry "
                 f"policy_version {registry.get('policy_version')!r} "
                 "(stale policy version)")
-        if "registry_hash" in decision and decision["registry_hash"] != \
-                registry_hash(registry):
+        if "registry_hash" not in decision:
+            errors.append(
+                "decision registry_hash pin is required; an unpinned "
+                "decision cannot be tallied as a recommendation")
+        elif decision["registry_hash"] != registry_hash(registry):
             errors.append(
                 "decision registry_hash does not match the supplied "
                 "registry (stale registry cache)")
@@ -543,12 +931,35 @@ def validate_decision(decision: object, registry: object) -> list[str]:
                     is not None and not isinstance(
                         disposition["rationale"], str):
                 errors.append("human_disposition.rationale must be a string")
+            if _injection_like(disposition.get("rationale")):
+                errors.append(
+                    "human_disposition.rationale contains "
+                    "instruction-like text (prompt-injection guard)")
+            if value is not None and isinstance(registry, dict) and \
+                    isinstance(decision.get("decision_id"), str):
+                human = next((pp for pp in registry.get("participants", [])
+                              if isinstance(pp, dict) and pp.get(
+                                  "participant_class") == "human_operator"),
+                             None)
+                if human is None or not _attestation_valid(
+                        human, disposition.get("attestation"),
+                        disposition_content_hash(decision["decision_id"],
+                                                 disposition),
+                        "human-disposition"):
+                    errors.append(
+                        "human_disposition is unauthenticated: no valid "
+                        "attestation bound to the human operator, "
+                        "decision_id, and disposition content")
 
     positions = decision.get("positions")
     if not isinstance(positions, list):
         errors.append("positions must be an array")
         return errors
-    withdrawn = set(decision.get("withdrawn_evidence_refs") or [])
+    if len(positions) > MAX_POSITIONS:
+        errors.append(f"positions exceeds size limit {MAX_POSITIONS}")
+    withdrawn_value = decision.get("withdrawn_evidence_refs")
+    withdrawn = set(withdrawn_value) if _is_str_list(withdrawn_value) \
+        else set()
     seen_canonical: dict[str, int] = {}
     for i, position in enumerate(positions):
         errors.extend(_position_errors(position, i))
@@ -591,6 +1002,34 @@ def validate_decision(decision: object, registry: object) -> list[str]:
                 "approved, eligible voter "
                 f"(status={participant.get('status')!r}, "
                 f"eligible_to_vote={participant.get('eligible_to_vote')!r})")
+        if position.get("decision_id") != decision.get("decision_id"):
+            errors.append(
+                f"positions[{i}] decision_id does not match the decision "
+                "(transplanted or unbound position)")
+        submitted = _parse_timestamp(position.get("submitted_at"))
+        opened = _parse_timestamp(decision.get("opened_at"))
+        deadline = _parse_timestamp(decision.get("deadline")) \
+            if decision.get("deadline") is not None else None
+        if submitted is not None and opened is not None and \
+                submitted < opened:
+            errors.append(
+                f"positions[{i}] submitted_at precedes opened_at")
+        if submitted is not None and deadline is not None and \
+                submitted > deadline:
+            errors.append(
+                f"positions[{i}] submitted_at is after the deadline")
+        if submitted is not None and submitted > \
+                datetime.now(timezone.utc) + CLOCK_SKEW:
+            errors.append(
+                f"positions[{i}] submitted_at is in the future")
+        if participant.get("participant_class") != "human_operator" and \
+                not _attestation_valid(
+                    participant, position.get("attestation"),
+                    position_content_hash(position), "position"):
+            errors.append(
+                f"positions[{i}] is unauthenticated: no valid attestation "
+                f"bound to {canonical!r}, the decision_id, and the "
+                "position content")
     return errors
 
 
@@ -630,9 +1069,13 @@ def _effective_identity(registry: dict, position: dict):
 def _empty_result(decision: object, registry: object, status: str,
                   errors: list[str]) -> dict:
     disposition = None
+    claimed = None
     if isinstance(decision, dict) and isinstance(
             decision.get("human_disposition"), dict):
-        disposition = decision["human_disposition"].get("decision")
+        claimed = decision["human_disposition"].get("decision")
+        # Only an authenticated disposition is ever reported as accepted;
+        # _empty_result paths never accept one.
+        disposition = None
     return {
         "decision_id": decision.get("decision_id")
         if isinstance(decision, dict) else None,
@@ -670,9 +1113,10 @@ def _empty_result(decision: object, registry: object, status: str,
         "human": {
             "weight": _weight_json(HUMAN_WEIGHT),
             "disposition": disposition,
+            "disposition_claimed": claimed,
+            "disposition_authenticated": False,
             "override": False,
-            "decided_without_recommendation": disposition in
-            ("approve", "reject"),
+            "decided_without_recommendation": False,
         },
         "errors": sorted(errors),
         "flags": [],
@@ -680,7 +1124,8 @@ def _empty_result(decision: object, registry: object, status: str,
 
 
 def tally(decision: object, registry: object,
-          expected_registry_hash: str | None = None) -> dict:
+          expected_registry_hash: str | None = None,
+          now: datetime | None = None) -> dict:
     """Compute the deterministic weighted AI tally for a decision.
 
     Pure function of (decision, registry): same inputs, same result,
@@ -721,6 +1166,22 @@ def tally(decision: object, registry: object,
             decision, registry, "invalid_decision",
             ["human_disposition is malformed"])
 
+    if len(decision["positions"]) > MAX_POSITIONS or \
+            _injection_like(decision.get("title")) or \
+            (isinstance(decision.get("title"), str)
+             and len(decision["title"]) > MAX_TITLE_CHARS) or \
+            any(not DOMAIN_TOKEN_RE.match(s)
+                for s in decision["scope_domains"]) or \
+            ("withdrawn_evidence_refs" in decision
+             and decision["withdrawn_evidence_refs"] is not None
+             and not _is_str_list(decision["withdrawn_evidence_refs"])) or \
+            _parse_timestamp(decision.get("opened_at")) is None or \
+            (decision.get("deadline") is not None
+             and _parse_timestamp(decision.get("deadline")) is None):
+        return _empty_result(
+            decision, registry, "invalid_decision",
+            ["decision fields are malformed, oversized, or contain "
+             "instruction-like text; failing closed"])
     positions = decision["positions"]
     excluded: list[dict] = []
     errors: list[str] = []
@@ -740,7 +1201,19 @@ def tally(decision: object, registry: object,
 
     # Stale-cache / stale-policy gates: no position may count.
     pinned_hash = expected_registry_hash or decision.get("registry_hash")
-    if pinned_hash is not None and pinned_hash != registry_hash(registry):
+    if pinned_hash is None:
+        result = _empty_result(
+            decision, registry, "missing_registry_hash_pin",
+            ["no registry-hash pin supplied (decision registry_hash or "
+             "expected_registry_hash); an unpinned tally cannot be a "
+             "valid recommendation and fails closed"])
+        for position in positions:
+            exclude(position, None, "missing_registry_hash_pin")
+        result["excluded_positions"] = _sort_excluded(excluded)
+        result["errors"] = sorted(set(result["errors"] + errors))
+        result["flags"] = ["missing_registry_hash_pin"]
+        return result
+    if pinned_hash != registry_hash(registry):
         result = _empty_result(
             decision, registry, "stale_registry_cache",
             ["registry hash mismatch: decision was opened against a "
@@ -764,7 +1237,13 @@ def tally(decision: object, registry: object,
 
     by_id = _participants_by_id(registry)
     scope = set(decision["scope_domains"])
-    withdrawn = set(decision.get("withdrawn_evidence_refs") or [])
+    withdrawn_value = decision.get("withdrawn_evidence_refs")
+    withdrawn = set(withdrawn_value) if _is_str_list(withdrawn_value) \
+        else set()
+    opened_at = _parse_timestamp(decision["opened_at"])
+    deadline = _parse_timestamp(decision["deadline"]) \
+        if decision.get("deadline") is not None else None
+    tally_now = now if now is not None else datetime.now(timezone.utc)
 
     # Per-position admissibility, before duplicate resolution.
     admissible: list[dict] = []
@@ -820,12 +1299,36 @@ def tally(decision: object, registry: object,
         if participant["eligible_to_vote"] is not True:
             exclude(position, canonical, "participant_not_eligible_to_vote")
             continue
-        if cls == "registered_agent_pool" and scope and not scope.intersection(
+        if scope and not scope.intersection(
                 participant.get("decision_domains") or []):
             exclude(position, canonical, "not_relevant_to_scope",
                     f"decision_domains "
                     f"{participant.get('decision_domains')} do not intersect "
                     f"scope {sorted(scope)}")
+            continue
+        if position.get("decision_id") != decision["decision_id"]:
+            exclude(position, canonical, "decision_id_mismatch",
+                    "position is not bound to this decision "
+                    "(transplanted or replayed from another decision)")
+            continue
+        submitted_at = _parse_timestamp(position["submitted_at"])
+        if submitted_at < opened_at:
+            exclude(position, canonical, "submitted_before_open")
+            continue
+        if deadline is not None and submitted_at > deadline:
+            exclude(position, canonical, "submitted_after_deadline")
+            continue
+        if submitted_at > tally_now + CLOCK_SKEW:
+            exclude(position, canonical, "submitted_in_future")
+            continue
+        if not _attestation_valid(participant, position.get("attestation"),
+                                  position_content_hash(position),
+                                  "position"):
+            exclude(position, canonical, "unauthenticated_position",
+                    "no valid attestation bound to the canonical "
+                    "identity, decision_id, and position content; "
+                    "claimed identity alone never counts")
+            flags.append(f"unauthenticated_position:{canonical}")
             continue
         refs = set(position.get("evidence_refs") or [])
         if withdrawn.intersection(refs):
@@ -862,8 +1365,7 @@ def tally(decision: object, registry: object,
                         "positions at the latest timestamp; none counts")
             continue
         # Deterministic winner among identical latest submissions.
-        winners.sort(key=lambda i: (i["position"]["participant_id"],
-                                    i["index"]))
+        winners.sort(key=lambda i: canonical_json(i["position"]))
         counted.append(winners[0])
         for item in group:
             if item is winners[0]:
@@ -917,9 +1419,11 @@ def tally(decision: object, registry: object,
             "provider": item["position"].get("provider"),
         })
 
-    identity_ids = sorted({c["canonical_id"] for c in counted})
+    substantive = [c for c in counted
+                   if c["position"]["position"] != "abstain"]
+    identity_ids = sorted({c["canonical_id"] for c in substantive})
     domains = sorted({c["participant"]["organizational_domain"]
-                      for c in counted})
+                      for c in substantive})
     quorum_met = len(identity_ids) >= QUORUM_MIN_IDENTITIES and \
         len(domains) >= QUORUM_MIN_DOMAINS
 
@@ -927,7 +1431,8 @@ def tally(decision: object, registry: object,
         status, recommendation, reason = (
             "incomplete_quorum_not_met", "none", "quorum_not_met")
     elif support == oppose == 0:
-        status, recommendation, reason = "ok", "none", "no_cast_weight"
+        status, recommendation, reason = (
+            "incomplete_quorum_not_met", "none", "no_substantive_positions")
     elif support == oppose:
         status, recommendation, reason = "ok", "none", "tie"
     elif support > oppose:
@@ -935,8 +1440,31 @@ def tally(decision: object, registry: object,
     else:
         status, recommendation, reason = "ok", "oppose", "ai_weight_majority"
 
-    disposition = disposition_obj.get("decision") \
+    claimed_disposition = disposition_obj.get("decision") \
         if isinstance(disposition_obj, dict) else None
+    disposition = None
+    disposition_authenticated = False
+    if claimed_disposition is not None:
+        human_participant = next(
+            (pp for pp in registry["participants"]
+             if pp["participant_class"] == "human_operator"), None)
+        decided_at = _parse_timestamp(disposition_obj.get("decided_at"))
+        if human_participant is not None and decided_at is not None \
+                and decided_at >= opened_at \
+                and decided_at <= tally_now + CLOCK_SKEW \
+                and not _injection_like(disposition_obj.get("rationale")) \
+                and _attestation_valid(
+                    human_participant, disposition_obj.get("attestation"),
+                    disposition_content_hash(decision["decision_id"],
+                                             disposition_obj),
+                    "human-disposition"):
+            disposition = claimed_disposition
+            disposition_authenticated = True
+        else:
+            flags.append("unauthenticated_human_disposition")
+            errors.append(
+                "human_disposition claimed but unauthenticated or "
+                "malformed; not accepted")
     override = (recommendation == "support" and disposition == "reject") or \
         (recommendation == "oppose" and disposition == "approve")
 
@@ -949,9 +1477,8 @@ def tally(decision: object, registry: object,
         if participant["status"] != "approved" or \
                 participant["eligible_to_vote"] is not True:
             continue
-        if participant["participant_class"] == "registered_agent_pool" \
-                and scope and not scope.intersection(
-                    participant.get("decision_domains") or []):
+        if scope and not scope.intersection(
+                participant.get("decision_domains") or []):
             continue
         if participant["canonical_id"] not in counted_ids:
             missing_ai.append(participant["canonical_id"])
@@ -987,6 +1514,8 @@ def tally(decision: object, registry: object,
         "human": {
             "weight": _weight_json(HUMAN_WEIGHT),
             "disposition": disposition,
+            "disposition_claimed": claimed_disposition,
+            "disposition_authenticated": disposition_authenticated,
             "override": override,
             "decided_without_recommendation":
                 disposition in ("approve", "reject")
@@ -994,6 +1523,13 @@ def tally(decision: object, registry: object,
         },
         "errors": sorted(set(errors)),
         "flags": sorted(set(flags)),
+        "authentication": {
+            "counted_positions_authenticated": True,
+            "human_disposition_authenticated": disposition_authenticated,
+            "note": "counted positions carry verified attestations; "
+                    "absent verification material in the registry, no "
+                    "position can count and no disposition is accepted",
+        },
     })
     return result
 
@@ -1008,10 +1544,53 @@ def _sort_excluded(excluded: list[dict]) -> list[dict]:
 # Append-only decision history (hash-chained JSONL)
 # --------------------------------------------------------------------------
 
+def _strict_json_loads(text: str):
+    def no_duplicates(pairs):
+        obj = {}
+        for key, value in pairs:
+            if key in obj:
+                raise ValueError(f"duplicate key {key!r}")
+            obj[key] = value
+        return obj
+
+    def no_constants(name):
+        raise ValueError(f"non-JSON constant {name}")
+
+    return json.loads(text, object_pairs_hook=no_duplicates,
+                      parse_constant=no_constants)
+
+
+def _strict_json_loads(text: str):
+    def no_duplicates(pairs):
+        obj = {}
+        for key, value in pairs:
+            if key in obj:
+                raise ValueError(f"duplicate key {key!r}")
+            obj[key] = value
+        return obj
+
+    def no_constants(name):
+        raise ValueError(f"non-JSON constant {name}")
+
+    return json.loads(text, object_pairs_hook=no_duplicates,
+                      parse_constant=no_constants)
+
+
 def _history_records(path: Path) -> tuple[list[dict], list[str]]:
+    if path.is_symlink():
+        return [], [f"history path is a symlink; refusing: {path}"]
     if not path.exists():
         return [], [f"history file does not exist: {path}"]
-    text = path.read_text(encoding="utf-8")
+    try:
+        raw = path.read_bytes()
+    except OSError as exc:
+        return [], [f"history unreadable: {exc}"]
+    if len(raw) > MAX_HISTORY_BYTES:
+        return [], ["history exceeds size limit"]
+    try:
+        text = raw.decode("utf-8")
+    except UnicodeDecodeError:
+        return [], ["history is not valid UTF-8"]
     if not text.strip():
         return [], ["history is empty; an empty audit trail proves nothing"]
     records: list[dict] = []
@@ -1021,9 +1600,9 @@ def _history_records(path: Path) -> tuple[list[dict], list[str]]:
             errors.append(f"line {lineno}: blank line in history")
             continue
         try:
-            record = json.loads(line)
-        except json.JSONDecodeError as exc:
-            errors.append(f"line {lineno}: invalid JSON ({exc.msg})")
+            record = _strict_json_loads(line)
+        except (json.JSONDecodeError, ValueError) as exc:
+            errors.append(f"line {lineno}: invalid JSON ({exc})")
             continue
         if not isinstance(record, dict):
             errors.append(f"line {lineno}: record must be a JSON object")
@@ -1032,12 +1611,35 @@ def _history_records(path: Path) -> tuple[list[dict], list[str]]:
     return records, errors
 
 
-def verify_history(path: str | Path) -> list[str]:
+def history_anchor(path: str | Path) -> dict:
+    """Return {count, head_hash} for external anchoring of a history.
+
+    The anchor must be held outside the writable store (human-held or
+    separately controlled); verifying against it detects tail
+    truncation, fork, and wholesale rewrite, which the hash chain alone
+    cannot.
+    """
+    records, errors = _history_records(Path(path))
+    if errors or not records:
+        raise ValueError(
+            "cannot anchor a history that fails to parse: "
+            + "; ".join(errors or ["empty"]))
+    return {"count": len(records), "head_hash": records[-1]["entry_hash"]}
+
+
+def verify_history(path: str | Path,
+                   expected_head_hash: str | None = None,
+                   expected_count: int | None = None) -> list[str]:
     """Verify a hash-chained history file; [] means intact.
 
     Detects tampering (content/entry hash mismatch), sequence gaps,
-    reordering (prev_hash chain break), duplicate sequence numbers, and
-    replayed entries (same decision_id + event_type + content hash).
+    reordering (prev_hash chain break), duplicate sequence numbers,
+    replayed entries, duplicate JSON keys, and non-JSON constants.
+    When ``expected_head_hash``/``expected_count`` (an externally held
+    anchor, see :func:`history_anchor`) are supplied, tail truncation,
+    extension beyond the anchor, fork, and wholesale rewrite are also
+    detected.  Without an anchor, truncation/rewrite are undetectable
+    in principle and callers must not claim otherwise.
     """
     path = Path(path)
     records, errors = _history_records(path)
@@ -1070,13 +1672,21 @@ def verify_history(path: str | Path) -> list[str]:
                 "(reordering, deletion, or tampering)")
         entry = record["entry"]
         if not isinstance(entry, dict) or not isinstance(
-                entry.get("decision_id"), str) or not entry["decision_id"]:
+                entry.get("decision_id"), str) or not entry["decision_id"] \
+                or not isinstance(entry.get("event_type"), str) \
+                or not entry["event_type"]:
             errors.append(
-                f"line {lineno}: entry must be an object with a "
-                "decision_id")
+                f"line {lineno}: entry must be an object with string "
+                "decision_id and event_type")
             prev_hash = record.get("entry_hash", prev_hash)
             continue
-        content_hash = _sha256_text(canonical_json(entry))
+        try:
+            content_hash = _sha256_text(canonical_json(entry))
+        except (TypeError, ValueError):
+            errors.append(
+                f"line {lineno}: entry is not strict-JSON serializable")
+            prev_hash = record.get("entry_hash", prev_hash)
+            continue
         if record["content_hash"] != content_hash:
             errors.append(
                 f"line {lineno}: content_hash mismatch (entry tampered)")
@@ -1087,7 +1697,7 @@ def verify_history(path: str | Path) -> list[str]:
         if record["entry_hash"] != entry_hash:
             errors.append(
                 f"line {lineno}: entry_hash mismatch (record tampered)")
-        replay_key = (entry["decision_id"], entry.get("event_type"),
+        replay_key = (entry["decision_id"], entry["event_type"],
                       record["content_hash"])
         if replay_key in seen_replay:
             errors.append(
@@ -1096,59 +1706,126 @@ def verify_history(path: str | Path) -> list[str]:
                 "content hash)")
         seen_replay.add(replay_key)
         prev_hash = record["entry_hash"]
+    if expected_count is not None and len(records) != expected_count:
+        errors.append(
+            f"history length {len(records)} does not match anchored "
+            f"count {expected_count} (truncation, extension, or fork)")
+    if expected_head_hash is not None:
+        head = records[-1].get("entry_hash") if records else None
+        if head != expected_head_hash:
+            errors.append(
+                "history head hash does not match the externally held "
+                "anchor (truncation, fork, or wholesale rewrite)")
     return errors
 
 
-def append_history(path: str | Path, entry: dict) -> dict:
+class _FileLock:
+    """Exclusive advisory lock on a sidecar lock file (POSIX/Windows)."""
+
+    def __init__(self, path: Path):
+        self._lock_path = path.with_name(path.name + ".lock")
+        self._handle = None
+
+    def __enter__(self):
+        self._lock_path.parent.mkdir(parents=True, exist_ok=True)
+        self._handle = self._lock_path.open("a+")
+        try:
+            import fcntl
+            fcntl.flock(self._handle.fileno(), fcntl.LOCK_EX)
+        except ImportError:  # pragma: no cover - Windows fallback
+            import msvcrt
+            msvcrt.locking(self._handle.fileno(), msvcrt.LK_LOCK, 1)
+        return self
+
+    def __exit__(self, *exc):
+        try:
+            import fcntl
+            fcntl.flock(self._handle.fileno(), fcntl.LOCK_UN)
+        except ImportError:  # pragma: no cover
+            import msvcrt
+            msvcrt.locking(self._handle.fileno(), msvcrt.LK_UNLCK, 1)
+        self._handle.close()
+        return False
+
+
+def append_history(path: str | Path, entry: dict,
+                   expected_head_hash: str | None = None,
+                   expected_count: int | None = None) -> dict:
     """Append ``entry`` to the hash-chained history at ``path``.
 
-    The entry must carry a ``decision_id`` (and should carry an
-    ``event_type`` so successive events for one decision are distinct).
-    Refuses -- raising ``ValueError`` -- to extend a history that fails
-    verification or to append a replay of an existing entry.  Returns the
-    stored record (seq, prev_hash, entry_hash, content_hash, entry).
+    The entry must carry string ``decision_id`` and ``event_type``.
+    Refuses -- raising ``ValueError`` -- symlinked paths, malformed or
+    non-strict-JSON entries (including NaN/Infinity), extending a
+    history that fails verification, appending a replay, or appending
+    when the current head/count does not match a supplied external
+    anchor (fork detection).  The read-verify-append sequence runs
+    under an exclusive file lock so concurrent appends cannot fork.
+    Returns the stored record; record its ``entry_hash`` in the
+    external anchor as part of the human disposition step.
     """
     path = Path(path)
+    if path.is_symlink():
+        raise ValueError(f"history path is a symlink; refusing: {path}")
     if not isinstance(entry, dict) or not isinstance(
-            entry.get("decision_id"), str) or not entry["decision_id"]:
-        raise ValueError("history entry must be an object with a decision_id")
-    # Canonical-JSON serializability is part of the integrity contract.
-    content_hash = _sha256_text(canonical_json(entry))
+            entry.get("decision_id"), str) or not entry["decision_id"] \
+            or not isinstance(entry.get("event_type"), str) \
+            or not entry["event_type"]:
+        raise ValueError(
+            "history entry must be an object with string decision_id "
+            "and event_type")
+    try:
+        encoded_entry = canonical_json(entry)
+    except (TypeError, ValueError) as exc:
+        raise ValueError(
+            f"history entry is not strict-JSON serializable: {exc}"
+        ) from exc
+    if len(encoded_entry) > MAX_RATIONALE_CHARS * 50:
+        raise ValueError("history entry exceeds size limit")
+    content_hash = _sha256_text(encoded_entry)
 
-    if path.exists() and path.read_text(encoding="utf-8").strip():
-        problems = verify_history(path)
-        if problems:
-            raise ValueError(
-                "refusing to append to a history that fails verification: "
-                + "; ".join(problems))
-        records, _ = _history_records(path)
-        for record in records:
-            existing = record["entry"]
-            if (existing.get("decision_id"), existing.get("event_type"),
-                    record["content_hash"]) == (
-                    entry["decision_id"], entry.get("event_type"),
-                    content_hash):
+    with _FileLock(path):
+        if path.exists() and path.stat().st_size > 0:
+            problems = verify_history(
+                path, expected_head_hash=expected_head_hash,
+                expected_count=expected_count)
+            if problems:
                 raise ValueError(
-                    f"replayed history entry for decision "
-                    f"{entry['decision_id']!r}; refusing to append")
-        seq = records[-1]["seq"] + 1
-        prev_hash = records[-1]["entry_hash"]
-    else:
-        seq, prev_hash = 1, GENESIS_HASH
+                    "refusing to append to a history that fails "
+                    "verification or anchor check: " + "; ".join(problems))
+            records, _ = _history_records(path)
+            for record in records:
+                existing = record["entry"]
+                if (existing.get("decision_id"),
+                        existing.get("event_type"),
+                        record["content_hash"]) == (
+                        entry["decision_id"], entry["event_type"],
+                        content_hash):
+                    raise ValueError(
+                        f"replayed history entry for decision "
+                        f"{entry['decision_id']!r}; refusing to append")
+            seq = records[-1]["seq"] + 1
+            prev_hash = records[-1]["entry_hash"]
+        else:
+            if expected_count not in (None, 0) or \
+                    expected_head_hash not in (None, GENESIS_HASH):
+                raise ValueError(
+                    "anchor expects an existing history but none exists "
+                    "(truncation or fork)")
+            seq, prev_hash = 1, GENESIS_HASH
 
-    record = {
-        "seq": seq,
-        "prev_hash": prev_hash,
-        "content_hash": content_hash,
-        "entry": entry,
-    }
-    record["entry_hash"] = _sha256_text(canonical_json({
-        "seq": seq, "prev_hash": prev_hash,
-        "content_hash": content_hash, "entry": entry,
-    }))
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("a", encoding="utf-8") as handle:
-        handle.write(canonical_json(record) + "\n")
-        handle.flush()
-        os.fsync(handle.fileno())
-    return record
+        record = {
+            "seq": seq,
+            "prev_hash": prev_hash,
+            "content_hash": content_hash,
+            "entry": entry,
+        }
+        record["entry_hash"] = _sha256_text(canonical_json({
+            "seq": seq, "prev_hash": prev_hash,
+            "content_hash": content_hash, "entry": entry,
+        }))
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("a", encoding="utf-8") as handle:
+            handle.write(canonical_json(record) + "\n")
+            handle.flush()
+            os.fsync(handle.fileno())
+        return record

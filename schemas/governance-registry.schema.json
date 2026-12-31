@@ -57,13 +57,15 @@
                 "$ref": "#/$defs/approval"
               },
               "eligible_to_vote": {
-                "const": true
+                "type": "boolean",
+                "description": "Approved participants may have eligibility revoked (weight_class must then be none, except the human operator who must remain eligible)."
               },
               "weight_class": {
                 "enum": [
                   "human_51",
                   "chief_office_8",
-                  "agent_pool_25_shared"
+                  "agent_pool_25_shared",
+                  "none"
                 ]
               }
             }
@@ -144,7 +146,8 @@
             "type": "string"
           },
           "type": "array",
-          "uniqueItems": true
+          "uniqueItems": true,
+          "description": "Bare generic role words (chief/coo/cio/human/operator/admin) are not permitted aliases."
         },
         "approval": {
           "anyOf": [
@@ -168,11 +171,13 @@
           "type": "array"
         },
         "decision_domains": {
+          "description": "Controlled-vocabulary scope tokens (lowercase hyphenated), not prose.",
           "items": {
-            "minLength": 1,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "uniqueItems": true
         },
         "display_name": {
           "minLength": 1,
@@ -223,6 +228,38 @@
             "agent_pool_25_shared",
             "none"
           ]
+        },
+        "verification": {
+          "additionalProperties": false,
+          "description": "Declared verification material for position/disposition attestations. method none = no key provisioned; positions from this identity cannot count. Key provisioning/custody is the human operator's trust-root decision.",
+          "properties": {
+            "key_id": {
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "method": {
+              "enum": [
+                "none",
+                "ed25519"
+              ]
+            },
+            "public_key_hex": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "method",
+            "key_id",
+            "public_key_hex"
+          ],
+          "type": "object"
         }
       },
       "required": [
@@ -240,6 +277,7 @@
         "eligible_to_vote",
         "weight_class",
         "approval",
+        "verification",
         "notes"
       ],
       "type": "object"
