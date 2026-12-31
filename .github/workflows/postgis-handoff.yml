@@ -39,7 +39,10 @@ jobs:
 
   pinned-postgis-cookbook-handoff:
     if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
-    runs-on: [self-hosted, Linux, X64, zqm-linux]
+    # Service containers need a Docker daemon. Only the base observatory
+    # runner (labelled "docker") has one; the -2..-9 replicas fail
+    # "Initialize containers" with docker version exit 1. Pin to it.
+    runs-on: [self-hosted, Linux, X64, zqm-linux, docker]
     timeout-minutes: 15
     services:
       postgres:
