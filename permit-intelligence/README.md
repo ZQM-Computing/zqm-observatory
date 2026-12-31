@@ -35,7 +35,14 @@ never as "no activity."
 
 ## Quickstart
 
-Requirements: Python 3.12, standard library only. No pip installs.
+Requirements: Python 3.12. Install the optional PDF text extraction
+dependency from this directory:
+
+```powershell
+python -m pip install -r requirements.txt
+```
+
+Other product features use the standard library.
 
 ```bash
 cd zqm-permit-intelligence
@@ -63,6 +70,30 @@ Then open <http://127.0.0.1:8765/>.
 
 Other CLI verbs: `ingest`, `monitor`, `report` (see
 `PYTHONPATH=src python3 -m permit_intel.cli --help`).
+
+### Analyze user-supplied files locally
+
+The `analyze-local` command runs the existing classification, RAI
+extraction, and reconciliation logic against files you explicitly select.
+It uses an in-memory database, makes no network requests, and does not
+change the configured Permit Intelligence database:
+
+```powershell
+$env:PYTHONPATH = "src"
+python -m permit_intel.cli analyze-local `
+    --permit-id MY-PERMIT-1 .\records\rai-letter.pdf `
+    .\records\response.pdf .\records\fee-receipt.md
+```
+
+UTF-8 `.txt`/`.md` and text-based PDFs are supported. PDF text extraction
+uses `pypdf`; scanned PDFs need OCR, which is not implemented, and
+encrypted PDFs are rejected. RAI items include source page numbers only
+when the full extracted text matches a PDF page after whitespace
+normalization; no page is guessed when there is no exact match. Results
+are heuristic and not human-verified.
+The command does not verify source accuracy or redistribution rights;
+review those before sharing its output. It prints extracted RAI item text
+to standard output.
 
 Run the tests:
 
@@ -124,7 +155,8 @@ excerpt-based fixture set, not a wholesale copy of any working files.
 
 ## Architecture summary
 
-Python 3.12 standard library only; SQLite locally, schema designed to
+Python 3.12; standard library except for optional local PDF text extraction
+via `pypdf`. SQLite locally, schema designed to
 migrate to PostGIS (see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)).
 
 | Layer | Module(s) | Responsibility |

@@ -93,6 +93,8 @@ jobs:
           python-version: "3.12"
       - name: Install optional attestation test dependency
         run: python -m pip install -r requirements-security.txt
+      - name: Install Permit Intelligence optional PDF dependency
+        run: python -m pip install -r permit-intelligence/requirements.txt
       - name: Run validator unit tests
         run: python -m unittest discover -s tests -v
       - name: Run Permit Intelligence test suite
