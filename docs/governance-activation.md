@@ -20,7 +20,7 @@ independent review was performed on 2026-12-31 against head
 `ec346782`; its verdict was **do not activate**. The code-level
 findings were fixed on 2026-12-31 (see the disposition table below);
 the operational findings (key provisioning/custody, registry write
-protection, history-anchor custody, recovery testing) remain open
+protection, history-anchor custody, live recovery drills) remain open
 human decisions and continue to block activation.
 
 ## What is being implemented
@@ -31,8 +31,9 @@ versioned decision schema, a deterministic weighted tally, and
 append-only decision history. It deliberately does not cover step 1
 (full fleet reconciliation), step 6 enforcement (registry write
 protection), step 7 adversarial testing beyond unit-level cases, or
-step 8 recovery testing (independent security review was completed
-2026-12-31; see disposition table).
+step 8 live recovery drills (independent security review and
+simulated-fault recovery testing were completed 2026-12-31; see
+disposition table and failure-test matrix).
 
 - [`config/governance-registry.json`](../config/governance-registry.json)
   (schema: [`schemas/governance-registry.schema.json`](../schemas/governance-registry.schema.json)) —
@@ -170,7 +171,7 @@ commit under review, not copied from an earlier run.
 
 | Evidence item | Value |
 | --- | --- |
-| Governance unit tests | 87 tests, all passing (73 original + 14 security-review regressions; local run 2026-12-31; CI re-runs on the PR head) |
+| Governance unit tests | 110 tests, all passing (73 original + 14 security-review regressions + 23 failure/recovery tests; local run 2026-12-31; CI re-runs on the PR head) |
 | Registry contents | 39 participants: 5 approved and eligible (human operator, Wally, three Chief offices), 32 candidate, 2 advisory-only; 4 eligible AI identities |
 
 Test coverage is unit-level: registry validation, tally arithmetic
@@ -181,13 +182,45 @@ positions/disposition, tampered/wrong-signer attestations, time-window
 and transplant rejection, Chief scope filtering, abstention quorum,
 schema-strength registry validation, anchored history
 truncation/rewrite detection, malformed-input handling).
-The infrastructure failure tests listed in section 6.2.6 of the
-proposal — orchestrator crash with in-flight reconciliation, connector
-outage, audit-store outage, CI outage, credential-compromise
-containment, backup restore and rollback under partial outage — are
-**not** demonstrated by this implementation and remain outstanding
-pre-activation work. Passing unit tests are not evidence that those
-failure modes are handled in operation.
+The section 6.2.6 infrastructure failure tests were exercised on
+2026-12-31 as simulated-fault tests
+(`tests/test_governance_failure_recovery.py`, 23 tests, temp
+directories and monkeypatched I/O, no network, no live
+infrastructure). Results are recorded in the matrix below. Simulated
+faults demonstrate the code's fail-closed behavior; they are **not**
+live operational drills and do not demonstrate real orchestrator,
+connector, or CI outage handling, real credential-compromise
+containment, or anchor custody in operation.
+
+## Section 6.2.6 failure / recovery test matrix (2026-12-31)
+
+| Scenario (proposal section 6.2.6) | Expected | Observed | Result |
+| --- | --- | --- | --- |
+| Participant unavailable, duplicated, stale, suspended mid-decision | Only clean substantive positions count; quorum fails closed; no weight transfer | 1 of 3 Chief offices counted, missing offices named, status not `ok` | Pass |
+| Chief office unavailable, no weight transfer | 8 points uncast, never reassigned | Covered in unit suite + partial-outage tests | Pass |
+| Provider/model fallback, no vote multiplication | One canonical identity, one position | Covered in unit suite (duplicate/alias/subprocess) | Pass |
+| Registry/policy mismatch; stale-cache hash | No position counts; fail closed | `stale_registry_cache` / policy mismatch, recommendation `none`; caller pin overrides decision pin | Pass |
+| Orchestrator crash, in-flight reconciliation, idempotent retry | Recompute identical; double-record refused | Tally bit-identical on retry; replayed history append refused | Pass (simulated) |
+| Connector outage (evidence source), rate limiting, schema drift | Dependent positions invalidated; flood/drift fail closed; no partial tally as valid | Evidence withdrawal excluded all dependents; 201-position flood `invalid_decision`; drifted position excluded, quorum lost | Pass (simulated) |
+| Attestation source outage | Unattested positions never count on claimed identity | All excluded `unauthenticated_position` | Pass (simulated) |
+| Evidence withdrawal/corruption | Dependent positions invalidated | As above | Pass |
+| Deterministic tally failure, tie, abstention, quorum failure | No winner/recommendation declared | Covered in unit suite | Pass |
+| Audit-store outage (missing/unwritable/full disk) | Recording errors surface; nothing silently recorded; human authority unaffected | Append raised `OSError`, store byte-identical at anchor; authenticated disposition still accepted by tally | Pass (simulated) |
+| Crash mid-append (partial line) | Corruption detected, appends refused until restore | Verify failed, append refused; truncation to anchored backup restored service | Pass |
+| Full-disk partial write | No partial line poisoning the chain | **Defect found and fixed 2026-12-31:** `append_history` now rolls back to pre-append size on `OSError`; retry succeeds exactly once | Pass after fix |
+| History truncation, fork, wholesale rewrite, anchor mismatch | Detected against externally held anchor | All detected; unanchored self-consistent rewrite passes chain check alone (documented limit) | Pass with anchor |
+| Concurrent append contention | No fork, no lost entries | 8 concurrent appends serialized by file lock; chain verified, count exact | Pass |
+| Credential/key compromise containment | Suspended/rotated/revoked identity cannot count; forged human disposition rejected | Suspension requires revoking verification material (else registry invalid); old-key and revoked-key attestations excluded; disposition unaccepted | Pass (simulated) |
+| Clock skew / future timestamps | Beyond 5-minute skew excluded; within skew accepted | Future position and future disposition rejected; within-skew position counted | Pass |
+| Backup restore, rollback, human override under partial outage | Restore to anchored registry+history; rollback visibly absent vs newer anchor; human decides without quorum | Restore verified against anchor, tally healthy; rollback detected vs newer anchor; authenticated disposition accepted with 2 offices unavailable | Pass (simulated) |
+| GitHub/CI/runner outage, exact-head check enforcement | No merge/activation on missing or stale checks | **Not demonstrated by these tests** — tally code has no CI integration; exact-head enforcement is repository process, still to drill live | Open |
+| Real orchestrator/connector outage, real compromise, anchor custody | Operational containment and recovery in live systems | **Not demonstrated** — simulated faults only; requires live drills and human custody decisions | Open |
+
+Section 8 status after this run: step 8's recovery-testing component
+is satisfied at the simulated-fault level with results recorded
+above; live-infrastructure drills, trust-root provisioning, registry
+write protection (step 6), anchor custody, and fleet reconciliation
+(step 1) remain open and continue to block activation.
 
 ## Threat model and residual risks
 
@@ -346,11 +379,13 @@ execution, if any, may ever be activated).
    activate); code findings fixed and regression-tested the same day.
    The operational findings below remain open. Automated PR review
    does not satisfy this item and was not cited as doing so.
-3. **Recovery testing.** The section 6.2.6 failure tests are
-   exercised, including registry/policy mismatch, audit-store outage
-   and integrity mismatch, backup restore, rollback, and human
-   override under partial infrastructure outage, with results and
-   residual risks recorded.
+3. **Recovery testing.** Simulated-fault section 6.2.6 tests done
+   2026-12-31 (23 tests, matrix above; one defect found and fixed:
+   partial-write rollback in `append_history`). Still open: live
+   drills — real orchestrator/connector/CI outage handling,
+   exact-head check enforcement under CI outage, and real
+   credential-compromise containment — which simulated faults do
+   not demonstrate.
 4. **Trust-root / key-provisioning decision.** Attestation
    verification is implemented, but the human operator must decide
    whether and how per-identity signing keys are provisioned, where

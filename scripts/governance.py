@@ -1824,8 +1824,25 @@ def append_history(path: str | Path, entry: dict,
             "content_hash": content_hash, "entry": entry,
         }))
         path.parent.mkdir(parents=True, exist_ok=True)
-        with path.open("a", encoding="utf-8") as handle:
-            handle.write(canonical_json(record) + "\n")
-            handle.flush()
-            os.fsync(handle.fileno())
+        original_size = path.stat().st_size if path.exists() else 0
+        try:
+            with path.open("a", encoding="utf-8") as handle:
+                handle.write(canonical_json(record) + "\n")
+                handle.flush()
+                os.fsync(handle.fileno())
+        except OSError:
+            # Full-disk / store failure mid-write must not leave a
+            # partial line poisoning the chain: roll the file back to
+            # its pre-append size so the anchored state stays intact
+            # and the append can be retried exactly once.  If the
+            # rollback itself fails, the partial line remains and
+            # verification fails closed until backup restore.
+            try:
+                with path.open("r+b") as handle:
+                    handle.truncate(original_size)
+                    handle.flush()
+                    os.fsync(handle.fileno())
+            except OSError:
+                pass
+            raise
         return record
