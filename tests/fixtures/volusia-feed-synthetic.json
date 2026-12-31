@@ -1,0 +1,34 @@
+{
+  "feed": "project-volusia-indicators",
+  "version": 1,
+  "generated_at": "2026-12-31T00:00:00+00:00",
+  "source_repo": "ZQM-Computing/project-volusia",
+  "indicator_count": 2,
+  "categories": ["Climate", "Demographics"],
+  "indicators": [
+    {
+      "name": "synthetic_population_example",
+      "value": "0",
+      "unit": "persons",
+      "category": "Demographics",
+      "source": "SYNTHETIC fixture (not a real source)",
+      "source_url": "https://example.invalid/synthetic",
+      "vintage": "2026",
+      "fetched_at": "2026-12-31T00:00:00+00:00",
+      "description": "Synthetic fixture record for importer tests; not real data.",
+      "checksum": "synthetic0000001"
+    },
+    {
+      "name": "synthetic_temperature_example",
+      "value": "0",
+      "unit": "tenths C",
+      "category": "Climate",
+      "source": "SYNTHETIC fixture (not a real source)",
+      "source_url": "https://example.invalid/synthetic",
+      "vintage": "2026",
+      "fetched_at": "2026-12-31T00:00:00+00:00",
+      "description": "Synthetic fixture record for importer tests; not real data.",
+      "checksum": "synthetic0000002"
+    }
+  ]
+}
