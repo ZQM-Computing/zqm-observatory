@@ -2,7 +2,15 @@
 
 Repeatable export of site-ready map data for the Observatory map
 dashboard. Staging only: nothing here sends, posts, or publishes.
-License: **UNDECIDED** (do not redistribute as open data). ZQM is
+
+**Date-scoped publication decision (2026-12-30):** the exact
+2026-12-14 site-map snapshot is authorized for public information
+viewing through the Observatory map and its supporting files. It is
+not open data. Redistribution, rehosting, or commercial use of the
+publisher-created derived product requires an individual license;
+a fee may apply. Upstream SJRWMD/SWFWMD geometry remains public-record
+source material with attribution and quality notices. Other snapshot
+dates and other derived products remain **UNDECIDED**. ZQM is
 Alex Zelenski's portfolio pen name, not a registered entity.
 
 ## Geometry policy: full detail, no simplification
@@ -74,8 +82,12 @@ PYTHONPATH=src python3 -m unittest discover -s tests
 | `permit-points.geojson` | Derived marker points: planar area centroids of the full-detail verified boundary polygons, at full computed precision (not rounded). Permits without verified geometry have no point. |
 | `summary.json` | Snapshot date, stats, RAI aging (source-document date → snapshot date), per-district status/watchlist, coordinate gaps, sources, recent monitor runs, license note. |
 
-Top-level foreign members (`license`, `snapshot_date`, `note`, …)
-ride along in the GeoJSON files; MapLibre/Leaflet ignore them.
+Top-level foreign members (`license`, `license_note`, `license_scope`,
+`upstream_source_note`, `snapshot_date`, `note`, …) ride along in the
+GeoJSON files; MapLibre/Leaflet ignore them. The public-view metadata is
+applied only to the exact 2026-12-14 snapshot; other snapshot dates retain
+`UNDECIDED` and are not authorized for public consumption. The separate
+snapshot-history manifest and internal full snapshots remain unchanged.
 
 ## Geometry sources (verified 2026-12-14)
 

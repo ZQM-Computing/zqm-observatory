@@ -148,7 +148,16 @@ class TestSiteMapExport(unittest.TestCase):
                           summary["layers"]["districts.geojson"])
             self.assertIn("full-detail",
                           summary["layers"]["permits.geojson"])
-            self.assertEqual(summary["license"], "UNDECIDED")
+            expected_license = "PUBLIC_INFO_VIEW — CONTACT_FOR_REDISTRIBUTION"
+            expected_note = site_map.PUBLIC_VIEW_LICENSE_NOTE
+            expected_scope = site_map.PUBLIC_VIEW_LICENSE_SCOPE
+            expected_upstream = site_map.PUBLIC_VIEW_UPSTREAM_NOTE
+            for payload in (summary, permits, points, districts):
+                self.assertEqual(payload["license"], expected_license)
+                self.assertEqual(payload["license_note"], expected_note)
+                self.assertEqual(payload["license_scope"], expected_scope)
+                self.assertEqual(payload["upstream_source_note"],
+                                 expected_upstream)
             self.assertEqual(summary["snapshot_date"], "2026-12-14")
             self.assertEqual(
                 summary["stats"]["demo_geo_features_excluded"], 1)
@@ -161,6 +170,19 @@ class TestSiteMapExport(unittest.TestCase):
             self.assertEqual(len(summary["coordinate_gaps"]), 1)
             self.assertEqual(summary["coordinate_gaps"][0]
                              ["permit_id"], "SRWMD-ERP-1-1")
+
+    def test_other_snapshot_dates_remain_undecided(self):
+        with tempfile.TemporaryDirectory() as td:
+            cache = os.path.join(td, "cache")
+            out = os.path.join(td, "out")
+            _write_cache(cache)
+            written = export_site_map(
+                self.conn, out, cache, snapshot_date="2026-12-15")
+            for path in written.values():
+                payload = json.loads(open(path).read())
+                self.assertEqual(payload["license"], "UNDECIDED")
+                self.assertNotIn("license_scope", payload)
+                self.assertNotIn("upstream_source_note", payload)
 
     def test_missing_cache_fails_visibly(self):
         with tempfile.TemporaryDirectory() as td:

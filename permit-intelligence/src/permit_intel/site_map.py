@@ -64,10 +64,15 @@ up as complete. The default export is offline and reads the cached
 source layers under ``data/map_sources/`` with their provenance
 sidecar, so refreshes are explicit and auditable.
 
-License for all derived products: UNDECIDED (pending owner decision;
-do not redistribute as open data). ZQM is Alex Zelenski's portfolio
-pen name, not a registered entity. Nothing here sends, posts, or
-publishes anything; output is a staging directory for review.
+The generic export and source-cache sidecar remain UNDECIDED. A
+narrow public-view exception applies only when this exporter writes the
+dated 2026-12-14 site-map snapshot: the map and its supporting files may
+be viewed publicly, but the publisher-created derived product is not
+open data and redistribution/rehosting/commercial use requires an
+individual license. Upstream public-record geometry remains source
+material with attribution and quality notices. Other snapshot dates
+and other derived products remain UNDECIDED. Nothing here sends, posts,
+or publishes anything; output is a staging directory for review.
 """
 from __future__ import annotations
 
@@ -91,6 +96,41 @@ LICENSE = "UNDECIDED"
 LICENSE_NOTE = ("UNDECIDED - pending owner decision on the "
                 "open/commercial boundary; do not redistribute as "
                 "open data")
+
+# Operator-approved public-view exception: this exact dated site-map
+# snapshot only. Other snapshot dates and other derived products remain
+# UNDECIDED; this does not authorize open redistribution or commercial use.
+PUBLIC_VIEW_SNAPSHOT_DATE = date(2026, 12, 14)
+PUBLIC_VIEW_LICENSE = "PUBLIC_INFO_VIEW — CONTACT_FOR_REDISTRIBUTION"
+PUBLIC_VIEW_LICENSE_NOTE = (
+    "Public information access is granted to view the December 14, 2026 "
+    "snapshot through the Observatory map and its supporting files. The "
+    "publisher does not grant open-data redistribution or commercial-use "
+    "rights in the publisher-created derived product. Contact the publisher "
+    "for a specific license; a fee may apply. This notice does not claim "
+    "ownership of or restrict upstream SJRWMD/SWFWMD public-record geometry; "
+    "retain source attribution and quality notices. Screening-grade only; "
+    "not a survey or boundary determination.")
+PUBLIC_VIEW_LICENSE_SCOPE = (
+    "Applies to the publisher-created selection, compilation, organization, "
+    "annotations, and derived fields only; it does not claim ownership of or "
+    "restrict upstream public-record source geometry or other third-party "
+    "materials.")
+PUBLIC_VIEW_UPSTREAM_NOTE = (
+    "SJRWMD and SWFWMD district geometry is treated as public-record source "
+    "material. Retain source attribution and the originating agencies' "
+    "quality notices; this publisher notice does not purport to grant or "
+    "restrict rights in upstream source material.")
+
+
+def _apply_public_view_license(payload):
+    """Apply the narrow operator-approved license metadata to one payload."""
+    payload.update({
+        "license": PUBLIC_VIEW_LICENSE,
+        "license_note": PUBLIC_VIEW_LICENSE_NOTE,
+        "license_scope": PUBLIC_VIEW_LICENSE_SCOPE,
+        "upstream_source_note": PUBLIC_VIEW_UPSTREAM_NOTE,
+    })
 
 DISTRICT_NAMES = {
     "NWFWMD": "Northwest Florida Water Management District",
@@ -963,6 +1003,14 @@ def export_site_map(conn, out_dir, cache_dir, snapshot_date=None,
         caches, sidecar, district_status)
     for layer in (permits_layer, points_layer, districts_layer):
         layer["snapshot_date"] = snapshot_date.isoformat()
+
+    # The owner decision is date-scoped: do not silently grant this
+    # public-view status to future or otherwise different snapshots.
+    if snapshot_date == PUBLIC_VIEW_SNAPSHOT_DATE:
+        for payload in (districts_layer, permits_layer,
+                        points_layer, summary):
+            _apply_public_view_license(payload)
+
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     written = {}
