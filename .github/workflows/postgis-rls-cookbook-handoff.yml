@@ -53,6 +53,15 @@ jobs:
           ref: eda8d7ab9379d1c43f55666260ad693868137537
           path: support/postgis-cookbook
           persist-credentials: false
+      - name: Install psql (self-hosted runner image does not guarantee it)
+        run: |
+          if ! command -v psql >/dev/null 2>&1; then
+            privilege=()
+            if [ "$(id -u)" -ne 0 ]; then privilege=(sudo -n); fi
+            "${privilege[@]}" apt-get update
+            "${privilege[@]}" apt-get install --yes postgresql-client
+          fi
+          psql --version
       - name: Seed disposable synthetic database
         env:
           PGPASSWORD: postgres
