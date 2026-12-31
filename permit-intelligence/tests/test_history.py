@@ -1,9 +1,9 @@
-import json, os, sys, unittest
+import hashlib, json, os, sys, unittest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 from permit_intel import history
 from permit_intel.history import (
     ArcGISInventoryClient, HistoryError, backfill_source,
-    connect_history, coverage_report, count_vertices)
+    connect_history, coverage_report, count_vertices, record_versions)
 
 SOURCE = {
     "source_key": "test-erp", "district": "SJRWMD",
@@ -70,6 +70,94 @@ class TestHistoryBackfill(unittest.TestCase):
         self.assertEqual(row["issue_date"], "2024-01-01")
         self.assertEqual(row["vertex_count"], 5)
         self.assertIsNotNone(row["geometry_json"])
+
+    def test_inventory_record_versions_preserve_each_distinct_state(self):
+        first = feature(1, applicant="Applicant A")
+        self.assertEqual(history.upsert_record(
+            self.conn, SOURCE, first, "2026-12-28T10:00:00+00:00"), "new")
+        versions = record_versions(self.conn, "SJRWMD", "test-erp", "1")
+        self.assertEqual(len(versions), 1)
+        self.assertEqual(versions[0]["version_no"], 1)
+        first_snapshot = json.loads(versions[0]["snapshot_json"])
+        self.assertEqual(first_snapshot["applicant"], "Applicant A")
+
+        # Same source attributes do not create a redundant version.
+        self.assertEqual(history.upsert_record(
+            self.conn, SOURCE, first, "2026-12-28T10:01:00+00:00"), "seen")
+        self.assertEqual(len(record_versions(
+            self.conn, "SJRWMD", "test-erp", "1")), 1)
+
+        revised = feature(1, applicant="Applicant B")
+        self.assertEqual(history.upsert_record(
+            self.conn, SOURCE, revised, "2026-12-28T10:02:00+00:00"), "changed")
+        versions = record_versions(self.conn, "SJRWMD", "test-erp", "1")
+        self.assertEqual([v["version_no"] for v in versions], [1, 2])
+        self.assertEqual(
+            json.loads(versions[0]["snapshot_json"])["applicant"], "Applicant A")
+        self.assertEqual(
+            json.loads(versions[1]["snapshot_json"])["applicant"], "Applicant B")
+        current = self.conn.execute(
+            "SELECT applicant FROM inventory_records WHERE source_record_id='1'"
+        ).fetchone()
+        self.assertEqual(current["applicant"], "Applicant B")
+
+    def test_inventory_versions_reject_mutation(self):
+        history.upsert_record(
+            self.conn, SOURCE, feature(10), "2026-12-28T12:00:00+00:00")
+        version = self.conn.execute(
+            "SELECT id FROM inventory_record_versions "
+            "WHERE inventory_record_id=(SELECT id FROM inventory_records "
+            "WHERE source_record_id='10')").fetchone()
+        with self.assertRaisesRegex(Exception, "immutable"):
+            self.conn.execute(
+                "UPDATE inventory_record_versions SET snapshot_json='{}' "
+                "WHERE id=?", (version["id"],))
+        with self.assertRaisesRegex(Exception, "immutable"):
+            self.conn.execute(
+                "DELETE FROM inventory_record_versions WHERE id=?",
+                (version["id"],))
+
+    def test_geometry_only_change_creates_a_new_version(self):
+        original = feature(9)
+        history.upsert_record(
+            self.conn, SOURCE, original, "2026-12-28T11:00:00+00:00")
+        revised = feature(9)
+        revised["geometry"]["coordinates"][0][1][0] = -81.05
+        self.assertEqual(history.upsert_record(
+            self.conn, SOURCE, revised, "2026-12-28T11:01:00+00:00"), "changed")
+        versions = record_versions(self.conn, "SJRWMD", "test-erp", "9")
+        self.assertEqual([v["version_no"] for v in versions], [1, 2])
+        old_geometry = json.loads(versions[0]["snapshot_json"])["geometry_json"]
+        new_geometry = json.loads(versions[1]["snapshot_json"])["geometry_json"]
+        self.assertNotEqual(old_geometry, new_geometry)
+
+    def test_existing_inventory_rows_get_one_baseline_version(self):
+        # Simulate a pre-migration row whose fingerprint covered attributes only.
+        source_feature = feature(11, applicant="Legacy Applicant")
+        history.upsert_record(
+            self.conn, SOURCE, source_feature, "2026-12-01T00:00:00Z")
+        self.conn.execute("DROP TABLE inventory_record_versions")
+        legacy_hash = hashlib.sha256(json.dumps(
+            source_feature["properties"], sort_keys=True, default=str
+        ).encode()).hexdigest()
+        self.conn.execute(
+            "UPDATE inventory_records SET attr_hash=? "
+            "WHERE source_record_id='11'", (legacy_hash,))
+        # Re-run schema initialization and migration helper.
+        self.conn.executescript(history.SCHEMA)
+        history._backfill_initial_versions(self.conn)
+        versions = record_versions(self.conn, "SJRWMD", "test-erp", "11")
+        self.assertEqual(len(versions), 1)
+        self.assertEqual(versions[0]["version_no"], 1)
+        self.assertEqual(versions[0]["captured_at"], "2026-12-01T00:00:00Z")
+        current_hash = self.conn.execute(
+            "SELECT attr_hash FROM inventory_records WHERE source_record_id='11'"
+        ).fetchone()["attr_hash"]
+        self.assertEqual(current_hash, versions[0]["attr_hash"])
+        self.assertEqual(history.upsert_record(
+            self.conn, SOURCE, source_feature, "2026-12-02T00:00:00Z"), "seen")
+        self.assertEqual(len(record_versions(
+            self.conn, "SJRWMD", "test-erp", "11")), 1)
 
     def test_dedupe_and_change_detection(self):
         backfill_source(self.conn, SOURCE, FakeClient(3), page_size=10)
