@@ -7,7 +7,7 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 from scripts.collect_arcgis_records import (
-    ALLOWED_ENDPOINTS, RequestPacer, build_where_clause, collect, metadata_facts, retry_after_seconds, stable_batches, request_json, validate_authorization, validate_private_root, validate_source,
+    ALLOWED_ENDPOINTS, RequestPacer, build_where_clause, collect, metadata_facts, retry_after_seconds, stable_batches, request_json, validate_authorization, validate_private_root, validate_source, verify_page_checkpoints, verify_resume,
 )
 
 
@@ -152,6 +152,132 @@ class ArcgisRecordCollectorTests(unittest.TestCase):
         batches = stable_batches(values, 500)
         self.assertEqual([len(batch) for batch in batches], [500, 500, 3])
         self.assertEqual([value for batch in batches for value in batch], values)
+
+    def test_resume_rejects_source_or_run_identity_mismatch(self):
+        from scripts.collect_arcgis_records import sha256
+        with tempfile.TemporaryDirectory() as temp:
+            run_dir = Path(temp)
+            ids_raw = b'{"object_ids":[1,2]}\n'
+            (run_dir / "object-ids.json").write_bytes(ids_raw)
+            manifest = {
+                "source_id": "source-a", "run_id": "run-a",
+                "metadata_sha256": "metadata-hash",
+                "object_ids_sha256": sha256(ids_raw), "object_id_count": 2,
+                "pages": [],
+            }
+            (run_dir / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "source or run identity"):
+                verify_resume(run_dir, "metadata-hash", source_id="source-b", run_id="run-a")
+
+    def test_resume_rejects_malformed_or_duplicate_object_ids(self):
+        from scripts.collect_arcgis_records import sha256
+        with tempfile.TemporaryDirectory() as temp:
+            run_dir = Path(temp)
+            ids_raw = b'{"object_ids":[1,1]}\n'
+            (run_dir / "object-ids.json").write_bytes(ids_raw)
+            manifest = {
+                "source_id": "source-a", "run_id": "run-a",
+                "metadata_sha256": "metadata-hash",
+                "object_ids_sha256": sha256(ids_raw), "object_id_count": 2,
+                "pages": [],
+            }
+            (run_dir / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "malformed or does not match"):
+                verify_resume(run_dir, "metadata-hash", source_id="source-a", run_id="run-a")
+
+    def test_checkpoint_verification_reconciles_page_ids_and_counts(self):
+        from scripts.collect_arcgis_records import sha256, write_json
+        with tempfile.TemporaryDirectory() as temp:
+            run_dir = Path(temp)
+            (run_dir / "pages").mkdir()
+            object_ids = [1, 2, 3]
+            payload = {"features": [
+                {"attributes": {"OBJECTID": 1}},
+                {"attributes": {"OBJECTID": 2}},
+            ]}
+            raw = json.dumps(payload).encode()
+            page_path = run_dir / "pages" / "page-000001.json"
+            page_path.write_bytes(raw)
+            manifest = {
+                "metadata_facts": {"object_id_field": "OBJECTID"},
+                "records_captured": 2,
+                "pages": [{
+                    "page_number": 1, "path": "pages/page-000001.json",
+                    "requested_ids": 2, "returned_records": 2,
+                    "sha256": sha256(raw),
+                }],
+            }
+            verified = verify_page_checkpoints(run_dir, manifest, object_ids, 2)
+            self.assertEqual(set(verified), {1})
+
+    def test_checkpoint_rejects_manifest_count_tampering(self):
+        from scripts.collect_arcgis_records import sha256
+        with tempfile.TemporaryDirectory() as temp:
+            run_dir = Path(temp)
+            (run_dir / "pages").mkdir()
+            raw = json.dumps({"features": [
+                {"attributes": {"OBJECTID": 1}},
+                {"attributes": {"OBJECTID": 2}},
+            ]}).encode()
+            (run_dir / "pages" / "page-000001.json").write_bytes(raw)
+            manifest = {
+                "metadata_facts": {"object_id_field": "OBJECTID"},
+                "records_captured": 99,
+                "pages": [{
+                    "page_number": 1, "path": "pages/page-000001.json",
+                    "requested_ids": 2, "returned_records": 2,
+                    "sha256": sha256(raw),
+                }],
+            }
+            with self.assertRaisesRegex(ValueError, "does not reconcile"):
+                verify_page_checkpoints(run_dir, manifest, [1, 2], 2)
+
+    def test_checkpoint_rejects_page_with_wrong_object_ids_even_with_valid_hash(self):
+        from scripts.collect_arcgis_records import sha256
+        with tempfile.TemporaryDirectory() as temp:
+            run_dir = Path(temp)
+            (run_dir / "pages").mkdir()
+            raw = json.dumps({"features": [
+                {"attributes": {"OBJECTID": 1}},
+                {"attributes": {"OBJECTID": 999}},
+            ]}).encode()
+            (run_dir / "pages" / "page-000001.json").write_bytes(raw)
+            manifest = {
+                "metadata_facts": {"object_id_field": "OBJECTID"},
+                "records_captured": 2,
+                "pages": [{
+                    "page_number": 1, "path": "pages/page-000001.json",
+                    "requested_ids": 2, "returned_records": 2,
+                    "sha256": sha256(raw),
+                }],
+            }
+            with self.assertRaisesRegex(ValueError, "do not exactly match"):
+                verify_page_checkpoints(run_dir, manifest, [1, 2], 2)
+
+    def test_checkpoint_rejects_duplicate_and_orphan_pages(self):
+        from scripts.collect_arcgis_records import sha256
+        with tempfile.TemporaryDirectory() as temp:
+            run_dir = Path(temp)
+            (run_dir / "pages").mkdir()
+            raw = json.dumps({"features": [
+                {"attributes": {"OBJECTID": 1}},
+            ]}).encode()
+            (run_dir / "pages" / "page-000001.json").write_bytes(raw)
+            entry = {
+                "page_number": 1, "path": "pages/page-000001.json",
+                "requested_ids": 1, "returned_records": 1, "sha256": sha256(raw),
+            }
+            manifest = {
+                "metadata_facts": {"object_id_field": "OBJECTID"},
+                "records_captured": 2, "pages": [entry, dict(entry)],
+            }
+            with self.assertRaisesRegex(ValueError, "duplicate checkpoint"):
+                verify_page_checkpoints(run_dir, manifest, [1], 1)
+            manifest["pages"] = [entry]
+            manifest["records_captured"] = 1
+            (run_dir / "pages" / "orphan.json").write_text("{}", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "orphan or untracked"):
+                verify_page_checkpoints(run_dir, manifest, [1], 1)
 
     def test_private_storage_cannot_be_inside_repository(self):
         root = Path(__file__).resolve().parents[1]
