@@ -204,11 +204,8 @@ export function validateProject(input: unknown): asserts input is Project {
     throw new Error("Invalid project identity.");
   if (
     !Array.isArray(input.layers) ||
-    input.layers.length > 30 ||
     !Array.isArray(input.comments) ||
-    input.comments.length > 500 ||
-    !Array.isArray(input.history) ||
-    input.history.length > 100
+    !Array.isArray(input.history)
   )
     throw new Error("Invalid project collections.");
   if (
@@ -241,7 +238,7 @@ export function validateProject(input: unknown): asserts input is Project {
       typeof layer.source.name !== "string" ||
       !Array.isArray(layer.steps)
     )
-      throw new Error("Invalid layer, source, or feature limit.");
+      throw new Error("Invalid layer or source.");
     if (
       layer.name.length > 120 ||
       layerNames.has(layer.name.trim().toLowerCase())
@@ -256,7 +253,6 @@ export function validateProject(input: unknown): asserts input is Project {
         layer.source.sourceDate === null ||
         typeof layer.source.sourceDate === "string"
       ) ||
-      layer.steps.length > 100 ||
       layer.steps.some(
         (s) =>
           !isRecord(s) ||

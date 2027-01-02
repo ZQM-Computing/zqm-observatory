@@ -18,7 +18,7 @@ The latest repository-level evidence crawl, including inspected commit snapshots
 | Stage | Repository | Intended handoff | Status and evidence needed |
 | --- | --- | --- | --- |
 | Source governance and product gate | [zqm-observatory](https://github.com/ZQM-Computing/zqm-observatory) | Rights register and source evidence define whether a source can be collected, transformed, or published. | Governance files and validator exist; individual source permissions remain unresolved. |
-| Desktop inspection and dataset QA | [qgis-resources](https://github.com/ZQM-Computing/qgis-resources) | Inspect a local synthetic fixture; generate a read-only dataset QA report before transformation. | Implemented adapter and pinned runtime workflow; this change refreshes the pin to the merged QGIS Resources PR #22 commit `40bf07d435281e46099eb028b1b1a9258cba87ef`. Exact-head CI must pass for the refreshed pin before merge. |
+| Desktop inspection and dataset QA | [qgis-resources](https://github.com/ZQM-Computing/qgis-resources) | Inspect a local synthetic fixture; generate a read-only dataset QA report before transformation. | Implemented adapter and pinned runtime workflow; pin refreshed 2026-12-31 to reviewed commit `f1d62cf8acbdbf53e4779b5d17da6129d944aba9` (prior pin was the merged QGIS Resources PR #22 commit). Exact-head CI must pass for the refreshed pin before merge. |
 | Format conversion and metadata | [gdal-cookbook](https://github.com/ZQM-Computing/gdal-cookbook) | Convert/reproject bounded synthetic or approved data; preserve input and record GDAL version and command. | Separate examples; no Observatory pipeline wired. |
 | Python spatial validation | [geopandas-cookbook](https://github.com/ZQM-Computing/geopandas-cookbook) | Check geometry validity, CRS, duplicate keys, nulls, and spatial joins on the normalized fixture. | Candidate QA stage; exact reusable CLI/interface must be established before automation. |
 | Columnar analysis | [geoparquet-cookbook](https://github.com/ZQM-Computing/geoparquet-cookbook) and [duckdb-spatial-cookbook](https://github.com/ZQM-Computing/duckdb-spatial-cookbook) | Exchange GeoParquet with declared CRS/geometry metadata; use DuckDB for reproducible analytical QA and aggregate-only outputs. | Verified synthetic handoff in `scripts/run_geoparquet_duckdb_handoff.py`; pinned commits and runtime workflow are in `.github/workflows/geoparquet-duckdb-handoff.yml`. Exact-head run 40249451463 succeeded for PR #45 head `1308e5a457aab66486fa9e674946d3bc8c2e437e`. |
@@ -45,7 +45,7 @@ A cross-repository smoke test should only be called **verified** after CI checks
 
 The initial offline adapter is implemented in `scripts/run_qgis_dataset_qa_handoff.py`; its contract tests are in `tests/test_qgis_dataset_qa_handoff.py`, and CI is defined in `.github/workflows/external-geospatial-qa.yml`.
 
-The workflow checks out `ZQM-Computing/qgis-resources` at the explicit merged commit `40bf07d435281e46099eb028b1b1a9258cba87ef` (the merge commit for QGIS Resources PR #22), installs the GDAL command-line and Python bindings, and runs the upstream `scripts/dataset_qa.py` twice against the Observatory's synthetic GeoJSON fixture. It requires the declared `id` and `name` fields, candidate identifier uniqueness, EPSG:4326, zero warnings, zero errors, matching feature count, byte-identical QA reports, and an unchanged input hash. The workflow uploads both reports and a handoff manifest as a short-retention CI artifact.
+The workflow checks out `ZQM-Computing/qgis-resources` at the explicit reviewed commit `f1d62cf8acbdbf53e4779b5d17da6129d944aba9` (refreshed 2026-12-31; the prior pin was the merge commit for QGIS Resources PR #22), installs the GDAL command-line and Python bindings, and runs the upstream `scripts/dataset_qa.py` twice against the Observatory's synthetic GeoJSON fixture. It requires the declared `id` and `name` fields, candidate identifier uniqueness, EPSG:4326, zero warnings, zero errors, matching feature count, byte-identical QA reports, and an unchanged input hash. The workflow uploads both reports and a handoff manifest as a short-retention CI artifact.
 
 The manifest captures the pinned producer commit, Python/GDAL versions, invocation contract, fixture hashes, and QA-report hash. It explicitly records that source-rights, privacy, and human release review are not approved. A successful technical QA handoff is not release authorization.
 
@@ -57,7 +57,7 @@ python -m unittest discover -s tests -p 'test_qgis_dataset_qa_handoff.py' -v
   --qa-script support/qgis-resources/scripts/dataset_qa.py \
   --fixture tests/fixtures/synthetic-places.geojson \
   --output-dir build/qgis-dataset-qa-handoff \
-  --producer-commit 40bf07d435281e46099eb028b1b1a9258cba87ef
+  --producer-commit f1d62cf8acbdbf53e4779b5d17da6129d944aba9
 ```
 
 The prior pin passed exact-head CI, and the refreshed QGIS Resources pin is required to pass the same upstream runtime contract in this change. The producer commit remains explicit: any future pin update must review the upstream interface and rerun contract tests plus the pinned runtime job.
@@ -66,7 +66,7 @@ The prior pin passed exact-head CI, and the refreshed QGIS Resources pin is requ
 
 The adapter is `scripts/run_geoparquet_duckdb_handoff.py`, with contract tests in `tests/test_geoparquet_duckdb_handoff.py` and CI in `.github/workflows/geoparquet-duckdb-handoff.yml`. It follows the GeoParquet cookbook's documented GeoPandas write/read and metadata-inspection pattern, and the DuckDB Spatial cookbook's file-based GeoParquet query and expected-value assertion pattern. These are cookbook patterns, not imported APIs; the Observatory adapter owns the contract.
 
-The workflow checks out `ZQM-Computing/geoparquet-cookbook` at `4433a6e561659e880d9e59529159ac4fe1d9c6fe` and `ZQM-Computing/duckdb-spatial-cookbook` at `a38e038d2d02eb83b4b94690af7f9d4c885902ea`. It installs pinned Python packages, provisions DuckDB Spatial, converts only `tests/fixtures/synthetic-places.geojson`, validates GeoParquet's primary geometry, WKB encoding, Point type, CRS metadata, row count and geometry validity, then compares DuckDB aggregates against fixed expected values. It checks stable IDs, nulls, geometry types, extent, category counts, and input immutability. CI uploads the Parquet output, aggregate QA report, and handoff manifest as a 14-day artifact.
+The workflow checks out `ZQM-Computing/geoparquet-cookbook` at `0ff2fea2adcd4e249908e5ae6e65c900e565a079` and `ZQM-Computing/duckdb-spatial-cookbook` at `30857fc57984e9b054e30ffef47a9d60715bac5f`. It installs pinned Python packages, provisions DuckDB Spatial, converts only `tests/fixtures/synthetic-places.geojson`, validates GeoParquet's primary geometry, WKB encoding, Point type, CRS metadata, row count and geometry validity, then compares DuckDB aggregates against fixed expected values. It checks stable IDs, nulls, geometry types, extent, category counts, and input immutability. CI uploads the Parquet output, aggregate QA report, and handoff manifest as a 14-day artifact.
 
 The runtime's data-processing phase reads local files only. CI setup does download packages and provisions DuckDB Spatial, so this workflow is not described as a fully network-isolated build. The manifest explicitly marks rights, privacy, and human release review as not approved. It does not authorize publication of real-world records.
 
@@ -82,8 +82,8 @@ Run the full adapter in an environment with GeoPandas, PyArrow, PyProj, and Duck
 python scripts/run_geoparquet_duckdb_handoff.py \\
   --fixture tests/fixtures/synthetic-places.geojson \\
   --output-dir build/geoparquet-duckdb-handoff \\
-  --geoparquet-commit 4433a6e561659e880d9e59529159ac4fe1d9c6fe \\
-  --duckdb-commit a38e038d2d02eb83b4b94690af7f9d4c885902ea
+  --geoparquet-commit 0ff2fea2adcd4e249908e5ae6e65c900e565a079 \\
+  --duckdb-commit 30857fc57984e9b054e30ffef47a9d60715bac5f
 ```
 
 ## Third executable handoff: synthetic GeoJSON to PostGIS
