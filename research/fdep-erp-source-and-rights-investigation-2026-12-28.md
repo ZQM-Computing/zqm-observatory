@@ -14,12 +14,12 @@ These objects must not be collapsed into a single permit lifecycle or treated as
 
 ## 1. Official service inventory
 
-Service root: https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer
+Service root: <https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer>
 
 The service root enumerates child layer IDs 0–7 and advertises JSON, GeoJSON and PBF query formats, a maximum record count of 1,000, and a service spatial reference reported as WKID 102967 / latest WKID 6439. Those are interface facts, not evidence of collection permission or completeness.
 
 | Layer | Record class and geometry | Key metadata / semantics | QA disposition |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 0 | SPGP-eligible ERP / Beaches projects; Point | Statewide PA subset eligible for State Programmatic General Permit. DEP and USACE statuses are separate (DEP_SPGP_STATUS, COE_SPGP_STATUS). Denied/ineligible SPGP projects require separate Corps applications. | Separate profile required. Preserve two agencies' statuses; do not infer federal authorization from DEP status. |
 | 1 | Published ERP / Beaches permits, 2007+; Point | Display field PERMIT_ID; fields include APPLICATION_ID, PERMIT_STATUS, AGENCY_ACTION, AGENCY_ACTION_DATE, DEFINED_STATUS, project/applicant/location fields and document link. Description excludes permit types DE, EE, ME and FD-07. Renderer also exposes Issued and Pending status combinations, so do not treat the label “issued permits” as proof every feature is issued. | Metadata-only profile added. Identifier uniqueness, status domains, completeness, and date coverage remain unverified. |
 | 2 | Historic ERP records; Multipoint | Legacy fields include PATS_DATA_ID, applicant, agent, project, application type/subtype, STATUS_DATE, coordinate components, address, phone and OBJECTID. Multipoint is not a project boundary. | Separate historic profile required. Do not treat OBJECTID or PATS_DATA_ID as a stable business key until verified. Privacy review required before any record handling. |
@@ -30,15 +30,16 @@ The service root enumerates child layer IDs 0–7 and advertises JSON, GeoJSON a
 | 7 | ERP delegation area representation; Polygon | Description identifies Broward County delegation under SFWMD/DEP agreement, retained DEP/SFWMD areas and exceptions. Metadata says boundaries were compiled/published in 2016; copyright attribution is SFWMD Geospatial Services. Fields include GLOBALID, PERMIT_AGE, NOTE, SHAPE.LEN, SHAPE.AREA. | Separate jurisdiction-reference profile required. Geometry must be checked topologically and against the operative agreement; 2016 vintage is not a current legal determination. |
 
 Official metadata references:
-- Root and all child layer list: https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer
-- Layer 0: https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/0
-- Layer 1: https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/1
-- Layer 2: https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/2
-- Layer 3: https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/3
-- Layer 4: https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/4
-- Layer 5: https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/5
-- Layer 6: https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/6
-- Layer 7: https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/7
+
+- Root and all child layer list: <https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer>
+- Layer 0: <https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/0>
+- Layer 1: <https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/1>
+- Layer 2: <https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/2>
+- Layer 3: <https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/3>
+- Layer 4: <https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/4>
+- Layer 5: <https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/5>
+- Layer 6: <https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/6>
+- Layer 7: <https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/ERP/MapServer/7>
 
 ## 2. Cross-layer interpretation risks
 
@@ -70,15 +71,13 @@ Layer 7 is a Broward-focused delegation representation with a 2016 publication v
 
 This is a version/authority reconciliation issue. The map should not be used to route permits or state jurisdiction as current law until the agreement, amendments, effective dates, exhibits and current district/local arrangements have been checked. The layer is not a statewide delegation map.
 
-
-
 ### 2.7 Conservation easement coverage is explicitly non-comprehensive
 
 DEP's layer 5 item information is unusually explicit: no percentage of all permitted easements has been established; the layer is not comprehensive; it excludes proprietary easements created by the same program; it is not appropriate for legal/cadastral purposes; and it contains only a tiny portion of Florida conservation easements. This is stronger than a generic warning. The layer must never be used as a denominator, statewide easement inventory, parcel-protection clearance check, or proof that an easement does not exist.
 
 The Areas companion has now been located in a different service: Map Direct / Program_Support, layer 16, “ERP Conservation Easements (areas)” (Polygon). It exposes EVENTKEY, FEATKEY, SITE_ID, PROJ_NO, recorded-book/page attributes, and area/length fields. It is a distinct source endpoint and service item, so it requires its own rights record and separate lineage. Finding the companion does not remove the points layer's explicit completeness limitation.
 
-Companion endpoint: https://ca.dep.state.fl.us/arcgis/rest/services/Map_Direct/Program_Support/MapServer/16
+Companion endpoint: <https://ca.dep.state.fl.us/arcgis/rest/services/Map_Direct/Program_Support/MapServer/16>
 
 ### 2.8 Compliance/enforcement metadata carries explicit quality warnings
 
@@ -86,8 +85,7 @@ The State 404 Program Compliance Facilities metadata describes a COMET subset fo
 
 Its fields include site ID, ownership type, name, username, timestamp, address, county, coordinates, waterbody/basin, appraisal, method, determination date, and details. Username, address and details require privacy/minimization review.
 
-Metadata: https://www.arcgis.com/sharing/rest/content/items/ba68352ac4924bf480e73eb2f3148344/info/metadata/metadata.xml?format=default&output=html
-
+Metadata: <https://www.arcgis.com/sharing/rest/content/items/ba68352ac4924bf480e73eb2f3148344/info/metadata/metadata.xml?format=default&output=html>
 
 ## 3. Separate DEP/FWPP/PA discovery surfaces
 
@@ -100,19 +98,21 @@ The following should remain separate source systems in the Observatory:
 5. **PASS notifications** — notifications are not a permit record system or evidence of a complete permit history.
 6. **WMD source systems** — independently authoritative district datasets must retain their own identifiers, update cadence, rights and program scope. Do not count a shared FWPP copy and its source WMD record as two independent permits.
 
-DEP's official discovery guidance: https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/finding-erp-permit-dep-internet
+DEP's official discovery guidance: <https://floridadep.gov/water/submerged-lands-environmental-resources-coordination/content/finding-erp-permit-dep-internet>
 
 ## 4. Rights-register audit
 
 The authoritative register is config/source-rights.json; its policy states unknown permission is not permission, null means not established, and false means not granted for the intended use.
 
 Existing relevant entries:
+
 - fdep-open-data-erp-issued-permits-layer — layer 1; BLOCKED_PENDING_REVIEW; terms URL/evidence absent; all intended-use permissions null; legal review not performed.
 - fdep-open-data-erp-pa-layer — layer 3; same blocked/null state.
 - fdep-mapdirect-pa-statewide-layer — Map Direct layer 19; blocked, metadata review only.
 - fdep-erp-permit-search and fdep-gis-open-data — discovery-level records, not blanket rights for every child layer.
 
 Missing layer-specific rights entries:
+
 - Layer 0 SPGP (includes a distinct USACE program relationship).
 - Layer 2 historic ERP multipoint.
 - Layer 4 COMET-derived compliance/enforcement subset.
@@ -129,10 +129,11 @@ DEP's published GIS disclaimer describes the data as a public service, disclaims
 Florida public-record availability under Chapter 119 is a separate question from copyright, licensing, privacy exemptions, bulk capture, retention, attachment mirroring and commercial redistribution. The rights register correctly keeps those decisions separate.
 
 Evidence:
-- DEP GIS data disclaimer: https://ca.dep.state.fl.us/AGO/AGOImages/OpenDataSite/FDEP%20Data%20Disclaimer.pdf
-- DEP public-record requests guidance: https://floridadep.gov/south/sd-outreach/content/public-record-requests
-- DEP operating agreements index: https://floridadep.gov/ogc/ogc/content/operating-agreements
-- Broward County ERP Delegation Agreement: https://floridadep.gov/sites/default/files/BrowardCoDeleg_0.pdf
+
+- DEP GIS data disclaimer: <https://ca.dep.state.fl.us/AGO/AGOImages/OpenDataSite/FDEP%20Data%20Disclaimer.pdf>
+- DEP public-record requests guidance: <https://floridadep.gov/south/sd-outreach/content/public-record-requests>
+- DEP operating agreements index: <https://floridadep.gov/ogc/ogc/content/operating-agreements>
+- Broward County ERP Delegation Agreement: <https://floridadep.gov/sites/default/files/BrowardCoDeleg_0.pdf>
 
 ## 5. Source-specific QA profile added
 
@@ -150,7 +151,7 @@ This is a metadata conformance profile, not a validated record profile. It must 
 ## 6. QA readiness by layer
 
 | Layer | Metadata profile possible now? | Record-level QA blocked by |
-|---|---|---|
+| --- | --- | --- |
 | 0 SPGP | Partial structural profile possible after full field inventory | Separate agency status domains, unique key, privacy, and USACE rights |
 | 1 2007+ published layer | Yes; metadata-only profile added | Rights, actual uniqueness/null rates, full status semantics, completeness and update lag |
 | 2 Historic | Partial structural profile after complete field/CRS review | Key semantics, legacy coordinate datum handling, privacy, temporal meaning |

@@ -14,7 +14,6 @@ service is implemented or enabled.
 
 ![ZQM Observatory with five connected spatial workspaces](apps/map-explain/docs/qa/workspaces-desktop.jpg)
 
-
 ## Purpose and scope
 
 The Observatory is a local-first spatial workbench and source-governance research repository. It covers preparation and review of geographic data, supported location questions, local field observations, point-based coverage comparisons, and map editing. Volusia County is the proving ground, not the geographic limit. This repository does not establish a live public service, a verified data product, source reuse rights, engineering determinations, or permission to publish imported records. ZQM Computing and ZQM Labs remain separate.
@@ -34,6 +33,7 @@ evidence:
 - **Geospatial engineering:** repeatable source capture, metadata preservation, CRS-aware processing, QA, and publication gates.
 
 Conservation and environmental conditions are in scope, but they are one use case rather than the entire mission.
+
 ### Principles
 
 1. **Public and permitted sources only.** Public accessibility is not a license. Credentialed, paywalled, or private sources are outside scope.
@@ -43,6 +43,7 @@ Conservation and environmental conditions are in scope, but they are one use cas
 5. **Privacy by design.** Publish only appropriately aggregated or generalized information. Never publish individual tracks, personal data, or identifiable children's data.
 6. **No silent corrections.** Material corrections to a published product must be dated and explained.
 7. **Fail closed.** Unknown source rights, missing provenance, unresolved privacy risks, or incomplete review block publication.
+
 ### How questions flow
 
 Every question travels the same cycle: **Direction → Collection → Processing → Analysis → Dissemination → Feedback → Governance.** The software exists to serve the cycle, not the other way around.
@@ -119,11 +120,13 @@ prototype, not a production service or an approved data-product pipeline. Existi
 source-rights, privacy, factual review, security, and release gates still apply.
 No production deployment, public data publication, or ZQM Labs integration is
 included.
+
 ### Florida environmental evidence inventory
 
 The [Florida environmental evidence matrix](config/florida-environmental-evidence-matrix.json) is the machine-readable Florida coverage inventory for DEP, the five water management districts, USACE, EPA, USFWS, NOAA Fisheries, NOAA Office for Coastal Management, FEMA, and USGS, including source exclusions, native identifiers/CRS, provenance requirements, rights status, QA state, and next validation. Its [JSON Schema](schemas/florida-environmental-evidence-matrix.schema.json) and [validator](scripts/validate_florida_environmental_evidence_matrix.py) check register references and fail-closed controls. It is a research inventory, not source validation or permission to collect or publish.
 
 **DEP ERP rights gap (2026-12-29 review):** the MapServer source row covers child layers 0–7 but currently references the blocked issued-permits layer-1 rights record. That reference is a fail-closed block, not evidence that layer 1's assessment applies to the other child layers. Layer 3 has a separate blocked record; distinct records remain outstanding for layers 0, 2, and 4–7, plus the separate conservation-easement Areas companion. No DEP record-level collection, attachment processing, or publication is authorized.
+
 ### Planned outputs — not live services
 
 - **Evidence-backed research briefs** for open-ended questions, with a research plan, claim-level citations, counterevidence, uncertainty, and limitations; this capability remains specified, not implemented.
@@ -135,6 +138,7 @@ The [Florida environmental evidence matrix](config/florida-environmental-evidenc
 - **Reusable methods and QA reports** so practitioners can reproduce and audit the workflow.
 
 Every future product must distinguish source-recorded facts, calculated values, analyst interpretation, and conditions that require field verification.
+
 ### Reproducible synthetic pipeline
 
 A first offline end-to-end pipeline is available for engineering and CI validation. It uses an invented GeoJSON fixture only; it does not fetch real sources or authorize publication. Run it with:
@@ -150,6 +154,7 @@ write passing QA only after data and provenance succeed. Canonical demo bundles
 require verified fixture content; custom inputs remain artifact-only. The
 [maintenance record](docs/observatory-maintenance-2026-11-17.md) maps the older
 PRs to their adopted fixes and retained publication protections.
+
 ### First-product release workflow
 
 Start with a decision-relevant question and the smallest suitable product—not bulk collection.
@@ -187,6 +192,7 @@ python scripts/audit_source_metadata.py --output build/source-metadata-preflight
 ```
 
 This preflight is deliberately bounded to eligible layer metadata. It does not request feature records, authorize collection, establish a license, or approve publication. Review its output before committing a report; the exact network boundaries are documented in [metadata-only source preflight](docs/metadata-only-source-preflight.md).
+
 ### Application and workflow validation
 
 From the repository root, run the governance checks:
@@ -243,6 +249,7 @@ See the [geospatial repository integration map](docs/geospatial-repository-integ
 - [Roadmap](docs/roadmap.md) — stage gates completed by evidence, not calendar promise.
 - [Data directory](data/README.md) — confirms no verified product has been published yet.
 - [Contributing](CONTRIBUTING.md) — product proposal and review requirements.
+
 ### ZQM Computing geospatial ecosystem
 
 The Observatory is intended to reuse methods from the independently maintained [ZQM Computing geospatial cookbooks](https://github.com/ZQM-Computing/geospatial-cookbooks), including [GDAL](https://github.com/ZQM-Computing/gdal-cookbook), [GeoPandas](https://github.com/ZQM-Computing/geopandas-cookbook), [GeoParquet](https://github.com/ZQM-Computing/geoparquet-cookbook), [DuckDB Spatial](https://github.com/ZQM-Computing/duckdb-spatial-cookbook), [PostGIS](https://github.com/ZQM-Computing/postgis-cookbook), [QGIS resources](https://github.com/ZQM-Computing/qgis-resources), [Cloud Optimized GeoTIFF](https://github.com/ZQM-Computing/cog-cookbook), [STAC](https://github.com/ZQM-Computing/stac-cookbook), [H3](https://github.com/ZQM-Computing/h3-cookbook), [pgRouting](https://github.com/ZQM-Computing/pgrouting-cookbook), and the [geospatial API reference](https://github.com/ZQM-Computing/geospatial-api-reference).
